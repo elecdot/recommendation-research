@@ -295,7 +295,10 @@ std::vector<Config> configs(const std::string &file) {
     return out;
 }
 
+#include "category.hpp"
+
 int main(int argc, char **argv) {
+    if (argc>1 && std::string(argv[1])=="--categories") return category_main(argc,argv);
     if (argc >= 4 && std::string(argv[1])=="--decode") {
         Packet packet(load<uint8_t>(argv[2]));
         std::vector<Id> history;

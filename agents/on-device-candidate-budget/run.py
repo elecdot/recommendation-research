@@ -67,7 +67,7 @@ def grid():
 
 def compile_replay():
     path = ART / "replay"
-    sources = [HERE / name for name in ("replay.cpp","packet.hpp","factor.hpp")]
+    sources = [HERE / name for name in ("replay.cpp","packet.hpp","factor.hpp","category.hpp")]
     if not path.exists() or max(p.stat().st_mtime for p in sources) > path.stat().st_mtime:
         # Atomic replacement also permits independent runs to begin together.
         with tempfile.TemporaryDirectory(dir=ART) as tmp:
