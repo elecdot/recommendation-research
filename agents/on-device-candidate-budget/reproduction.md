@@ -55,3 +55,9 @@ PY
 - [Categories](results/categories.csv), [repriced metadata](results/repriced.csv), [news freshness](results/news_refresh.csv) and [factor precision](results/precision.csv) record the additional tests. The [matched-sample table](results/matched.csv) compares category and hybrid policies directly and aligns the zero-cost sample with the repriced runs. [Two-bit codebooks](results/two-bit-levels.csv) compares three and four levels on identical inventories. [Replication](results/replication.csv) records hashes of independently reconstructed cases. The [run manifest](results/provenance.json) includes event-output hashes for paired inference. [Supplement runs](results/supplement-runs.csv) and [data fingerprints](results/data-provenance.json) identify the other inputs and outputs.
 
 The committed study preserves the original protocol freeze, the first confirmatory run, and a subsequent correction to the two-click local-factor comparator. A new checkout may record a different Git revision for the same byte-identical predictions. The independent reconstruction compares event records as well as aggregate values.
+
+## Clean-checkout verification
+
+At revision `e615c6f` a fresh Python environment and a checkout containing only the five verified raw archives as inputs ran the full `all` command. All 11 numerical CSVs and both figures matched byte for byte. Input, configuration and event-level hashes matched for 116 main/stress runs and the supplemental suites. A second checkout rebuilt development models from the independently prepared arrays and reproduced all four choice files. The [release verification record](results/release-audit.json) contains the fingerprints.
+
+To check a new reproduction using the comparison tool, pass the original and new `results` directories as its two positional arguments. Optionally pass `--development` followed by the study directory of a separate checkout that ran the development stage. [Audit script](audit_release.py)
