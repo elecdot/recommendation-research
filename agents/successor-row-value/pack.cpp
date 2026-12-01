@@ -120,7 +120,7 @@ int main(int argc, char **argv) {
         Slate cloud_order;
         if (legacy_model)
             cloud_order = legacy_model->server(g.anchor, 512);
-        std::map<std::tuple<int, int, bool, bool>, Prefix> orders;
+        std::map<std::tuple<int, int, bool, bool, bool>, Prefix> orders;
         std::vector<unsigned> stamp(nr, 0), length(nr, 0);
         for (unsigned k = 0; k < opts.size(); ++k) {
             const auto &o = opts[k];
@@ -129,7 +129,10 @@ int main(int argc, char **argv) {
             bool legacy = false, sm = o.mode == "small";
             bool alternate = o.mode == "legacyalt";
             bool layers = o.mode.starts_with("layer-");
+            bool whole_steps = o.mode == "layer-full-risk";
             auto mode = layers ? o.mode.substr(6) : o.mode;
+            if (whole_steps)
+                mode = "risk";
             unsigned smallidx = std::max(0, o.col);
             Program plan{g.p.fallback, {}, g.p.repeat, g.p.exclude};
             unsigned expected = 0;
@@ -166,13 +169,14 @@ int main(int argc, char **argv) {
                                 length[i] = g.p.rows[i].targets.size();
                             }
                 } else if (o.mode != "empty") {
-                    auto key = std::make_tuple(o.col, o.scope, o.per_byte, layers);
+                    auto key = std::make_tuple(o.col, o.scope, o.per_byte, layers, whole_steps);
                     auto [it, init] = orders.try_emplace(key);
                     if (init) {
                         if (layers)
-                            it->second = layer_order(g, scores.data() + size_t(first) * stride, stride,
-                                                     raw_features.data() + size_t(first) * NF,
-                                                     level_data.data() + size_t(first) * 32, o);
+                            it->second =
+                                layer_order(g, scores.data() + size_t(first) * stride, stride,
+                                            raw_features.data() + size_t(first) * NF,
+                                            level_data.data() + size_t(first) * 32, o, whole_steps);
                         else
                             it->second =
                                 make_order(g, scores.data() + size_t(first) * stride, stride, o);
@@ -206,6 +210,8 @@ int main(int argc, char **argv) {
                 bool materialize = verify || !expected || j % 251 == 0;
                 for (unsigned i : selected) {
                     stamp[i] = k + 1;
+                    if (whole_steps && length[i] != g.p.rows[i].targets.size())
+                        throw std::logic_error("whole-row control selected only part of a row");
                     if (materialize) {
                         plan.rows.push_back(g.p.rows[i]);
                         plan.rows.back().targets.resize(length[i]);

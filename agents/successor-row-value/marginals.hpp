@@ -3,7 +3,7 @@
 // Select consecutive prefixes. Among a short priority queue shortlist, price the actual
 // change to the shared dictionary including the source key and any newly introduced ID.
 inline Prefix layer_order(const Design &g, const float *scores, unsigned stride, const float *features,
-                          const float *levels, const Option &o) {
+                          const float *levels, const Option &o, bool whole_steps) {
     struct Step {
         double priority, gain;
         unsigned i, end;
@@ -44,6 +44,8 @@ inline Prefix layer_order(const Design &g, const float *scores, unsigned stride,
         unsigned before = lengths[i];
         Step result{0, 0, i, before};
         for (unsigned end = before + 1; end <= r.targets.size(); ++end) {
+            if (whole_steps && end != r.targets.size())
+                continue;
             if (end != 1 && end != 2 && end != 4 && end != r.targets.size())
                 continue;
             double gain = value(i, end) - value(i, before);
@@ -100,7 +102,8 @@ inline Prefix layer_order(const Design &g, const float *scores, unsigned stride,
         if (o.scope || g.p.rows[i].incumbent) {
             double maxv = value(i, lengths[i]);
             for (unsigned k = lengths[i] + 1; k <= g.p.rows[i].targets.size(); ++k)
-                maxv = std::max(maxv, value(i, k));
+                if (!whole_steps || k == g.p.rows[i].targets.size())
+                    maxv = std::max(maxv, value(i, k));
             remainder += maxv - value(i, lengths[i]);
         }
     if (remainder > 1e-12) {

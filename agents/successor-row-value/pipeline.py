@@ -16,6 +16,8 @@ from external import CAL as OCAL
 from external import FIT, T0, T1, choose_reference
 from external import TEST as OTEST
 from forecast import calculate as forecasts
+from granularity import calibrate as granularity_cal
+from granularity import confirm as granularity_test
 from guard import arrays as guard_diagnostics
 from guard import calibrate as guard_cal
 from guard import confirm as guard_test
@@ -133,6 +135,7 @@ def supplement(ds, reselect=False):
         guard_cal(ds)
         portfolio_cal(ds)
         context_cal(ds)
+        granularity_cal(ds)
     else:
         guard_diagnostics(ds, CAL[ds], "verify-cal")
     guard_test(ds)
@@ -144,6 +147,7 @@ def supplement(ds, reselect=False):
     context_test(ds)
     context_pairs(ds)
     matched_budget(ds)
+    granularity_test(ds)
     if ds == "otto":
         if reselect:
             disjoint("calibrate")
