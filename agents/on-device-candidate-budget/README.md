@@ -6,6 +6,8 @@ A server sends ranked item IDs to a phone. Before the next refresh, the phone ob
 
 On 2026-12-01, elecdot commissioned an independent study with the depth expected of a strong publication. The cache question is the agent's starting point. The agent owns the choice of ideas, methods and experiments, including pivots within the thesis scope. elecdot accepted a substantive phase that changes a research decision, including a well-tested finding in favor of a simple method. [Research charter](../../docs/01_research_charter.md)
 
+The initial compute budget is elecdot's local RTX 4060 Laptop GPU. On 2026-12-01, the host reported 8,188 MiB of GPU memory with `nvidia-smi --query-gpu=name,memory.total --format=csv`. GPU access in this session required running on the host, where the LightGCN environment completed a CUDA tensor sum with PyTorch 2.11.0+cu128. Chronological replay and sparse item-transition baselines can start on CPU. If a comparison that could change the conclusion exceeds local capacity, use its measured peak memory and runtime to size a request for additional compute.
+
 ## Evidence
 
 - Prior work has measured how pruning item neighborhoods affects prediction coverage, allocated embedding space across items and reranked cloud shortlists using local behavior. A contribution here must explain a decision that these comparisons leave open. [Closest work](related-work.md)
