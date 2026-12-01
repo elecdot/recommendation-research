@@ -26,6 +26,8 @@ Compare encodings on identical candidate IDs, replay the same events with and wi
 
 ## Next step
 
+**Primary evidence, 2026-12-01.** Across the 18 confirmation blocks, the paired fresh Hit@10 differences at 1 KiB with browsed-item redisplay were +5.77 percentage points on YOOCHOOSE, +0.34 on Retailrocket and +2.71 on G1. An independent reconstruction from event-level files reproduced the five distinct primary intervals. Use the additional category comparison and resource-matched retuning to challenge these results. An audit identified a cache-key error in the two-click packet-specific factor comparator. Its results require a corrected rerun. [Primary effects](results/effects.csv)
+
 **Confirmation handoff, 2026-12-01.** Development found that locally redisplayable clicks can reverse the apparent advantage over a static packet on Retailrocket. Two-hop candidate expansion and stronger, packet-specific factors also changed the comparison. The primary margin, 18 held-out blocks, two availability settings and controls are frozen. Run the selected layouts on the held-out blocks, decompose gains and losses, and assess the decision against the prespecified margin. [Protocol](protocol.md) · [Chosen layouts](choices.csv)
 
 **Handoff, 2026-12-01.** Begin with chronological session replay. Freeze training, item eligibility and the server order at their respective cutoffs. Measure the coverage ceiling and a simple local update against the server list at different times since refresh. A binding ceiling motivates work on candidate selection. Reordering gains on identical candidates justify investigating which collaborative information preserves them. If prior work or the diagnostic undermines this premise, record why and pursue a more consequential question.
