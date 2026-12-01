@@ -1,0 +1,194 @@
+[
+  [
+    "yoochoose",
+    16,
+    "packet",
+    "static",
+    "direct",
+    "flat_expanded-1024-25-8-0rs 6 1024 25 8 0 1 0 1 0 0 0 0 0"
+  ],
+  [
+    "yoochoose",
+    16,
+    "packet",
+    "routed",
+    "direct",
+    "local-1024-80-8-8r 1 1024 80 8 8 1 0 0 0 0 0 0 0"
+  ],
+  [
+    "yoochoose",
+    16,
+    "browsed",
+    "static",
+    "direct",
+    "ids-1024-0-0-0rh 0 1024 0 0 0 1 0 0 0 1 0 0 0"
+  ],
+  [
+    "yoochoose",
+    16,
+    "browsed",
+    "routed",
+    "direct",
+    "local-1024-60-8-8rh 1 1024 60 8 8 1 0 0 0 1 0 0 0"
+  ],
+  [
+    "yoochoose",
+    64,
+    "packet",
+    "static",
+    "direct",
+    "flat_expanded-1024-75-3-0rs 6 1024 75 3 0 1 0 1 0 0 0 0 0"
+  ],
+  [
+    "yoochoose",
+    64,
+    "packet",
+    "routed",
+    "direct",
+    "dictionary-1024-80-8-8rs 4 1024 80 8 8 1 0 1 0 0 0 0 0"
+  ],
+  [
+    "yoochoose",
+    64,
+    "browsed",
+    "static",
+    "direct",
+    "ids-1024-0-0-0rh 0 1024 0 0 0 1 0 0 0 1 0 0 0"
+  ],
+  [
+    "yoochoose",
+    64,
+    "browsed",
+    "routed",
+    "direct",
+    "local-1024-95-8-8rsh 1 1024 95 8 8 1 0 1 0 1 0 0 0"
+  ],
+  [
+    "retailrocket",
+    16,
+    "packet",
+    "static",
+    "shared",
+    "flat_expanded-1024-25-8-0rs 6 1024 25 8 0 1 0 1 0 0 0 0 0"
+  ],
+  [
+    "retailrocket",
+    16,
+    "packet",
+    "routed",
+    "shared",
+    "dictionary-1024-60-8-8rs 4 1024 60 8 8 1 0 1 0 0 0 0 0"
+  ],
+  [
+    "retailrocket",
+    16,
+    "browsed",
+    "static",
+    "knn",
+    "ids-1024-0-0-0rh 0 1024 0 0 0 1 0 0 0 1 0 0 0"
+  ],
+  [
+    "retailrocket",
+    16,
+    "browsed",
+    "routed",
+    "shared",
+    "local-1024-60-8-8rsh 1 1024 60 8 8 1 0 1 0 1 0 0 0"
+  ],
+  [
+    "retailrocket",
+    64,
+    "packet",
+    "static",
+    "shared",
+    "flat_expanded-1024-75-3-0rs 6 1024 75 3 0 1 0 1 0 0 0 0 0"
+  ],
+  [
+    "retailrocket",
+    64,
+    "packet",
+    "routed",
+    "shared",
+    "dictionary-1024-60-4-4rs 4 1024 60 4 4 1 0 1 0 0 0 0 0"
+  ],
+  [
+    "retailrocket",
+    64,
+    "browsed",
+    "static",
+    "knn",
+    "ids-1024-0-0-0rh 0 1024 0 0 0 1 0 0 0 1 0 0 0"
+  ],
+  [
+    "retailrocket",
+    64,
+    "browsed",
+    "routed",
+    "shared",
+    "local-1024-95-8-8rsh 1 1024 95 8 8 1 0 1 0 1 0 0 0"
+  ],
+  [
+    "globo",
+    16,
+    "packet",
+    "static",
+    "future",
+    "ids-1024-0-0-0e 0 1024 0 0 0 0 0 0 0 0 1 0 0"
+  ],
+  [
+    "globo",
+    16,
+    "packet",
+    "routed",
+    "future",
+    "local-1024-80-8-8se 1 1024 80 8 8 0 0 1 0 0 1 0 0"
+  ],
+  [
+    "globo",
+    16,
+    "browsed",
+    "static",
+    "future",
+    "ids-1024-0-0-0e 0 1024 0 0 0 0 0 0 0 0 1 0 0"
+  ],
+  [
+    "globo",
+    16,
+    "browsed",
+    "routed",
+    "future",
+    "local-1024-80-8-8se 1 1024 80 8 8 0 0 1 0 0 1 0 0"
+  ],
+  [
+    "globo",
+    64,
+    "packet",
+    "static",
+    "future",
+    "ids-1024-0-0-0e 0 1024 0 0 0 0 0 0 0 0 1 0 0"
+  ],
+  [
+    "globo",
+    64,
+    "packet",
+    "routed",
+    "future",
+    "local-1024-100-2-2e 1 1024 100 2 2 0 0 0 0 0 1 0 0"
+  ],
+  [
+    "globo",
+    64,
+    "browsed",
+    "static",
+    "future",
+    "ids-1024-0-0-0e 0 1024 0 0 0 0 0 0 0 0 1 0 0"
+  ],
+  [
+    "globo",
+    64,
+    "browsed",
+    "routed",
+    "future",
+    "local-1024-100-2-2e 1 1024 100 2 2 0 0 0 0 0 1 0 0"
+  ]
+]
