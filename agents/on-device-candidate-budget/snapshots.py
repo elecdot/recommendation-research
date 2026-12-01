@@ -100,10 +100,12 @@ def session_knn(codes, train_ids, lengths, w, items, neighbors=200):
     return votes
 
 
-def build(dataset, origin):
+def build(dataset, origin, destination=None, half_life=None):
     days, half, hours, _, _ = WINDOWS[dataset]
+    if half_life is not None:
+        half=half_life
     source = ART / dataset
-    dest = folder(dataset, origin)
+    dest = folder(dataset, origin) if destination is None else destination
     dest.mkdir(parents=True, exist_ok=True)
     off, time, item, user = [np.load(source / f"{n}.npy", mmap_mode="r") for n in ("offsets", "time", "item", "user")]
     n = np.diff(off)

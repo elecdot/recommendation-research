@@ -34,6 +34,11 @@ def write_csv(name, rows):
             )
 
 
+def file_hash(path):
+    with path.open("rb") as f:
+        return hashlib.file_digest(f, "sha256").hexdigest()
+
+
 class Run:
     def __init__(self, ds, date, mode, server):
         self.path = ART / "runs" / f"{mode}-{server}" / f"{ds}-{date}"
@@ -275,6 +280,7 @@ def main():
                             "summary_sha256": hashlib.sha256(
                                 (r.path / "summary.csv").read_bytes()
                             ).hexdigest(),
+                            "outcome_sha256": file_hash(r.path / "outcome.bin"),
                         }
                     )
             for key, (server, c) in choices.items():

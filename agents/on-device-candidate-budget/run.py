@@ -67,7 +67,7 @@ def grid():
 
 def compile_replay():
     path = ART / "replay"
-    sources = [HERE / name for name in ("replay.cpp","packet.hpp","factor.hpp","category.hpp")]
+    sources = [HERE / name for name in ("replay.cpp","packet.hpp","factor.hpp","category.hpp","precision.hpp")]
     if not path.exists() or max(p.stat().st_mtime for p in sources) > path.stat().st_mtime:
         # Atomic replacement also permits independent runs to begin together.
         with tempfile.TemporaryDirectory(dir=ART) as tmp:
@@ -78,11 +78,12 @@ def compile_replay():
     return path
 
 
-def replay(dataset, origin, configs, label, limit, server, asset=0, prefix=1):
-    src = folder(dataset, origin)
+def replay(dataset, origin, configs, label, limit, server, asset=0, prefix=1,
+           snapshot_dir=None, queries_path=None):
+    src = folder(dataset, origin) if snapshot_dir is None else snapshot_dir
     output = ART / "runs" / label / f"{dataset}-{origin}"
     output.mkdir(parents=True, exist_ok=True)
-    with np.load(src / "queries.npz") as q:
+    with np.load(src / "queries.npz" if queries_path is None else queries_path) as q:
         pick = np.flatnonzero(q["length"] > prefix)
         if limit and len(pick) > limit:
             pick = np.sort(np.random.default_rng(20261201).choice(pick, limit, replace=False))

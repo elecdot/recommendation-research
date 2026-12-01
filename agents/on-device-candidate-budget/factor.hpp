@@ -22,7 +22,9 @@ inline void orthogonalize(std::vector<float> &q, unsigned n, unsigned d) {
     }
 }
 
-inline std::vector<uint8_t> factorize(const std::vector<Entry> &entries, unsigned n, unsigned d) {
+struct FloatFactors { std::vector<float> source, destination; };
+
+inline FloatFactors project_factors(const std::vector<Entry> &entries, unsigned n, unsigned d) {
     std::vector<float> q(n*d), left(n*d);
     std::mt19937 rng(7321);
     for (auto &x:q) x=(int(rng()%65536)-32768)/32768.f;
@@ -37,8 +39,13 @@ inline std::vector<uint8_t> factorize(const std::vector<Entry> &entries, unsigne
             for (unsigned k=0;k<d;++k) q[e.dest*d+k]+=e.weight*left[e.source*d+k];
         orthogonalize(q,n,d);
     }
+    return {std::move(left),std::move(q)};
+}
+
+inline std::vector<uint8_t> factorize(const std::vector<Entry> &entries, unsigned n, unsigned d) {
+    auto factors=project_factors(entries,n,d);
     std::vector<uint8_t> bytes;
-    for (auto *table:{&left,&q}) {
+    for (auto *table:{&factors.source,&factors.destination}) {
         float largest=1e-12f;
         for (auto x:*table) largest=std::max(largest,std::abs(x));
         for (auto x:*table) bytes.push_back(int8_t(std::round(x*(127.f/largest))));

@@ -7,7 +7,7 @@ import subprocess
 
 import numpy as np
 
-from analyze import DISCOUNT, write_csv
+from analyze import DISCOUNT, file_hash, write_csv
 from category_data import Taxonomy
 from frozen import PRIMARY, read_choices
 from run import ART, HERE, compile_replay
@@ -66,6 +66,14 @@ def evaluate(ds, split):
                     check=True,
                 )
                 ran.add(key)
+        manifest = {
+            "dataset": ds, "origin": date, "stage": split, "sessions": len(q),
+            "code_revision": subprocess.check_output(["git","rev-parse","HEAD"],cwd=HERE,text=True).strip(),
+            "source_sha256": {n:file_hash(HERE/n) for n in ["category.hpp","category_data.py","category_study.py","packet.hpp","replay.cpp"]},
+            "input_sha256": {n:file_hash(dst/n) for n in ["queries.bin","static.bin","observed.bin"]},
+            "outcome_sha256": {n:file_hash(dst/n) for n in sorted(ran)}
+        }
+        (dst/"manifest.json").write_text(json.dumps(manifest,indent=2)+"\n")
         print(ds, date, split, len(q), len(ran), flush=True)
 
 
