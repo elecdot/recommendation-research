@@ -97,6 +97,7 @@ case "${1:-all}" in
   supplement) supplement ;;
   verify) verify ;;
   figure) figure ;;
+  paper) python_study paper ;;
   all) data; main_runs; supplement; verify; figure ;;
-  *) echo "Use data, develop, main, supplement, verify, figure or all." >&2; exit 2 ;;
+  *) echo "Use data, develop, main, supplement, verify, figure, paper or all." >&2; exit 2 ;;
 esac

@@ -17,6 +17,7 @@ The runner verifies downloads, prepares all three event streams, reconstructs ch
 | Additional comparisons | `supplement` | Category and factor competitions, charged metadata, hourly news snapshots, additional calendar blocks |
 | Independent repeat and checks | `verify` | Censoring and decoder tests, full reconstruction and byte-for-byte checks on real blocks |
 | Draw the figure | `figure` | PNG and PDF of the budget curves |
+| Typeset the report | `paper` | Optional standalone Chinese PDF, using Pandoc, XeLaTeX and Noto CJK fonts |
 
 To repeat selection itself, run `data`, then `develop` before `main`. This deliberately rewrites the choice files using development outcomes. The primary 156 rows can be compared with the original `b2ecd75:agents/on-device-candidate-budget/choices.csv` (SHA-256 `47e1a54bbb66c02fa18e43499b64041eb546f2c78c35e93dfa7ee295eb39d8ef`). The extra category, resource-repricing and precision selections have their own files and study chronology. A normal confirmation run loads them directly. The earliest exploratory screens used superseded handling of timestamps and are excluded from reported effects. [Primary protocol](protocol.md) · [Additional comparisons](category-protocol.md)
 
