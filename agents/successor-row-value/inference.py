@@ -78,10 +78,17 @@ class Paired:
         h, d, b, i = self.session(name)
         return self.cluster(h), self.cluster(d), self.cluster(b), i
 
-    def stats(self, name, ref=REF):
-        if ref not in self.cache:
-            self.cache[ref] = self.aggregate(ref)
-        a0, a1, a2, prior = self.cache[ref]
+    def stats(self, name, ref=REF, reference_run=None):
+        other = self if reference_run is None else reference_run
+        if other is not self:
+            for a, b in zip(self.trials, other.trials, strict=True):
+                if a.weight != b.weight or not np.array_equal(a.q, b.q):
+                    raise ValueError(
+                        "paired runs require the same ordered refreshes and sampling weights"
+                    )
+        if ref not in other.cache:
+            other.cache[ref] = other.aggregate(ref)
+        a0, a1, a2, _ = other.cache[ref]
         h, d, c, i = self.aggregate(name)
 
         def bound(v, den, scale):

@@ -96,7 +96,8 @@ inline Prefix layer_order(const Design &g, const float *scores, unsigned stride,
         if (cost.bytes() > 1004)
             break;
     }
-    // The remaining attainable marginal gain is used ONLY for tail-risk thresholds.
+    // Risk stopping uses an upper bound on remaining gain. The variable-depth arm
+    // checks even intermediate lengths; for monotone probability mass the full row attains the bound.
     double remainder = 0;
     for (unsigned i = 0; i < g.p.rows.size(); ++i)
         if (o.scope || g.p.rows[i].incumbent) {

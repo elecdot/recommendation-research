@@ -170,8 +170,55 @@ def selection_evidence(repo):
     }
 
 
+def compare_release(root, info):
+    outputs = root / "agents/successor-row-value/results"
+    regenerated = json.loads((outputs / "provenance.json").read_text())
+    for field in [
+        "raw_archives",
+        "data",
+        "phase_i_inputs",
+        "study_code",
+        "frozen_files",
+        "primary",
+        "primary_analysis",
+    ]:
+        assert info[field] == regenerated[field], field
+    expected = {
+        name: values
+        for name, values in info["supplementary_runs_present"].items()
+        if values["physical"]
+    }
+    actual = {
+        name: values
+        for name, values in regenerated["supplementary_runs_present"].items()
+        if values["physical"]
+    }
+    assert expected.keys() == actual.keys(), expected.keys() ^ actual.keys()
+    for name, value in expected.items():
+        assert value == actual[name], name
+    # The two primary calibration summaries belong to the optional development search.
+    frozen_selection = {"otto-calibration.csv", "adressa-calibration.csv"}
+    names = sorted(
+        p.name
+        for p in (HERE / "results").iterdir()
+        if p.suffix in {".csv", ".pdf", ".png"} and p.name not in frozen_selection
+    )
+    for name in names:
+        assert digest(HERE / "results" / name) == digest(outputs / name), name
+    return {
+        "revision": revision(root),
+        "reproduction_recipe": regenerated["run"],
+        "matching_physical_supplementary_runs": len(expected),
+        "matching_result_tables_and_figures": names,
+    }
+
+
 def run(
-    clean=None, clean_packet_revision=None, check_selection=False, check_disjoint=False
+    clean=None,
+    clean_packet_revision=None,
+    check_selection=False,
+    check_disjoint=False,
+    release=None,
 ):
     outputs = HERE / "results"
     core = primary(ART)
@@ -266,6 +313,8 @@ def run(
                 assert independent == supplement[key], key
                 early[key] = independent["packet_stream"]
         audit["disjoint_confirmed_packet_streams"] = early
+    if release:
+        audit["full_runner_comparison"] = compare_release(Path(release).resolve(), info)
     (outputs / "clean-audit.json").write_text(json.dumps(audit, indent=2) + "\n")
     print(
         f"Verified {len(core)} blocks, {audit['policy_block_comparisons']} policy–block comparisons, "
@@ -290,10 +339,18 @@ if __name__ == "__main__":
         action="store_true",
         help="Also compare earlier-period test packet streams and ranks",
     )
+    p.add_argument(
+        "--release",
+        type=Path,
+        help="With --clean, also compare a full default run from this checkout",
+    )
     args = p.parse_args()
+    if args.release and not args.clean:
+        p.error("--release requires --clean")
     run(
         args.clean,
         args.clean_packet_revision,
         args.check_selection,
         args.check_disjoint,
+        args.release,
     )

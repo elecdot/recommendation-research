@@ -17,6 +17,7 @@ from external import FIT, T0, T1, choose_reference
 from external import TEST as OTEST
 from forecast import calculate as forecasts
 from granularity import calibrate as granularity_cal
+from granularity import compare_context
 from granularity import confirm as granularity_test
 from guard import arrays as guard_diagnostics
 from guard import calibrate as guard_cal
@@ -152,6 +153,7 @@ def supplement(ds, reselect=False):
         if reselect:
             disjoint("calibrate")
         disjoint("test")
+        compare_context()
 
 
 if __name__ == "__main__":
