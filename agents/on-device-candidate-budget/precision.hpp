@@ -9,20 +9,21 @@ struct BitLayout {
     bool fitted,repeat,open,exclude;
 };
 
-inline void store_vector(Bytes &out,const float *x,unsigned n,unsigned bits,bool destination) {
+inline void store_vector(Bytes &out,const float *x,unsigned n,unsigned bits,bool destination,bool four_levels) {
     if (bits==32) {
         for (unsigned i=0;i<n;++i) append(out,std::bit_cast<uint32_t>(x[i]),4);
         return;
     }
     float scale=0;
     for (unsigned i=0;i<n;++i) scale=bits==1?scale+std::abs(x[i]):std::max(scale,std::abs(x[i]));
-    int limit=bits==1?1:(1<<(bits-1))-1;
+    int limit=four_levels?3:(bits==1?1:(1<<(bits-1))-1);
     scale/=bits==1?n:limit;
     // Store a single binary16 destination scale. A positive source scale cancels in ranking.
     if (destination) append(out,std::bit_cast<uint16_t>(static_cast<_Float16>(scale)),2);
     unsigned byte=0,shift=0;
     for (unsigned i=0;i<n;++i) {
         int value=bits==1?(x[i]>=0):(scale?int(std::round(x[i]/scale)):0)+limit;
+        if (four_levels) value=scale?std::clamp(int(std::floor((x[i]/scale+4)/2)),0,3):2;
         byte|=unsigned(value)<<shift;
         shift+=bits;
         if (shift==8) {out.push_back(byte);byte=0;shift=0;}
@@ -30,7 +31,7 @@ inline void store_vector(Bytes &out,const float *x,unsigned n,unsigned bits,bool
     if (shift) out.push_back(byte);
 }
 
-inline void read_vector(Reader &r,float *out,unsigned n,unsigned bits,bool destination) {
+inline void read_vector(Reader &r,float *out,unsigned n,unsigned bits,bool destination,bool four_levels) {
     if (bits==32) {
         for (unsigned i=0;i<n;++i) out[i]=std::bit_cast<float>(r.read(4));
         return;
@@ -42,7 +43,7 @@ inline void read_vector(Reader &r,float *out,unsigned n,unsigned bits,bool desti
         if (!shift) byte=r.read(1);
         int value=int((byte>>shift)&mask);
         int signed_value=bits==1?(value?1:-1):value-int((1u<<(bits-1))-1);
-        out[i]=scale*signed_value;
+        out[i]=scale*(four_levels?2*value-3:signed_value);
     }
 }
 
@@ -61,8 +62,8 @@ struct BitPacket {
         decoded.source.resize(featured*dim);decoded.destination.resize(featured*dim);
         for (unsigned i=0;i<featured;++i) {
             valid.push_back(r.read(1));
-            read_vector(r,&decoded.source[i*dim],dim,bits,false);
-            read_vector(r,&decoded.destination[i*dim],dim,bits,true);
+            read_vector(r,&decoded.source[i*dim],dim,bits,false,flags&8);
+            read_vector(r,&decoded.destination[i*dim],dim,bits,true,flags&8);
         }
         if (r.at!=wire.size()) throw std::runtime_error("invalid packed factors");
     }
@@ -113,7 +114,8 @@ inline int precision_main(int argc,char **argv) {
         auto order=m.server(anchor,512);
         std::map<std::tuple<bool,unsigned,unsigned>,FloatFactors> factors;
         for (size_t ci=0;ci<cs.size();++ci) {
-            const auto &cfg=cs[ci];unsigned d=cfg.dim,b=cfg.bits;
+            const auto &cfg=cs[ci];bool four_levels=cfg.bits==22;
+            unsigned d=cfg.dim,b=four_levels?2:cfg.bits;
             unsigned per=1+2*((d*b+7)/8)+(b==32?0:2);
             unsigned room=1024-8-20;
             unsigned n=std::min<size_t>(order.size(),std::max(room/(4+per),room*cfg.percent/400));
@@ -145,13 +147,13 @@ inline int precision_main(int argc,char **argv) {
             }
             Bytes bytes;
             append(bytes,b,1);append(bytes,d,1);append(bytes,n,2);append(bytes,r,2);append(bytes,cfg.quota,1);
-            append(bytes,cfg.repeat|(cfg.open<<1)|(cfg.exclude<<2),1);
+            append(bytes,cfg.repeat|(cfg.open<<1)|(cfg.exclude<<2)|(four_levels<<3),1);
             for (unsigned i=0;i<n;++i) append(bytes,order[i],4);
             for (unsigned i=0;i<r;++i) {
                 auto *u=&table.source[i*d];
                 bytes.push_back(std::any_of(u,u+d,[](float x){return x!=0;}));
-                store_vector(bytes,u,d,b,false);
-                store_vector(bytes,&table.destination[i*d],d,b,true);
+                store_vector(bytes,u,d,b,false,four_levels);
+                store_vector(bytes,&table.destination[i*d],d,b,true,four_levels);
             }
             if (bytes.size()+20>1024) throw std::runtime_error("packed factor cap exceeded");
             BitPacket packet(bytes);

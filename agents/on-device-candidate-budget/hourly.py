@@ -18,7 +18,12 @@ def settings():
     s, a = choices[PRIMARY, "browsed", "routed"]
     s0, b = choices[PRIMARY, "browsed", "static"]
     assert s == s0
-    return s, [a, b]
+    return s, [a, b, choices[PRIMARY,"browsed","fresh_cloud"][1]]
+
+
+def direct_reference(date, tag, model, queries):
+    server, c = read_choices("globo")[PRIMARY,"browsed","fresh_cloud_direct"]
+    replay("globo", date, [c], tag+"-"+server, 0, server, snapshot_dir=model, queries_path=queries)
 
 
 def execute():
@@ -47,6 +52,7 @@ def execute():
             server,
             queries_path=parent / "whole.npz",
         )
+        direct_reference(date,"six-hour",root,parent/"whole.npz")
         for hour in range(6):
             start = cutoff + hour * HOUR
             stamp = str(np.datetime64(start, "ms").astype("datetime64[h]"))
@@ -71,6 +77,7 @@ def execute():
                     snapshot_dir=model,
                     queries_path=qfile,
                 )
+                direct_reference(stamp,tag,model,qfile)
 
 
 def collect():
@@ -85,6 +92,8 @@ def collect():
             counts = []
             graph = []
             flat = []
+            connected = []
+            direct = []
             for date in origins:
                 reference = Run("globo", date, "six-hour", server)
                 date_ids = []
@@ -98,7 +107,10 @@ def collect():
                 )
                 for stamp in times:
                     r = Run("globo", stamp, mode, server)
-                    a, b = [r.view(c.name) for c in configs]
+                    a, b, online = [r.view(c.name) for c in configs]
+                    other, online_direct = read_choices("globo")[PRIMARY,"browsed","fresh_cloud_direct"]
+                    dr=Run("globo",stamp,mode,other)
+                    assert np.array_equal(dr.q,r.q)
                     ix = np.searchsorted(reference.q[:, 0], r.q[:, 0])
                     assert np.array_equal(reference.q[ix], r.q)
                     date_ids.extend(r.q[:, 0])
@@ -106,6 +118,8 @@ def collect():
                     counts.append(r.fresh.sum(axis=1))
                     graph.append(((a[..., 0] > 0) & r.fresh).sum(axis=1))
                     flat.append(((b[..., 0] > 0) & r.fresh).sum(axis=1))
+                    connected.append(((online[...,0]>0)&r.fresh).sum())
+                    direct.append(((dr.view(online_direct.name)[...,0]>0)&r.fresh).sum())
                 assert np.array_equal(np.sort(date_ids), reference.q[:, 0])
             _, grp = np.unique(np.concatenate(users), return_inverse=True)
             n = np.bincount(grp, weights=np.concatenate(counts))
@@ -121,6 +135,8 @@ def collect():
                     clusters=g,
                     static=np.concatenate(flat).sum() / n.sum(),
                     routed=np.concatenate(graph).sum() / n.sum(),
+                    connected_selected=sum(connected)/n.sum(),
+                    connected_direct=sum(direct)/n.sum(),
                     delta=d,
                     lo95=d - 1.96 * se,
                     hi95=d + 1.96 * se,
