@@ -12,6 +12,8 @@ The code serializes and decodes conditional successor lists, global or packet-sp
 
 ## Judgment
 
+An event-level follow-up counts the hits recovered and lost by consulting the same packet and bounds the gain from a session-wide switch. These observations motivate testing what the server can predict at refresh. [Paired hit changes](routing-hit-changes.md)
+
 At a 1 KiB cap with recently browsed items eligible for display, the selected sparse packet adds 5.77 percentage points of fresh Hit@10 on YOOCHOOSE and 2.71 on G1. Retailrocket gains 0.34 points with a simultaneous 95% upper bound of 0.64. Its simple ten-ID list and recent history occupy 68 bytes. In the packet-only Retailrocket case, expanding the flat server list accounts for much of the advantage over a single-hop shortlist. The remaining 1.06-point gain has an interval spanning the chosen decision threshold. Amount of per-item presentation data and cloud freshness can materially change a recommendation-system decision. [Budget and resource comparisons](results/metrics.csv) · [Repriced layouts](results/repriced.csv) · [Hourly news update](results/news_refresh.csv)
 
 ## Next step
