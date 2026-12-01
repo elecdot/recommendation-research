@@ -67,7 +67,7 @@ def grid():
 
 def compile_replay():
     path = ART / "replay"
-    sources = [HERE / name for name in ("replay.cpp","packet.hpp","factor.hpp","category.hpp","precision.hpp")]
+    sources = [HERE / name for name in ("replay.cpp","cloud.hpp","packet.hpp","factor.hpp","category.hpp","precision.hpp")]
     if not path.exists() or max(p.stat().st_mtime for p in sources) > path.stat().st_mtime:
         # Atomic replacement also permits independent runs to begin together.
         with tempfile.TemporaryDirectory(dir=ART) as tmp:
@@ -121,7 +121,7 @@ def replay(dataset, origin, configs, label, limit, server, asset=0, prefix=1,
                     query_sha256=hashlib.sha256(query.astype("<u8").tobytes()).hexdigest())
     manifest["git_commit"]=subprocess.check_output(["git","rev-parse","HEAD"],cwd=HERE,text=True).strip()
     manifest["source_sha256"]={n:hashlib.sha256((HERE/n).read_bytes()).hexdigest() for n in
-                               ["prepare.py","snapshots.py","replay.cpp","packet.hpp","factor.hpp","category.hpp","run.py"]}
+                               ["prepare.py","snapshots.py","replay.cpp","cloud.hpp","packet.hpp","factor.hpp","category.hpp","run.py"]}
     manifest["snapshot"]=json.loads((src/"model.json").read_text())
     manifest["archive_sha256"]=json.loads((ART/dataset/"prepared.json").read_text())["archive_sha256"]
     (output / "run.json").write_text(json.dumps(manifest, indent=2)+"\n")

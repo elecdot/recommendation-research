@@ -21,3 +21,5 @@ Measure actual serialized downlink bytes per refresh, including headers and meth
 ## Next step
 
 **Handoff, 2026-12-01.** Use earlier snapshots to estimate how often each possible source will be observed and how its successors change the fallback ranking. Reconstruct plausible unsent rows as well as those selected previously. Test whether this predicts value beyond frequency and existing pruning. Lock the selection and calibration procedure before evaluating a new log or untouched time blocks. OTTO's timestamped sessions are the first external candidate. A full deliverable includes a standalone report, reproducible packet encoders and evaluations, and a thesis decision with its conditions for reconsideration. [OTTO publisher's dataset description](https://github.com/otto-de/recsys-dataset)
+
+The source review found earlier Markov-state pruning and prefetch utility rules that make frequency-weighted marginal gain an essential baseline. The new design also includes a lossless compilation of the reference table. [Closest work](related-work.md) · [Comparison design](design.md)
