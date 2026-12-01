@@ -28,5 +28,50 @@
     "adressa-reach.csv",
     "adressa-calibration-mechanism.csv"
   ],
-  "clean_primary_packet_revision": "13b6f4aba1fdfcf7f60bb5562818fc49ddf8841f"
+  "clean_primary_packet_revision": "13b6f4aba1fdfcf7f60bb5562818fc49ddf8841f",
+  "independently_regenerated_selection": {
+    "reference_contests": {
+      "ref-selection": {
+        "configs.tsv": "44c1864b42b254ebbcd2a53d91ca09bd55411425fe5a29385940d22d5681708b",
+        "direct.tsv": "352a1f6a67a647143cf3c6fb5bd7f49f7d3451652525d49d9d67792c7f5cac60",
+        "shared.tsv": "fbe978996af869e5c73ca3d2b068df9b6409a8649eccccb54373d4b69c9c6e30"
+      },
+      "news-ref-selection": {
+        "configs.tsv": "4c2763f14f2360d200aa9227f547abce1ac41a4e492ca50eff71340f6fe9c4be",
+        "direct.tsv": "770cf04e65946a20c4fc2ab8e5641e96b73bc452b14e61de4c9cc68f757944f4",
+        "shared.tsv": "b2fd9a3a3003187282b31f896c63aee57e7792d84c3f4aa6ff6befa26fcf6084"
+      }
+    },
+    "development_grids": {
+      "otto-sweep.csv": "0eb16acf1ee749a678e5bcd546bb016000818c825f8fb624742dda960c3f056c",
+      "otto-layers.csv": "9d9ad9e779b52fc760f6b2aff63d50f15d1532df56868695cb5da382c8540014",
+      "otto-baselines.csv": "8e6a2151678accf4d884e62bf9047acac987997943f2e854d2682f8debbe6c30",
+      "otto-refine.csv": "4352aba9d497e2271e957276fe2418e820bc328c7856e2b23fefb810e96f69da",
+      "adressa-sweep.csv": "1e2cf4ad8fed737e1baa97657d2e0c24621d179032f24c5340e8cf32d82ef517",
+      "adressa-layers.csv": "4a5dba85b731dfc5f071c1085d59b82442e1ff9abe4cf01bb719ea8e5a092b92",
+      "adressa-baselines.csv": "bc7cfe4a9fa83792226b55ec78ccf97b099928ee5bc1e957e922076b80537fd8",
+      "adressa-refine.csv": "efb69d76ae2abb60e87656de3c7bc5950e24529199d2fd080ea33843a83fe812",
+      "yoochoose-sweep.csv": "aa0fcfb439f2dc2c7d4c1e0e5e13ace5ccaa465e27710f15b73f6c6482dc9090",
+      "retailrocket-sweep.csv": "5058fbc4a045857cad8f894d53fe79a151c04d750722b4e8f2a05c97e82cd0d0",
+      "globo-sweep.csv": "9526e475a128767341e39032ca5ec869edf497ad8ec92da5da02d0619b3bc62d"
+    },
+    "frozen_choices": {
+      "frozen-otto.json": "fa00b3f5a47ca657dba2b09e2e5cec101dec6a9884180ac2a5658c7716054b2c",
+      "frozen-adressa.json": "170a5a381bcbe72ca87feb1b1aeb820d68418d6731a359f5be24de37959c2d49",
+      "external-reference.json": "68fdb3bd29f3bf76bf6de0de6adf05d6408dd360730d17c9c6ef2e36d09009d8",
+      "news-reference.json": "e406e0b12329b667b0ba8a341e3d63c9997ab2b2fab3e41c2f6096d4e2ca7f2f"
+    },
+    "nominated_calibration": {
+      "otto-calibration.csv": "af6e7df12f29799565f8e685f9adebadfe6542886590d9b0d4ecf165f8a33de6",
+      "adressa-calibration.csv": "e516a91ea9fb30bb1f31a05f1c0cc81accbad45f3ddf747dd457e9c389dad7b4"
+    }
+  },
+  "disjoint_confirmed_packet_streams": {
+    "disjoint-test-source/otto-2022-08-13T22": "c00e18815892bc000def7d6d3ab8c3b0165888f989ed46ffe11ffe79d00671ba",
+    "disjoint-test-context/otto-2022-08-13T22": "28d0fe97150a28971919a4f9206c1638b9a689f8d3e93905bafaf2e7c36f184b",
+    "disjoint-test-source/otto-2022-08-14T22": "97e9e36afdb90bc36e7c841f371a8e2399142deb515bfca82d3282b66c8b3e00",
+    "disjoint-test-context/otto-2022-08-14T22": "1f03d96231568bd5d245c069b09724cf3904e1792d038e526c99ec19ab5985a8",
+    "disjoint-test-source/otto-2022-08-15T22": "0dbcf967f76007c3d1460c950c42f5bdcf5971e7ed308783fb01132dc0905f1b",
+    "disjoint-test-context/otto-2022-08-15T22": "1f9f7dce9dc5f543f05109a53879e6855a676f6049dc2f461863fe5138855494"
+  }
 }

@@ -25,23 +25,24 @@
     "cross.cpp": "615bc94012ac67707366f1c4789066776704237e95cf0629e6fdad6948ca4f0c",
     "data.py": "d00c53ebf6fb64bd5d39554491cc82b19c1d1ce19b20afa5d9b030d8def7c254",
     "disjoint.py": "1d45a05295fa7393b5992f0c7a5276cfd603d0b9b6d224405a446feefa79a11e",
-    "evidence.py": "6f8078f53e98edeb90321806c1797a0d5b4ab09e3d4cc981cd5819dd744c39f9",
+    "evidence.py": "a1e36f6364aefa12fb69cb79577ce75074122e245676d872baee46f8518d2e7a",
     "external.py": "b350f671e491c03a6b854870c8a7c010170aa425208986d22247842803524a4f",
     "figure.py": "c0d8010e8f431c5d5ffcec97019ac4e6cbe4efa901f2dd3470b3cfd4127a7c89",
     "forecast.py": "4b11daae32fdc47761123b894237b76ecd6a68694318530e56e7f6dde93eccfd",
+    "granularity.py": "5208e8453f90a1a76b82ade2893f1d7a1b26467841785bdabc29916224807212",
     "guard.py": "02ea3fa0f71fa8b7c4ec6ac54ba1666e45081c1050b0a6fc59306ac4290e3bb4",
     "history_overlay.py": "efb40b6c9044de712b8b2647db48c7d5fb239b9a652906ce50ed982b1044b548",
-    "inference.py": "6a326e9515a8673ae56f2fe3a65033eadda0ebd4c3cd4e2f5dac94c4626079d1",
+    "inference.py": "2369dac676d6257289158a9b153d6d7b3ad4c0cb4eb60370acb1874272f7daea",
     "learn.py": "6cf2215c8f08c74acae966029c2395c05bd7d85ec1ab6a3b3e3ff23ccbdbf87e",
     "levels.cpp": "76fab018ae453428c3d8ab4b37a93778e25d483f81aa081d3c83a71073a5ee8a",
-    "marginals.hpp": "39bcec8c4c7df6a5c3e814b6ba7eb8c6daa11a3abbff26711a5e161adb37060a",
+    "marginals.hpp": "3a9e62ce56e4c7acf46c43674b74493cf7ec7df6b1c09f1d39e0d6e4b0e000b9",
     "matched_budget.py": "2755191c7a244e207077c309bf57faa0848558af70c7d4f3b2733f4991223185",
     "mechanism.py": "de5661a1c594f4e05a6642d072dd6a9df746fa466054ae76f986e171b308fedf",
     "models.py": "008cd1d84afd0edf716c30bf00192f34653506043f75de19ba9ebe2f99649392",
     "news.py": "4ff20153a90d7c0d02700a4db95f19034ebdcb900f906a8c8ae1a7aa579296c1",
     "oracle.cpp": "ec46e4b031d7740d6e08c50bbab8550cd5045c54be8b8329a5067bd5db27a826",
-    "pack.cpp": "d958781db8f3efc58a5ecbeeb821958997097b8d811ac2f3a61b05213e40148b",
-    "pipeline.py": "c0b68cc3945097664335660cbffaab9f78257f71b9878ca9ba93b1b4c940f984",
+    "pack.cpp": "f9cbd0023fca0e496208c586fb84d8fe251dbbac65174ebbfb88345e57ba2789",
+    "pipeline.py": "1df7957ed0c08881368e3fb3c3c02fd27f486a0394f30c4fb67af8db62435cb2",
     "portfolio.py": "75bcd27f3dbccbbb4299b011581d8e3499b01e69c262138d0b379af738b7fd4c",
     "recalibrate.py": "f3ed0606883e943e22442d92d96d701015a3c124f618381332d123b33ce0be16",
     "reference.cpp": "c3e580f9b56302892061fa03ef71eceed421e8959880cf5501a10c2919ca330f",
@@ -157,6 +158,8 @@
     "external-reference.json": "68fdb3bd29f3bf76bf6de0de6adf05d6408dd360730d17c9c6ef2e36d09009d8",
     "frozen-adressa.json": "170a5a381bcbe72ca87feb1b1aeb820d68418d6731a359f5be24de37959c2d49",
     "frozen-otto.json": "fa00b3f5a47ca657dba2b09e2e5cec101dec6a9884180ac2a5658c7716054b2c",
+    "granularity-adressa.json": "08ae80fca516107374688e676b70720fe31effba5cf0690331cfd92dd2c6250e",
+    "granularity-otto.json": "4e64a134337461bb1c7f0ab62412eaeb2da5127aa39890ee7d7fed691f41b1e0",
     "guard-adressa.json": "318f35fcf63c23c61cbbe0661c7b1add7e16a1d7eebfeb7fa93faa2000d6a40e",
     "guard-otto.json": "d7cfe433e43679ecd141d7f83d7d33ce08c573c65deb18ebafe8f646e89875a2",
     "news-reference.json": "e406e0b12329b667b0ba8a341e3d63c9997ab2b2fab3e41c2f6096d4e2ca7f2f",
@@ -1599,6 +1602,354 @@
       },
       "physical": true,
       "packet_stream": "0dbcf967f76007c3d1460c950c42f5bdcf5971e7ed308783fb01132dc0905f1b"
+    },
+    "granularity-cal/adressa-2017-01-05T00": {
+      "model_origin": "2017-01-05T00",
+      "issued": 20569,
+      "sample": 10000,
+      "fresh_predictions": 3295,
+      "query": "2b84fe89c8ab98335c6f4c0712d2db5c8decc967b6e3c8ec6649fccd05da0c62",
+      "bank": "054b9006a1a1dfe51d76b117608a5015083ade235ae4f4466753ef01246e8049",
+      "scores": "35ac9881f374416c8ce6d85b33b512bc92015f5f5aeb089da4221eb724feff6a",
+      "outputs": {
+        "policies.tsv": "94244cccede06e81c2d01c3a17bcfd6888a14a3821162bbfec81f942f853b8eb",
+        "ranks.bin": "c29b4def6e1ac2a876fa7b96d0e078cfa945b5315b30488b4e78af5df2ecb380",
+        "bytes.bin": "85a44f3edb36aeda18fbe366ece1e0356a673b72303b9f3e6bbee5e351cff8ba"
+      },
+      "physical": false
+    },
+    "granularity-cal/adressa-2017-01-05T12": {
+      "model_origin": "2017-01-05T12",
+      "issued": 88144,
+      "sample": 10000,
+      "fresh_predictions": 3114,
+      "query": "7d3eb24b0ee464722853cb8478841db071a7dc2e430886468bb2a574549d6cd8",
+      "bank": "667184723eb4bce6fdf371c9542048db23bf6237347cf63a84ac2b268136b6ab",
+      "scores": "0562a1892de2c43943aae7be487d066dd751e484ffe135d4f90a11044ad3743f",
+      "outputs": {
+        "policies.tsv": "94244cccede06e81c2d01c3a17bcfd6888a14a3821162bbfec81f942f853b8eb",
+        "ranks.bin": "bfb4cb7198fc9ced0ef0b9a2a86d75a37619370959fd1bee7162e48f3486ad9d",
+        "bytes.bin": "9715cd8dd18a82cde168b7046f857f01f2a7779d7944cf5ffe792f5ef83e1fe6"
+      },
+      "physical": false
+    },
+    "granularity-cal/otto-2022-08-26T22": {
+      "model_origin": "2022-08-23T22",
+      "issued": 1542917,
+      "sample": 16000,
+      "fresh_predictions": 19279,
+      "query": "dbe4e1193a620aad368ae3e6b23698721d0d2c30eeaebec01f2e26753c28e1fa",
+      "bank": "a5072ae8ea6b55aeedf317939b04bb90e026a220965a14f9b937e11972f5e093",
+      "scores": "121661d4bf866f45b29eca6d844028ffb19916fd88760bffdad206265868e8b3",
+      "outputs": {
+        "policies.tsv": "94244cccede06e81c2d01c3a17bcfd6888a14a3821162bbfec81f942f853b8eb",
+        "ranks.bin": "b88c1a5625259091c0dd63dc2d5bc1820db8f42202b7216d99c6a30d86da166f",
+        "bytes.bin": "515f8aac610eec8a0b4fc76cafa2a2ab6935638b60bc05232a8476d6dbe06e7c"
+      },
+      "physical": false
+    },
+    "granularity-cal/otto-2022-08-27T22": {
+      "model_origin": "2022-08-23T22",
+      "issued": 1844473,
+      "sample": 16000,
+      "fresh_predictions": 20552,
+      "query": "dcdf8c90c31f90d3edb941e5ef47f1f9af695aaed0304c9054115cc450239a75",
+      "bank": "b7afab0c6b541a76e4b9fdaab3268cfbcaf50088bf2649d5b3178df08cf53e2a",
+      "scores": "287ab3a03b75c7f69f4bdc7644d572a88f67ae59a72f53f5dc865d193dcc4e9d",
+      "outputs": {
+        "policies.tsv": "94244cccede06e81c2d01c3a17bcfd6888a14a3821162bbfec81f942f853b8eb",
+        "ranks.bin": "51f28f708a10019c53fcf3474332c65a411a1763cef223799e0aac75457090b0",
+        "bytes.bin": "2e64813a6d9e39e1e7809b5c5edcf8e89e382f3043a443c829d0a2d0f49b26e7"
+      },
+      "physical": false
+    },
+    "granularity-test/adressa-2017-01-06T00": {
+      "model_origin": "2017-01-06T00",
+      "issued": 15902,
+      "sample": 15902,
+      "fresh_predictions": 5663,
+      "query": "38994dd2d9b4f1024eb6ef602f81397a6e162e23633f602f87ab6cee545f5873",
+      "bank": "e5f0c6eb68b055d523ebe7407bd13890be1df14a3704b2f3c22115a7fc976658",
+      "scores": "edff73228a68b8095a19d69d1d81c2fce40d68777145bbf47279d79218232228",
+      "outputs": {
+        "policies.tsv": "94a353c7edee7fd7434009b73245b9bcb670caef1dbf15ccf7719776a14ba941",
+        "ranks.bin": "5f6f81dcbd81af3805934a22d75f388f8b970a85826f574acb257e775a5657e4",
+        "bytes.bin": "2294792a1a206dcbad62659e72699d16f510cb983a316d15ea1866621e4e644b"
+      },
+      "physical": true,
+      "packet_stream": "43cbb19838e010658c0889378993d9dbb2e7ff08fc2569d986aaf95c378ec458"
+    },
+    "granularity-test/adressa-2017-01-06T06": {
+      "model_origin": "2017-01-06T06",
+      "issued": 68470,
+      "sample": 16000,
+      "fresh_predictions": 5358,
+      "query": "73ac24cbbc51fa1d91334c428b9cbcb65e7e02200f7cbfad492d433341da0567",
+      "bank": "1fb71ddb8f04295658caeca1f5ebbce920ac87ca285f6fc5ad51bc2303840cf5",
+      "scores": "59be8d8e4c6c344129ca45c3f05ad17b68d8faae7a05e375d56d938965708129",
+      "outputs": {
+        "policies.tsv": "94a353c7edee7fd7434009b73245b9bcb670caef1dbf15ccf7719776a14ba941",
+        "ranks.bin": "33a8da2f9ba027b2653090dca60163c144edc667e79abcd7010f01dc4884ba67",
+        "bytes.bin": "95e7ad0b492cc94f0a903998e70f1b785f7514871a25c4ebc6bf2b099590a22a"
+      },
+      "physical": true,
+      "packet_stream": "4b78f031136551d346a80a14a1730826d9fb1a70b465e5476ab86b3264aaa15f"
+    },
+    "granularity-test/adressa-2017-01-06T12": {
+      "model_origin": "2017-01-06T12",
+      "issued": 48783,
+      "sample": 16000,
+      "fresh_predictions": 3403,
+      "query": "1ed1433c6a026614057ea59771c521daa2fcc80741aa40c8732e3b179ef05940",
+      "bank": "e3a710180810d314493e16e302ac0be5a0ca7fcd9c998d40a483441e710dbd39",
+      "scores": "3a9352be243f26a242ab7856fdc1b265560ad9632ecfe53b65ce66d005a0599f",
+      "outputs": {
+        "policies.tsv": "94a353c7edee7fd7434009b73245b9bcb670caef1dbf15ccf7719776a14ba941",
+        "ranks.bin": "d233a9dd4fd8aafb4c11f3676fb04455f175e20f7465dafa0306ad118aa14d45",
+        "bytes.bin": "de673f040be02708dd7777547abb0c7af2ebec895083ae74bf7d000cfb4d7839"
+      },
+      "physical": true,
+      "packet_stream": "353ab2ef789557d1ad13a9016e517a7e383be84c36afd5bbe3e1811856381458"
+    },
+    "granularity-test/adressa-2017-01-06T18": {
+      "model_origin": "2017-01-06T18",
+      "issued": 41445,
+      "sample": 16000,
+      "fresh_predictions": 3036,
+      "query": "3eddbbafea5a449ba152ddf030c78f73fa632068111a96fbf2b04e44fee6dc77",
+      "bank": "47154357e11a256dbaab73a01653c205b83fe649be97bf84ac85e6ddd193ae81",
+      "scores": "0eb1925bd7f0be55d6fd9c62610dd0304a6cac4279195fd10e1dea3eb2f4fbc2",
+      "outputs": {
+        "policies.tsv": "94a353c7edee7fd7434009b73245b9bcb670caef1dbf15ccf7719776a14ba941",
+        "ranks.bin": "030ed900a27a7230f7c370611c3d3375ec746ca153871f00531c77ca4c01febd",
+        "bytes.bin": "ea60ecaac8d9676428d84afd208b8a99bcef1e4d9954f8f2c5043341449a2df2"
+      },
+      "physical": true,
+      "packet_stream": "4e71193427b426a58b39ad18fad5f0d1707cfb0d34d3050c4f0b9957a05a9c6e"
+    },
+    "granularity-test/adressa-2017-01-07T00": {
+      "model_origin": "2017-01-07T00",
+      "issued": 9690,
+      "sample": 9690,
+      "fresh_predictions": 2502,
+      "query": "b0c3377bcd149f1dc7923cd6d33ace73d2a5fbd96f5366a07378cc14cec366c9",
+      "bank": "80c73f4acd63e60d55c111f57e5211fb942e7cb6c41fd055498f8fbb53fc16f9",
+      "scores": "5a7301def7d63e5c3a56737a4f2968eb231bcb04309b3eb551990521aa56d3f9",
+      "outputs": {
+        "policies.tsv": "94a353c7edee7fd7434009b73245b9bcb670caef1dbf15ccf7719776a14ba941",
+        "ranks.bin": "2fdd318ab2fd2d1a3a37dd13f0d5ec9e8d3672671c6059ad055ff41e67bc8293",
+        "bytes.bin": "04d73ee427b2ef6cf8decc47d871e7c98210769220a648cc617dd0f761fe90d4"
+      },
+      "physical": true,
+      "packet_stream": "140183895ee813b412cbf080e31bfe5477d6cb431fa159d00021722f2e725ff7"
+    },
+    "granularity-test/adressa-2017-01-07T06": {
+      "model_origin": "2017-01-07T06",
+      "issued": 50347,
+      "sample": 16000,
+      "fresh_predictions": 3588,
+      "query": "86e9bcba65aa777622ca93fe0854eeedef0ae78b17f3647a465ad9263e56092b",
+      "bank": "a92c21a43e8dc8129b9c268dca00900e683bec0662689bb64f8ddc34204909f9",
+      "scores": "636157d9d73388e6fe1bf625f1909bb59e9ce0d98c944fae67601a4bff2c5ef6",
+      "outputs": {
+        "policies.tsv": "94a353c7edee7fd7434009b73245b9bcb670caef1dbf15ccf7719776a14ba941",
+        "ranks.bin": "f0a154b1954a8e197e2bc6ba82db963db1d2ab845fc7760680e5db18fb5f27f7",
+        "bytes.bin": "1903cffc15979f648f90a69db7aaba0d271ffe5e909e9950d8302241d087bc75"
+      },
+      "physical": true,
+      "packet_stream": "2d5bd34c760516dfaf6f8dc05de4b988a211abf5742200e3cf8a0f27ecd99c1f"
+    },
+    "granularity-test/adressa-2017-01-07T12": {
+      "model_origin": "2017-01-07T12",
+      "issued": 74031,
+      "sample": 16000,
+      "fresh_predictions": 3824,
+      "query": "cb8aad66cf2ecb1ccf229f9b63f02b31ac7c52f9471e4310e15bc03531a12071",
+      "bank": "901f18ab4b3abe71e998ba1d92c3b8d8b80cf272c320f1f73e57f4665962e246",
+      "scores": "b2a3102d5df0f68114b7c1598b9c25e3cb744b1009606a6cd845fd0238637189",
+      "outputs": {
+        "policies.tsv": "94a353c7edee7fd7434009b73245b9bcb670caef1dbf15ccf7719776a14ba941",
+        "ranks.bin": "5f7e733b8643dac413fb27e869461e47aca1a30c0aea5aefb76d9ebc6148b1e9",
+        "bytes.bin": "194bf1136667757b7201727b041fddd252c3f6dfb968f2d322137eb3983806dd"
+      },
+      "physical": true,
+      "packet_stream": "c31cc3dbc670b5989788dc792e7a86a1a36f50fe27ca3deb46a20c8aa61812c9"
+    },
+    "granularity-test/adressa-2017-01-07T18": {
+      "model_origin": "2017-01-07T18",
+      "issued": 55538,
+      "sample": 16000,
+      "fresh_predictions": 4351,
+      "query": "f998fc23ba8b0d45324d50e14a781483869d85ed7c0b942b5dde2c7e13ecf722",
+      "bank": "a86e65c617911748822787fa567eda9cc1f1687af77c06bec63f9ac13c7cec8c",
+      "scores": "9db76af4ddfdaca5715bc6bfc8d96323f442e5f917a92208ef09cc18d74885cd",
+      "outputs": {
+        "policies.tsv": "94a353c7edee7fd7434009b73245b9bcb670caef1dbf15ccf7719776a14ba941",
+        "ranks.bin": "3c8805f72ef56f357bb0cca048cf30080edd7be8fa327fcc81b00ae50f207d99",
+        "bytes.bin": "66c759854d792626dd4bc1190565989e475470e83e1120d4ad559a12dcdd9b31"
+      },
+      "physical": true,
+      "packet_stream": "d394a39d3869be6ac65ae5f742a3a71502816002c09b1398a39038f0624cb32c"
+    },
+    "granularity-test/otto-2022-08-28T22": {
+      "model_origin": "2022-08-28T22",
+      "issued": 341316,
+      "sample": 30000,
+      "fresh_predictions": 39806,
+      "query": "d15f1c71ed8f3ab0125687ee3b2e6eedd4d74c3b353943d1335814ff26bcbe6c",
+      "bank": "928962194047264ca54abd210faca9d7920bfb7e1f0c49c81e70e2cb96a703ec",
+      "scores": "566e2680b35e132366ff7cd3392175c48e451a84edb95a6d0a8e9a5d9cfd2d4f",
+      "outputs": {
+        "policies.tsv": "1f922fb2588910b712ee9d9008bd848796c783700845fc5903bb7fe973d5dbe8",
+        "ranks.bin": "f8875cc5fd24e978440c27787014ecb7cbf45169d99e719a834006d83f895631",
+        "bytes.bin": "09b4a17f9159ac8f3c199d1210a0d4f7bc2fdc99e03caf036941ec3afd57afe1"
+      },
+      "physical": true,
+      "packet_stream": "49ee2046cfce39da4c964d5f59681f8c0b3c6532bc6b54d800665c6a0e26dd54"
+    },
+    "granularity-test/otto-2022-08-29T22": {
+      "model_origin": "2022-08-28T22",
+      "issued": 397461,
+      "sample": 30000,
+      "fresh_predictions": 36967,
+      "query": "c1b37d1629fadbc0f2e47682b4854f85d0a47939e542d4668d397dd7ddbd6400",
+      "bank": "f56d3cbfc66ba2877943733ed7fd01d10ebe58872567a7cf4e573d3733e63699",
+      "scores": "759cb5fe359ccef515698b51fc1ff38947bc6ca1816da70fd86e218371eb6168",
+      "outputs": {
+        "policies.tsv": "1f922fb2588910b712ee9d9008bd848796c783700845fc5903bb7fe973d5dbe8",
+        "ranks.bin": "dd4674f7f62d95b95cee284769665964d980a735f96bde57878f490b6b936239",
+        "bytes.bin": "650612902388506f62069957ab470d623adae18e6311a4276c5dab2e796491d7"
+      },
+      "physical": true,
+      "packet_stream": "b75a90fec5523429ed1ea13733d79feea6c7344f36fe71ef5c8ac259fb1f4a80"
+    },
+    "granularity-test/otto-2022-08-30T22": {
+      "model_origin": "2022-08-28T22",
+      "issued": 404728,
+      "sample": 30000,
+      "fresh_predictions": 37774,
+      "query": "438656262e315bc21f8034e747ee340b864569b47b4fd4dadf645d433c14f49e",
+      "bank": "01f249fc94ae70ce1db8a8ae4245b50ba53651cfccc7ff07881a4d57054b9911",
+      "scores": "2f231c917a6d78eb827e5cebd0ed9129c7d3058aa6866756deeb48f0a065d3bd",
+      "outputs": {
+        "policies.tsv": "1f922fb2588910b712ee9d9008bd848796c783700845fc5903bb7fe973d5dbe8",
+        "ranks.bin": "83109717280454784a28d9a5cfa55166a5e46d731f5588f6bc81710ac9aadaf5",
+        "bytes.bin": "5c7b804ab7ea12a6ac657676d8d1f6655b1783b2dfb71bc86ccc92d3315cbeec"
+      },
+      "physical": true,
+      "packet_stream": "6dd14c140faf9b769e68652787d34780015fe1a32122501c110eba6d6db72e8c"
+    },
+    "granularity-test/otto-2022-08-31T22": {
+      "model_origin": "2022-08-28T22",
+      "issued": 374764,
+      "sample": 30000,
+      "fresh_predictions": 37076,
+      "query": "d6592d8b8aa533d30a369551c9427a800f9456fc1cd6dcbb46f153486a4dfe19",
+      "bank": "48d0ca7432cc38c33d430d5c13a135d891f7b7d03899115250f9e968bd56f786",
+      "scores": "13f8e12b65f849d0cb2bc642d994b200d6f9e916ed553580cfcf35b700501000",
+      "outputs": {
+        "policies.tsv": "1f922fb2588910b712ee9d9008bd848796c783700845fc5903bb7fe973d5dbe8",
+        "ranks.bin": "9f2c5672bbabc04e3555d45a5bf4c22128731830b3cd77ccb06e717b30a1cc9a",
+        "bytes.bin": "03c2d9a4b53984b160d5c4cd9385f9bb8818331a0a014aef5ef427dbd76a8f36"
+      },
+      "physical": true,
+      "packet_stream": "173ffc82a91a72215b3f1716382cf196c283a1bd9251afda387792365dbe2dd6"
+    },
+    "granularity-test/otto-2022-09-01T22": {
+      "model_origin": "2022-08-28T22",
+      "issued": 346843,
+      "sample": 30000,
+      "fresh_predictions": 37403,
+      "query": "1d9ee8537b145136f6447c185de8d6bef51a1cd05489f248ede9f88cda280075",
+      "bank": "ed891de843da7aa697af6898acfa9ee20bf282a560abb7785c4b4d016af52e07",
+      "scores": "4cb76476e36320a5a95c87f536cd866ab07bb662ec3f4be5b32023d6c778ee91",
+      "outputs": {
+        "policies.tsv": "1f922fb2588910b712ee9d9008bd848796c783700845fc5903bb7fe973d5dbe8",
+        "ranks.bin": "9e04b8c9faadf491350efcd8dbe1b8a94db72693c6d8499b7c5e1b0aa0456a3a",
+        "bytes.bin": "ea73c2fe38b5bb5dbb02a230d70e5dad8ea022bebd39e81a002a5a749fe73170"
+      },
+      "physical": true,
+      "packet_stream": "6176c49205e9f201b6559f48622ed7214625f6851d66f8a40fbd17aeed6169e1"
+    },
+    "granularity-test/otto-2022-09-02T22": {
+      "model_origin": "2022-08-28T22",
+      "issued": 381268,
+      "sample": 30000,
+      "fresh_predictions": 39269,
+      "query": "25e4bf05b13a61bc5b99be826ba339ed236f5ba7ffae21205338ada68259bbce",
+      "bank": "9860afcc16533cc35f610e0926f94b1988e6d28250e0001ba599dbafc28236b2",
+      "scores": "713d323194ea49d1926398291ecebf968c378f6ff2dbf6c4771c87d43a591c81",
+      "outputs": {
+        "policies.tsv": "1f922fb2588910b712ee9d9008bd848796c783700845fc5903bb7fe973d5dbe8",
+        "ranks.bin": "38a7b7d5bef10856293784c5b36c33cbfedc6da4e22d3101687a113e7556cb74",
+        "bytes.bin": "afe0a7a7c727fbea55d21691868237429f118f4bbc07ced596a276f636d1e878"
+      },
+      "physical": true,
+      "packet_stream": "3771b9ebba82463299fd181fc52a68a8ac9a84d1a6daeb418e1b31158ed7e314"
+    },
+    "granularity-test/otto-2022-09-03T22": {
+      "model_origin": "2022-08-28T22",
+      "issued": 473869,
+      "sample": 30000,
+      "fresh_predictions": 41404,
+      "query": "a2d015f09a61b92bec9d4409c36aee32446d60431ff5b6c21be21dcccb115b0c",
+      "bank": "7f18eb0ad018d08fbd63103e2ff8900b7e57f54156c44138eddfac80e30b523c",
+      "scores": "5f1bf9053aa2b25b5d2128e69e39c5ba7acfe5e95174619112c89409cf1fc585",
+      "outputs": {
+        "policies.tsv": "1f922fb2588910b712ee9d9008bd848796c783700845fc5903bb7fe973d5dbe8",
+        "ranks.bin": "ef389bd707841c0ddccc882dae7eaa8091eb26deed4c372cde8b193a2f66d7d9",
+        "bytes.bin": "b2f4133c9513282a17e31c88e4061f79cf64d2d9a7d962781e9ff609cffac50d"
+      },
+      "physical": true,
+      "packet_stream": "e5457b1ae4040ea1e731bddb9af53e6afc3028703328b9c758e41fcee83e7350"
+    },
+    "granularity-transfer/otto-2022-08-13T22": {
+      "model_origin": "2022-08-13T22",
+      "issued": 2148809,
+      "sample": 30000,
+      "fresh_predictions": 36498,
+      "query": "d22e83be72a34cf65322102e18fe0973c7e1b0f447544e84d7424666e8d4974a",
+      "bank": "448593c5394ffb8cf43ddbd7bc6ad29d09135b222e349dcbe9efa502fb24095f",
+      "scores": "393afb585cecb12ae780dccefa15939ec6a060f3eb04984f660d91ed0a88dd9f",
+      "outputs": {
+        "policies.tsv": "46765ca91a36f6eff2d265c80b753ebf156e037ff0c7b0da3f1da06ef836cf16",
+        "ranks.bin": "37498dc2e6de440ca9a7eb15edf778f1bb47c24b310e9c5f4b65f0710d7fd5a3",
+        "bytes.bin": "d23bb3d86a5878a16dac0beed1fae4a640e79efc4031a38ce99f6b3df0eecfd0"
+      },
+      "physical": true,
+      "packet_stream": "5443690e3858b6011ad27b22d2c810c0155552861d8a3c4486824dee740f2f43"
+    },
+    "granularity-transfer/otto-2022-08-14T22": {
+      "model_origin": "2022-08-13T22",
+      "issued": 1923669,
+      "sample": 30000,
+      "fresh_predictions": 34247,
+      "query": "8f456156c7a58fb35fce0272214892e5993fa6bf1a37ef5537d4ef63f0e8da65",
+      "bank": "fe88ffb500b9b2c040137d2da3a22793b5e4ffd29e5c7c043a0265644cd14a5b",
+      "scores": "7482fd736d6e3b891dabc00e3f471d6837db6fffb5ee906d5a5b8ac8107ba200",
+      "outputs": {
+        "policies.tsv": "46765ca91a36f6eff2d265c80b753ebf156e037ff0c7b0da3f1da06ef836cf16",
+        "ranks.bin": "c7f76afee165081fe5c646c844c8d54bc0aa82a9aef2ff7c0efa9fd672ab9c91",
+        "bytes.bin": "0aa3c5bcec85162ffcac97b3d40586640274aeabc4dc2efcaf06c9d999a979cd"
+      },
+      "physical": true,
+      "packet_stream": "6a576184a5f36eac91d42d45fb69ffd385d0118d72a28d640fb101c6080a2098"
+    },
+    "granularity-transfer/otto-2022-08-15T22": {
+      "model_origin": "2022-08-13T22",
+      "issued": 1664656,
+      "sample": 30000,
+      "fresh_predictions": 33994,
+      "query": "6c551f34ef8fa19c98dd1b971b4ac06116f6539d461f8ff18327af66f30cf224",
+      "bank": "5a4b5b20aa709fbefc8ecde1b910611aeda0cc035fa66cee4b3dd52e7a77217a",
+      "scores": "825022bc39c85a3c008fda4f10078d475dff9d24dc5d451a127860fd3115fced",
+      "outputs": {
+        "policies.tsv": "46765ca91a36f6eff2d265c80b753ebf156e037ff0c7b0da3f1da06ef836cf16",
+        "ranks.bin": "c5b5ced81b300f29bef74c8805bf521cf711103be7844a46f05b83a54a172701",
+        "bytes.bin": "4924a62677a4e163fd255515e04e83af3cd4e60a47fc81245c020d4162d1d826"
+      },
+      "physical": true,
+      "packet_stream": "ae3227e1b174fadc755d4f6f839b2f455f191ef25f0e85e9a02d73cd7e81542b"
     },
     "paircap/adressa-2017-01-06T00": {
       "model_origin": "2017-01-06T00",
