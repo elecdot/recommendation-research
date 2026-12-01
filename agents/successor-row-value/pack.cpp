@@ -86,6 +86,9 @@ int main(int argc, char **argv) {
     if (opts.empty() || !sf.eof())
         throw std::runtime_error("invalid options");
     int verify = std::stoi(argv[7]);
+    std::vector<uint16_t> matched_caps;
+    if (verify == 2)
+        matched_caps = load<uint16_t>(out / "paired-cap.bin");
     std::unique_ptr<Model> legacy_model;
     Config legacy_cfg;
     if (argc == 11) {
@@ -121,6 +124,7 @@ int main(int argc, char **argv) {
         std::vector<unsigned> stamp(nr, 0), length(nr, 0);
         for (unsigned k = 0; k < opts.size(); ++k) {
             const auto &o = opts[k];
+            unsigned allowed = verify == 2 ? std::min<unsigned>(o.cap, matched_caps.at(j)) : o.cap;
             Bytes bytes;
             bool legacy = false, sm = o.mode == "small";
             bool alternate = o.mode == "legacyalt";
@@ -174,10 +178,10 @@ int main(int argc, char **argv) {
                                 make_order(g, scores.data() + size_t(first) * stride, stride, o);
                     }
                     auto &p = it->second;
-                    if (o.cap < p.wire.front())
+                    if (allowed < p.wire.front())
                         throw std::runtime_error("cap below fallback");
                     size_t count =
-                        std::upper_bound(p.wire.begin(), p.wire.end(), o.cap) - p.wire.begin() - 1;
+                        std::upper_bound(p.wire.begin(), p.wire.end(), allowed) - p.wire.begin() - 1;
                     if (mode == "mass" || mode == "risk") {
                         double want =
                             mode == "mass" ? o.parameter * p.total.back() : p.total.back() - o.parameter;
@@ -226,7 +230,7 @@ int main(int argc, char **argv) {
                 sm = false;
                 alternate = false;
             }
-            if (bytes.size() > 1004 || (expected && bytes.size() > o.cap))
+            if (bytes.size() > 1004 || (expected && bytes.size() > allowed))
                 throw std::runtime_error("cap exceeded");
             if (legacy != bool(bytes[0] & 64))
                 throw std::runtime_error("wire-format dispatch mismatch");

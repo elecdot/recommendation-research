@@ -108,10 +108,16 @@ def baseline_grid():
     return rows
 
 
-def evaluate(ds, date, policies, tag, verify=False):
-    b = bank_path(ds, date)
+def evaluate(
+    ds, date, policies, tag, verify=False, bank_override=None, matched_caps=None
+):
+    b = bank_path(ds, date) if bank_override is None else bank_override
     out = ART / "trials" / tag / f"{ds}-{date}"
     out.mkdir(parents=True, exist_ok=True)
+    if matched_caps is not None:
+        if not verify:
+            raise ValueError("paired cap comparison requires physical replay")
+        np.asarray(matched_caps, dtype="<u2").tofile(out / "paired-cap.bin")
     (out / "policies.tsv").write_text("\n".join(p.line() for p in policies) + "\n")
     q = ART / "queries" / f"{ds}-{date}.bin"
     if (
@@ -152,7 +158,7 @@ def evaluate(ds, date, policies, tag, verify=False):
             str(len(SCORES)),
             out / "policies.tsv",
             out,
-            str(int(verify)),
+            "2" if matched_caps is not None else str(int(verify)),
             *extra,
         ],
         check=True,
