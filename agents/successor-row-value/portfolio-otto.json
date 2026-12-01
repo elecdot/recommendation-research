@@ -1,0 +1,78 @@
+{
+  "menu": [
+    "canonical:exact:0:1004:0:1",
+    "history:empty:0:1004:0:1",
+    "pairmass:layer-risk:0:1004:0.0023:1",
+    "plug:risk:0:1004:0.005:0",
+    "pairmass:layer-risk:0:1004:0.0007:1",
+    "plug:layer-risk:0:1004:0.0007:1",
+    "turnover:gate:0:1004:0.05:1",
+    "plug:gate:0:1004:0.01:1",
+    "pairmass:layer-risk:0:1004:0.015:1",
+    "plug:layer-risk:0:1004:0.021:1"
+  ],
+  "rules": [
+    {
+      "kind": "reach",
+      "block_guard": false,
+      "parameter": 0.10188162197074466
+    },
+    {
+      "kind": "signed",
+      "block_guard": false,
+      "parameter": 1.7534865500829593
+    },
+    {
+      "kind": "signed_capped",
+      "block_guard": false,
+      "parameter": 1.0
+    },
+    {
+      "kind": "mixture",
+      "block_guard": false,
+      "parameter": [
+        0.0,
+        0.0,
+        0.862882247048854,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.137117752951146
+      ]
+    },
+    {
+      "kind": "reach",
+      "block_guard": true,
+      "parameter": 0.05617059461951443
+    },
+    {
+      "kind": "signed",
+      "block_guard": true,
+      "parameter": 0.7139347751502869
+    },
+    {
+      "kind": "signed_capped",
+      "block_guard": true,
+      "parameter": 0.7988017808015705
+    },
+    {
+      "kind": "mixture",
+      "block_guard": true,
+      "parameter": [
+        0.15000000000000002,
+        0.0,
+        0.8470370659166576,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0029629340833423746
+      ]
+    }
+  ]
+}
