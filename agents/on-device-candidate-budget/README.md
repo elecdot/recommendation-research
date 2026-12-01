@@ -26,6 +26,8 @@ Compare encodings on identical candidate IDs, replay the same events with and wi
 
 ## Next step
 
+**Confirmation handoff, 2026-12-01.** Development found that locally redisplayable clicks can reverse the apparent advantage over a static packet on Retailrocket. Two-hop candidate expansion and stronger, packet-specific factors also changed the comparison. The primary margin, 18 held-out blocks, two availability settings and controls are frozen. Run the selected layouts on the held-out blocks, decompose gains and losses, and assess the decision against the prespecified margin. [Protocol](protocol.md) · [Chosen layouts](choices.csv)
+
 **Handoff, 2026-12-01.** Begin with chronological session replay. Freeze training, item eligibility and the server order at their respective cutoffs. Measure the coverage ceiling and a simple local update against the server list at different times since refresh. A binding ceiling motivates work on candidate selection. Reordering gains on identical candidates justify investigating which collaborative information preserves them. If prior work or the diagnostic undermines this premise, record why and pursue a more consequential question.
 
 Use the exploratory results to choose a plausible budget and refresh cadence, a strong deployable baseline and an effect large enough to change the decision. Freeze the comparison before testing on an untouched period or independent setting, with paired uncertainty estimates across users or sessions. Follow a credible improvement through implementation and comparison. An imprecise null or a first win calls for a test that would distinguish the remaining explanations.
