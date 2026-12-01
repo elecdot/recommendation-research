@@ -4,13 +4,11 @@ import argparse
 import json
 from pathlib import Path
 import subprocess
-import sys
 import tempfile
 
 import numpy as np
-from data import ART, DAY, HERE, OLD, PREVIOUS, arrays, make_queries, ms
+from data import ART, DAY, HERE, PREVIOUS, arrays, make_queries, ms
 
-sys.path.insert(0, str(OLD))
 from snapshots import WINDOWS
 
 WIDTH = 8192

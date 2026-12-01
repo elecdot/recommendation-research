@@ -5,12 +5,10 @@ import json
 import os
 from pathlib import Path
 import subprocess
-import sys
 import tempfile
 from data import ART, HERE, OLD, PREVIOUS, digest
 from models import directory, old_origins
 
-sys.path.insert(0, str(OLD))
 from frozen import read_choices
 
 

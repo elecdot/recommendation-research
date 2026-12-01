@@ -1,6 +1,6 @@
 # Comparative design
 
-The external train and test archives have been downloaded separately. The written plan below precedes any scoring on OTTO. Data inspection until the policy freeze is confined to the publisher's training file. OTTO groups all activities by one user over its split. Use click events, begin a new episode after a 30-minute click gap, coalesce simultaneous copies of the same item and end an episode's usable prefix at an ambiguous timestamp. Include episodes with only one surviving click when charging packets. The publisher requires at least two original events per released session in its published summary. The estimand conditions on the released stream. [Official description and chronological split](https://github.com/otto-de/recsys-dataset)
+The external train and test archives have been downloaded separately. The written plan below precedes any scoring on OTTO. Data inspection until the policy freeze is confined to the publisher's training file. OTTO groups all activities by one user over its split. Use click events, begin a new episode after a 30-minute click gap, coalesce simultaneous copies of the same item and end an episode's usable prefix at an ambiguous timestamp. Include episodes with only one surviving click when charging packets. The publisher reports a minimum of two original events per released session. The estimand conditions on the released stream. [Official description and chronological split](https://github.com/otto-de/recsys-dataset)
 
 ## Estimand
 

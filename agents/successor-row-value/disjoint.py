@@ -2,23 +2,64 @@
 
 import argparse
 import json
-import numpy as np
-
-from data import HERE
-from models import build, directory, queries
-from study import bank_path, prepare_bank, binary
-from trial import Policy, parse, evaluate
-from selection import locked
-from inference import REF, Paired, write
-from contextual import contextualize
 import subprocess
+
+import numpy as np
+from contextual import contextualize
+from data import HERE
+from inference import MARGINS, REF, Paired, write
+from models import build, directory, queries
+from scipy.stats import norm
+from selection import locked
+from study import bank_path, binary, prepare_bank
+from trial import Policy, evaluate, parse
 
 TRAIN_ORIGIN = "2022-08-10T22"
 CAL = ["2022-08-11T22", "2022-08-12T22"]
 TEST = ["2022-08-13T22", "2022-08-14T22", "2022-08-15T22"]
 
 
+def summarize(fixed):
+    # The original five-statement bounds apply to each two-nominee comparison.
+    # Also show a single family covering both quality endpoints of all eight candidates.
+    joint_z = norm.ppf(1 - 0.05 / (2 * len(fixed)))
+    rows = []
+    for estimator in ["source", "context"]:
+        paired = Paired("otto", TEST, "disjoint-test-" + estimator)
+        for role, name in fixed.items():
+            if not role.startswith(estimator + "_"):
+                continue
+            record = paired.stats(name)
+            hit = record["loss_hit"] + joint_z * record["hit_se"]
+            ndcg = record["loss_ndcg"] + joint_z * record["ndcg_se"]
+            rows.append(
+                dict(
+                    role=role,
+                    **record,
+                    all_nominee_hit_upper=hit,
+                    all_nominee_ndcg_upper=ndcg,
+                    all_nominee_pass=bool(hit <= MARGINS[0] and ndcg <= MARGINS[1]),
+                )
+            )
+        for prefix in ["", "transfer_"]:
+            key = estimator + "_" + prefix
+            record = paired.stats(fixed[key + "value"], fixed[key + "simple"])
+            rows.append(
+                dict(
+                    role=key + "value_vs_simple",
+                    **record,
+                    all_nominee_hit_upper="",
+                    all_nominee_ndcg_upper="",
+                    all_nominee_pass="",
+                )
+            )
+    write(HERE / "results/disjoint-otto.csv", rows)
+
+
 def stages(stage):
+    if stage == "report":
+        summarize(json.loads((HERE / "disjoint-choices.json").read_text()))
+        return
     dates = CAL if stage == "calibrate" else TEST
     origin = TRAIN_ORIGIN if stage == "calibrate" else TEST[0]
     m = directory("otto", origin)
@@ -113,22 +154,10 @@ def stages(stage):
                     )["probability" if family == "simple" else "utility"][1]
         (HERE / "disjoint-choices.json").write_text(json.dumps(chosen, indent=2) + "\n")
     else:
-        rows = []
-        for est in ["source", "context"]:
-            p = Paired("otto", TEST, "disjoint-test-" + est)
-            for k, n in fixed.items():
-                if k.startswith(est + "_"):
-                    rows.append(dict(role=k, **p.stats(n)))
-            rows.append(
-                dict(
-                    role=est + "_value_vs_simple",
-                    **p.stats(fixed[est + "_value"], fixed[est + "_simple"]),
-                )
-            )
-        write(HERE / "results/disjoint-otto.csv", rows)
+        summarize(fixed)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=["calibrate", "test"])
+    parser.add_argument("stage", choices=["calibrate", "test", "report"])
     stages(parser.parse_args().stage)

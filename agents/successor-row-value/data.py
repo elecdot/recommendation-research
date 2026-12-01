@@ -7,6 +7,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import sys
 import tempfile
 from zipfile import ZipFile
 
@@ -17,6 +18,9 @@ ROOT = HERE.parents[1]
 ART = ROOT / "artifacts/successor-row-value"
 PREVIOUS = ROOT / "artifacts/on-device-candidate-budget"
 OLD = ROOT / "agents/on-device-candidate-budget"
+# Shared protocol modules live in the earlier study. The current study's checks and evidence take precedence.
+if str(OLD) not in sys.path:
+    sys.path.append(str(OLD))
 DAY = 86_400_000
 HORIZON = 5
 GAP = 30 * 60 * 1000

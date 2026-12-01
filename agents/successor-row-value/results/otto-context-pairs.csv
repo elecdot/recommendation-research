@@ -1,0 +1,6 @@
+dataset,comparison,policy_a,policy_b,hit_difference,hit_difference_lo95,hit_difference_hi95,ndcg_difference,ndcg_difference_lo95,ndcg_difference_hi95,bytes_saved,bytes_saved_lo95,bytes_saved_hi95
+otto,probability_matched,pairmass:layer-risk:0:1004:0.0023:1,pairmass:layer-risk:0:1004:0.0023:1,-4.27631e-05,-0.0001034354,1.79093e-05,-1.82789e-05,-4.02677e-05,3.7099e-06,0.7106143435,0.6825174814,0.7387112055
+otto,utility_matched,plug:layer-risk:0:1004:0.005:1,plug:layer-risk:0:1004:0.005:1,-0.000160605,-0.0003500914,2.88813e-05,-5.64803e-05,-0.0001198874,6.9269e-06,5.069708705,4.9525980773,5.1868193326
+otto,matched_simple_matched,pairmass:layer-risk:0:1004:0.0023:1,pairmass:layer-risk:0:1004:0.0023:1,-4.27631e-05,-0.0001034354,1.79093e-05,-1.82789e-05,-4.02677e-05,3.7099e-06,0.7106143435,0.6825174814,0.7387112055
+otto,matched_value_matched,plug:risk:0:1004:0.005:0,plug:risk:0:1004:0.005:0,-0.0002353516,-0.0003951849,-7.55184e-05,-9.14852e-05,-0.0001506528,-3.23176e-05,9.6111855029,9.5231049946,9.6992660113
+otto,separately_selected,plug:layer-risk:0:1004:0.005:1,pairmass:layer-risk:0:1004:0.0023:1,-0.0004564307,-0.0007064943,-0.000206367,-0.0001870096,-0.0002717167,-0.0001023025,49.7645543386,49.5932113923,49.9358972849

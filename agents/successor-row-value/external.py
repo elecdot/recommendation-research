@@ -3,12 +3,10 @@
 import argparse
 import json
 import subprocess
-import sys
-from data import ART, HERE, OLD, prepare
+from data import ART, HERE, prepare
 from models import directory, queries
 from study import binary, prepare_bank
 
-sys.path.insert(0, str(OLD))
 from run import Layout
 
 T0 = "2022-08-23T22"
