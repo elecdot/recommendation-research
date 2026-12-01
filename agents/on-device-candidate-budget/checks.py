@@ -82,8 +82,26 @@ def packets(root, model):
             subprocess.run([exe,model,root/"queries",root/"config",root/"out","shared","16","2"],check=True)
 
 
+def two_click_factor_cache(root, model):
+    """A packet fitted to two anchors must agree in a batch and in isolation."""
+    exe=compile_replay()
+    (root/"config").write_text(Layout("conditional_embedding",256,0,4,8).native()+"\n")
+    def score(rows):
+        np.asarray(rows,dtype="<u8").tofile(root/"queries")
+        subprocess.run([exe,model,root/"queries",root/"config",root/"out","shared","0","2"],check=True)
+        return np.fromfile(root/"out",dtype=np.uint8).reshape(-1,5,4)
+    batches=[]
+    for first in range(16):
+        batches.append([[0,0,4,first,5,recent,target,target,target,1,2,3,4,4,4]
+                        for recent in (first,4,6,9) for target in range(40)])
+    expected=np.concatenate([score(x) for x in batches])
+    assert np.array_equal(score(sum(batches,[])),expected), "factors reused across different candidate pools"
+
+
 if __name__=="__main__":
     with tempfile.TemporaryDirectory() as t:
         root=Path(t)
-        packets(root,chronology(root))
+        model=chronology(root)
+        packets(root,model)
+        two_click_factor_cache(root,model)
     print("Prospective cutoffs and standalone packet round trips passed.")

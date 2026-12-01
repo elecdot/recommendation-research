@@ -32,6 +32,21 @@ struct Edges {
         val(load<float>(d / (tag + "_val.bin"))) {}
 };
 
+struct FactorKey {
+    std::vector<Id> items;
+    unsigned depth;
+    bool shared;
+    bool operator==(const FactorKey &) const = default;
+};
+
+struct FactorHash {
+    size_t operator()(const FactorKey &key) const {
+        size_t hash=key.depth*2+key.shared;
+        for (Id id : key.items) hash=(hash^id)*1099511628211ull;
+        return hash;
+    }
+};
+
 struct Model {
     std::vector<Id> raw;
     std::unordered_map<Id, int> code;
@@ -41,7 +56,7 @@ struct Model {
     Edges direct, shared, server_edges;
     std::vector<Edges> by_age;
     std::vector<int8_t> left, right;
-    mutable std::unordered_map<uint64_t,Bytes> local_factors;
+    mutable std::unordered_map<FactorKey,Bytes,FactorHash> local_factors;
     mutable size_t cached_factor_bytes = 0;
     int dim;
     Model(const fs::path &d, const std::string &server_tag, bool needs_age) :
@@ -179,7 +194,7 @@ Bytes encode(const Model &m, const std::vector<Id> &order, Id anchor, const Conf
             }
     } else if (uses_factors(cfg.format)) {
         if (cfg.format==conditional_embedding) {
-            uint64_t key=(uint64_t(anchor)<<32) | (uint64_t(featured)<<8) | (cfg.depth<<1) | cfg.shared;
+            FactorKey key{{pool.begin(),pool.begin()+featured},cfg.depth,cfg.shared};
             auto cached=m.local_factors.find(key);
             if (cached!=m.local_factors.end()) {
                 details=cached->second;
@@ -205,8 +220,8 @@ Bytes encode(const Model &m, const std::vector<Id> &order, Id anchor, const Conf
                 m.local_factors.clear();
                 m.cached_factor_bytes=0;
             }
-            m.cached_factor_bytes+=details.size()+64;
-            m.local_factors.emplace(key,details);
+            m.cached_factor_bytes+=details.size()+key.items.size()*sizeof(Id)+64;
+            m.local_factors.emplace(std::move(key),details);
             }
         } else {
             for (auto *table : {&m.left, &m.right})
