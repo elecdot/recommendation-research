@@ -1,0 +1,12 @@
+[project]
+name = "on-device-recommendation-research"
+version = "0.1.0"
+description = "Research on recommendation quality and resource use on devices"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "numpy",
+    "scipy",
+]
+
+[tool.uv]
+package = false
