@@ -7,7 +7,7 @@ import os
 import numpy as np
 
 from codec import BY_RATE, DIM, HEADER, KINDS, byte_view, decode, encode, from_bytes, pack_indices, row_bytes, unpack_indices
-from data import CORPORA,FROZEN,check_frozen
+from data import CORPORA,FROZEN,check_frozen,manifest_text
 from deployment import Portable,shape_for,vectors
 from nominate import digest,fingerprint
 from ranking import Backbone,View
@@ -99,6 +99,8 @@ def run(name,depth,seed,rate,phase):
     source=FROZEN/f"{name}-L{depth}-s{seed}-{rate}.json"
     record=json.loads(source.read_text())
     manifest=FROZEN/f"profile-{name}-L{depth}-s{seed}-{rate}.json"
+    if phase=="fit" and os.environ.get("LAYER_MATCHES_VERIFY_FREEZE")!="1" and manifest.exists():
+        if json.loads(manifest.read_text())["parent"]==digest(source):return
     model=Backbone(name,depth,seed)
     view=View(name,"select" if phase=="fit" else "test",256,model.groups)
     if phase=="fit":
@@ -118,7 +120,7 @@ def run(name,depth,seed,rate,phase):
                 if size!=16+rate+256*(4+rate): continue
                 if f not in best or quality>best[f]["select"]:
                     best[f]=dict(label=label,hash=h,query_kind=kind,bytes=size,select=quality)
-        content=json.dumps(dict(parent=digest(source),choices=best),indent=2,sort_keys=True)+"\n"
+        content=manifest_text(dict(parent=digest(source),choices=best))
         if os.environ.get("LAYER_MATCHES_VERIFY_FREEZE")=="1":
             if manifest.read_text()!=content: raise ValueError("compact profile nomination mismatch")
         else: manifest.write_text(content)

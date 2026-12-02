@@ -1,0 +1,30 @@
+{
+  "dataset": "retail-time",
+  "shape": [
+    59304,
+    32748
+  ],
+  "fit": 354480,
+  "view_events": 2664312,
+  "fit_unique_pairs": 1464486,
+  "train_end": "2015-08-01T00:00:00Z",
+  "validation_end": "2015-09-01T00:00:00Z",
+  "archive_sha256": "b605e916a9379585d4a0a3f3c76abe7e5be4ed178b73d969e89061a2340ae191",
+  "core_min": 3,
+  "val": {
+    "period_pairs": 435782,
+    "warm_profile_pairs": 23008,
+    "novel_warm_profile_pairs": 20415,
+    "in_inventory": 13057,
+    "users_with_targets": 3456,
+    "users_with_known_targets": 2608
+  },
+  "test": {
+    "period_pairs": 242368,
+    "warm_profile_pairs": 8783,
+    "novel_warm_profile_pairs": 7642,
+    "in_inventory": 4203,
+    "users_with_targets": 1639,
+    "users_with_known_targets": 1084
+  }
+}

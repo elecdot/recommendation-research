@@ -8,7 +8,7 @@ import numpy as np
 
 import nativecode
 from compact_profile import compress,scoring
-from data import CORPORA,FROZEN,check_frozen,model_dir
+from data import CORPORA,FROZEN,check_frozen,manifest_text,model_dir
 from deployment import Portable
 from nominate import digest,fingerprint
 from ranking import Backbone,View
@@ -30,7 +30,7 @@ def run(name,depth,dim,seed,phase):
                 nominees.append(dict(c,depth=d,freeze=digest(path)))
             frozen[family]=max(nominees,key=lambda c:c["select"])
         record=dict(trained=trained,primary_query_rate=rate,choices=frozen)
-        content=json.dumps(record,indent=1,sort_keys=True)+"\n"
+        content=manifest_text(record)
         if os.environ.get("LAYER_MATCHES_VERIFY_FREEZE")=="1":
             if seal.read_text()!=content:raise ValueError("reference sensitivity nomination mismatch")
         else:seal.write_text(content)

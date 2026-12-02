@@ -7,7 +7,7 @@ import os
 import numpy as np
 
 from codec import BY_RATE
-from data import ART,FROZEN,SEEDS,check_frozen
+from data import ART,FROZEN,SEEDS,check_frozen,manifest_text
 from deployment import Portable,from_builder,low_rank_code
 from extended import binary_single,compile_score,factor_teachers
 from methods import Builder,Spec,tune
@@ -64,9 +64,8 @@ def fit(model,rate):
                          dict(kind=kind,rotate=rot,discard=lost))
     path=FROZEN/f"temporal-L{model.depth}-s{model.seed}-{rate}.json"
     path.parent.mkdir(parents=True,exist_ok=True)
-    content=json.dumps(dict(checkpoint=model.fingerprint,cal=len(cal.users),select=len(sel.users),
-                                    source_specs=len(source_menu(model.depth,rate)),choices=best,
-                                    all_candidates=recs),sort_keys=True,indent=1)+"\n"
+    content=manifest_text(dict(checkpoint=model.fingerprint,cal=len(cal.users),select=len(sel.users),
+                               source_specs=len(source_menu(model.depth,rate)),choices=best,all_candidates=recs))
     if os.environ.get("LAYER_MATCHES_VERIFY_FREEZE")=="1":
         if path.read_text()!=content: raise ValueError("temporal nomination mismatch")
     else: path.write_text(content)

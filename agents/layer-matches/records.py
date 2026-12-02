@@ -35,6 +35,18 @@ def main():
                                  stop_ndcg=best[1],stopping_users=m["stop_users"],last_step=m["history"][-1][0],
                                  batch=m["config"]["batch"],lr=m["config"]["lr"],weight_sha256=m["base_hash"]))
     csv_file(RESULTS/"training.csv",rows)
+    forward=ART/"retail-time"
+    if (forward/"data.json").exists():
+        (RESULTS/"temporal-data.json").write_bytes((forward/"data.json").read_bytes())
+        extra=[]
+        for depth in (1,3):
+            for seed in SEEDS:
+                p=forward/f"L{depth}-d64-s{seed}"/"train.json"
+                if p.exists():
+                    m=json.loads(p.read_text())
+                    extra.append(dict(depth=depth,seed=seed,best_step=m["best_step"],stop_users=m["stop_users"],
+                                      last_step=m["history"][-1][0],weight_sha256=m["base_hash"]))
+        if extra:csv_file(RESULTS/"temporal-training.csv",extra)
     print("Recorded",len(rows),"checkpoints")
 
 

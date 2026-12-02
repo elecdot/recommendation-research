@@ -37,6 +37,22 @@ def check_frozen(path):
             raise ValueError(f"Nomination changed after independent registration: {path.name}")
 
 
+def manifest_text(record):
+    """Keep one independently inspectable candidate or method per line."""
+    def compact(value):
+        return json.dumps(value,sort_keys=True,ensure_ascii=False,separators=(", ",": "))
+    fields=[]
+    for key,value in sorted(record.items()):
+        if key=="all_candidates":
+            content="[\n"+",\n".join("    "+compact(row) for row in value)+"\n  ]"
+        elif key in ("methods","choices","primary","inputs") and isinstance(value,dict):
+            content="{\n"+",\n".join("    "+compact(k)+": "+compact(v) for k,v in sorted(value.items()))+"\n  }"
+        else:
+            content=compact(value)
+        fields.append("  "+compact(key)+": "+content)
+    return "{\n"+",\n".join(fields)+"\n}\n"
+
+
 def raw(name, file):
     return subprocess.check_output(["git", "-C", UPSTREAM, "show", f"{REV}:data/{name}/{file}"])
 

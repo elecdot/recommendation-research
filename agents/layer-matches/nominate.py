@@ -7,7 +7,7 @@ import os
 
 import numpy as np
 
-from data import ART,CORPORA,FROZEN
+from data import ART,CORPORA,FROZEN,manifest_text
 from deployment import Portable,from_builder,vectors
 from methods import Builder,Spec
 from qat import adapted
@@ -107,6 +107,11 @@ def nominate(name,depth,seed,rate,full=True,verify=False):
     model=Backbone(name,depth,seed)
     view=View(name,"select",256,model.groups)
     folder=model_dir(name,depth,seed)
+    destination=(FROZEN if full else folder/"preview")
+    final=destination/f"{name}-L{depth}-s{seed}-{rate}.json"
+    version=digest(folder/f"postcompile-{rate}.json") if full else None
+    if full and not verify and final.exists() and json_read(final).get("postcompile_file")==version:
+        return
     packdir=folder/"packets"
     packdir.mkdir(exist_ok=True)
     limit=16+256+256*(4+rate)
@@ -143,12 +148,10 @@ def nominate(name,depth,seed,rate,full=True,verify=False):
         assert json_read(folder/f"postcompile-{rate}.json")["teacher_hash"]==methods[names["layer"]]["hash"]
     datafolder=ART/name
     provenance={p:digest(datafolder/p) for p in ("data.json","roles.npy","fit.npz","val.npz","test.npz","candidates-select.npz","candidates-cal.npz")}
-    result=dict(dataset=name,depth=depth,seed=seed,rate=rate,checkpoint=model.fingerprint,inputs=provenance,
+    result=dict(dataset=name,depth=depth,seed=seed,rate=rate,checkpoint=model.fingerprint,inputs=provenance,postcompile_file=version,
                 primary=names,methods=methods)
-    destination=(FROZEN if full else folder/"preview")
     destination.mkdir(parents=True,exist_ok=True)
-    final=destination/f"{name}-L{depth}-s{seed}-{rate}.json"
-    content=json.dumps(result,indent=1,sort_keys=True)+"\n"
+    content=manifest_text(result)
     if verify:
         if final.read_text()!=content: raise ValueError(f"regenerated nomination differs: {final}")
     else:
