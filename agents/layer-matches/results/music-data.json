@@ -1,0 +1,28 @@
+{
+  "dataset": "lastfm360",
+  "source_sha256": "bc736cc9e1c5d78db5593358c1e329e7184e46a92a1d398122863815648e64cf",
+  "positive_pairs": 17535605,
+  "original_artist_user_shape": [
+    292385,
+    358868
+  ],
+  "sampled_users": 24000,
+  "eligible_users": 356107,
+  "retained_users": 23999,
+  "known_artists": 17966,
+  "sampling_seed": 20261203,
+  "split_seed": 61143,
+  "fit_artist_min": 5,
+  "fit": {
+    "known_pairs": 737912,
+    "all_pairs": 824224
+  },
+  "val": {
+    "known_pairs": 156444,
+    "all_pairs": 177329
+  },
+  "test": {
+    "known_pairs": 156354,
+    "all_pairs": 177329
+  }
+}

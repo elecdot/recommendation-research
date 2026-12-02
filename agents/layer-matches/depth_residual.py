@@ -54,13 +54,25 @@ def predicted(pooled,raw):
     return value,frac
 
 
+def piecewise_prediction(pooled,raw,feature):
+    bins=np.searchsorted(np.quantile(feature,[.25,.5,.75]),feature)
+    out=[np.empty_like(x) for x in raw]
+    for g in np.unique(bins):
+        sel=bins==g
+        fitted,_=predicted(pooled[sel],[x[sel] for x in raw])
+        for x,y in zip(out,fitted):x[sel]=y
+    return out
+
+
 def freeze(name,seed):
     folder=model_dir(name,3,seed);dest=FROZEN/f"depth-source-{name}-s{seed}.json"
-    if dest.exists() and os.environ.get("LAYER_MATCHES_VERIFY_FREEZE")!="1":return
+    if dest.exists() and os.environ.get("LAYER_MATCHES_VERIFY_FREEZE")!="1" and "fixed-drop-3" in json.loads(dest.read_text())["choices"]:return
     model=Backbone(name,3,seed);builder=Builder(model)
     cal,sel=[View(name,p,256,model.groups) for p in ("cal","select")]
     orig_u,orig_i=numpy_layers(model.fit,np.load(folder/"base.npy"),3)
     pred_u,ufrac=predicted(model.up,orig_u);pred_i,ifrac=predicted(model.ip,orig_i)
+    degree_i=piecewise_prediction(model.ip,orig_i,np.diff(model.fit.tocsc().indptr))
+    norm_i=piecewise_prediction(model.ip,orig_i,np.linalg.norm(model.ip,axis=1))
     best={};catalog=[]
     def save(cls,label,obj,**more):
         v=sel.metrics(physical_scores(obj,sel))["ndcg"].mean()
@@ -94,6 +106,12 @@ def freeze(name,seed):
     def materials(label,gamma,rotate):
         us=pred_u if label=="both-predicted" else orig_u
         if label=="plain-pool":items=[model.ip]*4
+        elif label=="degree-predicted":items=degree_i
+        elif label=="norm-predicted":items=norm_i
+        elif label.startswith(("keep-","drop-")):
+            index=int(label.rsplit("-",1)[1])
+            items=[raw if ((l==index)==label.startswith("keep-")) else prediction
+                   for l,(raw,prediction) in enumerate(zip(orig_i,pred_i))]
         elif gamma==1:items=orig_i
         elif gamma==0:items=pred_i
         else:items=[p+gamma*(raw-p) for p,raw in zip(pred_i,orig_i)]
@@ -108,7 +126,8 @@ def freeze(name,seed):
     def packed(qlayers,rows,w):
         qu=np.stack([sum(w[j,l]*qlayers[j][l] for l in range(4)) for j in range(4)],axis=1)
         return Portable((3,32,0,1),byte_view(qu,"<f2"),rows)
-    variants=(("raw",1.),("item-predicted",0.),("both-predicted",0.),("plain-pool",0.),("half-residual",.5))
+    variants=(("raw",1.),("item-predicted",0.),("both-predicted",0.),("plain-pool",0.),("half-residual",.5),
+              ("degree-predicted",0.),("norm-predicted",0.),*((f"keep-{k}",0.) for k in range(4)))
     for label,gamma in variants:
         for rot in (0,1):
             qlayers,rows,decoded=materials(label,gamma,rot)
@@ -119,11 +138,18 @@ def freeze(name,seed):
             options += [(f"pairwise-{n}",w) for n,w in enumerate(fitted_weights(feat,cal,allterms))]
             for readout,w in options:
                 save(label,f"{readout}-r{rot}",packed(qlayers,rows,w),rotation=rot,W=w.tolist())
-    for label,gamma in variants[1:]:
+    for label,gamma in (*variants[1:],*((f"drop-{k}",0.) for k in range(4))):
         q,rows,_=materials(label,gamma,best["raw"]["rotation"])
         save("fixed-"+label,best["raw"]["label"],packed(q,rows,np.asarray(best["raw"]["W"],dtype=np.float32)))
+    pure=("pooled","item-predicted","both-predicted","plain-pool","norm-predicted")
+    for alias,keys in (("best-pool-source",pure),("best-pool-degree",(*pure,"degree-predicted")),
+                       ("selective",tuple(f"keep-{k}" for k in range(4)))):
+        chosen=max(keys,key=lambda k:best[k]["select"])
+        best[alias]=dict(best[chosen],chosen_source=chosen)
     out=dict(dataset=name,seed=seed,checkpoint=model.fingerprint,choices=best,all_candidates=catalog,
-             item_unpredicted_fraction=ifrac,user_unpredicted_fraction=ufrac)
+             item_unpredicted_fraction=ifrac,user_unpredicted_fraction=ufrac,
+             degree_item_unpredicted_fraction=[float(np.sum((x-v)**2)/np.sum(x**2)) for x,v in zip(orig_i,degree_i)],
+             norm_item_unpredicted_fraction=[float(np.sum((x-v)**2)/np.sum(x**2)) for x,v in zip(orig_i,norm_i)])
     text=manifest_text(out)
     if os.environ.get("LAYER_MATCHES_VERIFY_FREEZE")=="1":
         if dest.read_text()!=text:raise ValueError("depth residual nomination mismatch")
@@ -161,7 +187,9 @@ def analyze():
                         run.append({k:z[k] for k in z.files if k!="users"})
                 avg={k:np.mean([s[k] for s in run],axis=0) for k in run[0]}
                 levels.append(dict(cohort=cohort,seeds=tag,dataset=name,users=len(avg["raw"]),**{k:v.mean() for k,v in avg.items()}))
-                for rival in ("pooled","item-predicted","both-predicted","plain-pool","half-residual","fixed-item-predicted","fixed-both-predicted"):
+                for rival in ("pooled","best-pool-source","best-pool-degree","item-predicted","both-predicted","plain-pool",
+                              "degree-predicted","norm-predicted","half-residual","selective","fixed-item-predicted","fixed-both-predicted",
+                              *(f"fixed-keep-{k}" for k in range(4)),*(f"fixed-drop-{k}" for k in range(4))):
                     cells[name,rival]=avg["raw"]-avg[rival]
             for k,v in bounds(cells).items():rows.append(dict(cohort=cohort,seeds=tag,dataset=k[0],rival=k[1],**v))
     csv_file(RESULTS/"depth-source-quality.csv",levels)

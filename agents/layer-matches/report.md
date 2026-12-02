@@ -108,6 +108,19 @@ A further study used Retailrocket views, keeping the graph and displayable item 
 
 At 256 candidates, the four depth/rate point estimates for layer minus pool ranged from −0.000736 to −0.000268. The largest simultaneous one-sided upper bound was +0.000820. The average fraction of each user's targets in the list was just 4.62%. Only 143 users had a reachable target. Restricting to those users left wide intervals. On the complete fitting catalog, mean target coverage rose to 53.77% and the largest upper bound was +0.001130. Thus the all-target, forward-time decision also favors the simpler default at the working margin. This is a transfer of **post-training** recipes on a warm-profile population, with low visibility of new products. [Forward-time paired effects](results/temporal-paired.csv) · [Inventory and reachable-target checks](results/temporal-inventory-paired.csv)
 
+## A matched-width test with the published BiGeaR++ model
+
+We also ran the authors' teacher and student model classes on the study splits. At the original two-hop depth, widths 32 and 96 spend exactly 24 and 48 bytes on each endpoint once the three float32 scales are counted. The teacher started from a fitted floating-point model of the same width. It retained the release's synthesized negatives, dataset-specific regularization and layer weights. The student used the released Gaussian sign gradient and its two rank-distillation lists. Validation selected the checkpoint. For the matched pooled head, we combined the student's floating-point layer vectors and spent the same bytes encoding the result. We also allowed the pooled head to select a different checkpoint on the same training trajectory. [Pinned author source](https://github.com/QueYork/BiGeaR-SS/blob/5730af066d183486066029b25c1df1c6958f83b0/src/model.py) · [Exact byte and gradient checks](results/reference-kernel-check.json)
+
+| Corpus | Bytes per endpoint | Native diagonal head | Pool on the same student weights | Pool choosing its own checkpoint | Independent pool-first pipeline |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Yelp2018 | 24 | 0.03433 | 0.03750 | 0.03737 | 0.03462 |
+| Yelp2018 | 48 | 0.03913 | 0.04079 | 0.04079 | 0.03552 |
+| Amazon-Book | 24 | 0.01947 | 0.02233 | 0.02233 | 0.02110 |
+| Amazon-Book | 48 | 0.02158 | 0.02403 | 0.02388 | 0.02044 |
+
+Entries are held-out NDCG@10 for seed 2020. On Yelp at 48 bytes the native head exceeded the independently nominated pooled pipeline by 0.00361, yet pooling its own student weights improved NDCG by a further 0.00166. The upper bounds for native minus same-checkpoint pooling were below zero in all four external cells. This paired comparison separates the benefit of specialized training from the serving decision. The adapter used the target widths, common inventories, fitting-only graph, validation stopping and up to 6,000 teacher and 8,500 student updates with batch size 2,048. Yelp's 96-dimensional student selected the last checkpoint. The original paper used different widths and longer epoch schedules, which limits extrapolation from these fits. [Published-model scores](results/published-quality.csv) · [Paired external bounds](results/published-paired.csv)
+
 ## Reproduction and independent checks
 
 The main freeze commitment is `268b225`. It preceded external scoring and includes 1,229 authenticated packed models across 1,760 named entries, plus the smaller-profile and temporal nominations. An independent reviewer reconstructed the primary top-ten metrics from official labels, checked 12,288 sampled user rankings with a separately written decoder, and reproduced simultaneous interval endpoints within $3.3\times10^{-11}$. The two sample packets below have identical lengths and can be decoded independently of LightGCN training. [Freeze audit](results/core-freeze.json) · [Example packets](results/example/expected.json) · [Reproduction commands](reproduction.md)
