@@ -1,0 +1,732 @@
+{
+  "tables": 76,
+  "rows": 5544,
+  "fields": 66463,
+  "exactly_equal_tables": 75,
+  "max_numeric_difference": 4.440892098500626e-16,
+  "categorical_differences": 0,
+  "archive": {
+    "name": "layer-matches-replay.tar.zst",
+    "files": 2133,
+    "raw_bytes": 18051797203,
+    "archive_bytes": 11572693633,
+    "sha256": "6531c133dff77ef7b78dc7cdf5c5387789791bc3285c2b7040089e8885b5226d"
+  },
+  "comparisons": [
+    {
+      "table": "additional-menu-replication.csv",
+      "rows": 88,
+      "fields": 1056,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "additional-strata-replication.csv",
+      "rows": 48,
+      "fields": 624,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "allocation-audit.csv",
+      "rows": 288,
+      "fields": 2592,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "catalog-paired.csv",
+      "rows": 8,
+      "fields": 88,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "catalog-pq-paired.csv",
+      "rows": 4,
+      "fields": 48,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "catalog-pq.csv",
+      "rows": 12,
+      "fields": 108,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "catalog-quality.csv",
+      "rows": 16,
+      "fields": 336,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "catalog-reselected-paired.csv",
+      "rows": 32,
+      "fields": 384,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "catalog-reselected-quality.csv",
+      "rows": 8,
+      "fields": 96,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "catalog-training-interaction.csv",
+      "rows": 18,
+      "fields": 144,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "cloud-order-earlier-paired.csv",
+      "rows": 32,
+      "fields": 384,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "cloud-order-earlier-quality.csv",
+      "rows": 8,
+      "fields": 136,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "cloud-order-paired.csv",
+      "rows": 32,
+      "fields": 384,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "cloud-order-quality.csv",
+      "rows": 8,
+      "fields": 136,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "combined-menu-replication.csv",
+      "rows": 88,
+      "fields": 1056,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "combined-paired.csv",
+      "rows": 8,
+      "fields": 88,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "combined-strata-replication.csv",
+      "rows": 48,
+      "fields": 624,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "coverage-paired.csv",
+      "rows": 8,
+      "fields": 88,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "coverage-quality.csv",
+      "rows": 16,
+      "fields": 144,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "depth-source-paired.csv",
+      "rows": 160,
+      "fields": 1920,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "depth-source-quality.csv",
+      "rows": 8,
+      "fields": 264,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "development-1024-alternatives.csv",
+      "rows": 32,
+      "fields": 384,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "development-1024-menu.csv",
+      "rows": 3,
+      "fields": 36,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "development-1024-paired.csv",
+      "rows": 8,
+      "fields": 112,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "development-1024-quality.csv",
+      "rows": 80,
+      "fields": 960,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "development-1024-strata.csv",
+      "rows": 48,
+      "fields": 720,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "development-256-alternatives.csv",
+      "rows": 32,
+      "fields": 384,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "development-256-menu.csv",
+      "rows": 88,
+      "fields": 1056,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "development-256-paired.csv",
+      "rows": 8,
+      "fields": 112,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "development-256-quality.csv",
+      "rows": 80,
+      "fields": 960,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "development-256-strata.csv",
+      "rows": 48,
+      "fields": 720,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "disjoint-paired.csv",
+      "rows": 8,
+      "fields": 88,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "disjoint-quality.csv",
+      "rows": 8,
+      "fields": 56,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "external-1024-alternatives.csv",
+      "rows": 32,
+      "fields": 384,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "external-1024-paired.csv",
+      "rows": 8,
+      "fields": 112,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "external-1024-quality.csv",
+      "rows": 80,
+      "fields": 960,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "external-1024-strata.csv",
+      "rows": 48,
+      "fields": 720,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "external-256-alternatives.csv",
+      "rows": 32,
+      "fields": 384,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "external-256-menu.csv",
+      "rows": 88,
+      "fields": 1056,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "external-256-paired.csv",
+      "rows": 8,
+      "fields": 112,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "external-256-quality.csv",
+      "rows": 80,
+      "fields": 960,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "external-256-strata.csv",
+      "rows": 48,
+      "fields": 720,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "four-compile-paired.csv",
+      "rows": 132,
+      "fields": 1584,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "four-compile-quality.csv",
+      "rows": 12,
+      "fields": 324,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "inventory-curve.csv",
+      "rows": 12,
+      "fields": 132,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "inventory1024-reselected-paired.csv",
+      "rows": 32,
+      "fields": 384,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "inventory1024-reselected-quality.csv",
+      "rows": 8,
+      "fields": 96,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "inventory1024-training-interaction.csv",
+      "rows": 18,
+      "fields": 144,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "matched-inventory-paired.csv",
+      "rows": 16,
+      "fields": 192,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "matched-inventory-seeds.csv",
+      "rows": 48,
+      "fields": 432,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "mechanism-bounds.csv",
+      "rows": 80,
+      "fields": 1120,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "mechanism.csv",
+      "rows": 448,
+      "fields": 7616,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "music-choices.csv",
+      "rows": 3,
+      "fields": 15,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "music-transfer-paired.csv",
+      "rows": 3,
+      "fields": 30,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "music-transfer.csv",
+      "rows": 3,
+      "fields": 48,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "opening-followup.csv",
+      "rows": 48,
+      "fields": 624,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "packet-audit.csv",
+      "rows": 1392,
+      "fields": 16704,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "profile-paired.csv",
+      "rows": 8,
+      "fields": 88,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "profile-quality.csv",
+      "rows": 16,
+      "fields": 128,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "published-paired.csv",
+      "rows": 16,
+      "fields": 176,
+      "differing_fields": 32,
+      "categorical_differences": 0,
+      "max_numeric_difference": 4.440892098500626e-16,
+      "examples": [
+        {
+          "row": 1,
+          "column": "lower",
+          "original": "-0.004242794363460572",
+          "replay": "-0.004242794363460571"
+        },
+        {
+          "row": 1,
+          "column": "upper",
+          "original": "-0.00209857735525279",
+          "replay": "-0.0020985773552527906"
+        },
+        {
+          "row": 1,
+          "column": "critical_two",
+          "original": "2.830961571904716",
+          "replay": "2.8309615719047154"
+        }
+      ]
+    },
+    {
+      "table": "published-quality.csv",
+      "rows": 8,
+      "fields": 168,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "query-proxy-coverage.csv",
+      "rows": 2,
+      "fields": 10,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "query-refit-paired.csv",
+      "rows": 96,
+      "fields": 1152,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "query-refit-quality.csv",
+      "rows": 12,
+      "fields": 228,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "route-paired.csv",
+      "rows": 64,
+      "fields": 768,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "score-rank.csv",
+      "rows": 480,
+      "fields": 2880,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "selected.csv",
+      "rows": 384,
+      "fields": 3840,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "spectrum.csv",
+      "rows": 320,
+      "fields": 5120,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "target-shift-paired.csv",
+      "rows": 8,
+      "fields": 88,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "target-shift.csv",
+      "rows": 8,
+      "fields": 80,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "temporal-inventory-paired.csv",
+      "rows": 12,
+      "fields": 132,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "temporal-inventory-quality.csv",
+      "rows": 12,
+      "fields": 84,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "temporal-paired.csv",
+      "rows": 4,
+      "fields": 44,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "temporal-quality.csv",
+      "rows": 4,
+      "fields": 60,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "temporal-training.csv",
+      "rows": 6,
+      "fields": 36,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    },
+    {
+      "table": "training.csv",
+      "rows": 24,
+      "fields": 240,
+      "differing_fields": 0,
+      "categorical_differences": 0,
+      "max_numeric_difference": 0.0,
+      "examples": []
+    }
+  ],
+  "paired_rows": 747,
+  "max_paired_effect_difference": 0.0,
+  "max_paired_upper_difference": 0.0,
+  "byte_identical_companions": {
+    "data.json": true,
+    "music-data.json": true,
+    "temporal-data.json": true,
+    "audit.json": true,
+    "example/expected.json": true,
+    "example/layer.bin": true,
+    "example/pool.bin": true
+  }
+}

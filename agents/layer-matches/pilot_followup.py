@@ -2,12 +2,13 @@
 
 from hashlib import sha256
 import importlib.util
+import shutil
 import subprocess
 
 import numpy as np
 from sklearn.utils.extmath import randomized_svd
 
-from data import ROOT
+from data import ART,ROOT
 from ranking import DISCOUNTS
 from records import RESULTS,csv_file
 from retrieval import top_ids
@@ -23,9 +24,17 @@ def main():
     def checkpoints():
         return [p for p in archive.glob("lastfm.*/code/checkpoints/lgn-lastfm-1-64.pth.tar")
                 if sha256(p.read_bytes()).hexdigest()==wanted]
-    if not checkpoints():
-        subprocess.run(["bash",str(probe.with_name("run_lastfm.sh"))],cwd=ROOT,check=True)
-    weight=module.torch.load(checkpoints()[0],map_location="cpu",weights_only=True)
+    checkpoint=ART/"opening-reference.pth"
+    if not checkpoint.is_file():
+        candidates=checkpoints()
+        if not candidates:
+            subprocess.run(["bash",str(probe.with_name("run_lastfm.sh"))],cwd=ROOT,check=True)
+            candidates=checkpoints()
+        if not candidates:raise ValueError("the opening checkpoint differs from the reference SHA-256")
+        ART.mkdir(parents=True,exist_ok=True)
+        shutil.copyfile(candidates[0],checkpoint)
+    assert sha256(checkpoint.read_bytes()).hexdigest()==wanted
+    weight=module.torch.load(checkpoint,map_location="cpu",weights_only=True)
     u0,i0=[weight[k].numpy().astype(float) for k in ("embedding_user.weight","embedding_item.weight")]
     data=module.UPSTREAM/"data/lastfm"
     fit,test=[module.interactions(data/n,(len(u0),len(i0))) for n in ("data1.txt","test1.txt")]

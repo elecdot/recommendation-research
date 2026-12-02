@@ -23,7 +23,7 @@ def mechanics():
                     for r in raw:
                         key=tuple(r[k] for k in ("rate","base","cross","term","mode"))
                         groups[key].append(r)
-                        if name in EXTERNAL and r["term"]=="history" and r["mode"]=="unit" and (r["base"],r["cross"]) in (
+                        if name in EXTERNAL and r["mode"]=="unit" and (r["base"],r["cross"]) in (
                             ("ff","ff"),("qq","qq"),("qq","ff"),("qq","fq"),("qq","qf")):
                             userdata[key].append(z["-".join(map(str,key))])
             for key,cell in groups.items():
@@ -37,12 +37,12 @@ def mechanics():
                          cutoff_pair_tie=sum(c["pair_ties"] for c in cell)/max(1,sum(c["comparable_pairs"] for c in cell)))
                 rows.append(out)
                 if key in userdata:
-                    k=(name,depth,rate,base,cross)
+                    k=(name,depth,rate,base,cross,term)
                     cis[k]=np.mean(np.stack(userdata[key]).astype(float),axis=0)
     csv_file(RESULTS/"mechanism.csv",rows)
     rows=[]
     for k,v in bounds(cis).items():
-        rows.append(dict(dataset=k[0],depth=k[1],rate=k[2],base=k[3],cross=k[4],**v))
+        rows.append(dict(dataset=k[0],depth=k[1],rate=k[2],base=k[3],cross=k[4],term=k[5],**v))
     csv_file(RESULTS/"mechanism-bounds.csv",rows)
 
 

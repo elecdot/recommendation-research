@@ -71,6 +71,8 @@ nominations() {
     run catalog_pq fit --device cpu
     run cloud_fusion fit
     run depth_residual freeze
+    run depth_compile fit
+    run query_readout fit --device "$device"
     run music freeze
     run temporal fit
     run published_eval fit "${datasets[@]}"
@@ -83,6 +85,7 @@ confirmation() {
         OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=2 run disjoint inventories
         OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=2 run disjoint inventories --size 1024
         OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=2 run cloud_fusion inventories
+        OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=2 run depth_compile inventories
         OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=2 run music test-inventory
     fi
     sweep confirm --part test
@@ -94,7 +97,10 @@ confirmation() {
     run disjoint evaluate
     run menu_replication evaluate
     run cloud_fusion test
+    run cloud_fusion test --cohort earlier
     run depth_residual test
+    run depth_compile test
+    run query_readout test
     run music test
     run catalog_reselect test --device "$device"
     run catalog_reselect test --device "$device" --inventory 1024
@@ -104,6 +110,7 @@ confirmation() {
     run published_eval test "${datasets[@]}"
 }
 analysis() {
+    if [[ "${LAYER_MATCHES_REPLAY:-0}" == 1 ]]; then run pilot_followup; fi
     "$shared" -B "$study/records.py"
     for domain in external development; do
         OPENBLAS_NUM_THREADS=4 "$shared" -B "$study/inference.py" --domain "$domain"
@@ -112,7 +119,11 @@ analysis() {
     OPENBLAS_NUM_THREADS=4 run disjoint analyze
     OPENBLAS_NUM_THREADS=4 run menu_replication analyze
     OPENBLAS_NUM_THREADS=4 run cloud_fusion analyze
+    OPENBLAS_NUM_THREADS=4 run cloud_fusion analyze --cohort earlier
+    OPENBLAS_NUM_THREADS=4 run target_shift
     OPENBLAS_NUM_THREADS=4 run depth_residual analyze
+    OPENBLAS_NUM_THREADS=4 run depth_compile analyze
+    OPENBLAS_NUM_THREADS=4 run query_readout analyze
     OPENBLAS_NUM_THREADS=4 run music analyze
     OPENBLAS_NUM_THREADS=4 run catalog_reselect analyze
     OPENBLAS_NUM_THREADS=4 run catalog_reselect analyze --inventory 1024
@@ -121,8 +132,14 @@ analysis() {
     run packet_example --export
     run audit
 }
-figures() { uv run --locked --with matplotlib==3.10.8 python "$study/figure.py"; }
-paper() { (cd "$study" && pandoc report.md --pdf-engine=xelatex -V geometry:margin=21mm -o report.pdf); }
+figures() {
+    if [[ -n "${LAYER_MATCHES_PLOT_PYTHON:-}" ]]; then
+        "$LAYER_MATCHES_PLOT_PYTHON" -B "$study/figure.py"
+    else
+        uv run --locked --with matplotlib==3.10.8 python "$study/figure.py"
+    fi
+}
+paper() { (cd "$study" && pandoc report.md --columns=160 --pdf-engine=xelatex -V geometry:margin=21mm -o report.pdf); }
 
 case "${1:-all}" in
     all)
@@ -133,6 +150,7 @@ case "${1:-all}" in
         "$shared" -B "$study/replication.py" compare
         ;;
     replay)
+        device=${LAYER_MATCHES_DEVICE:-cpu}
         archive=${2:-"$repo/artifacts/layer-matches/layer-matches-replay.tar.zst"}
         "$shared" -c 'import hashlib,json,sys; p,m=sys.argv[1:]; f=open(p,"rb"); assert hashlib.file_digest(f,"sha256").hexdigest()==json.load(open(m))["sha256"]' "$archive" "$study/results/replay-bundle.json"
         mkdir -p "$repo/artifacts/layer-matches"
@@ -143,6 +161,7 @@ case "${1:-all}" in
         tar --zstd -xf "$archive" -C "$replay_dir"
         confirmation; analysis; figures
         "$shared" -B "$study/replication.py" compare
+        "$shared" -B "$study/replication.py" verify-results
         ;;
     data|backbones|development|adaptation|published|nominations|confirmation|analysis|figures|paper) "$1" ;;
     checks) run checks ;;

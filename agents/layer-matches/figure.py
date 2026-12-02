@@ -21,7 +21,8 @@ def rows(name):
 
 def save(fig,stem):
     for extension in ("pdf","png"):
-        fig.savefig(OUT/f"{stem}.{extension}",dpi=210,bbox_inches="tight",facecolor="white")
+        metadata={"CreationDate":None,"ModDate":None} if extension=="pdf" else None
+        fig.savefig(OUT/f"{stem}.{extension}",dpi=210,bbox_inches="tight",facecolor="white",metadata=metadata)
     plt.close(fig)
 
 
@@ -34,12 +35,13 @@ def effect_plot():
         c=COLORS[v["dataset"]]
         ax.errorbar(p,yy,xerr=[[p-lo],[hi-p]],fmt="o",color=c,ecolor=c,capsize=3,ms=6,lw=1.6)
     ax.axvline(0,color="#34383b",lw=1)
-    ax.axvline(1.5,color="#68625d",ls="--",lw=1.15,label="Practical margin  +1.5")
+    ax.axvline(1.5,color="#68625d",ls="--",lw=1.15)
     ax.set_yticks(y,[f"{LABEL[v['dataset']]}   ·   {v['depth']} hop   ·   {v['rate']} B" for v in r])
     ax.set_xlabel("Layer-aware minus pool-first NDCG@10   (× 1,000)")
     ax.grid(axis="x",alpha=.18);ax.set_axisbelow(True)
     ax.spines[["top","right","left"]].set_visible(False);ax.tick_params(axis="y",length=0)
-    ax.legend(loc="best",frameon=False,fontsize=9)
+    ax.text(1.45,.92,"Practical margin\n+1.5",ha="right",va="top",
+            transform=ax.get_xaxis_transform(),fontsize=8.5,color="#554d48")
     save(fig,"paired-effects")
 
 
@@ -85,6 +87,43 @@ def inventory_plot():
     save(fig,"inventory-selection")
 
 
+def depth_inputs():
+    data=rows("depth-source-paired.csv")
+    fig,axes=plt.subplots(1,2,figsize=(7.8,3.3),sharey=True,layout="constrained")
+    for panel,(ax,name) in enumerate(zip(axes,("yelp2018","amazon-book"))):
+        selected={r["rival"]:r for r in data if r["dataset"]==name and r["cohort"]=="earlier" and r["seeds"]=="new"}
+        line=[selected[f"fixed-drop-{i}"] for i in range(4)]
+        mean=np.array([1000*float(r["delta"]) for r in line])
+        lo=np.array([1000*float(r["lower"]) for r in line]);hi=np.array([1000*float(r["upper"]) for r in line])
+        ax.axhline(0,color="#444444",lw=1)
+        ax.errorbar(range(4),mean,yerr=[mean-lo,hi-mean],fmt="o",capsize=4,color=COLORS[name])
+        ax.set_xticks(range(4));ax.set_xlim(-.45,3.45);ax.set_xlabel("Item layer replaced by its prediction")
+        ax.set_title(LABEL[name]);ax.grid(axis="y",alpha=.16);ax.spines[["top","right"]].set_visible(False)
+        if panel==0:ax.set_ylabel("Loss in NDCG@10 (× 1,000)")
+    save(fig,"individual-depths")
+
+
+def refitted_queries():
+    data=rows("query-refit-paired.csv")
+    fig,axes=plt.subplots(1,2,figsize=(8.0,3.5),layout="constrained",sharey=True)
+    contrasts=("raw-compiler","raw-selected","raw-fidelity")
+    for panel,(ax,name) in enumerate(zip(axes,("yelp2018","amazon-book"))):
+        ax.axhline(0,color="#444444",lw=.9)
+        ax.axhline(1.5,color="#777777",ls="--",lw=1)
+        for offset,group,color,marker in ((-.04,"original","#3b697a","o"),(.04,"new","#aa5938","D")):
+            subset={r["contrast"]:r for r in data if r["dataset"]==name and r["cohort"]=="all256" and r["seeds"]==group}
+            values=[subset[k] for k in contrasts]
+            mean=np.array([1000*float(r["delta"]) for r in values])
+            lo=np.array([1000*float(r["lower"]) for r in values]);hi=np.array([1000*float(r["upper"]) for r in values])
+            ax.errorbar(np.arange(3)+offset,mean,yerr=[mean-lo,hi-mean],fmt=marker+"-",capsize=3,
+                        color=color,ms=4,lw=1.35,label={"original":"Original seeds","new":"New seeds"}[group])
+        ax.set_title(LABEL[name]);ax.set_xticks(range(3),["Original\nquery","Selected by\nrelevance","Selected by\noverlap"])
+        ax.set_xlim(-.25,2.25);ax.grid(axis="y",alpha=.16);ax.spines[["top","right"]].set_visible(False)
+        if panel==0:ax.set_ylabel("Raw minus compiled NDCG@10 (× 1,000)")
+    axes[1].legend(loc="upper right",frameon=False,fontsize=8)
+    save(fig,"refitted-queries")
+
+
 if __name__=="__main__":
     plt.rcParams.update({"font.size":10,"axes.titlesize":11,"pdf.fonttype":42})
-    effect_plot();spectrum_plot();inventory_plot()
+    effect_plot();spectrum_plot();inventory_plot();depth_inputs();refitted_queries()

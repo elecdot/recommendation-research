@@ -4,7 +4,10 @@ import argparse
 from datetime import datetime,timezone
 from hashlib import sha256
 import json
+import os
 from pathlib import Path
+import shutil
+from urllib.request import urlopen
 import zipfile
 
 import numpy as np
@@ -24,6 +27,13 @@ EXPECTED="b605e916a9379585d4a0a3f3c76abe7e5be4ed178b73d969e89061a2340ae191"
 def prepare(archive):
     folder=ART/NAME
     folder.mkdir(parents=True,exist_ok=True)
+    if not archive.exists():
+        archive.parent.mkdir(parents=True,exist_ok=True)
+        pending=archive.with_suffix(".partial")
+        url="https://www.kaggle.com/api/v1/datasets/download/retailrocket/ecommerce-dataset/events.csv"
+        with urlopen(url,timeout=90) as source,pending.open("wb") as dst:shutil.copyfileobj(source,dst)
+        if sha256(pending.read_bytes()).hexdigest()!=EXPECTED:raise ValueError("Retailrocket archive hash")
+        os.replace(pending,archive)
     assert sha256(archive.read_bytes()).hexdigest()==EXPECTED
     with zipfile.ZipFile(archive) as z, z.open("events.csv") as stream:
         data=pd.read_csv(stream,usecols=["timestamp","event","visitorid","itemid"],

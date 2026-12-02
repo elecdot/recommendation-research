@@ -1,0 +1,42 @@
+{
+  "data": {
+    "lastfm": {
+      "confirmation_users": 932,
+      "tested_cloud_rows": 31,
+      "fit": 37063,
+      "val": 5072,
+      "test": 10533
+    },
+    "gowalla": {
+      "confirmation_users": 14928,
+      "tested_cloud_rows": 31,
+      "fit": 714105,
+      "val": 96023,
+      "test": 217242
+    },
+    "yelp2018": {
+      "confirmation_users": 15833,
+      "tested_cloud_rows": 31,
+      "fit": 1089492,
+      "val": 147767,
+      "test": 324147
+    },
+    "amazon-book": {
+      "confirmation_users": 26319,
+      "tested_cloud_rows": 31,
+      "fit": 2095894,
+      "val": 284836,
+      "test": 603378
+    }
+  },
+  "main_nomination_cells": 48,
+  "primary_length_bytes": [
+    7440,
+    13584
+  ],
+  "independently_reranked_blocks": 1243,
+  "score_file_block_hashes_counted": 2280208,
+  "max_primary_mean_error": 4.336808689942018e-18,
+  "freeze_files": 236,
+  "combined_freeze_sha256": "8fe2306956505c12e78fd294dd3d44b3730abe94f56c1746f4460be89682cf27"
+}

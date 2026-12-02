@@ -1,21 +1,24 @@
-# When does preserving LightGCN layer information improve compact rankings?
+# Should a device keep separate LightGCN layers?
 
-## Question
+[Read the study (PDF)](report.pdf) · [Read the Markdown report](report.md) · [Reproduce the experiments](reproduction.md)
 
-Suppose the server precomputes graph embeddings and a device scores a given set of candidates. At the same encoded storage budget, when does keeping individual propagation layers improve ranking over combining the layers first and compressing the final vector? Which error explains the difference, and can a method use that information within the same budget?
+We study fixed-candidate scoring with server-prepared user and item representations. The device receives the same candidates and an encoded query under each policy. The primary comparison counts every byte in the packet and evaluates held-out NDCG@10. Tests with compact user profiles, revised inventories, a trained BiGeaR++ reference and two additional graph releases probe where the decision changes.
 
-## Evidence
+## Results for choosing a representation
 
-The opening LastFM experiment used one seed and one propagation layer. Adding the history-item term gained 23 held-out top-ten hits in floating point and lost 7 after layer-wise sign quantization. Encoding the combined vector with two codes gave the highest Recall@10 and NDCG@10 among the compact controls at 24 bytes per vector. This is a starting observation for the agent-led study. [Opening experiment and reproduction](../../experiments/layer-matches/README.md) · [Dated framing note and related work](2026-12-02-lightgcn-questions.md)
+- **Start with a well-trained pooled item representation at these rates.** At 24 and 48 item bytes, validation-nominated layer-aware models lost all eight primary comparisons on 42,152 Yelp2018 and Amazon-Book users. The largest simultaneous 95% upper bound for their gain was 0.000181 NDCG@10. A separate 30,653-user cohort confirmed the decision at the prespecified 0.0015 margin. [Primary effects](results/external-256-paired.csv) · [Additional users](results/disjoint-paired.csv)
+- **Use available layers selectively.** With both binary one-hop codes already present, adding the candidate-audience term improved NDCG by 0.00657 on Yelp and 0.00207 on Amazon. Four 32-bit item depth codes also contained information beyond a linear prediction from a pooled item on three-hop Yelp. Changing a readout with an existing representation and paying to transmit that representation are distinct decisions. [Cross-term effects](results/mechanism-bounds.csv) · [Controlled depth substitutions](results/depth-source-paired.csv)
+- **Fit the query to the item codes the device actually decodes.** On three new Yelp seeds, refitting only the 256-byte query reduced the raw four-depth advantage over its own 24-byte-per-item compilation from 0.001163 to 0.000311 NDCG. The simultaneous interval for the remaining gap was [0.000072, 0.000550]. The fitting proxy contained 99.34% of the official shortlist. The benefit was less certain for items outside that proxy. [Decoder-aware calibration](query_readout.py) · [Held-out effects](results/query-refit-paired.csv)
+- **Match validation to the intended inventory and training.** On the same 4,096 Yelp users, transferring one-hop, 48-byte choices to the full catalog favored layers by 0.001857. Selecting both methods for the catalog changed that to −0.000621. In the published BiGeaR++ comparison the native head beat an independently trained pooled rival on Yelp at 48 bytes, then lost by 0.001660 to pooling its own student weights. [Inventory experiment](results/catalog-reselected-paired.csv) · [Author-source experiment](results/published-paired.csv)
 
-The formal comparison has 24 validation-selected LightGCN checkpoints. An independent reviewer reconstructed the exact serving bytes and all ordered top tens for 5,592 development packets. The unrounded score used to search coefficients changed some within-top-ten ordering after query rounding. Nomination uses the transmitted query precision. [Data fingerprints](results/data.json) · [Training records](results/training.csv) · [Encoding and algebra checks](checks.py)
+## Evidence and handoff
 
-## Judgment
+| Question | File |
+| --- | --- |
+| What was specified before each test, and which follow-ups used earlier outcomes? | [Protocol and chronology](protocol.md) |
+| What did prior work establish about cross-layer matching and compact representations? | [Primary-source comparison](related-work.md) |
+| Which user/item choices and tests produced the figures? | [Validation registrations](frozen/) · [Numerical tables and figures](results/) |
+| Can I decode either primary packet independently? | [Example packets and expected rankings](results/example/) · [Decoder](deployment.py) |
+| Where did the study start? | [Opening question, 2 December 2026](2026-12-02-lightgcn-questions.md) · [Original pilot](../../experiments/layer-matches/README.md) |
 
-Adding a quantized term can change its scale relative to the same-layer score or change the order it gives candidates near the cutoff. Those explanations favor different remedies. A scalar weight fitted on development data is a useful rival to spending extra bits on a layer. A fused code is the direct deployment comparator. Any resource claim needs an explicit account of the user state, item codes, scales and shared tables required at scoring time.
-
-The agent will choose evaluation methods to match the research question. The starting preference is held-out ranking quality at matched encoded bytes, with agreement with the floating-point ranking as a diagnostic. The study should specify and justify its primary outcome before confirmatory evaluation. Actual byte counts, cross-dataset evidence and controlled mechanism tests can support a phase on their own. Handset measurements can support later claims about device latency or energy.
-
-## Next step
-
-**2026-12-03.** The eight external 256-candidate comparisons favor the nominated pool-first policy. Their largest simultaneous one-sided upper bound for the layer-aware gain is 0.000181 NDCG@10. The same policies favor pooling on a separate 30,653 users. A one-hop Yelp transfer to the whole catalog instead favors layering, and four raw depths remain close to the practical margin on three-hop Yelp at 24 bytes. Re-nominate for inventory size and distinguish independent layer inputs from extra projections of one pooled input. The cloud-order, published-source and separate music-release comparisons have their own held-out evaluations. [Primary paired results](results/external-256-paired.csv) · [Additional users](results/disjoint-paired.csv) · [Full-catalog transfer](results/catalog-paired.csv) · [Design and chronology](protocol.md)
+The serving result applies to ranking a common candidate inventory with a prepared local query. The primary intervals condition on the fitted graphs and training seeds. Persistent-device memory, phone latency, energy and online user response are separate endpoints.

@@ -233,6 +233,17 @@ def analyze():
             effects.extend(dict(dataset=k[0], cohort=cohort, seeds=group, contrast=k[1], **v) for k, v in bounds(cells).items())
     csv_file(RESULTS / "query-refit-quality.csv", rows)
     csv_file(RESULTS / "query-refit-paired.csv", effects)
+    coverage = []
+    for ds in EXTERNAL:
+        proxy = np.load(ART / ds / "train-pool.npy", mmap_mode="r")
+        view = View(ds, "test", 1024, np.zeros(len(proxy), dtype=np.int8))
+        users, ids = view.users[:4096], view.ids[:4096]
+        present = np.stack([np.isin(items, proxy[u], assume_unique=True) for u, items in zip(users, ids)])
+        found = np.sum(view.truth[:4096] & ~present, axis=1)
+        coverage.append(dict(dataset=ds, users=len(users), mean_proxy_fraction=float(present.mean()),
+                             outer_users_with_target=float((found > 0).mean()),
+                             outer_mean_target_coverage=float(np.mean(found / view.counts[:4096]))))
+    csv_file(RESULTS / "query-proxy-coverage.csv", coverage)
 
 
 if __name__ == "__main__":

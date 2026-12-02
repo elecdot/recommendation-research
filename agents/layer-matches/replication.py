@@ -5,6 +5,7 @@ import csv
 from datetime import datetime,timezone
 from hashlib import file_digest,sha256
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -37,7 +38,8 @@ def compare():
                  "catalog-paired.csv","temporal-paired.csv","published-paired.csv","disjoint-paired.csv","combined-paired.csv",
                  "catalog-reselected-paired.csv","inventory1024-reselected-paired.csv","catalog-pq-paired.csv","temporal-inventory-paired.csv",
                  "cloud-order-paired.csv","combined-menu-replication.csv","combined-strata-replication.csv",
-                 "music-transfer-paired.csv","depth-source-paired.csv"):
+                 "music-transfer-paired.csv","depth-source-paired.csv","cloud-order-earlier-paired.csv",
+                 "target-shift-paired.csv","four-compile-paired.csv","query-refit-paired.csv"):
         with (HERE/"results"/name).open() as f: original=list(csv.DictReader(f))
         with (RESULTS/name).open() as f: new=list(csv.DictReader(f))
         assert len(original)==len(new)
@@ -51,8 +53,77 @@ def compare():
     print("Largest absolute effect discrepancy:",max(abs(r["difference"]) for r in rows))
 
 
+def verify_results():
+    """Compare every cell in every published CSV against a separate packet replay."""
+    reference = HERE / "results"
+    if RESULTS.resolve() == reference.resolve():
+        raise ValueError("an independent results directory is required")
+    tables = []
+    for path in sorted(reference.glob("*.csv")):
+        regenerated = RESULTS / path.name
+        with path.open() as left, regenerated.open() as right:
+            original, replay = csv.DictReader(left), csv.DictReader(right)
+            if original.fieldnames != replay.fieldnames:
+                raise ValueError(f"column mismatch in {path.name}")
+            rows = fields = changed = text_changes = 0
+            largest = 0.
+            examples = []
+            for row, (a, b) in enumerate(zip(original, replay, strict=True), start=1):
+                rows += 1
+                for key in a:
+                    fields += 1
+                    if a[key] == b[key]:
+                        continue
+                    changed += 1
+                    try:
+                        difference = abs(float(a[key]) - float(b[key]))
+                        if not math.isfinite(difference):
+                            raise ValueError("nonfinite difference")
+                        largest = max(largest, difference)
+                    except ValueError:
+                        text_changes += 1
+                    if len(examples) < 3:
+                        examples.append(dict(row=row, column=key, original=a[key], replay=b[key]))
+        tables.append(dict(table=path.name, rows=rows, fields=fields, differing_fields=changed,
+                           categorical_differences=text_changes, max_numeric_difference=largest, examples=examples))
+    summary = dict(tables=len(tables), rows=sum(t["rows"] for t in tables),
+                   fields=sum(t["fields"] for t in tables),
+                   exactly_equal_tables=sum(t["differing_fields"] == 0 for t in tables),
+                   max_numeric_difference=max(t["max_numeric_difference"] for t in tables),
+                   categorical_differences=sum(t["categorical_differences"] for t in tables),
+                   archive=json.loads((reference / "replay-bundle.json").read_text()), comparisons=tables)
+    with (RESULTS / "replication-comparison.csv").open() as stream:
+        paired = list(csv.DictReader(stream))
+    summary["paired_rows"] = len(paired)
+    summary["max_paired_effect_difference"] = max(abs(float(r["difference"])) for r in paired)
+    summary["max_paired_upper_difference"] = max(abs(float(r["regenerated_upper"])-float(r["reported_upper"])) for r in paired)
+    companions = ["data.json", "music-data.json", "temporal-data.json", "audit.json"]
+    companions.extend(str(p.relative_to(reference)) for p in sorted((reference / "example").iterdir()))
+    summary["byte_identical_companions"] = {name: digest(reference / name) == digest(RESULTS / name)
+                                             for name in companions}
+    (RESULTS / "replay-verification.json").write_text(json.dumps(summary, indent=2) + "\n")
+    print({k: v for k, v in summary.items() if k not in ("comparisons", "archive")})
+
+
+def verify_inputs(extracted):
+    if extracted.resolve() == ART.resolve():
+        raise ValueError("independent extraction required")
+    tree = sha256()
+    paths = replay_files()
+    for path in paths:
+        rel = path.relative_to(ART)
+        original = digest(path)
+        if digest(extracted / rel) != original:
+            raise ValueError(f"changed input {rel}")
+        tree.update(rel.as_posix().encode() + b"\0" + bytes.fromhex(original))
+    evidence = dict(files=len(paths), bytes=sum(p.stat().st_size for p in paths), tree_sha256=tree.hexdigest(),
+                    archive_sha256=json.loads((HERE / "results/replay-bundle.json").read_text())["sha256"])
+    (extracted / "replay-input-verification.json").write_text(json.dumps(evidence, indent=2) + "\n")
+    print(evidence)
+
+
 def replay_files():
-    paths=set()
+    paths={ART/"opening-reference.pth"}
     for ds in (*CORPORA,"retail-time"):
         source=ART/ds
         for name in ("data.json","fit.npz","val.npz","test.npz","roles.npy","cloud.npz",
@@ -62,7 +133,8 @@ def replay_files():
             paths.update([source/"val-counts.npy",source/"test-counts.npy"])
         else:paths.add(source/"train-pool.npy")
         if ds in ("yelp2018","amazon-book"):
-            paths.update((source/"candidates-disjoint.npz",source/"candidates-disjoint-1024.npz",source/"cloud-order-users.npz"))
+            paths.update((source/"candidates-disjoint.npz",source/"candidates-disjoint-1024.npz",
+                          source/"cloud-order-users.npz",source/"four-official-users.npz"))
         for depth in (1,3):
             for seed in SEEDS:
                 folder=model_dir(ds,depth,seed)
@@ -88,6 +160,10 @@ def replay_files():
                 folder=model_dir(ds,3,seed)
                 record=json.loads((FROZEN/f"depth-source-{ds}-s{seed}.json").read_text())
                 paths.update(folder/c["file"] for c in record["choices"].values())
+                compiled=json.loads((FROZEN/f"four-compile-{ds}-s{seed}.json").read_text())
+                paths.update(folder/c["file"] for c in compiled["choices"].values())
+                query=json.loads((FROZEN/f"query-refit-{ds}-s{seed}.json").read_text())
+                paths.update(folder/c["file"] for c in query["choices"].values())
                 paths.update([folder/"base.npy",folder/"train.json"])
     source=ART/"lastfm360"
     for name in ("data.json","fit.npz","val.npz","test.npz","roles.npy","val-counts.npy","test-counts.npy",
@@ -122,8 +198,13 @@ def bundle(target):
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("action",choices=("seal","compare","bundle"));p.add_argument("--output",type=Path)
+    p.add_argument("action",choices=("seal","compare","bundle","verify-results","verify-inputs"))
+    p.add_argument("--output",type=Path)
     a=p.parse_args()
     if a.action=="seal":seal()
     elif a.action=="compare":compare()
+    elif a.action=="verify-results":verify_results()
+    elif a.action=="verify-inputs":
+        if not a.output:p.error("--output must name the independent extracted directory")
+        verify_inputs(a.output)
     else:bundle(a.output or ART.parent/"layer-matches-replay.tar.zst")
