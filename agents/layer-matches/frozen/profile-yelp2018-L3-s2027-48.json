@@ -1,0 +1,8 @@
+{
+  "choices": {
+    "compile": {"bytes": 13376, "hash": "fc33b01166ba028b5078a549cd4679067bc62e386928b0956ce65546c699ddeb", "label": "compiled-distilled", "query_kind": 3, "select": 0.04471943471914357},
+    "layer": {"bytes": 13376, "hash": "7e6756426d2bf08f08d1fa3047474af4af8bbbcd75035c14d37fcdd0a844c31c", "label": "ptq-layer", "query_kind": 5, "select": 0.04446898299890097},
+    "pool": {"bytes": 13376, "hash": "1508597a8fc53316f5d3e96f43c9a76d7b5e3aab6c37bdfa7a083efe499371ea", "label": "ptq-original", "query_kind": 3, "select": 0.04535268908885011}
+  },
+  "parent": "a62e5840312c735fd4dd58159ba198c0454a98a1eaa3e0cac96ccf55a09d5a15"
+}

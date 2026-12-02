@@ -1,0 +1,25 @@
+{
+  "author_revision": "5730af066d183486066029b25c1df1c6958f83b0",
+  "model_sha256": "a510ec0fb92478aa9e041930d05eee029b53884b74e90aba4cbb91276e89d553",
+  "device": "CPU",
+  "checks": [
+    {
+      "width": 32,
+      "bytes": 7208,
+      "queries": 13,
+      "max_score_error": 7.577297029826013e-07,
+      "changed_ordered_top10": 0,
+      "distillation_value_error": 4.76837158203125e-07,
+      "distillation_gradient_error": 4.842877388000488e-08
+    },
+    {
+      "width": 96,
+      "bytes": 13376,
+      "queries": 13,
+      "max_score_error": 3.4496339011980126e-06,
+      "changed_ordered_top10": 0,
+      "distillation_value_error": 4.76837158203125e-07,
+      "distillation_gradient_error": 1.825392246246338e-07
+    }
+  ]
+}

@@ -111,6 +111,8 @@ def nominate(name,depth,seed,rate,full=True,verify=False):
     final=destination/f"{name}-L{depth}-s{seed}-{rate}.json"
     version=digest(folder/f"postcompile-{rate}.json") if full else None
     if full and not verify and final.exists() and json_read(final).get("postcompile_file")==version:
+        formatted=manifest_text(json_read(final))
+        if final.read_text()!=formatted: final.write_text(formatted)
         return
     packdir=folder/"packets"
     packdir.mkdir(exist_ok=True)

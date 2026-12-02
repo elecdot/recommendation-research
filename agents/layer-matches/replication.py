@@ -34,7 +34,7 @@ def seal():
 def compare():
     rows=[]
     for name in ("external-256-paired.csv","external-1024-paired.csv","profile-paired.csv",
-                 "catalog-paired.csv","temporal-paired.csv","published-paired.csv"):
+                 "catalog-paired.csv","temporal-paired.csv","published-paired.csv","disjoint-paired.csv","combined-paired.csv"):
         with (HERE/"results"/name).open() as f: original=list(csv.DictReader(f))
         with (RESULTS/name).open() as f: new=list(csv.DictReader(f))
         assert len(original)==len(new)
@@ -58,6 +58,7 @@ def replay_files():
         if ds=="retail-time":
             paths.update([source/"val-counts.npy",source/"test-counts.npy"])
         else:paths.add(source/"train-pool.npy")
+        if ds in ("yelp2018","amazon-book"):paths.add(source/"candidates-disjoint.npz")
         for depth in (1,3):
             for seed in SEEDS:
                 folder=model_dir(ds,depth,seed)

@@ -7,7 +7,7 @@ import os
 import subprocess
 import sys
 
-from data import ART, CORPORA, HERE, SEEDS
+from data import ART, CORPORA, FROZEN, HERE, SEEDS
 
 
 def run(job):
@@ -25,6 +25,8 @@ def run(job):
         if depth==3: required += [f"fourqat-{r}.json" for r in (24,48)]
         if program=="nominate": required += [f"postcompile-{r}.json" for r in (24,48)]
         if not all((folder/p).exists() for p in required): return
+    if ready and program=="profile":
+        if not all((FROZEN/f"{dataset}-L{depth}-s{seed}-{r}.json").exists() for r in (24,48)):return
     env = dict(os.environ, OPENBLAS_NUM_THREADS="1", OMP_NUM_THREADS="1", MKL_NUM_THREADS="1")
     script = "compact_profile" if program=="profile" else program
     command = [sys.executable, "-B", HERE / f"{script}.py", dataset, str(depth), str(seed)]

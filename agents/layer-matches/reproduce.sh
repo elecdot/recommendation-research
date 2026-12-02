@@ -41,6 +41,7 @@ adaptation() {
     sweep postcompile
 }
 published() {
+    run source_check
     for dim in 32 96; do
         run train "${datasets[@]}" --depths 2 --seeds 2020 --dim "$dim" --steps 7000 --device "$device"
     done
@@ -63,6 +64,7 @@ confirmation() {
     if [[ "${LAYER_MATCHES_REPLAY:-0}" != 1 ]]; then
         OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=2 run retrieval "${datasets[@]}" --parts test
         OPENBLAS_NUM_THREADS=2 run temporal_data --test-inventory
+        OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=2 run disjoint inventories
     fi
     sweep confirm --part test
     sweep profile --part test
@@ -70,6 +72,7 @@ confirmation() {
     sweep exposure --part test
     sweep spectrum --seeds 2020 --part test
     run catalog "${datasets[@]}" --device "$device"
+    run disjoint evaluate
     run temporal test
     run published_eval test "${datasets[@]}"
 }
@@ -79,6 +82,8 @@ analysis() {
         OPENBLAS_NUM_THREADS=4 "$shared" -B "$study/inference.py" --domain "$domain"
     done
     OPENBLAS_NUM_THREADS=4 "$shared" -B "$study/companion.py"
+    OPENBLAS_NUM_THREADS=4 run disjoint analyze
+    run packet_example --export
     run audit
 }
 figures() { uv run --locked --with matplotlib==3.10.8 python "$study/figure.py"; }

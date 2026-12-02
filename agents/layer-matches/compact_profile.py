@@ -100,7 +100,11 @@ def run(name,depth,seed,rate,phase):
     record=json.loads(source.read_text())
     manifest=FROZEN/f"profile-{name}-L{depth}-s{seed}-{rate}.json"
     if phase=="fit" and os.environ.get("LAYER_MATCHES_VERIFY_FREEZE")!="1" and manifest.exists():
-        if json.loads(manifest.read_text())["parent"]==digest(source):return
+        existing=json.loads(manifest.read_text())
+        if existing["parent"]==digest(source):
+            formatted=manifest_text(existing)
+            if manifest.read_text()!=formatted:manifest.write_text(formatted)
+            return
     model=Backbone(name,depth,seed)
     view=View(name,"select" if phase=="fit" else "test",256,model.groups)
     if phase=="fit":

@@ -1,6 +1,7 @@
 """Export the mechanism, transfer, inventory and byte-level evidence for the report."""
 
 from collections import defaultdict
+import argparse
 import json
 
 import numpy as np
@@ -177,5 +178,32 @@ def published_models():
     csv_file(RESULTS/"published-paired.csv",[dict(dataset=k[0],rate=k[1],rival=k[2],**v) for k,v in bounds(contrasts).items()])
 
 
+def reachable():
+    ideal=np.r_[0.,np.cumsum(1/np.log2(np.arange(2,12)))]
+    rows=[];diffs={}
+    for name in CORPORA:
+        for d in (1,3):
+            for rate in (24,48):
+                a=[];b=[]
+                for seed in SEEDS:
+                    loc=model_dir(name,d,seed)
+                    proof=json.loads((loc/f"score-test-256-{rate}.json").read_text())
+                    with np.load(loc/f"score-test-256-{rate}.npz") as z:
+                        seen=z["covered"];mask=seen>0
+                        maximum=ideal[np.minimum(seen,10)]/ideal[np.minimum(z["positives"],10)]
+                        a.append(z[proof["roles"]["layer"]+"__ndcg"][mask]/maximum[mask])
+                        b.append(z[proof["roles"]["pool"]+"__ndcg"][mask]/maximum[mask])
+                rows.append(dict(dataset=name,depth=d,rate=rate,users=len(mask),reachable_users=int(mask.sum()),
+                                 reachable_fraction=mask.mean(),mean_oracle_ndcg=maximum.mean(),
+                                 conditional_layer=np.mean(a),conditional_pool=np.mean(b)))
+                if name in EXTERNAL:diffs[name,d,rate]=np.mean(np.stack(a)-np.stack(b),axis=0)
+    csv_file(RESULTS/"coverage-quality.csv",rows)
+    csv_file(RESULTS/"coverage-paired.csv",[dict(dataset=k[0],depth=k[1],rate=k[2],**v) for k,v in bounds(diffs).items()])
+
+
 if __name__=="__main__":
-    mechanics();deployments();paired_inventory();paired_inventory(True);profiles_and_routes();published_models();evidence()
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--core-only",action="store_true")
+    args=parser.parse_args()
+    mechanics();deployments();paired_inventory();paired_inventory(True);profiles_and_routes();reachable();evidence()
+    if not args.core_only:published_models()
