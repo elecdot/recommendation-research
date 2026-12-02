@@ -122,12 +122,19 @@ def inventories(name):
     print(name,"unseen cloud-order users",len(users),flush=True)
 
 
-def evaluate(name,depth,seed,rate):
+def evaluate(name,depth,seed,rate,cohort="fresh"):
     directory=ART/name;folder=model_dir(name,depth,seed)
     seal=FROZEN/f"cloud-{name}-L{depth}-s{seed}-{rate}.json";check_frozen(seal)
     record=json.loads(seal.read_text())
     parent=FROZEN/f"{name}-L{depth}-s{seed}-{rate}.json";assert record["parent"]==digest(parent)
-    with np.load(directory/"cloud-order-users.npz") as z:users=z["users"];cloud=z["rank"]
+    if cohort=="fresh":
+        with np.load(directory/"cloud-order-users.npz") as z:users=z["users"];cloud=z["rank"]
+    else:
+        batches=[];rankings=[]
+        for source in ("candidates-test.npz","candidates-disjoint.npz"):
+            with np.load(directory/source) as z:
+                batches.append(z["users"]);rankings.append(z["rank"][:,:256])
+        users=np.concatenate(batches);cloud=np.vstack(rankings)
     view=object.__new__(View);view.users=users;view.ids=np.sort(cloud,axis=1)
     truth=sparse.load_npz(directory/"test.npz");view.truth=labels_at(truth,users,view.ids)
     view.counts=truth[users].getnnz(axis=1);view.inv_ideal=1/np.cumsum(DISCOUNTS)[view.counts.clip(1,10)-1]
@@ -148,35 +155,40 @@ def evaluate(name,depth,seed,rate):
             b=issued(obj,users[r],cloud[r],c["rule"]);assert len(b)==c["bytes"]
             ids,s=decode_fusion(b)
             np.testing.assert_array_equal(ids[np.lexsort((ids,-s))[:10]],metric["top"][r])
-    np.savez_compressed(folder/f"cloud-order-{rate}.npz",**out)
-    print(name,depth,seed,rate,"cloud prior",len(users),flush=True)
+    prefix="cloud-order" if cohort=="fresh" else "cloud-order-earlier"
+    np.savez_compressed(folder/f"{prefix}-{rate}.npz",**out)
+    print(name,depth,seed,rate,"cloud prior",cohort,len(users),flush=True)
 
 
-def analyze():
+def analyze(cohort="fresh"):
     cells={};rows=[]
+    prefix="cloud-order" if cohort=="fresh" else "cloud-order-earlier"
     for ds in EXTERNAL:
         for d in (1,3):
             for rate in (24,48):
                 data=[]
                 for s in SEEDS:
-                    with np.load(model_dir(ds,d,s)/f"cloud-order-{rate}.npz") as z:
+                    with np.load(model_dir(ds,d,s)/f"{prefix}-{rate}.npz") as z:
                         data.append({k:z[k] for k in z.files if k!="users"})
                 avg={k:np.mean([x[k] for x in data],axis=0) for k in data[0]}
                 rows.append(dict(dataset=ds,depth=d,rate=rate,users=len(avg["cloud_ndcg"]),**{k:v.mean() for k,v in avg.items()}))
                 for label,a,b in (("layer-pool","layer_ndcg","pool_ndcg"),("pool-cloud","pool_ndcg","cloud_ndcg"),
                                   ("layer-cloud","layer_ndcg","cloud_ndcg"),("fallback","layer_fallback","pool_fallback")):
                     cells[ds,d,rate,label]=avg[a]-avg[b]
-    csv_file(RESULTS/"cloud-order-quality.csv",rows)
-    csv_file(RESULTS/"cloud-order-paired.csv",[dict(dataset=k[0],depth=k[1],rate=k[2],contrast=k[3],**v) for k,v in bounds(cells).items()])
+    csv_file(RESULTS/f"{prefix}-quality.csv",rows)
+    csv_file(RESULTS/f"{prefix}-paired.csv",[dict(dataset=k[0],depth=k[1],rate=k[2],contrast=k[3],**v) for k,v in bounds(cells).items()])
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__);p.add_argument("phase",choices=("fit","inventories","test","analyze"))
-    p.add_argument("--datasets",choices=EXTERNAL,nargs="+",default=list(EXTERNAL));a=p.parse_args()
-    if a.phase=="analyze":analyze()
+    p.add_argument("--datasets",choices=EXTERNAL,nargs="+",default=list(EXTERNAL))
+    p.add_argument("--cohort",choices=("fresh","earlier"),default="fresh");a=p.parse_args()
+    if a.phase=="analyze":analyze(a.cohort)
     else:
         for n in a.datasets:
             if a.phase=="inventories":inventories(n);continue
             for d in (1,3):
                 for s in SEEDS:
-                    for r in (24,48):(fit if a.phase=="fit" else evaluate)(n,d,s,r)
+                    for r in (24,48):
+                        if a.phase=="fit":fit(n,d,s,r)
+                        else:evaluate(n,d,s,r,a.cohort)
