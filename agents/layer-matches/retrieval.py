@@ -9,7 +9,7 @@ from sklearn.utils.extmath import randomized_svd
 from data import ART, CORPORA, normalized, role_users
 
 
-CAP = {"cal": 512, "select": 1024, "test": 4096}
+CAP = {"cal": 512, "select": 1024, "test": np.iinfo(np.int32).max}
 INVENTORY = 1024
 
 

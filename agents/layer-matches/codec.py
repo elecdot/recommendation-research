@@ -9,9 +9,10 @@ import numpy as np
 
 DIM = 64
 HEADER = struct.Struct("<4sHHBBBBI")
-KINDS = ["rb1", "rb2", "rb3", "rb4", "s1g2", "s2g4", "s4g2", "s4g8", "a2g1", "a4g2"]
-BY_RATE = {12: ("rb1", "s1g2"), 24: ("rb2", "s2g4", "a2g1"),
-           36: ("rb3", "s4g2"), 48: ("rb4", "s4g8", "a4g2")}
+KINDS = ["rb1", "rb2", "rb3", "rb4", "s1g2", "s2g4", "s4g2", "s4g8", "a2g1", "a4g2",
+         "ll1", "ll2", "ll4"]
+BY_RATE = {12: ("rb1", "s1g2", "ll1"), 24: ("rb2", "s2g4", "a2g1", "ll2"),
+           36: ("rb3", "s4g2"), 48: ("rb4", "s4g8", "a4g2", "ll4")}
 
 
 def pack_indices(indices, bits):
@@ -40,12 +41,38 @@ def from_bytes(rows, dtype):
 def row_bytes(kind):
     if kind.startswith("rb"):
         return int(kind[2:]) * (DIM // 8 + 4)
+    if kind.startswith("ll"):
+        return {"ll1": 12, "ll2": 24, "ll4": 48}[kind]
     bits, groups = (int(x) for x in re.findall(r"\d+", kind))
     return DIM * bits // 8 + groups * (8 if kind[0] == "a" else 2)
 
 
 def encode(values, kind):
     values = np.asarray(values, dtype=np.float32)
+    if kind.startswith("ll"):
+        bits = int(kind[2:])
+        levels = 8 if bits == 4 else 2**bits
+        # At four bits, share magnitudes across signs to fit eight stored levels.
+        out = np.empty((len(values), row_bytes(kind)), dtype=np.uint8)
+        for start in range(0, len(values), 512):
+            batch = values[start:start + 512]
+            y = np.abs(batch) if bits == 4 else batch
+            centers = np.sort(y, axis=1).reshape(len(y), levels, -1).mean(axis=2)
+            for _ in range(6):
+                edges = (centers[:, 1:] + centers[:, :-1]) / 2
+                indices = (y[:, :, None] > edges[:, None, :]).sum(axis=2)
+                for j in range(levels):
+                    mask = indices == j
+                    count = mask.sum(axis=1)
+                    centers[:, j] = np.divide((mask*y).sum(axis=1), count,
+                                               out=centers[:, j].copy(), where=count > 0)
+            centers = centers.astype("<f2").astype(np.float32)
+            edges = (centers[:, 1:] + centers[:, :-1]) / 2
+            indices = (y[:, :, None] > edges[:, None, :]).sum(axis=2)
+            if bits == 4:
+                indices += 8 * (batch < 0)
+            out[start:start + len(batch)] = np.concatenate([byte_view(centers, "<f2"), pack_indices(indices, bits)], axis=1)
+        return out
     if kind.startswith("rb"):
         residual = values.copy()
         blocks = []
@@ -87,6 +114,14 @@ def decode(rows, kind):
             sign = unpack_indices(rows[:, offset + 4:offset + 12], 1)
             out += np.where(sign, scale, -scale)
         return out
+    if kind.startswith("ll"):
+        bits = int(kind[2:])
+        nbytes = DIM * bits // 8
+        centers = from_bytes(rows[:, :-nbytes], "<f2")
+        idx = unpack_indices(rows[:, -nbytes:], bits)
+        if bits == 4:
+            return np.take_along_axis(centers, idx % 8, axis=1) * np.where(idx >= 8, -1, 1).astype(np.float32)
+        return np.take_along_axis(centers, idx, axis=1)
     bits, groups = (int(x) for x in re.findall(r"\d+", kind))
     suffix = DIM * bits // 8
     indices = unpack_indices(rows[:, -suffix:], bits).astype(np.float32).reshape(len(rows), groups, -1)

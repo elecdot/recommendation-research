@@ -1,0 +1,62 @@
+[
+  {
+    "dataset": "lastfm",
+    "shape": [
+      1892,
+      4489
+    ],
+    "fit": 37063,
+    "val": 5072,
+    "test": 10533,
+    "revision": "947ca2b3b1d2d3545b114145710cb06c4e57b3d2",
+    "files": {
+      "data1.txt": "c82af3228cbbda2f55a39244de09ed93292894f1d0d9f1908ebb57e27598fded",
+      "test1.txt": "de4417c0e6123284ce59a0934bcf5288ec1ec8774a18a1eef453c9952dfa48f9"
+    }
+  },
+  {
+    "dataset": "gowalla",
+    "shape": [
+      29858,
+      40981
+    ],
+    "fit": 714105,
+    "val": 96023,
+    "test": 217242,
+    "revision": "947ca2b3b1d2d3545b114145710cb06c4e57b3d2",
+    "files": {
+      "train.txt": "7244696fdeb23911319cf7b689f2e15a3c4c92549c873a5677b44e3f13cc3e62",
+      "test.txt": "099a2a73924e4b754dc6efd730d764f492321b53c38eb93298850c83acf57be3"
+    }
+  },
+  {
+    "dataset": "yelp2018",
+    "shape": [
+      31668,
+      38048
+    ],
+    "fit": 1089492,
+    "val": 147767,
+    "test": 324147,
+    "revision": "947ca2b3b1d2d3545b114145710cb06c4e57b3d2",
+    "files": {
+      "train.txt": "1e9568725a9e833d0ac3bae01c94cd95367f73b3bb6104fd26b5f65ea5054093",
+      "test.txt": "9cd9b37926cd1447a06625ffa7914527573fb097c10cb0bbdb1d1b8ded3742fe"
+    }
+  },
+  {
+    "dataset": "amazon-book",
+    "shape": [
+      52643,
+      91599
+    ],
+    "fit": 2095894,
+    "val": 284836,
+    "test": 603378,
+    "revision": "947ca2b3b1d2d3545b114145710cb06c4e57b3d2",
+    "files": {
+      "train.txt": "529066026085919381acd4ce19f69e9eafa4af3fef1a10119ea5551cc2ef8530",
+      "test.txt": "6250754994dd953b91b48dccdd77a73f318e0634b4757c2abfcc9d33a54ab0f5"
+    }
+  }
+]

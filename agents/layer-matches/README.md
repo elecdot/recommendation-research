@@ -8,6 +8,8 @@ Suppose the server precomputes graph embeddings and a device scores a given set 
 
 The opening LastFM experiment used one seed and one propagation layer. Adding the history-item term gained 23 held-out top-ten hits in floating point and lost 7 after layer-wise sign quantization. Encoding the combined vector with two codes gave the highest Recall@10 and NDCG@10 among the compact controls at 24 bytes per vector. This is a starting observation for the agent-led study. [Opening experiment and reproduction](../../experiments/layer-matches/README.md) · [Dated framing note and related work](2026-12-02-lightgcn-questions.md)
 
+The formal comparison has 24 validation-selected LightGCN checkpoints. An independent reviewer reconstructed the exact serving bytes and all ordered top tens for 5,592 development packets. The unrounded score used to search coefficients changed some within-top-ten ordering after query rounding. Nomination uses the transmitted query precision. [Data fingerprints](results/data.json) · [Training records](results/training.csv) · [Encoding and algebra checks](checks.py)
+
 ## Judgment
 
 Adding a quantized term can change its scale relative to the same-layer score or change the order it gives candidates near the cutoff. Those explanations favor different remedies. A scalar weight fitted on development data is a useful rival to spending extra bits on a layer. A fused code is the direct deployment comparator. Any resource claim needs an explicit account of the user state, item codes, scales and shared tables required at scoring time.
@@ -16,4 +18,4 @@ The agent will choose evaluation methods to match the research question. The sta
 
 ## Next step
 
-**2026-12-02.** The independent study is active. Four published splits have separate fitting and validation edges. Training covers one and three propagation layers and three seeds. Develop the candidate-scoring policies on LastFM and Gowalla, then freeze the external comparison before opening Yelp2018 and Amazon-Book test outcomes. The protocol records the serving contract, validation roles, a compilation control suggested by independent review, and how the pilot could be falsified. [Design and chronology](protocol.md)
+**2026-12-02.** The independent study is active. First development nominations favored pooling at both rates. A score-compiled teacher can also reuse layer information in a single vector. The current challenges include retraining both families with quantization, reserving four distinct depth codes and assigning an item's second code to whichever score component needs it. Finish the blinded nominations, freeze exact model and payload fingerprints, and then evaluate eligible confirmation users in Yelp2018 and Amazon-Book. [Design and development observations](protocol.md) · [Prior work](related-work.md)
