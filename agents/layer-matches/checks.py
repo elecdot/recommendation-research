@@ -17,10 +17,21 @@ from routing import orthogonal_residual, tagged
 from codec import byte_view
 from compact_profile import block as compact_block, compress as compact, query_decode, query_formats, score_compact_block
 from inference import bounds
+from query_readout import global_map, local_queries
 import nativecode
 
 
 def main():
+    query_rng = np.random.default_rng(909)
+    decoded = query_rng.normal(size=(256, 64)).astype("f")
+    teacher = decoded @ query_rng.normal(size=(64, 128)).astype("f")
+    raw = query_rng.normal(size=(12, 128)).astype("f")
+    profile = raw @ global_map(decoded, teacher, np.ones(256))
+    np.testing.assert_allclose(profile @ decoded.T, raw @ teacher.T, atol=0.0002)
+    proxy = np.broadcast_to(np.arange(256), (12, 256))
+    recovered = local_queries(np.arange(12), raw, teacher, decoded, proxy,
+                              np.zeros_like(profile), 0.01, False, "cpu")
+    assert np.mean((recovered @ decoded.T-raw @ teacher.T)**2) < 0.001*np.mean((raw @ teacher.T)**2)
     rng = np.random.default_rng(91)
     fit = sparse.csr_matrix([[1, 0, 1, 0], [0, 1, 0, 1], [1, 1, 0, 0]], dtype=np.float32)
     graph = torch_graph(fit, "cpu")

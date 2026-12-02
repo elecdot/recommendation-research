@@ -80,7 +80,12 @@ def fit(name, seed):
                         if key not in choices or value > choices[key]["select"]:
                             choices[key] = dict(row, file=f"four-{key}.npz", hash=fingerprint(obj))
                             objects[key] = obj
-        objects[key].save(folder / choices[key]["file"])
+        archive = folder / choices[key]["file"]
+        if os.environ.get("LAYER_MATCHES_VERIFY_FREEZE") == "1":
+            if fingerprint(Portable.load(archive)) != choices[key]["hash"]:
+                raise ValueError("independently fitted item packet differs from the registered packet")
+        else:
+            objects[key].save(archive)
     rules = {}
     for key in ("raw", "pooled", "compiled", "bias-compiled"):
         obj = objects[key]

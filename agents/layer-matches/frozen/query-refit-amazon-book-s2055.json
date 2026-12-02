@@ -1,0 +1,23 @@
+{
+  "all_candidates": [
+    {"overlap": 0.7060546875, "rule": "unchanged", "select": 0.032885642926758725},
+    {"overlap": 0.708203125, "rule": "uniform", "select": 0.032837770883133846},
+    {"overlap": 0.71513671875, "rule": "exposed", "select": 0.03267952625332761},
+    {"overlap": 0.77568359375, "rule": "local-0.01-False", "select": 0.032901350500025996},
+    {"overlap": 0.829296875, "rule": "local-0.01-True", "select": 0.033845437499300995},
+    {"overlap": 0.7689453125, "rule": "local-0.1-False", "select": 0.033533607519140744},
+    {"overlap": 0.81318359375, "rule": "local-0.1-True", "select": 0.03405130208208747},
+    {"overlap": 0.74638671875, "rule": "local-1.0-False", "select": 0.03325391670652541},
+    {"overlap": 0.76640625, "rule": "local-1.0-True", "select": 0.03317235098106279},
+    {"overlap": 0.7220703125, "rule": "local-10.0-False", "select": 0.03272308905464995},
+    {"overlap": 0.72890625, "rule": "local-10.0-True", "select": 0.03270565775858306}
+  ],
+  "choices": {
+    "fidelity": {"bytes": 7440, "file": "readout-local-0.01-True.npz", "hash": "3a929cd7050de96197ebee9c9aec334761406242143e693ccbcd37fa8fd3945a", "overlap": 0.829296875, "rule": "local-0.01-True", "select": 0.033845437499300995},
+    "global": {"bytes": 7440, "file": "readout-unchanged.npz", "hash": "b4bc0909ce6a469ce6515b39a2440c4c6f5159660963c10f750a32e6e1314513", "overlap": 0.7060546875, "rule": "unchanged", "select": 0.032885642926758725},
+    "selected": {"bytes": 7440, "file": "readout-local-0.1-True.npz", "hash": "ed3b41007ea045b4d52292e10757b5b07e4b0abf048a935117a301874af0a941", "overlap": 0.81318359375, "rule": "local-0.1-True", "select": 0.03405130208208747}
+  },
+  "dataset": "amazon-book",
+  "parents": ["ca20c96988eff5385475d4b3f34600d005bd24c67f33508e936f178e2c947d70", "ab4eab6ab57bb57f8d0d90a1d0261fc24343b684d1d9ee795ad964b896b703e3"],
+  "seed": 2055
+}
