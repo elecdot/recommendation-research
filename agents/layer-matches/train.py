@@ -11,7 +11,7 @@ from scipy import sparse
 import torch
 from torch.nn import functional as F
 
-from data import ART, CORPORA, SEEDS, labels_at, normalized, role_users
+from data import ART, CORPORA, SEEDS, labels_at, model_dir, normalized, role_users
 
 
 class Propagation(torch.autograd.Function):
@@ -91,10 +91,6 @@ def validate(fused, fit, val, users):
     return float(total / len(users))
 
 
-def model_dir(name, depth, seed, dim=64):
-    return ART / name / f"L{depth}-d{dim}-s{seed}"
-
-
 def train(name, depth, seed, device, maximum, dim):
     folder = ART / name
     dest = model_dir(name, depth, seed, dim)
@@ -152,7 +148,7 @@ def train(name, depth, seed, device, maximum, dim):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("datasets", nargs="+", choices=CORPORA)
+    parser.add_argument("datasets", nargs="+", choices=(*CORPORA,"retail-time"))
     parser.add_argument("--depths", nargs="+", type=int, default=[1])
     parser.add_argument("--seeds", nargs="+", type=int, default=list(SEEDS))
     parser.add_argument("--device", choices=("cpu", "cuda"), default="cuda")

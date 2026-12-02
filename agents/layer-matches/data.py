@@ -15,10 +15,26 @@ from scipy import sparse
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 ART = Path(os.environ.get("LAYER_MATCHES_ARTIFACTS", ROOT / "artifacts/layer-matches/study"))
+FROZEN = Path(os.environ.get("LAYER_MATCHES_FREEZE_DIR", HERE / "frozen"))
 UPSTREAM = ROOT / "third_party/LightGCN-PyTorch"
 REV = (ROOT / "environments/lightgcn/upstream.rev").read_text().strip()
 CORPORA = ("lastfm", "gowalla", "yelp2018", "amazon-book")
 SEEDS = (2020, 2027, 2034)
+
+
+def model_dir(name, depth, seed, dim=64):
+    return ART / name / f"L{depth}-d{dim}-s{seed}"
+
+
+def check_frozen(path):
+    if FROZEN.resolve()==(HERE/"frozen").resolve():
+        rel=path.relative_to(ROOT).as_posix()
+        ready=subprocess.check_output(["git","-C",ROOT,"show",f"HEAD:{rel}"])
+        if path.read_bytes()!=ready:raise ValueError(f"Uncommitted nomination: {rel}")
+    else:
+        seal=json.loads((ART/"replication-seal.json").read_text())
+        if sha256(path.read_bytes()).hexdigest()!=seal["files"].get(path.name):
+            raise ValueError(f"Nomination changed after independent registration: {path.name}")
 
 
 def raw(name, file):

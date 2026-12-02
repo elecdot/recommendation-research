@@ -17,6 +17,7 @@ if __name__ == "__main__":
     parser.add_argument("--depths", type=int, nargs="+", default=[1,3])
     parser.add_argument("--seeds", type=int, nargs="+", default=list(SEEDS))
     parser.add_argument("--ready", action="store_true", help="process the nominations already present")
+    parser.add_argument("--modes",nargs="+",choices=("bpr","distill","hard","hard-standard"),default=["bpr","distill"])
     args = parser.parse_args()
     torch.set_num_threads(2)
     torch.backends.cuda.matmul.allow_tf32 = False
@@ -27,7 +28,7 @@ if __name__ == "__main__":
                 if args.ready and not (folder / "search-48.json").is_file():
                     print("pending nominations", dataset, depth, seed, flush=True)
                     continue
-                run(dataset, depth, seed, args.device, [24,48])
+                run(dataset, depth, seed, args.device, [24,48],args.modes)
                 gc.collect()
                 if args.device == "cuda":
                     torch.cuda.empty_cache()

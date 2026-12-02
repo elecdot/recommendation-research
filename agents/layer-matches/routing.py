@@ -18,7 +18,7 @@ from train import model_dir
 def orthogonal_residual(left, right):
     q, other = np.split(left.astype(float),2,axis=1)
     x, y = np.split(right.astype(float),2,axis=1)
-    transfer = np.linalg.lstsq(q.T@q, q.T@other, rcond=1e-8)[0]
+    transfer = np.linalg.lstsq(q, other, rcond=None)[0]
     residual = other - q@transfer
     return q, residual, x+y@transfer.T, y
 
@@ -56,7 +56,7 @@ def run(name,depth,seed,rates):
     degree = np.diff(model.fit.tocsc().indptr)
     for rate in rates:
         out = folder/f"routing-{rate}.json"
-        if out.exists() and json.loads(out.read_text())["checkpoint"] == model.fingerprint:
+        if out.exists() and json.loads(out.read_text()).get("projection")=="direct-lstsq" and json.loads(out.read_text())["checkpoint"] == model.fingerprint:
             continue
         choices = json.loads((folder/f"search-{rate}.json").read_text())["choices"]
         contest = Contest(cal,select,folder,rate)
@@ -94,7 +94,7 @@ def run(name,depth,seed,rates):
                             temporary=target.with_suffix(".pending.npz")
                             obj.save(temporary)
                             os.replace(temporary,target)
-        record=dict(checkpoint=model.fingerprint,choices=contest.best,candidates=contest.rows)
+        record=dict(checkpoint=model.fingerprint,projection="direct-lstsq",choices=contest.best,candidates=contest.rows)
         tmp=out.with_suffix(".tmp")
         tmp.write_text(json.dumps(record,indent=2)+"\n")
         os.replace(tmp,out)

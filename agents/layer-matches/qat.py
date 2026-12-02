@@ -11,7 +11,7 @@ import numpy as np
 import torch
 from torch.nn import functional as F
 
-from data import CORPORA
+from data import ART, CORPORA
 from methods import Builder, Spec
 from ranking import Backbone, ROT, View, parity
 from train import Triples, layers, model_dir, numpy_layers, torch_graph
@@ -108,7 +108,7 @@ def adapted(model, file):
     return replica
 
 
-def fit_one(model, rate, family, mode, start, device, cal, select):
+def fit_one(model, rate, family, mode, start, device, cal, select, restart=None):
     folder = model_dir(model.name, model.depth, model.seed)
     name = f"qat-{rate}-{family}-{mode}"
     dest, meta = folder / (name+".npy"), folder / (name+".json")
@@ -116,7 +116,7 @@ def fit_one(model, rate, family, mode, start, device, cal, select):
     signature = sha256(json.dumps([start, model.fingerprint, "bpr-v1"], sort_keys=True).encode()).hexdigest()
     if meta.exists() and dest.exists() and json.loads(meta.read_text())["signature"] == signature:
         return
-    base = torch.nn.Parameter(torch.as_tensor(np.load(folder/"base.npy"), device=device))
+    base = torch.nn.Parameter(torch.as_tensor(np.load(folder/(restart or "base.npy")), device=device))
     weights = torch.nn.Parameter(torch.tensor(start["coeff"], dtype=torch.float32, device=device))
     graph = torch_graph(model.fit, device)
     groups = torch.as_tensor(model.groups, device=device, dtype=torch.long)
@@ -124,21 +124,28 @@ def fit_one(model, rate, family, mode, start, device, cal, select):
     tu = torch.as_tensor(model.up, device=device)
     ti = torch.as_tensor(model.ip, device=device)
     nu = model.fit.shape[0]
-    triples = Triples(model.fit, model.seed + 430)
-    optimizer = torch.optim.Adam([{"params":[base], "lr":0.0005}, {"params":[weights], "lr":0.001}])
+    treatment = mode.removeprefix("long-")
+    triples = Triples(model.fit, model.seed + (431 if restart else 430))
+    hard = np.load(ART/model.name/"train-hard.npy",mmap_mode="r") if treatment.startswith("hard") else None
+    lr=0.00025 if restart else 0.0005
+    optimizer = torch.optim.Adam([{"params":[base], "lr":lr}, {"params":[weights], "lr":2*lr}])
     batch = 2048 if model.name == "lastfm" else 8192
     best, best_step, log = -np.inf, 0, []
-    for step in range(601):
-        if step in (0, 50, 150, 300, 600):
+    schedule=(0,150,400,800,1200,1800) if restart else (0,50,150,300,600)
+    for step in range(schedule[-1]+1):
+        if step in schedule:
             quality = score_view(base, graph, model.depth, spec, weights, rot, groups, nu, cal)
             log.append([step, quality])
             if quality > best:
                 best, best_step = quality, step
                 saved = base.detach().cpu().numpy().copy()
                 saved_w = weights.detach().cpu().numpy().copy()
-        if step == 600:
+        if step == schedule[-1] or (restart and step in schedule and step>=800 and step-best_step>=800):
             break
         u, pos, neg = triples.draw(batch)
+        if hard is not None:
+            half=batch//2
+            neg[:half]=hard[u[:half],triples.rng.integers(hard.shape[1],size=half)]
         u, pos, neg = [torch.as_tensor(x, dtype=torch.long, device=device) for x in (u, pos, neg)]
         p, d = fields(base, graph, model.depth, rot)
         q = query_channels(p[u], d[u], weights[groups[u]], 2 if spec.k2 else 1)
@@ -146,7 +153,7 @@ def fit_one(model, rate, family, mode, start, device, cal, select):
         item = item_channels(p[ids], d[ids], spec)
         scores = sum((query * (tab[:batch] - tab[batch:])).sum(dim=1) for query, tab in zip(q, item))
         loss = F.softplus(-scores).mean()
-        if mode == "distill":
+        if treatment == "distill" or treatment.startswith("hard"):
             with torch.no_grad():
                 target = ((tu[u]*(ti[pos]-ti[neg])).sum(dim=1) / 2).sigmoid()
             loss = loss + F.binary_cross_entropy_with_logits(scores/2, target)
@@ -160,7 +167,7 @@ def fit_one(model, rate, family, mode, start, device, cal, select):
     builder = Builder(adapted(model, dest))
     packed, size = builder.score(select, spec, saved_w)
     metrics = select.metrics(packed)
-    result = dict(signature=signature, spec=spec.json(), coeff=saved_w.tolist(), family=family, mode=mode,
+    result = dict(signature=signature, adapted_hash=sha256(saved.tobytes()).hexdigest(), spec=spec.json(), coeff=saved_w.tolist(), family=family, mode=mode,
                   base=dest.name, initial=start, best_step=best_step, cal=best, history=log, bytes=size,
                   select=float(metrics["ndcg"].mean()), recall=float(metrics["recall"].mean()))
     tmp_meta = meta.with_suffix(".pending.json")
@@ -169,15 +176,22 @@ def fit_one(model, rate, family, mode, start, device, cal, select):
     print(model.name, model.depth, model.seed, rate, family, mode, best_step, result["select"], flush=True)
 
 
-def run(name, depth, seed, device, rates):
+def run(name, depth, seed, device, rates, modes=("bpr","distill")):
     model = Backbone(name, depth, seed)
     cal, select = [View(name, part, 256, model.groups) for part in ("cal","select")]
     for rate in rates:
         source = model_dir(name, depth, seed) / f"search-{rate}.json"
         choices = json.loads(source.read_text())["choices"]
         for family, start in choices.items():
-            for mode in ("bpr", "distill"):
-                fit_one(model, rate, family, mode, start, device, cal, select)
+            for mode in modes:
+                init=start
+                if mode=="hard-standard":
+                    kind="s2g4" if rate==24 else "s4g8"
+                    ks="rb1" if rate==24 else "rb2"
+                    spec=Spec("single",kind) if family=="fused" else Spec("parity",ks,ks)
+                    w=[1,0,0,0] if family=="fused" else [0.2,0.2,0.8,-0.8]
+                    init=dict(spec=spec.json(),coeff=[w]*3,tag="fixed-standard")
+                fit_one(model, rate, family, mode, init, device, cal, select)
 
 
 if __name__ == "__main__":

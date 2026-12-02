@@ -2,12 +2,13 @@
 
 import csv
 import json
+import os
 from pathlib import Path
 
 from data import ART, CORPORA, HERE, SEEDS
 
 
-RESULTS = HERE / "results"
+RESULTS = Path(os.environ.get("LAYER_MATCHES_RESULTS", HERE / "results"))
 
 
 def csv_file(path, rows):
