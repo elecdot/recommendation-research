@@ -10,7 +10,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 
-from data import ART,CORPORA,FROZEN,HERE,ROOT,SEEDS,model_dir
+from data import ART,CORPORA,FROZEN,HERE,SEEDS,model_dir
 from records import RESULTS,csv_file
 
 
@@ -34,12 +34,15 @@ def seal():
 def compare():
     rows=[]
     for name in ("external-256-paired.csv","external-1024-paired.csv","profile-paired.csv",
-                 "catalog-paired.csv","temporal-paired.csv","published-paired.csv","disjoint-paired.csv","combined-paired.csv"):
+                 "catalog-paired.csv","temporal-paired.csv","published-paired.csv","disjoint-paired.csv","combined-paired.csv",
+                 "catalog-reselected-paired.csv","inventory1024-reselected-paired.csv","catalog-pq-paired.csv","temporal-inventory-paired.csv",
+                 "cloud-order-paired.csv","combined-menu-replication.csv","combined-strata-replication.csv",
+                 "music-transfer-paired.csv","depth-source-paired.csv"):
         with (HERE/"results"/name).open() as f: original=list(csv.DictReader(f))
         with (RESULTS/name).open() as f: new=list(csv.DictReader(f))
         assert len(original)==len(new)
         for x,y in zip(original,new):
-            ids=[k for k in ("dataset","depth","rate","rival") if k in x]
+            ids=[k for k in ("dataset","depth","rate","rival","analysis","contrast","group","cohort","seeds") if k in x]
             assert all(x[k]==y[k] for k in ids)
             rows.append(dict(table=name,cell="/".join(x[k] for k in ids),reported=float(x["delta"]),
                              regenerated=float(y["delta"]),difference=float(y["delta"])-float(x["delta"]),
@@ -58,11 +61,15 @@ def replay_files():
         if ds=="retail-time":
             paths.update([source/"val-counts.npy",source/"test-counts.npy"])
         else:paths.add(source/"train-pool.npy")
-        if ds in ("yelp2018","amazon-book"):paths.add(source/"candidates-disjoint.npz")
+        if ds in ("yelp2018","amazon-book"):
+            paths.update((source/"candidates-disjoint.npz",source/"candidates-disjoint-1024.npz",source/"cloud-order-users.npz"))
         for depth in (1,3):
             for seed in SEEDS:
                 folder=model_dir(ds,depth,seed)
                 paths.update([folder/"base.npy",folder/"train.json"])
+                if ds in ("yelp2018","amazon-book") and depth==1:
+                    pq=json.loads((FROZEN/f"catalog-pq-{ds}-s{seed}.json").read_text())
+                    paths.update(folder/c["file"] for c in pq["choices"].values())
                 for rate in (24,48):
                     if ds=="retail-time":
                         rec=json.loads((FROZEN/f"temporal-L{depth}-s{seed}-{rate}.json").read_text())
@@ -70,12 +77,27 @@ def replay_files():
                         continue
                     rec=json.loads((FROZEN/f"{ds}-L{depth}-s{seed}-{rate}.json").read_text())
                     paths.update(folder/"packets"/(v["hash"]+".npz") for v in rec["methods"].values())
-                    for name in ("search","extended","routing","exposure"):
+                    for name in ("search","extended","routing","exposure","postcompile"):
                         paths.add(folder/f"{name}-{rate}.json")
         if ds in CORPORA:
             for d in (32,96):
                 folder=model_dir(ds,2,2020,d)
                 paths.update(folder/n for n in ("published.json","published-native.npz","published-fused.npz","published-fused-best.npz"))
+        if ds in ("yelp2018","amazon-book"):
+            for seed in (*SEEDS,2041,2048,2055):
+                folder=model_dir(ds,3,seed)
+                record=json.loads((FROZEN/f"depth-source-{ds}-s{seed}.json").read_text())
+                paths.update(folder/c["file"] for c in record["choices"].values())
+                paths.update([folder/"base.npy",folder/"train.json"])
+    source=ART/"lastfm360"
+    for name in ("data.json","fit.npz","val.npz","test.npz","roles.npy","val-counts.npy","test-counts.npy",
+                 "cloud.npz","candidates-cal.npz","candidates-select.npz","candidates-test.npz"):
+        paths.add(source/name)
+    for seed in SEEDS:
+        folder=model_dir("lastfm360",1,seed)
+        paths.update([folder/"base.npy",folder/"train.json"])
+        record=json.loads((FROZEN/f"lastfm360-L1-s{seed}-48.json").read_text())
+        paths.update(folder/"packets"/(c["hash"]+".npz") for c in record["methods"].values())
     return sorted(paths)
 
 

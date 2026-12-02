@@ -7,7 +7,7 @@ import subprocess
 import numpy as np
 from sklearn.utils.extmath import randomized_svd
 
-from data import ART,ROOT
+from data import ROOT
 from ranking import DISCOUNTS
 from records import RESULTS,csv_file
 from retrieval import top_ids

@@ -16,7 +16,7 @@ import torch
 
 from codec import BY_RATE,KINDS,Table,byte_view,pack_indices
 from compact_profile import scoring
-from data import ART,CORPORA,HERE,SEEDS,role_users
+from data import ART,CORPORA,role_users
 from deployment import Portable,f8_bytes
 from nominate import digest,fingerprint,physical_scores
 import nativecode

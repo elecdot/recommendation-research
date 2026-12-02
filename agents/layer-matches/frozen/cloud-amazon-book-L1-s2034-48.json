@@ -1,0 +1,41 @@
+{
+  "choices": {
+    "compile": "route-refine",
+    "layer": "route-route",
+    "pool": "compiled-pooled"
+  },
+  "cloud_only_bytes": 1040,
+  "cloud_select": 0.019354150931967896,
+  "methods": {
+    "compiled-distilled": {"bytes": 13584, "family": "compile", "hash": "65f8f35d63777592284cb0cd2af50e5502ca96cbe1b4c0a00198c1c3d91b429e", "k": 256, "rule": 38, "select": 0.03724369879132572, "weight_on_device": 0.9},
+    "compiled-distilled-exact": {"bytes": 13584, "family": "compile", "hash": "65f8f35d63777592284cb0cd2af50e5502ca96cbe1b4c0a00198c1c3d91b429e", "k": 256, "rule": 38, "select": 0.03724369879132572, "weight_on_device": 0.9},
+    "compiled-pooled": {"bytes": 13584, "family": "pool", "hash": "f3a717229104e4c7bbc5edecdfddfcf9d4294bbbe6fd49f00dbb130aff5800ad", "k": 10, "rule": 18, "select": 0.03898221495906688, "weight_on_device": 0.9},
+    "compiled-pooled-exact": {"bytes": 13584, "family": "pool", "hash": "f3a717229104e4c7bbc5edecdfddfcf9d4294bbbe6fd49f00dbb130aff5800ad", "k": 10, "rule": 18, "select": 0.03898221495906688, "weight_on_device": 0.9},
+    "exposure": {"bytes": 13584, "family": "layer", "hash": "bbf3734d6be85d96b81748f8c7abc175523d9ca68f0d9b539282f9de32a64101", "k": 10, "rule": 18, "select": 0.036561588179886265, "weight_on_device": 0.9},
+    "nodepool": {"bytes": 13584, "family": "pool", "hash": "912536fa6f42789f6d5f467cb4db91aa8670e445554eb6cd12cc20bcff94f329", "k": 10, "rule": 18, "select": 0.03703154117493439, "weight_on_device": 0.9},
+    "postcompile-exact": {"bytes": 13584, "family": "compile", "hash": "4616dfe62a263d23af8782a6184db15dd5fadf47b8746140ffb7554a94871608", "k": 256, "rule": 38, "select": 0.03795057589770888, "weight_on_device": 0.9},
+    "pq-distilled": {"bytes": 13584, "family": "compile", "hash": "6bf3c09c29242c515cead0bda33b12a3dcf6f721bfa1b28f11808bc1a214f046", "k": 10, "rule": 16, "select": 0.03336168859314556, "weight_on_device": 0.7},
+    "pq-distilled-exact": {"bytes": 13584, "family": "compile", "hash": "6bf3c09c29242c515cead0bda33b12a3dcf6f721bfa1b28f11808bc1a214f046", "k": 10, "rule": 16, "select": 0.03336168859314556, "weight_on_device": 0.7},
+    "pq-pooled": {"bytes": 13584, "family": "pool", "hash": "46d22f848fc739f737bf7a6b3720e5c24db34b8df6e10e7b747d8a5b5c84e8ca", "k": 10, "rule": 16, "select": 0.032201956284862325, "weight_on_device": 0.7},
+    "pq-pooled-exact": {"bytes": 13584, "family": "pool", "hash": "46d22f848fc739f737bf7a6b3720e5c24db34b8df6e10e7b747d8a5b5c84e8ca", "k": 10, "rule": 16, "select": 0.032201956284862325, "weight_on_device": 0.7},
+    "ptq-contrast": {"bytes": 13584, "family": "layer", "hash": "392188aec552684ada8e67c7ca61266b88a0e943402d12a927a327e73e7cbe78", "k": 1, "rule": 9, "select": 0.03637049629608041, "weight_on_device": 1.0},
+    "ptq-layer": {"bytes": 13584, "family": "layer", "hash": "b615f64d2b28245b2779a268498e71d058c8856e1a8cf658f3ef4f0a670921f0", "k": 10, "rule": 18, "select": 0.03697741094975096, "weight_on_device": 0.9},
+    "ptq-original": {"bytes": 13584, "family": "pool", "hash": "348678af250ddabb61c7c3898889096eae3d7b994624f68bfd3fe57b0d463c2b", "k": 10, "rule": 18, "select": 0.03830661638737833, "weight_on_device": 0.9},
+    "ptq-parity": {"bytes": 13584, "family": "layer", "hash": "0ed08d21f5e24c6214d20530fe54292cb3a396b71c3c926b031f04c996a06c99", "k": 10, "rule": 17, "select": 0.035618216554151594, "weight_on_device": 0.8},
+    "ptq-pool": {"bytes": 13584, "family": "pool", "hash": "ac14ebe037276a76586a8f640ec730370708d9d5047d2b282e48fd6e7569fa5b", "k": 10, "rule": 18, "select": 0.03865700956724198, "weight_on_device": 0.9},
+    "ptq-single": {"bytes": 13584, "family": "pool", "hash": "ac14ebe037276a76586a8f640ec730370708d9d5047d2b282e48fd6e7569fa5b", "k": 10, "rule": 18, "select": 0.03865700956724198, "weight_on_device": 0.9},
+    "qat-fused-bpr": {"bytes": 13584, "family": "pool", "hash": "5d2f2ac392bcccf359845bb2b8b2e103f57bc4c834284a034a7d9fbd18ca8f86", "k": 10, "rule": 18, "select": 0.038303706914062756, "weight_on_device": 0.9},
+    "qat-fused-distill": {"bytes": 13584, "family": "pool", "hash": "1d2a87fffbe7bdc4c489f4a725140bc94b482867012de62ea315534709dc77ab", "k": 1, "rule": 9, "select": 0.03796797573095528, "weight_on_device": 1.0},
+    "qat-fused-hard": {"bytes": 13584, "family": "pool", "hash": "10a2cb702f2c17e1680ca725a4ff0b1db97f060907c85955b703fa498db80c8c", "k": 10, "rule": 18, "select": 0.03758162627500239, "weight_on_device": 0.9},
+    "qat-fused-hard-standard": {"bytes": 13584, "family": "pool", "hash": "43050c88c0f0bac5e270489f9b4ea4a3814385ab0bbeebd528b7c8114915085c", "k": 10, "rule": 18, "select": 0.0365710547852008, "weight_on_device": 0.9},
+    "qat-layer-bpr": {"bytes": 13584, "family": "layer", "hash": "b615f64d2b28245b2779a268498e71d058c8856e1a8cf658f3ef4f0a670921f0", "k": 10, "rule": 18, "select": 0.03697741094975096, "weight_on_device": 0.9},
+    "qat-layer-distill": {"bytes": 13584, "family": "layer", "hash": "b615f64d2b28245b2779a268498e71d058c8856e1a8cf658f3ef4f0a670921f0", "k": 10, "rule": 18, "select": 0.03697741094975096, "weight_on_device": 0.9},
+    "qat-layer-hard": {"bytes": 13584, "family": "layer", "hash": "b615f64d2b28245b2779a268498e71d058c8856e1a8cf658f3ef4f0a670921f0", "k": 10, "rule": 18, "select": 0.03697741094975096, "weight_on_device": 0.9},
+    "qat-layer-hard-standard": {"bytes": 13584, "family": "layer", "hash": "0d205b470df334845f6bc70260ef5194676fef66e02835f6912e0429190c2781", "k": 10, "rule": 18, "select": 0.030029394107920285, "weight_on_device": 0.9},
+    "route-detail": {"bytes": 13584, "family": "layer", "hash": "5dc8b0b80d2fe2491f3fac48186c6f74183a5838b1993f3953b6d953a6696dd1", "k": 256, "rule": 38, "select": 0.03564444481604924, "weight_on_device": 0.9},
+    "route-refine": {"bytes": 13584, "family": "compile", "hash": "f4a0e62e4d696b9cdafd6fefc6c94b51f891d3895ed0316ac2aa2929ce2a2a56", "k": 10, "rule": 18, "select": 0.038478231632356946, "weight_on_device": 0.9},
+    "route-route": {"bytes": 13584, "family": "layer", "hash": "31a5d15816cd4c01b72aa4070bc863f6b4a32d19de1dde321cfe1483260e2a56", "k": 10, "rule": 18, "select": 0.03816212792241856, "weight_on_device": 0.9},
+    "tagpool": {"bytes": 13584, "family": "pool", "hash": "2172dc435d558988a38f8e7b36a1acfc88904805e6e4011b93e5acb38e5492bb", "k": 60, "rule": 28, "select": 0.03748439771730411, "weight_on_device": 0.9}
+  },
+  "parent": "e6a760511acb77db5f5e1cbc08768e468ac6b814d34d82ff24133cf219f82be6"
+}

@@ -34,7 +34,6 @@ def run(root):
         with np.load(ref/name/f"score-test-256-{rate}.npz") as left,np.load(clean/name/f"score-test-256-{rate}.npz") as right:
             np.testing.assert_array_equal(left["users"],right["users"])
             row=dict(rate=rate,users=len(left["users"]))
-            effects=[]
             for role in ("pool","layer","one"):
                 xo,yo=oldp["roles"][role],newp["roles"][role]
                 x,y=left[xo+"__ndcg"],right[yo+"__ndcg"]

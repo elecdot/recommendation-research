@@ -16,7 +16,7 @@ from retrieval import top_ids
 from train import model_dir
 
 
-def score(query,item,users,seen,labels,device):
+def score(query,item,users,seen,labels,device,all_counts=None):
     q=[torch.as_tensor(v[users],dtype=torch.float64,device=device) for v in query]
     i=[torch.as_tensor(v,dtype=torch.float64,device=device) for v in item]
     ranks=[]
@@ -28,7 +28,7 @@ def score(query,item,users,seen,labels,device):
         ranks.append(top_ids(s.cpu().numpy(),10))
     top=np.vstack(ranks)
     hits=labels_at(labels,users,top)
-    count=labels[users].getnnz(axis=1)
+    count=labels[users].getnnz(axis=1) if all_counts is None else all_counts[users]
     return (hits@DISCOUNTS)/np.cumsum(DISCOUNTS)[np.minimum(count,10)-1],hits.sum(axis=1)/count
 
 

@@ -6,13 +6,13 @@ import json
 
 import numpy as np
 
-from data import ART,CORPORA,FROZEN,SEEDS,model_dir
+from data import CORPORA,FROZEN,SEEDS,model_dir
 from inference import EXTERNAL,bounds
 from records import RESULTS,csv_file
 
 
 def mechanics():
-    rows=[];cis={};details={}
+    rows=[];cis={}
     for name in CORPORA:
         for depth in (1,3):
             groups=defaultdict(list);userdata=defaultdict(list)
@@ -38,7 +38,7 @@ def mechanics():
                 rows.append(out)
                 if key in userdata:
                     k=(name,depth,rate,base,cross)
-                    cis[k]=np.mean(np.stack(userdata[key]).astype(float),axis=0);details[k]=out
+                    cis[k]=np.mean(np.stack(userdata[key]).astype(float),axis=0)
     csv_file(RESULTS/"mechanism.csv",rows)
     rows=[]
     for k,v in bounds(cis).items():
@@ -64,6 +64,11 @@ def deployments():
                         if c["group"]=="compiled" and c["name"].endswith("reduced"):
                             source.append(dict(dataset=name,depth=depth,seed=seed,rate=rate,teacher=c["name"],
                                                discarded_energy=c["discarded_energy"]))
+                    post=json.loads((folder/f"postcompile-{rate}.json").read_text())
+                    for weighting in ("uniform","weighted"):
+                        selected=next(x for x in post["candidates"] if x["name"].startswith(weighting+"-plain-"))
+                        source.append(dict(dataset=name,depth=depth,seed=seed,rate=rate,teacher="final-layer-"+weighting,
+                                           discarded_energy=selected["discard"]))
                     controls+=json.loads((folder/f"exposure-audit-{rate}.json").read_text())
                 if seed==2020:
                     spectrum+=json.loads((folder/"spectrum-test.json").read_text())
@@ -74,7 +79,7 @@ def deployments():
 
 
 def paired_inventory(temporal=False):
-    rows=[];celldata={};quality={}
+    rows=[];celldata={}
     domains=("retail-time",) if temporal else CORPORA
     for name in domains:
         for depth in (1,3):
@@ -201,9 +206,34 @@ def reachable():
     csv_file(RESULTS/"coverage-paired.csv",[dict(dataset=k[0],depth=k[1],rate=k[2],**v) for k,v in bounds(diffs).items()])
 
 
+def matched_inventory_interaction():
+    rows=[];intervals=[]
+    for size in ("1024","catalog"):
+        changes={}
+        for name in EXTERNAL:
+            for depth in (1,3):
+                for rate in (24,48):
+                    diffs=[]
+                    for seed in SEEDS:
+                        folder=model_dir(name,depth,seed)
+                        small=json.loads((folder/f"score-test-256-{rate}.json").read_text())
+                        p=folder/(f"catalog-{rate}" if size=="catalog" else f"score-test-1024-{rate}")
+                        large=json.loads(p.with_suffix(".json").read_text())
+                        with np.load(folder/f"score-test-256-{rate}.npz") as a,np.load(p.with_suffix(".npz")) as b:
+                            n=len(b["users"]);np.testing.assert_array_equal(a["users"][:n],b["users"])
+                            lo=a[small["roles"]["layer"]+"__ndcg"][:n].astype(float)-a[small["roles"]["pool"]+"__ndcg"][:n]
+                            hi=b[large["roles"]["layer"]+"__ndcg"].astype(float)-b[large["roles"]["pool"]+"__ndcg"]
+                            diffs.append(hi-lo)
+                            rows.append(dict(dataset=name,depth=depth,rate=rate,seed=seed,inventory=size,users=n,
+                                             same_users_256=lo.mean(),same_users_target=hi.mean(),interaction=(hi-lo).mean()))
+                    changes[name,depth,rate]=np.mean(diffs,axis=0)
+        intervals += [dict(dataset=k[0],depth=k[1],rate=k[2],inventory=size,**v) for k,v in bounds(changes).items()]
+    csv_file(RESULTS/"matched-inventory-seeds.csv",rows);csv_file(RESULTS/"matched-inventory-paired.csv",intervals)
+
+
 if __name__=="__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--core-only",action="store_true")
     args=parser.parse_args()
-    mechanics();deployments();paired_inventory();paired_inventory(True);profiles_and_routes();reachable();evidence()
+    mechanics();deployments();paired_inventory();paired_inventory(True);profiles_and_routes();reachable();matched_inventory_interaction();evidence()
     if not args.core_only:published_models()

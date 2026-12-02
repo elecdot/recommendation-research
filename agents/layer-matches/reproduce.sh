@@ -18,9 +18,15 @@ data() {
     OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=2 run retrieval "${datasets[@]}" --parts cal select
     run hard_items "${datasets[@]}" --device "$device"
     OPENBLAS_NUM_THREADS=2 run temporal_data
+    music_source=${LAYER_MATCHES_MUSIC_SOURCE:-"$repo/artifacts/layer-matches/study/music-source/lastfm_360k.hdf5"}
+    uv run --locked --with h5py==3.16.0 python "$study/music_data.py" --source "$music_source"
+    OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=2 run music inventories
+    run music hard --device "$device"
 }
 backbones() {
     run train "${datasets[@]}" retail-time --depths 1 3 --seeds 2020 2027 2034 --steps 7000 --device "$device"
+    run train yelp2018 amazon-book --depths 3 --seeds 2041 2048 2055 --steps 7000 --device "$device"
+    run music train --device "$device"
     "$shared" -B "$study/records.py"
 }
 development() {
@@ -33,12 +39,16 @@ development() {
     sweep mechanism --part select
     sweep spectrum --seeds 2020 --part select
     run pilot_followup
+    run depth_residual develop --device "$device"
+    run music develop
 }
 adaptation() {
     run refit "${datasets[@]}" --device "$device" --modes bpr distill hard hard-standard
     run fourqat "${datasets[@]}" --device "$device"
     run refine "${datasets[@]}" --device "$device"
     sweep postcompile
+    run depth_residual adapt --device "$device"
+    run music adapt --device "$device"
 }
 published() {
     run source_check
@@ -56,6 +66,12 @@ nominations() {
         sweep nominate
     fi
     sweep profile --part select
+    run catalog_reselect fit --device cpu
+    run catalog_reselect fit --device cpu --inventory 1024
+    run catalog_pq fit --device cpu
+    run cloud_fusion fit
+    run depth_residual freeze
+    run music freeze
     run temporal fit
     run published_eval fit "${datasets[@]}"
     if [[ -n "${LAYER_MATCHES_FREEZE_DIR:-}" ]]; then "$shared" -B "$study/replication.py" seal; fi
@@ -65,6 +81,9 @@ confirmation() {
         OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=2 run retrieval "${datasets[@]}" --parts test
         OPENBLAS_NUM_THREADS=2 run temporal_data --test-inventory
         OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=2 run disjoint inventories
+        OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=2 run disjoint inventories --size 1024
+        OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=2 run cloud_fusion inventories
+        OPENBLAS_NUM_THREADS=4 OMP_NUM_THREADS=2 run music test-inventory
     fi
     sweep confirm --part test
     sweep profile --part test
@@ -73,7 +92,15 @@ confirmation() {
     sweep spectrum --seeds 2020 --part test
     run catalog "${datasets[@]}" --device "$device"
     run disjoint evaluate
+    run menu_replication evaluate
+    run cloud_fusion test
+    run depth_residual test
+    run music test
+    run catalog_reselect test --device "$device"
+    run catalog_reselect test --device "$device" --inventory 1024
+    run catalog_pq test --device "$device"
     run temporal test
+    run temporal_inventory --device "$device"
     run published_eval test "${datasets[@]}"
 }
 analysis() {
@@ -83,6 +110,13 @@ analysis() {
     done
     OPENBLAS_NUM_THREADS=4 "$shared" -B "$study/companion.py"
     OPENBLAS_NUM_THREADS=4 run disjoint analyze
+    OPENBLAS_NUM_THREADS=4 run menu_replication analyze
+    OPENBLAS_NUM_THREADS=4 run cloud_fusion analyze
+    OPENBLAS_NUM_THREADS=4 run depth_residual analyze
+    OPENBLAS_NUM_THREADS=4 run music analyze
+    OPENBLAS_NUM_THREADS=4 run catalog_reselect analyze
+    OPENBLAS_NUM_THREADS=4 run catalog_reselect analyze --inventory 1024
+    OPENBLAS_NUM_THREADS=4 run catalog_pq analyze
     run packet_example --export
     run audit
 }

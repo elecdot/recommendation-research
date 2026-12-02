@@ -1,0 +1,36 @@
+{
+  "all_candidates": [
+    {"bytes": 4737629, "cal": 0.03916138441811384, "family": "pool", "groups": [47], "rotate": 0, "share": 1.0, "teacher": "pooled", "unit": false},
+    {"bytes": 4737629, "cal": 0.040128947621804044, "family": "pool", "groups": [47], "rotate": 1, "share": 1.0, "teacher": "pooled", "unit": false},
+    {"bytes": 4737629, "cal": 0.03994892743768318, "family": "pool", "groups": [45], "rotate": 0, "share": 1.0, "teacher": "pooled", "unit": true},
+    {"bytes": 4737629, "cal": 0.040746317813885206, "family": "pool", "groups": [45], "rotate": 1, "share": 1.0, "teacher": "pooled", "unit": true},
+    {"bytes": 4737629, "cal": 0.03826279135491913, "family": "pool", "groups": [47], "rotate": 0, "share": 1.0, "teacher": "pooled-balanced", "unit": false},
+    {"bytes": 4737629, "cal": 0.04011847560210261, "family": "pool", "groups": [47], "rotate": 1, "share": 1.0, "teacher": "pooled-balanced", "unit": false},
+    {"bytes": 4737629, "cal": 0.03699671386940505, "family": "pool", "groups": [45], "rotate": 0, "share": 1.0, "teacher": "pooled-balanced", "unit": true},
+    {"bytes": 4737629, "cal": 0.04001214895667031, "family": "pool", "groups": [45], "rotate": 1, "share": 1.0, "teacher": "pooled-balanced", "unit": true},
+    {"bytes": 4737629, "cal": 0.03613458904384755, "family": "compiled", "groups": [47], "rotate": 0, "share": 1.0, "teacher": "compiled", "unit": false},
+    {"bytes": 4737629, "cal": 0.038636550469278545, "family": "compiled", "groups": [47], "rotate": 1, "share": 1.0, "teacher": "compiled", "unit": false},
+    {"bytes": 4737629, "cal": 0.03700504963740903, "family": "compiled", "groups": [45], "rotate": 0, "share": 1.0, "teacher": "compiled", "unit": true},
+    {"bytes": 4737629, "cal": 0.039740412635288845, "family": "compiled", "groups": [45], "rotate": 1, "share": 1.0, "teacher": "compiled", "unit": true},
+    {"bytes": 4711566, "cal": 0.03919733464439341, "family": "layer", "groups": [23, 23], "rotate": 0, "share": 0.5, "teacher": "layer", "unit": false},
+    {"bytes": 4711566, "cal": 0.038485436428638505, "family": "layer", "groups": [23, 23], "rotate": 1, "share": 0.5, "teacher": "layer", "unit": false},
+    {"bytes": 4711566, "cal": 0.03773406175141042, "family": "layer", "groups": [21, 21], "rotate": 0, "share": 0.5, "teacher": "layer", "unit": true},
+    {"bytes": 4711566, "cal": 0.03834710779148488, "family": "layer", "groups": [21, 21], "rotate": 1, "share": 0.5, "teacher": "layer", "unit": true},
+    {"bytes": 4711566, "cal": 0.04234499800689414, "family": "layer", "groups": [34, 12], "rotate": 0, "share": 0.75, "teacher": "layer", "unit": false},
+    {"bytes": 4711566, "cal": 0.03662437827481071, "family": "layer", "groups": [34, 12], "rotate": 1, "share": 0.75, "teacher": "layer", "unit": false},
+    {"bytes": 4711566, "cal": 0.03925944818534239, "family": "layer", "groups": [32, 10], "rotate": 0, "share": 0.75, "teacher": "layer", "unit": true},
+    {"bytes": 4711566, "cal": 0.038339651243372026, "family": "layer", "groups": [32, 10], "rotate": 1, "share": 0.75, "teacher": "layer", "unit": true}
+  ],
+  "cap": 4763692,
+  "choices": {
+    "compiled": {"bytes": 4737629, "cal": 0.039740412635288845, "family": "compiled", "file": "catalog-pq-compiled.npz", "groups": [45], "hash": "1912df113799c8ab39d68ab7f3c356e5fa974e7ce60262931a6e787619de6a92", "rotate": 1, "select": 0.037616300485536644, "share": 1.0, "teacher": "compiled", "unit": true},
+    "layer": {"bytes": 4711566, "cal": 0.04234499800689414, "family": "layer", "file": "catalog-pq-layer.npz", "groups": [34, 12], "hash": "9d0a3169f1d54a0301a42131aaadc333a10790597b592ad27d5ca8113c584ff2", "rotate": 0, "select": 0.03933539129156408, "share": 0.75, "teacher": "layer", "unit": false},
+    "pool": {"bytes": 4737629, "cal": 0.040746317813885206, "family": "pool", "file": "catalog-pq-pool.npz", "groups": [45], "hash": "943e3d118d2a838784e1afd517eaaca97169f769ea9fb34239a71d0dc8d464e6", "rotate": 1, "select": 0.03709810405221, "share": 1.0, "teacher": "pooled", "unit": true}
+  },
+  "dataset": "amazon-book",
+  "parent": "8b4cbd50763e6ad018965e0f1bdad14c3950d77403ec456b418f634487831b9f",
+  "parent_teacher": "14f0c5640a88d589d09627a4f51b7361c49095bfdf25902bfc943f0317dc52de",
+  "portfolio": {"layer": "pq-layer", "one": "archive-one", "pool": "archive-pool"},
+  "rate": 48,
+  "seed": 2020
+}

@@ -1,0 +1,84 @@
+{
+  "files_identical": {
+    "data.json": true,
+    "fit.npz": true,
+    "val.npz": true,
+    "test.npz": true,
+    "roles.npy": true,
+    "candidates-cal.npz": true,
+    "candidates-select.npz": true,
+    "candidates-test.npz": true
+  },
+  "original_hash": "ab3983798d2207f822464850211a66bb51d4cfb4fd9799736caff7f7d600bc67",
+  "refit_hash": "7e71b58a7a7b785550cbea9e438885b3eac8beafde32425e287462bf14d49481",
+  "original_best_step": 1400,
+  "refit_best_step": 1400,
+  "max_weight_difference": 4.76837158203125e-07,
+  "relative_weight_discrepancy": 1.0394941085678511e-07,
+  "maximum_stopping_ndcg_change": 0.0,
+  "original_trace_length": 22,
+  "repeat_trace_length": 22,
+  "outcomes": [
+    {
+      "rate": 24,
+      "users": 932,
+      "pool": {
+        "original_method": "qat-fused-hard",
+        "refit_method": "qat-fused-hard",
+        "original_mean": 0.14001358058223654,
+        "refit_mean": 0.14033901175811822,
+        "exact_top10_fraction": 0.8240343347639485,
+        "identical_payload_model": false
+      },
+      "layer": {
+        "original_method": "ptq-layer",
+        "refit_method": "ptq-layer",
+        "original_mean": 0.1367101531331887,
+        "refit_mean": 0.1367101531331887,
+        "exact_top10_fraction": 1.0,
+        "identical_payload_model": false
+      },
+      "one": {
+        "original_method": "qat-fused-hard",
+        "refit_method": "qat-fused-hard",
+        "original_mean": 0.14001358058223654,
+        "refit_mean": 0.14033901175811822,
+        "exact_top10_fraction": 0.8240343347639485,
+        "identical_payload_model": false
+      },
+      "original_layer_minus_pool": -0.0033034274490478244,
+      "repeat_layer_minus_pool": -0.0036288586249295096
+    },
+    {
+      "rate": 48,
+      "users": 932,
+      "pool": {
+        "original_method": "tagpool",
+        "refit_method": "tagpool",
+        "original_mean": 0.14183223144403087,
+        "refit_mean": 0.14183223144403087,
+        "exact_top10_fraction": 1.0,
+        "identical_payload_model": false
+      },
+      "layer": {
+        "original_method": "route-detail",
+        "refit_method": "route-detail",
+        "original_mean": 0.14599391044209442,
+        "refit_mean": 0.14599391044209442,
+        "exact_top10_fraction": 1.0,
+        "identical_payload_model": false
+      },
+      "one": {
+        "original_method": "postcompile-exact",
+        "refit_method": "postcompile-exact",
+        "original_mean": 0.14460860425406516,
+        "refit_mean": 0.1453991716831539,
+        "exact_top10_fraction": 0.6866952789699571,
+        "identical_payload_model": false
+      },
+      "original_layer_minus_pool": 0.0041616789980635505,
+      "repeat_layer_minus_pool": 0.0041616789980635505
+    }
+  ],
+  "source_export": "993873d"
+}

@@ -150,6 +150,8 @@ def nominate(name,depth,seed,rate,full=True,verify=False):
         assert json_read(folder/f"postcompile-{rate}.json")["teacher_hash"]==methods[names["layer"]]["hash"]
     datafolder=ART/name
     provenance={p:digest(datafolder/p) for p in ("data.json","roles.npy","fit.npz","val.npz","test.npz","candidates-select.npz","candidates-cal.npz")}
+    for p in ("val-counts.npy","test-counts.npy"):
+        if (datafolder/p).exists(): provenance[p]=digest(datafolder/p)
     result=dict(dataset=name,depth=depth,seed=seed,rate=rate,checkpoint=model.fingerprint,inputs=provenance,postcompile_file=version,
                 primary=names,methods=methods)
     destination.mkdir(parents=True,exist_ok=True)

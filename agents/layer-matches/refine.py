@@ -12,10 +12,10 @@ from ranking import Backbone,View
 from train import model_dir
 
 
-def run(name,depth,seed,device):
+def run(name,depth,seed,device,rates=(24,48)):
     model=Backbone(name,depth,seed); folder=model_dir(name,depth,seed)
     cal,sel=[View(name,p,256,model.groups) for p in ("cal","select")]
-    for rate in (24,48):
+    for rate in rates:
         result={}
         for family in ("layer","fused"):
             fits=[json.loads((folder/f"qat-{rate}-{family}-{mode}.json").read_text())

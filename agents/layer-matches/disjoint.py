@@ -15,7 +15,7 @@ from records import RESULTS,csv_file
 from retrieval import top_ids
 
 
-def inventory(name):
+def inventory(name,size=256):
     folder=ART/name
     roles=np.load(folder/"roles.npy")
     target=sparse.load_npz(folder/"test.npz")
@@ -31,9 +31,15 @@ def inventory(name):
     for start in range(0,len(ids),96):
         batch=ids[start:start+96]
         scores=u[batch]@i.T;r,c=seen[batch].nonzero();scores[r,c]=-np.inf
-        ranks.append(top_ids(scores,256))
-    np.savez(folder/"candidates-disjoint.npz",users=ids.astype(np.int32),rank=np.vstack(ranks))
-    print(name,"additional disjoint cohort",len(ids),flush=True)
+        ranks.append(top_ids(scores,size))
+    rank=np.vstack(ranks)
+    dest=folder/("candidates-disjoint.npz" if size==256 else f"candidates-disjoint-{size}.npz")
+    if size>256:
+        with np.load(folder/"candidates-disjoint.npz") as original:
+            np.testing.assert_array_equal(ids,original["users"])
+            np.testing.assert_array_equal(rank[:,:256],original["rank"])
+    np.savez(dest,users=ids.astype(np.int32),rank=rank)
+    print(name,"additional disjoint cohort",len(ids),size,flush=True)
 
 
 def run(name,depth,seed):
@@ -83,11 +89,12 @@ def analyze():
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("phase",choices=("inventories","evaluate","analyze"));p.add_argument("--datasets",nargs="+",choices=EXTERNAL,default=list(EXTERNAL))
+    p.add_argument("--size",choices=(256,1024),type=int,default=256)
     a=p.parse_args()
     if a.phase=="analyze":analyze()
     else:
         for n in a.datasets:
-            if a.phase=="inventories":inventory(n)
+            if a.phase=="inventories":inventory(n,a.size)
             else:
                 for d in (1,3):
                     for s in SEEDS:run(n,d,s)

@@ -55,6 +55,8 @@ class View:
         labels = sparse.load_npz(folder / ("test.npz" if part == "test" else "val.npz"))
         self.truth = labels_at(labels, self.users, self.ids)
         self.counts = labels[self.users].getnnz(axis=1)
+        totals=folder/("test-counts.npy" if part=="test" else "val-counts.npy")
+        if totals.exists():self.counts=np.load(totals)[self.users]
         self.inv_ideal = 1 / np.cumsum(DISCOUNTS)[np.minimum(self.counts, 10)-1]
         self.groups = np.ascontiguousarray(groups[self.users], dtype=np.int32)
 

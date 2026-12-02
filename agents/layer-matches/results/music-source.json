@@ -1,0 +1,65 @@
+{
+  "verified_utc": "2026-12-02T17:20:47.187071+00:00",
+  "original": {
+    "creator": "Òscar Celma, MTG/UPF",
+    "version": "Last.fm 360K v1.2 (March 2010)",
+    "record": "https://doi.org/10.5281/zenodo.6090214",
+    "url": "https://zenodo.org/records/6090214/files/lastfm-dataset-360K.tar.gz?download=1",
+    "bytes": 569202935,
+    "md5": "635e6ed3fc873aa4ba33aba0ebce02b1",
+    "sha256": "375b53f5a72790e51166cfba052ae5e093f587ece817577185188855ac10f9f0",
+    "members": {
+      "usersha1-artmbid-artname-plays.tsv": {
+        "bytes": 1642981585,
+        "newlines": 17559530,
+        "md5": "be672526eb7c69495c27ad27803148f1",
+        "sha256": "4b592270ed4a5eac578d1d469bc85881e07de5d45c59d64ac5154867c89bf712"
+      },
+      "mbox_sha1sum.py": {
+        "bytes": 199,
+        "newlines": 7,
+        "md5": "feb3485eace85f3ba62e324839e6ab39",
+        "sha256": "c6a2717b4b883071b839434ea267eaf95c1abcf436239d7d9f9ffa4ddafd8bb2"
+      },
+      "usersha1-profile.tsv": {
+        "bytes": 24644914,
+        "newlines": 359347,
+        "md5": "51159d4edf6a92cb96f87768aa2be678",
+        "sha256": "b0e03e8ddd759063c53d8468925f74779361e578d2630e221529101125936fc3"
+      }
+    }
+  },
+  "processed": {
+    "url": "https://github.com/benfred/recommender_data/releases/download/v1.0/lastfm_360k.hdf5",
+    "github_asset_id": 7096211,
+    "publisher_provided_digest": null,
+    "bytes": 184381856,
+    "sha256": "bc736cc9e1c5d78db5593358c1e329e7184e46a92a1d398122863815648e64cf",
+    "release_day_loader": "https://github.com/benfred/implicit/blob/b547ecabd6773642869a40dbf549551431132950/implicit/datasets/lastfm.py",
+    "format": "artist rows, user columns, canonical CSR",
+    "shape": [
+      292385,
+      358868
+    ],
+    "stored_coordinates": 17535606,
+    "strictly_positive_coordinates": 17535605,
+    "stored_zeros": 1,
+    "minimum_maximum_nonzero_plays": [
+      1.0,
+      419157.0
+    ],
+    "positive_artist_degree_per_user_min_median_max": [
+      1,
+      49.0,
+      166
+    ]
+  },
+  "cross_check": {
+    "selection": "9 evenly spaced column indices in the processed matrix, including its endpoints",
+    "target": "All artist names in the union of the raw and processed rows. Aggregate play counts by original artist-name bytes per user.",
+    "sample_users": 9,
+    "artist_user_pairs_compared": 428,
+    "equal_aggregate_plays": 428
+  },
+  "source_terms": "Celma specifies non-commercial use and a reference to https://www.last.fm/."
+}

@@ -8,10 +8,10 @@ import numpy as np
 
 from codec import BY_RATE
 from data import ART,FROZEN,SEEDS,check_frozen,manifest_text
-from deployment import Portable,from_builder,low_rank_code
+from deployment import Portable,from_builder
 from extended import binary_single,compile_score,factor_teachers
 from methods import Builder,Spec,tune
-from nominate import digest,fingerprint,physical_scores
+from nominate import fingerprint,physical_scores
 from ranking import Backbone,DISCOUNTS,ROT,View
 from temporal_data import NAME
 from train import model_dir

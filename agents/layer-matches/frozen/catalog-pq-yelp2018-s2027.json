@@ -1,0 +1,36 @@
+{
+  "all_candidates": [
+    {"bytes": 1973488, "cal": 0.0333408095712042, "family": "pool", "groups": [47], "rotate": 0, "share": 1.0, "teacher": "pooled", "unit": false},
+    {"bytes": 1973488, "cal": 0.03198293214446872, "family": "pool", "groups": [47], "rotate": 1, "share": 1.0, "teacher": "pooled", "unit": false},
+    {"bytes": 1973488, "cal": 0.03323409408095404, "family": "pool", "groups": [45], "rotate": 0, "share": 1.0, "teacher": "pooled", "unit": true},
+    {"bytes": 1973488, "cal": 0.03184904862390329, "family": "pool", "groups": [45], "rotate": 1, "share": 1.0, "teacher": "pooled", "unit": true},
+    {"bytes": 1973488, "cal": 0.030747741577366445, "family": "pool", "groups": [47], "rotate": 0, "share": 1.0, "teacher": "pooled-balanced", "unit": false},
+    {"bytes": 1973488, "cal": 0.03209384930646478, "family": "pool", "groups": [47], "rotate": 1, "share": 1.0, "teacher": "pooled-balanced", "unit": false},
+    {"bytes": 1973488, "cal": 0.03125397460341113, "family": "pool", "groups": [45], "rotate": 0, "share": 1.0, "teacher": "pooled-balanced", "unit": true},
+    {"bytes": 1973488, "cal": 0.03125285048745216, "family": "pool", "groups": [45], "rotate": 1, "share": 1.0, "teacher": "pooled-balanced", "unit": true},
+    {"bytes": 1973488, "cal": 0.03041704761545308, "family": "compiled", "groups": [47], "rotate": 0, "share": 1.0, "teacher": "compiled", "unit": false},
+    {"bytes": 1973488, "cal": 0.02986810794411159, "family": "compiled", "groups": [47], "rotate": 1, "share": 1.0, "teacher": "compiled", "unit": false},
+    {"bytes": 1973488, "cal": 0.031366060566169994, "family": "compiled", "groups": [45], "rotate": 0, "share": 1.0, "teacher": "compiled", "unit": true},
+    {"bytes": 1973488, "cal": 0.03240270609381191, "family": "compiled", "groups": [45], "rotate": 1, "share": 1.0, "teacher": "compiled", "unit": true},
+    {"bytes": 1968208, "cal": 0.029211150942914887, "family": "layer", "groups": [23, 23], "rotate": 0, "share": 0.5, "teacher": "layer", "unit": false},
+    {"bytes": 1968208, "cal": 0.029676830653201213, "family": "layer", "groups": [23, 23], "rotate": 1, "share": 0.5, "teacher": "layer", "unit": false},
+    {"bytes": 1968208, "cal": 0.031114865289535703, "family": "layer", "groups": [21, 21], "rotate": 0, "share": 0.5, "teacher": "layer", "unit": true},
+    {"bytes": 1968208, "cal": 0.030631195415617842, "family": "layer", "groups": [21, 21], "rotate": 1, "share": 0.5, "teacher": "layer", "unit": true},
+    {"bytes": 1968208, "cal": 0.03323726610595459, "family": "layer", "groups": [34, 12], "rotate": 0, "share": 0.75, "teacher": "layer", "unit": false},
+    {"bytes": 1968208, "cal": 0.03482881210805979, "family": "layer", "groups": [34, 12], "rotate": 1, "share": 0.75, "teacher": "layer", "unit": false},
+    {"bytes": 1968208, "cal": 0.03064437559820334, "family": "layer", "groups": [32, 10], "rotate": 0, "share": 0.75, "teacher": "layer", "unit": true},
+    {"bytes": 1968208, "cal": 0.03101800306484058, "family": "layer", "groups": [32, 10], "rotate": 1, "share": 0.75, "teacher": "layer", "unit": true}
+  ],
+  "cap": 1978768,
+  "choices": {
+    "compiled": {"bytes": 1973488, "cal": 0.03240270609381191, "family": "compiled", "file": "catalog-pq-compiled.npz", "groups": [45], "hash": "c46367e2a6d104357c7c0f2d293ab0f653cce68af00031fa36017273d8ac7b50", "rotate": 1, "select": 0.037406872679790745, "share": 1.0, "teacher": "compiled", "unit": true},
+    "layer": {"bytes": 1968208, "cal": 0.03482881210805979, "family": "layer", "file": "catalog-pq-layer.npz", "groups": [34, 12], "hash": "10a0dd3ed165b607d45817a8d0ffd9289a07e9d69883e3cf5c17709ee4698af8", "rotate": 1, "select": 0.036864920221336334, "share": 0.75, "teacher": "layer", "unit": false},
+    "pool": {"bytes": 1973488, "cal": 0.0333408095712042, "family": "pool", "file": "catalog-pq-pool.npz", "groups": [47], "hash": "088a435dab9e319e83d457c60897aac5a6e43847c27b86a120a101cd204dc806", "rotate": 0, "select": 0.039320449549029676, "share": 1.0, "teacher": "pooled", "unit": false}
+  },
+  "dataset": "yelp2018",
+  "parent": "06082c88d4281c7f2ea7b0fa8f50e84cbe21bc910876ad18f99b45d9d0c3f515",
+  "parent_teacher": "65bbbb5ca395d930006daf3a6437efc05a412d28db28e58e808d9a64cbec8b5d",
+  "portfolio": {"layer": "archive-layer", "one": "pq-pool", "pool": "pq-pool"},
+  "rate": 48,
+  "seed": 2027
+}

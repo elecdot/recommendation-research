@@ -121,7 +121,10 @@ def normalized(fit):
 def role_users(name, part, labels, cap):
     groups = {"stop": (0,), "cal": (1, 2), "select": (3, 4), "test": (5, 6, 7, 8, 9)}
     roles = np.load(ART / name / "roles.npy")
-    ids = np.flatnonzero(np.isin(roles, groups[part]) & (labels.getnnz(axis=1) > 0))
+    counts=labels.getnnz(axis=1)
+    totals=ART/name/("test-counts.npy" if part=="test" else "val-counts.npy")
+    if part!="stop" and totals.exists(): counts=np.load(totals)
+    ids = np.flatnonzero(np.isin(roles, groups[part]) & (counts > 0))
     np.random.default_rng(713).shuffle(ids)
     return ids[:cap].astype(np.int32)
 
