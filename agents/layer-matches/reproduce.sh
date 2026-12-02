@@ -116,6 +116,7 @@ analysis() {
     OPENBLAS_NUM_THREADS=4 run music analyze
     OPENBLAS_NUM_THREADS=4 run catalog_reselect analyze
     OPENBLAS_NUM_THREADS=4 run catalog_reselect analyze --inventory 1024
+    OPENBLAS_NUM_THREADS=4 run catalog_reselect curve
     OPENBLAS_NUM_THREADS=4 run catalog_pq analyze
     run packet_example --export
     run audit

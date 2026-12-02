@@ -166,14 +166,33 @@ def analyze(inventory=0):
     csv_file(RESULTS/f"{prefix}-training-interaction.csv",training)
 
 
+def inventory_curve():
+    cells={}
+    for name in EXTERNAL:
+        seeds=[]
+        for seed in SEEDS:
+            folder=model_dir(name,1,seed)
+            with np.load(folder/"catalog-reselected-48.npz") as a,np.load(folder/"inventory1024-reselected-48.npz") as b:
+                np.testing.assert_array_equal(a["users"],b["users"])
+                small=a["previous-layer_shortlist_ndcg"]-a["previous-pool_shortlist_ndcg"]
+                vals={("256","transferred"):small,("256","reselected"):small}
+                for n,z in (("1024",b),("catalog",a)):
+                    vals[n,"transferred"]=z["previous-layer_ndcg"]-z["previous-pool_ndcg"]
+                    vals[n,"reselected"]=z["layer-exact_ndcg"]-z["pool-exact_ndcg"]
+                seeds.append(vals)
+        for k in seeds[0]:cells[(name,*k)]=np.mean([s[k] for s in seeds],axis=0)
+    csv_file(RESULTS/"inventory-curve.csv",[dict(dataset=k[0],inventory=k[1],selection=k[2],**v) for k,v in bounds(cells).items()])
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    p.add_argument("phase",choices=("fit","test","analyze"));p.add_argument("--datasets",nargs="+",choices=EXTERNAL,default=list(EXTERNAL))
+    p.add_argument("phase",choices=("fit","test","analyze","curve"));p.add_argument("--datasets",nargs="+",choices=EXTERNAL,default=list(EXTERNAL))
     p.add_argument("--device",choices=("cpu","cuda"),default="cpu");p.add_argument("--depths",nargs="+",type=int,default=[1,3])
     p.add_argument("--inventory",choices=(0,1024),type=int,default=0)
     p.add_argument("--seeds",nargs="+",type=int,default=list(SEEDS));p.add_argument("--rates",nargs="+",type=int,default=[24,48])
     a=p.parse_args();torch.set_num_threads(2);torch.backends.cuda.matmul.allow_tf32=False
-    if a.phase=="analyze":analyze(a.inventory)
+    if a.phase=="curve":inventory_curve()
+    elif a.phase=="analyze":analyze(a.inventory)
     else:
         for ds in a.datasets:
             for d in a.depths:

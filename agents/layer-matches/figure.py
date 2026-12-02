@@ -65,6 +65,26 @@ def spectrum_plot():
     save(fig,"score-spectrum")
 
 
+def inventory_plot():
+    data=rows("inventory-curve.csv")
+    fig,axes=plt.subplots(1,2,figsize=(8.2,3.6),sharey=True,layout="constrained")
+    for panel,(ax,name) in enumerate(zip(axes,("yelp2018","amazon-book"))):
+        ax.axhline(0,lw=1,color="#34383b");ax.axhline(1.5,lw=1,ls=":",color="#77716c")
+        for offset,policy,caption,color,marker in ((-.045,"transferred","Selected at 256","#9d492a","o"),
+                                                 (.045,"reselected","Selected at target size","#176a68","D")):
+            line=[next(r for r in data if r["dataset"]==name and r["inventory"]==n and r["selection"]==policy)
+                  for n in ("256","1024","catalog")]
+            y=np.array([1000*float(r["delta"]) for r in line])
+            lo=np.array([1000*float(r["lower"]) for r in line]);hi=np.array([1000*float(r["upper"]) for r in line])
+            ax.errorbar(np.arange(3)+offset,y,yerr=np.vstack((y-lo,hi-y)),color=color,marker=marker,
+                        ms=5,capsize=3,lw=1.6,label=caption)
+        ax.set_xticks(range(3),["256","1,024","Whole catalog"]);ax.set_xlim(-.3,2.3)
+        ax.set_title(LABEL[name]);ax.spines[["top","right"]].set_visible(False);ax.grid(axis="y",alpha=.16)
+        if panel==0:ax.set_ylabel("Layer minus pool NDCG@10 (× 1,000)")
+    axes[1].legend(loc="best",fontsize=8,frameon=False)
+    save(fig,"inventory-selection")
+
+
 if __name__=="__main__":
     plt.rcParams.update({"font.size":10,"axes.titlesize":11,"pdf.fonttype":42})
-    effect_plot();spectrum_plot()
+    effect_plot();spectrum_plot();inventory_plot()
