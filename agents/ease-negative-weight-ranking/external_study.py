@@ -7,26 +7,30 @@ from itertools import product
 
 import numpy as np
 from breakdown import top
-from data import ART, RESULTS, ROOT, matrix
+from data import ART, RESULTS, graph_source_file, matrix
+from gated_magnitudes import evaluate as evaluate_gated
+from gated_magnitudes import packed
 from graph import restricted, walk
 from scipy import sparse
 from scoring import Fold, components, load_fold
 from study import GRID, families, read_rows, validate, write_rows
 from summarize import contrast
 from tuning import finalists, refine
+from verify import check_weights
 
 NAME = "gowalla"
 RIDGES = [32, 128, 256, 512, 2048]
+GOWALLA_HASHES = {
+    "train.txt": "7244696fdeb23911319cf7b689f2e15a3c4c92549c873a5677b44e3f13cc3e62",
+    "test.txt": "099a2a73924e4b754dc6efd730d764f492321b53c38eb93298850c83acf57be3",
+}
 
 
 def prepare():
-    files = {
-        "train.txt": "7244696fdeb23911319cf7b689f2e15a3c4c92549c873a5677b44e3f13cc3e62",
-        "test.txt": "099a2a73924e4b754dc6efd730d764f492321b53c38eb93298850c83acf57be3",
-    }
+    files = GOWALLA_HASHES
     us, it = array("i"), array("i")
     for fn, digest in files.items():
-        path = ROOT / "third_party/LightGCN-PyTorch/data/gowalla" / fn
+        path = graph_source_file("gowalla", fn)
         with path.open("rb") as f:
             assert file_digest(f, "sha256").hexdigest() == digest
         with path.open("rb") as f:
@@ -93,7 +97,7 @@ def select_base():
     write_rows(RESULTS / "choices.csv", [dict(family=f, **r) for f, (_, r) in sorted(best.items())])
 
 
-def direct_scores(f, graph, ks):
+def direct_scores(f, graph, ks, candidate_counts=None):
     # All three-step candidates have strictly positive scores. Supplying fewer
     # than k venues leaves the original ideal denominator intact.
     discounts = 1 / np.log2(np.arange(max(ks)) + 2)
@@ -113,6 +117,8 @@ def direct_scores(f, graph, ks):
                 items, h.indices[h.indptr[local] : h.indptr[local + 1]], assume_unique=True
             )
             items, s = items[eligible], s[eligible]
+            if candidate_counts is not None:
+                candidate_counts[start + local] = len(items)
             if not len(items):
                 continue
             rank = items[top(s, min(max(ks), len(s)))]
@@ -167,16 +173,90 @@ def select_graph():
     write_rows(RESULTS / "walk-choice.csv", [{"alpha": a, "beta": b, "ndcg100": final[a, b]}])
 
 
+def nonzero(stage):
+    folder = ART / NAME
+    cfg = next(r for r in read_rows(RESULTS / "choices.csv") if r["family"] == "split")
+    ridge, a, b = [float(cfg[k]) for k in ("ridge", "a", "b")]
+    path = RESULTS / "nonzero-choices.csv"
+    if stage == "val":
+        rows = read_rows(RESULTS / "gated-validation/gowalla.csv")
+        small = load_fold(folder, "val", 1024)
+        full = load_fold(folder, "val")
+        other = np.setdiff1d(full.sample, small.sample)
+        idx = np.sort(np.random.default_rng(48791).choice(other, min(2048, len(other)), False))
+        rest = Fold(*(v[idx] for v in (full.h, full.y, full.dislikes, full.known_dislikes)), idx)
+        nominees = []
+        for direction in (-1, 1):
+            pool = [
+                r for r in rows if int(r["direct_positive"]) == 0 and direction * float(r["t"]) >= 0.25
+            ]
+            nominees.extend(
+                dict(direction=direction, **r)
+                for r in sorted(pool, key=lambda d: -float(d["ndcg100"]))[:3]
+            )
+        rules = [(0, *(float(r[k]) for k in ("z", "w", "t"))) for r in nominees]
+        values = evaluate_gated(packed(folder, ridge, a, b, rest), rules, [100])[:, :, 0].mean(0)
+        for r, val in zip(nominees, values):
+            r["pooled"] = (len(small.sample) * float(r["ndcg100"]) + len(idx) * val) / (
+                len(small.sample) + len(idx)
+            )
+        write_rows(RESULTS / "nonzero-validation.csv", nominees)
+        write_rows(
+            path,
+            [
+                max((r for r in nominees if r["direction"] == d), key=lambda r: r["pooled"])
+                for d in (-1, 1)
+            ],
+        )
+    else:
+        locked = read_rows(path)
+        rules = [(0, *(float(r[k]) for k in ("z", "w", "t"))) for r in locked]
+        f = load_fold(folder, "test")
+        values = evaluate_gated(packed(folder, ridge, a, b, f), rules, [20, 100, 500])
+        no_missing = np.load(folder / "events-gated-audit.npz")["without_indirect_negative"]
+        out = []
+        for r, events in zip(locked, values.transpose(1, 0, 2)):
+            for j, k in enumerate((20, 100, 500)):
+                out.append(
+                    dict(
+                        direction=r["direction"],
+                        k=k,
+                        t=r["t"],
+                        **contrast(events[:, j], no_missing[:, j], 2 if k == 100 else 1),
+                    )
+                )
+        write_rows(RESULTS / "nonzero-test.csv", out)
+
+
 def outcome():
     folder = ART / NAME
     x = sparse.load_npz(folder / "fit-full.npz").tocsr()
     val = read_rows(RESULTS / "walk-choice.csv")[0]
     f = load_fold(folder, "test")
+    roles = [set(np.load(folder / f"{role}-ids.npy")) for role in ("fit", "val", "test")]
+    assert not any(roles[i] & roles[j] for i, j in ((0, 1), (0, 2), (1, 2)))
+    assert f.h.multiply(f.y).nnz == 0
     graph = restricted(walk(x, float(val["alpha"])), x.getnnz(axis=0), float(val["beta"]), 0)
-    direct = direct_scores(f, graph, [20, 100, 500])
+    counts = np.zeros(len(f.sample), int)
+    direct = direct_scores(f, graph, [20, 100, 500], counts)
+    write_rows(
+        RESULTS / "candidate-pool.csv",
+        [
+            {
+                "users": len(counts),
+                "catalog": x.shape[1],
+                "direct_edges": graph.nnz,
+                "direct_density": graph.nnz / (x.shape[1] * (x.shape[1] - 1)),
+                "median_candidates": np.median(counts),
+                "fewer_than_100": int(np.sum(counts < 100)),
+                "fewer_than_500": int(np.sum(counts < 500)),
+            }
+        ],
+    )
     np.save(folder / "events-external-direct.npy", direct.astype(np.float32))
     ev = np.load(folder / "events-gated-audit.npz")
     rows = []
+    bootstrap = []
     for comp, base in [
         ("without_indirect_negative", ev["without_indirect_negative"]),
         ("direct_graph", direct),
@@ -193,7 +273,20 @@ def outcome():
                     **contrast(ev["full"][:, j], base[:, j], multiple),
                 )
             )
+            if multiple == 2:
+                rng = np.random.default_rng(5918)
+                delta = ev["full"][:, j] - base[:, j]
+                draws = []
+                for _ in range(100):
+                    indices = rng.integers(len(delta), size=(40, len(delta)))
+                    draws.extend(delta[indices].mean(1))
+                lo, hi = np.quantile(draws, [0.0125, 0.9875])
+                bootstrap.append(
+                    {"comparison": f"full_minus_{comp}", "lo": lo, "hi": hi, "draws": 4000}
+                )
     write_rows(RESULTS / "external-test.csv", rows)
+    write_rows(RESULTS / "external-bootstrap.csv", bootstrap)
+    write_rows(RESULTS / "stationarity.csv", [check_weights(folder, "full", ridge) for ridge in RIDGES])
     # Independent full-matrix scoring on the same gate for a real-user subset.
     cfg = next(r for r in read_rows(RESULTS / "choices.csv") if r["family"] == "split")
     idx = np.linspace(0, len(f.sample) - 1, 48).astype(int)

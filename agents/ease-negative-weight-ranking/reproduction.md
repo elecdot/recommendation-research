@@ -4,7 +4,7 @@ Run from the repository root. The study uses the root uv project with CPython 3.
 
 ## Inputs
 
-Place the four public downloads below in `artifacts/ease-negative-weights/`. The loaders check SHA-256 before use. GroupLens archives matched the independently published TensorFlow Datasets hashes. The local TLS chain for GroupLens failed verification in the study environment, so the two ZIP downloads were accepted only after checking their bytes against those pinned hashes. The author CSVs matched their OSF release metadata. [MovieLens checksums](https://raw.githubusercontent.com/tensorflow/datasets/master/tensorflow_datasets/url_checksums/movielens.txt) · [AbsEASE release metadata](https://api.osf.io/v2/nodes/bjmuv/files/osfstorage/664784a82eacc4a6240970f8/)
+The `fetch` stage restores the public inputs below in `artifacts/ease-negative-weights/` and checks SHA-256 before placing each file in its final location. It can also verify existing copies. GroupLens archives matched the independently published TensorFlow Datasets hashes. The local TLS chain for GroupLens failed verification in the study environment, so the two ZIP downloads were accepted only after checking their bytes against those pinned hashes. The author CSVs matched their OSF release metadata. [MovieLens checksums](https://raw.githubusercontent.com/tensorflow/datasets/master/tensorflow_datasets/url_checksums/movielens.txt) · [AbsEASE release metadata](https://api.osf.io/v2/nodes/bjmuv/files/osfstorage/664784a82eacc4a6240970f8/)
 
 | File | Source | SHA-256 |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ Place the four public downloads below in `artifacts/ease-negative-weights/`. The
 | beer-author.csv | [Spišák et al., BeerAdvocate](https://osf.io/download/93r2q/) | 37c9b7fb9e9690856ae5d3d2d134518e1bf0197b98ebc0f1a8f9205cf5de8894 |
 | yelp-author.csv | [Spišák et al., Yelp2018](https://osf.io/download/jg4s6/) | 071dd2dcc49a0502484e84108c072d76b2c16969f9bc7101c1d9cda0e515ef86 |
 
-The Yelp preprocessing cross-check also reads the two public split text files in the pinned LightGCN checkout. It compares every training interaction and the held-out user memberships with the authors' CSV. Use revision `947ca2b3b1d2d3545b114145710cb06c4e57b3d2` under `third_party/LightGCN-PyTorch/`. The two text digests are pinned in the loader. [Environment setup](../../environments/lightgcn/README.md) · [Yelp source files](https://github.com/gusye1234/LightGCN-PyTorch/tree/947ca2b3b1d2d3545b114145710cb06c4e57b3d2/data/yelp2018)
+The Yelp preprocessing cross-check also reads the two public split text files at LightGCN-PyTorch revision `947ca2b3b1d2d3545b114145710cb06c4e57b3d2`. It compares every training interaction and the held-out user memberships with the authors' CSV. The fetcher reuses the existing checkout under `third_party/LightGCN-PyTorch/` when present. Otherwise it restores the required text files under the artifact directory's `lightgcn-source/`. Gowalla uses the two text files at that same revision. [Yelp source files](https://github.com/gusye1234/LightGCN-PyTorch/tree/947ca2b3b1d2d3545b114145710cb06c4e57b3d2/data/yelp2018) · [Gowalla inputs and design](external-protocol.md)
 
 For the geographic follow-up, put `entity_list.txt`, `relation_list.txt` and `kg_final.txt.zip` from KGAT revision `c03737be46ac26a0b5431efe149828e982ffbbfb` in the artifact directory's `kgat-yelp/` subdirectory. The geographic loader verifies all three digests and the LightGCN original-business-ID mapping. The KGAT relations for city and state are 0 and 16. Only a business with both labels is assigned to a market. [Pinned KGAT files](https://github.com/xiangwang1223/knowledge_graph_attention_network/tree/c03737be46ac26a0b5431efe149828e982ffbbfb/Data/yelp2018) · [Geographic loader and cohort](city.py)
 
@@ -22,6 +22,7 @@ For the geographic follow-up, put `entity_list.txt`, `relation_list.txt` and `kg
 ```sh
 uv sync --locked
 study=agents/ease-negative-weight-ranking
+bash "$study/reproduce.sh" fetch
 bash "$study/reproduce.sh" prepare
 bash "$study/reproduce.sh" check
 bash "$study/reproduce.sh" validate

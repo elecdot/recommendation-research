@@ -6,7 +6,7 @@ from itertools import groupby, product
 from zipfile import ZipFile
 
 import numpy as np
-from data import ART, YELP
+from data import ART, graph_source_file
 from scipy import sparse
 from scoring import Fold, components, library, load_fold, rank_block
 from study import RESULTS, read_rows, write_rows
@@ -28,12 +28,13 @@ def mapping(path):
 def cities():
     source = ART / "kgat-yelp"
     inputs = {source / name: value for name, value in HASH.items()}
-    inputs[YELP / "item_list.txt"] = "1091bc824b60561906df552f2f7cb3ec61767b1e46fd4386b44400ae49712007"
+    item_path = graph_source_file("yelp2018", "item_list.txt")
+    inputs[item_path] = "1091bc824b60561906df552f2f7cb3ec61767b1e46fd4386b44400ae49712007"
     for path, digest in inputs.items():
         with path.open("rb") as f:
             assert file_digest(f, "sha256").hexdigest() == digest
     entity = mapping(source / "entity_list.txt")
-    business = mapping(YELP / "item_list.txt")
+    business = mapping(item_path)
     id_map = {entity[k]: v for k, v in business.items() if k in entity}
     relations = mapping(source / "relation_list.txt")
     which = {relations["city"]: 0, relations["state"]: 1}

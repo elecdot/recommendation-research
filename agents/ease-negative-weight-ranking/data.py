@@ -15,13 +15,19 @@ HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
 ART = Path(os.environ.get("EASE_ARTIFACT_DIR", ROOT / "artifacts/ease-negative-weights")).resolve()
 RESULTS = Path(os.environ.get("EASE_RESULTS_DIR", HERE / "results")).resolve()
-YELP = ROOT / "third_party/LightGCN-PyTorch/data/yelp2018"
 DIGESTS = {
     "ml-1m.zip": "a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20",
     "ml-20m.zip": "96f243c338a8665f6bcc89c53edf6ee39162a846940de6b7c8c48aeada765ff3",
     "train.txt": "1e9568725a9e833d0ac3bae01c94cd95367f73b3bb6104fd26b5f65ea5054093",
     "test.txt": "9cd9b37926cd1447a06625ffa7914527573fb097c10cb0bbdb1d1b8ded3742fe",
 }
+
+
+def graph_source_file(dataset, filename):
+    checkout = ROOT / "third_party/LightGCN-PyTorch/data" / dataset / filename
+    if checkout.is_file():
+        return checkout
+    return ART / "lightgcn-source" / dataset / filename
 
 
 def verify(path):
@@ -75,7 +81,7 @@ def movielens(name):
 def yelp():
     users, items = array("i"), array("i")
     for name in ["train.txt", "test.txt"]:
-        path = YELP / name
+        path = graph_source_file("yelp2018", name)
         verify(path)
         with path.open("rb") as f:
             for line in f:

@@ -44,28 +44,32 @@ def check_local_catalog():
 
 
 def check_missing_pattern(folder, fold, x, gram, weights, ridge):
-    a, b = -.75, 1.5
+    a, b = -0.75, 1.5
     cases = packed(folder, ridge, a, b, fold)
     freq = x.getnnz(axis=0)
-    group = np.floor(np.log2(np.maximum(1,freq)))
+    group = np.floor(np.log2(np.maximum(1, freq)))
     missing = gram == 0
-    d = np.maximum(-weights,0)
+    d = np.maximum(-weights, 0)
     for u, (fields, labels, total) in enumerate(cases):
-        history = fold.h.indices[fold.h.indptr[u]:fold.h.indptr[u+1]]
-        candidates = np.flatnonzero((gram[history]>0).any(0) & ~np.isin(np.arange(len(freq)),history))
-        np.testing.assert_array_equal(labels, fold.y[u].toarray()[0,candidates])
+        history = fold.h.indices[fold.h.indptr[u] : fold.h.indptr[u + 1]]
+        candidates = np.flatnonzero(
+            (gram[history] > 0).any(0) & ~np.isin(np.arange(len(freq)), history)
+        )
+        np.testing.assert_array_equal(labels, fold.y[u].toarray()[0, candidates])
         assert total == 1
-        for k,j in enumerate(candidates):
-            ei = opportunity = 0.
-            for i in history[freq[history]>0]:
-                source = (freq>0) & (group==group[i]) & (np.arange(len(freq))!=j)
-                absent = source & missing[:,j]
+        for k, j in enumerate(candidates):
+            ei = opportunity = 0.0
+            for i in history[freq[history] > 0]:
+                source = (freq > 0) & (group == group[i]) & (np.arange(len(freq)) != j)
+                absent = source & missing[:, j]
                 if source.any():
-                    ei += np.dot(freq[absent],d[absent,j]) / freq[source].sum()
-                if missing[i,j] and absent.any():
-                    opportunity += np.average(d[absent,j],weights=freq[absent])
-            actual = d[history,j] @ missing[history,j]
-            np.testing.assert_allclose(fields[2:,k],[ei,opportunity-ei,actual-opportunity],atol=2e-7)
+                    ei += np.dot(freq[absent], d[absent, j]) / freq[source].sum()
+                if missing[i, j] and absent.any():
+                    opportunity += np.average(d[absent, j], weights=freq[absent])
+            actual = d[history, j] @ missing[history, j]
+            np.testing.assert_allclose(
+                fields[2:, k], [ei, opportunity - ei, actual - opportunity], atol=2e-7
+            )
 
 
 def main():
@@ -160,7 +164,7 @@ def main():
                 path_values = measure_paths(comp, fold, -1, [(-1, -1)], [3, 10])
                 np.testing.assert_allclose(path_values[:, 0], measured[:, 0], atol=1e-12)
             if density == "p01":
-                check_missing_pattern(folder,fold,x,gram,weights,ridge)
+                check_missing_pattern(folder, fold, x, gram, weights, ridge)
     with TemporaryDirectory(dir=ART) as temp:
         folder = Path(temp)
         items = np.arange(256)

@@ -14,11 +14,13 @@ def main():
     study = Path(__file__).resolve().parent
     root = Path(os.environ.get("EASE_RESULTS_DIR", study / "results")).resolve()
     os.environ["EASE_RESULTS_DIR"] = str(root / "gowalla")
-    from external_study import outcome, prepare, select_base, select_graph
+    from external_study import nonzero, outcome, prepare, select_base, select_graph
     from gated_magnitudes import run
 
     if stage in ("gate-val", "gate-test"):
-        run("gowalla", stage.split("-")[1])
+        phase = stage.split("-")[1]
+        run("gowalla", phase)
+        nonzero(phase)
     else:
         {"prepare": prepare, "base": select_base, "walk": select_graph, "outcome": outcome}[stage]()
 

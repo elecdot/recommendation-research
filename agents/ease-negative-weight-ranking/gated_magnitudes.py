@@ -12,7 +12,7 @@ from study import RESULTS, read_rows, write_rows
 from summarize import contrast
 
 
-def packed(folder, ridge, a, b, fold):
+def packed(folder, ridge, a, b, fold, inventory=None):
     x = sparse.load_npz(folder / "fit-full.npz")
     warm = x.getnnz(axis=0) > 0
     x = x[:, warm].tocsr()
@@ -38,6 +38,27 @@ def packed(folder, ridge, a, b, fold):
     p_direct = pos.multiply(adjacency).tocsr()
     m_direct = mag.multiply(adjacency).tocsr()
     missing = mag - m_direct
+    if inventory is not None:
+        missing.eliminate_zeros()
+        write_rows(
+            inventory,
+            [
+                {
+                    "dataset": folder.name,
+                    "ridge": ridge,
+                    "catalog": len(warm),
+                    "warm": int(warm.sum()),
+                    "direct_pairs": adjacency.nnz - len(freq),
+                    "positive_direct": p_direct.nnz,
+                    "positive_indirect": pos.nnz - p_direct.nnz,
+                    "negative_direct": m_direct.nnz,
+                    "negative_indirect": missing.nnz,
+                    "direct_negative_magnitude": m_direct.data.sum(dtype=np.float64),
+                    "indirect_negative_magnitude": missing.data.sum(dtype=np.float64),
+                    "threshold": thresh,
+                }
+            ],
+        )
     pool = membership(groups, freq.astype(float))
     totals = np.asarray(pool.sum(axis=1))
     den = np.broadcast_to(totals, (len(totals), len(freq))).copy()
@@ -135,15 +156,19 @@ def run(name, stage):
         "replace_original_mean": (0, b, 0, 0),
         "replace_opportunity": (0, b, b, 0),
     }
+    inventory = RESULTS / "gated-weights" / f"{name}.csv"
+    if stage == "inventory":
+        packed(folder, ridge, a, b, load_fold(folder, "val", 1), inventory)
+        return
     if stage == "val":
         fold = load_fold(folder, "val", 1024)
-        cases = packed(folder, ridge, a, b, fold)
+        cases = packed(folder, ridge, a, b, fold, inventory)
         # Keep the second-stage comparison identified even if the first-stage
         # global ranker selected no history-specific residual.
         unit = max(1.0, abs(b))
         oriented = unit if b >= 0 else -unit
         levels = sorted({b, *(unit * v for v in (-4, -2, -1, -0.5, 0, 0.5, 1, 2, 4))})
-        residual_levels = list(dict.fromkeys([-oriented, 0, .5*oriented, oriented, 2*oriented, b]))
+        residual_levels = list(dict.fromkeys([-oriented, 0, 0.5 * oriented, oriented, 2 * oriented, b]))
         rules = [(0, z, w, t) for z, w, t in product(levels, levels, residual_levels)]
         rules += [(1, z, w, 0) for z, w in product(levels, repeat=2)]
         values = evaluate(cases, rules, [100])[:, :, 0].mean(0)
@@ -255,7 +280,7 @@ def run(name, stage):
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("stage", choices=["val", "test"])
+    p.add_argument("stage", choices=["val", "test", "inventory"])
     p.add_argument("dataset", choices=["yelp", "beer", "gowalla"])
     args = p.parse_args()
     run(args.dataset, args.stage)

@@ -1,5 +1,8 @@
 """Cross-check real fitted columns, paired user counts, numerical tables and interval sensitivity."""
 
+import argparse
+from hashlib import file_digest
+
 import numpy as np
 from data import ART
 from fit import weights_path
@@ -83,5 +86,25 @@ def main():
     print(f"Verified {len(checked)} fits, {len(SETTINGS)} held-out settings, and six paired contrasts.")
 
 
+def event_manifest():
+    lines = []
+    for name in ("ml-20m", "yelp", "beer", "ml-1m", "gowalla"):
+        folder = ART / name
+        events = sorted(folder.glob("events-*"))
+        if not events:
+            raise ValueError(f"Missing per-user scores for {name}")
+        for path in sorted([*events, folder / "val-ids.npy", folder / "test-ids.npy"]):
+            with path.open("rb") as stream:
+                checksum = file_digest(stream, "sha256").hexdigest()
+            lines.append(f"{checksum}  {path.relative_to(ART)}\n")
+    (RESULTS / "event-sha256.txt").write_text("".join(lines))
+    print(f"Recorded {len(lines)} event and user-order digests.")
+
+
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--manifest", action="store_true")
+    if parser.parse_args().manifest:
+        event_manifest()
+    else:
+        main()

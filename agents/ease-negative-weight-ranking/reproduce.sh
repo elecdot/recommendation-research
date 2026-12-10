@@ -18,6 +18,7 @@ fit_grid() {
 }
 
 case "${1:-check}" in
+    fetch) "$python" "$study/fetch.py" ;;
     prepare)
         "$python" "$study/data.py" ml-1m ml-20m
         "$python" "$study/author_data.py" beer yelp
@@ -85,6 +86,7 @@ case "${1:-check}" in
         for stage in prepare base walk gate-val gate-test outcome; do
             "$python" "$study/external.py" "$stage"
         done
+        "$python" "$study/verify.py" --manifest
         ;;
     paper)
         export SOURCE_DATE_EPOCH=1796860800 FORCE_SOURCE_DATE=1 TZ=UTC
@@ -95,5 +97,5 @@ case "${1:-check}" in
             -V colorlinks=true -V urlcolor=teal -V linestretch=1.12 -o report.pdf)
         ;;
     check) "$python" "$study/checks.py" ;;
-    *) echo "Expected prepare, validate, controls, test, followup, review, external, paper or check" >&2; exit 2 ;;
+    *) echo "Expected fetch, prepare, validate, controls, test, followup, review, external, paper or check" >&2; exit 2 ;;
 esac
