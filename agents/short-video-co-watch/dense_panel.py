@@ -110,7 +110,11 @@ def calibrated_model(y, common, stats, family, blind=False):
         design = np.concatenate([pre, response * actual], axis=-1)
         x.append(design[visible].reshape(-1, design.shape[-1]))
         target.append(labels[:, :, 1:][visible].ravel())
-    x, target = np.concatenate(x).astype(np.float64), np.concatenate(target).astype(np.float64)
+    return fit_calibration(np.concatenate(x), np.concatenate(target))
+
+
+def fit_calibration(x, target, max_iterations=200):
+    x, target = x.astype(np.float64), target.astype(np.float64)
     mean, scale = x.mean(axis=0), x.std(axis=0)
     mean[0] = 0
     scale[scale < 1e-5] = 1
@@ -125,7 +129,7 @@ def calibrated_model(y, common, stats, family, blind=False):
         return loss / len(target), grad / len(target)
 
     fit = minimize(objective, np.zeros(x.shape[1]), jac=True, method="L-BFGS-B",
-                   options={"maxiter": 200, "gtol": 1e-8, "ftol": 1e-12})
+                   options={"maxiter": max_iterations, "gtol": 1e-8, "ftol": 1e-12})
     if not fit.success:
         raise ValueError(f"base calibration did not converge: {fit.message}")
     coef = fit.x / scale
