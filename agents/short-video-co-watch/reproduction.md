@@ -46,3 +46,9 @@ a6f7ee02684c5777422306cdc416e170302288aa89aca9dfea995edbd625bcc2  video_features
 ```sh
 uv run --locked python agents/short-video-co-watch/verify_replay.py --revision b82f6dd --record /tmp/kuairand-replay.json
 ```
+
+**全流程复核。** 在新的临时目录中，仅放入 `c5d0eae` 的已提交源码、根环境锁文件和两份原始压缩包。统一入口 `reproduce.sh all` 从空结果目录完成两套数据的数值研究，随后从新表绘图。36 张 CSV、4 份汇总 JSON、3 份冻结系数或决策 JSON 和 1 幅 PNG 共 **44 个产物**，全部与该提交和当前工作区中的对应文件逐字节相同。清单含完整版本号、发行包及各文件 SHA-256。PDF 另用独立目录重新排版并核对版面文本。[全流程核验清单](results/replay-full.json)
+
+```sh
+uv run --locked python agents/short-video-co-watch/verify_replay.py --full --revision c5d0eae --record /tmp/short-video-full-replay.json
+```
