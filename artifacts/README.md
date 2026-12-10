@@ -1,6 +1,6 @@
 # Experiment artifacts
 
-As of 2026-12-10, `short-video-co-watch/` holds the KuaiRand-Pure source archive and the two extracted event logs read by the current study. The [handoff](../agents/short-video-co-watch/README.md) gives the source checksum and pilot commands.
+As of 2026-12-10, `short-video-co-watch/` holds the KuaiRand-Pure and KuaiRec source archives, extracted inputs, and regenerable event scores and panel arrays. The [reproduction guide](../agents/short-video-co-watch/reproduction.md) gives the source checksums and commands.
 
 ## Completed studies on the P drive
 
