@@ -1,0 +1,36 @@
+# Reproducing the negative-weight ranking study
+
+Run from the repository root. The study uses the root uv project with CPython 3.12.16, NumPy 2.5.5 and SciPy 1.18.1. The C++17 top-k evaluator and nonnegative coordinate solver build locally with GCC 13.3 and OpenMP. This run used an Intel Core i9-13900H under WSL2 with up to eight threads per compute stage. Ridge inversion uses double precision and saves single-precision scoring coefficients. The study makes offline ranking claims.
+
+## Inputs
+
+Place the four public downloads below in `artifacts/ease-negative-weights/`. The loaders check SHA-256 before use. GroupLens archives matched the independently published TensorFlow Datasets hashes. The local TLS chain for GroupLens failed verification in the study environment, so the two ZIP downloads were accepted only after checking their bytes against those pinned hashes. The author CSVs matched their OSF release metadata. [MovieLens checksums](https://raw.githubusercontent.com/tensorflow/datasets/master/tensorflow_datasets/url_checksums/movielens.txt) · [AbsEASE release metadata](https://api.osf.io/v2/nodes/bjmuv/files/osfstorage/664784a82eacc4a6240970f8/)
+
+| File | Source | SHA-256 |
+| --- | --- | --- |
+| ml-1m.zip | [GroupLens](https://files.grouplens.org/datasets/movielens/ml-1m.zip) | a6898adb50b9ca05aa231689da44c217cb524e7ebd39d264c56e2832f2c54e20 |
+| ml-20m.zip | [GroupLens](https://files.grouplens.org/datasets/movielens/ml-20m.zip) | 96f243c338a8665f6bcc89c53edf6ee39162a846940de6b7c8c48aeada765ff3 |
+| beer-author.csv | [Spišák et al., BeerAdvocate](https://osf.io/download/93r2q/) | 37c9b7fb9e9690856ae5d3d2d134518e1bf0197b98ebc0f1a8f9205cf5de8894 |
+| yelp-author.csv | [Spišák et al., Yelp2018](https://osf.io/download/jg4s6/) | 071dd2dcc49a0502484e84108c072d76b2c16969f9bc7101c1d9cda0e515ef86 |
+
+The Yelp preprocessing cross-check also reads the two public split text files in the pinned LightGCN checkout. It compares every training interaction and the held-out user memberships with the authors' CSV. Use revision `947ca2b3b1d2d3545b114145710cb06c4e57b3d2` under `third_party/LightGCN-PyTorch/`. The two text digests are pinned in the loader. [Environment setup](../../environments/lightgcn/README.md) · [Yelp source files](https://github.com/gusye1234/LightGCN-PyTorch/tree/947ca2b3b1d2d3545b114145710cb06c4e57b3d2/data/yelp2018)
+
+## Commands
+
+```sh
+uv sync --locked
+study=agents/ease-negative-weight-ranking
+bash "$study/reproduce.sh" prepare
+bash "$study/reproduce.sh" check
+bash "$study/reproduce.sh" validate
+bash "$study/reproduce.sh" controls
+bash "$study/reproduce.sh" test
+```
+
+For a fresh comparison with the versioned tables, set `EASE_RESULTS_DIR` to an empty directory before these commands. `EASE_ARTIFACT_DIR` selects the source and fitted-matrix directory. Validation caches each completed ridge and its candidate grid for resumption. The default results directory holds the tables accompanying the report. Large, regenerable matrices and test-user metric arrays live in the ignored artifact directory. Reusing an artifact directory assumes the same code, input checksums and split. The data extent and exact user counts are in [splits.json](results/splits.json). The fitting and evaluation design are in the [protocol](protocol.md).
+
+## Comparability with the original results
+
+- MovieLens-20M follows the original positive threshold, five-rating filter, sorted user-ID permutation, catalog restriction and within-user holdout seed. The order for breaking score ties is a fixed random permutation of movie IDs. Recall is available both with all held-out positives in the denominator and with the denominator capped at the ranking cutoff. [Liang et al. preprocessing and metrics](https://github.com/dawenl/vae_cf/blob/master/VAE_ML20M_WWW2018.ipynb)
+- The Yelp CSV has 4,490 validation and 13,468 test users. The preprocessing notebook prints these counts. The authors' repository overview lists smaller user counts, although its interaction totals agree with the release. The scored population here comes from the released rows. [Upstream preprocessing notebook](https://github.com/matospiso/recsys24-abs-ease/blob/041eb644707b42d48b0207e1093d12eaac804641/preprocessingYelp.ipynb)
+- In BeerAdvocate, 4,660 rows repeat a user–item pair. Resolve repeated ratings by latest timestamp, with source order deciding tied timestamps, before splitting targets. All primary metrics use binary held-out positives. Both known likes and known dislikes are ineligible. The authors' signed NDCG credits likes, penalizes dislikes and uses all held-out positives for ideal DCG even beyond the cutoff. These differences affect absolute metric levels. [Original evaluation code](https://github.com/matospiso/recsys24-abs-ease/blob/041eb644707b42d48b0207e1093d12eaac804641/evaluation.py)

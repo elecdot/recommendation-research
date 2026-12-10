@@ -1,0 +1,92 @@
+{
+  "beer": {
+    "fit_users": 12901,
+    "full": {
+      "events": 69024,
+      "profiles": 12901,
+      "warm_items": 17202
+    },
+    "items": 32031,
+    "repeated_user_item_rows": 4660,
+    "sha256": "37c9b7fb9e9690856ae5d3d2d134518e1bf0197b98ebc0f1a8f9205cf5de8894",
+    "source": "beer",
+    "test_dislike": 17759,
+    "test_history": 64760,
+    "test_known-dislike": 4679,
+    "test_target": 258962,
+    "test_users": 1887,
+    "val_dislike": 5558,
+    "val_history": 21212,
+    "val_known-dislike": 1479,
+    "val_target": 84841,
+    "val_users": 630
+  },
+  "ml-1m": {
+    "cap8": {
+      "events": 35435,
+      "profiles": 4434,
+      "warm_items": 2572
+    },
+    "fit_users": 4434,
+    "full": {
+      "events": 425890,
+      "profiles": 4434,
+      "warm_items": 3482
+    },
+    "items": 3482,
+    "matched": {
+      "events": 35435,
+      "profiles": 356,
+      "warm_items": 2683
+    },
+    "source": "ml-1m",
+    "test_history": 58653,
+    "test_ids_sha256": "4641f43e947f969f23841b8abf5fe2f1703117a090bf8629e593c68a3bbdd462",
+    "test_target": 14251,
+    "test_users": 800,
+    "val_history": 61457,
+    "val_ids_sha256": "b8aad090838bb0c084ec767f0983147934d43dd0dba4811910fd7baf1b49da07",
+    "val_target": 14962,
+    "val_users": 800
+  },
+  "ml-20m": {
+    "fit_users": 116677,
+    "full": {
+      "events": 8538846,
+      "profiles": 116677,
+      "warm_items": 20108
+    },
+    "items": 20108,
+    "source": "ml-20m",
+    "test_history": 579008,
+    "test_ids_sha256": "033e44cb10513c4f87e017738dac165881928876841c1bc2e068c4bdaec241b2",
+    "test_target": 139775,
+    "test_users": 10000,
+    "val_history": 589887,
+    "val_ids_sha256": "de01681c46b7a5ce6bd6e2077acb8fff98f5a7e748d9becfb5e34f11debcae16",
+    "val_target": 142514,
+    "val_users": 10000
+  },
+  "yelp": {
+    "fit_users": 13710,
+    "full": {
+      "events": 325096,
+      "profiles": 13710,
+      "warm_items": 36432
+    },
+    "items": 38048,
+    "repeated_user_item_rows": 0,
+    "sha256": "071dd2dcc49a0502484e84108c072d76b2c16969f9bc7101c1d9cda0e515ef86",
+    "source": "yelp",
+    "test_dislike": 0,
+    "test_history": 186121,
+    "test_known-dislike": 0,
+    "test_target": 745060,
+    "test_users": 13468,
+    "val_dislike": 0,
+    "val_history": 60977,
+    "val_known-dislike": 0,
+    "val_target": 244152,
+    "val_users": 4490
+  }
+}
