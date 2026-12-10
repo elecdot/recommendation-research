@@ -7,6 +7,7 @@
 | Established | 2026-12-01 |
 | Researcher | elecdot |
 | Supervisor | Undergraduate thesis supervisor |
+| Registered thesis title | 面向协同结构保持的轻量化推荐方法设计 |
 | Registered thesis title (English translation) | Design of Lightweight Recommendation Methods for Preserving Collaborative Structure |
 
 ## Purpose
