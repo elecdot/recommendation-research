@@ -78,10 +78,17 @@ def feature_blocks(common, stats, users, idx):
     overlap, writer, length, corr = common["context"][idx].transpose(2, 0, 1)
     constants = np.ones_like(pb)
     reference_b = common["rate"][sides]
+    personalized_slopes = []
+    if "accessible_a" in stats:
+        # Average rich donor strata using only the target's disclosed risk bin.
+        local_a, local_b, mixture_slope = (
+            stats[key][idx][row, side, layer] for key in ("accessible_a", "accessible_b", "accessible_slope")
+        )
+        personalized_slopes.append(mixture_slope)
     pre = [constants, pb, logit(pb), pa, tendency, reference_b, total / 600,
            marginal_b, marginal_a, local_b, local_a, overlap, writer, length, corr]
     response = [constants, pb, pa, tendency, reference_b, marginal_b, marginal_a,
-                local_b, local_a, overlap, writer, length, corr, marginal_slope]
+                local_b, local_a, overlap, writer, length, corr, marginal_slope, *personalized_slopes]
 
     def stack(features):
         return np.stack(np.broadcast_arrays(*features), axis=-1).astype(np.float32, copy=False)
@@ -89,7 +96,7 @@ def feature_blocks(common, stats, users, idx):
     return stack(pre), stack(response), pa
 
 
-def calibrated_model(y, common, stats, family):
+def calibrated_model(y, common, stats, family, blind=False):
     users = np.arange(CALIBRATION.start, CALIBRATION.stop)
     sample = np.random.default_rng(SEED + 5).choice(len(common["tasks"]), size=512, replace=False)
     x, target = [], []
@@ -97,6 +104,8 @@ def calibrated_model(y, common, stats, family):
         labels = observations(y, users, common["tasks"][batch], batch, family == "injected")
         visible = (labels >= 0).all(axis=2)
         pre, response, pa = feature_blocks(common, stats, users, batch)
+        if blind:
+            response = np.zeros_like(response)
         actual = (labels[:, :, 0, None] - pa)[:, :, :, None]
         design = np.concatenate([pre, response * actual], axis=-1)
         x.append(design[visible].reshape(-1, design.shape[-1]))

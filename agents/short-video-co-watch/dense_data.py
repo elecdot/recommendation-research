@@ -117,10 +117,15 @@ def make_tasks(panel):
     return tasks[eligible]
 
 
-def initial_predictions(y, panel):
+def initial_predictions(y, panel, history_count=512):
     """Columnwise ridge from profile history to each target, with no A–B products."""
-    items = panel["items"][:512]
+    items = panel["items"][:history_count]
     rate = reference_means(y[REFERENCE])
+    if history_count == 0:
+        reference_history = y[REFERENCE][:, panel["items"][:512]]
+        propensity = np.full(len(y), reference_history[reference_history >= 0].mean(), np.float32)
+        risk = np.broadcast_to(rate, y.shape).astype(np.float32)
+        return np.clip(risk, 0.005, 0.995), propensity, np.zeros(y.shape, np.int8), None
     observed = y[:, items] >= 0
     residual = np.where(observed, y[:, items] - rate[items], 0)
     propensity = (np.maximum(y[:, items], 0).sum(axis=1) + 0.5) / (observed.sum(axis=1) + 1)
@@ -172,11 +177,12 @@ def conditions(family):
     return [("full", 0)] + [(kind, n) for n in budgets for kind in ("uniform", "targeted")]
 
 
-def donor_statistics(y, prediction, propensity, strata, tasks, family):
+def donor_statistics(y, prediction, propensity, strata, tasks, family, settings=None):
     """For each joint audience keep stratum margins and the separately accessible pairing slope."""
     t = len(tasks)
     output = {}
-    for kind, budget in conditions(family):
+    selected = conditions(family) if settings is None else settings
+    for kind, budget in selected:
         output[kind, budget] = {
             key: np.zeros(shape, np.float32) for key, shape in {
                 "n": (t, 2, 9), "a": (t, 2, 9), "b": (t, 2, 9),
