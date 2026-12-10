@@ -31,6 +31,15 @@ def constructed_counts():
     outcomes = np.array([.7,.2])
     center = .4
     assert np.isclose(np.mean(2*np.array([1,-1])*(outcomes-center)),.5)
+    # Review counterexample: opposite response relations across an observable type.
+    kind=np.array([0,0,1,1])
+    anchor=np.array([0,1,0,1])
+    b=np.where(kind==0,anchor,1-anchor)
+    c=1-b
+    assert np.mean(b[anchor==0])==np.mean(b[anchor==1])==.5
+    assert np.mean(c[anchor==0])==np.mean(c[anchor==1])==.5
+    pick_b=(kind==0)==(anchor==1)
+    assert np.where(pick_b,b,c).mean()==1 and np.mean((b+c)/2)==.5
     assert len(COMPARISONS)==21
 
 

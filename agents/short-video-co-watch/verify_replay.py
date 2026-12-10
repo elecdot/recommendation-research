@@ -1,0 +1,101 @@
+"""Regenerate the study from a committed source snapshot and verified raw archives."""
+
+import argparse
+import hashlib
+import importlib.metadata
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+
+
+def sha(path):
+    with path.open("rb") as src:
+        return hashlib.file_digest(src,"sha256").hexdigest()
+
+
+def main():
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--revision", required=True)
+    parser.add_argument("--record", type=Path, required=True)
+    parser.add_argument("--full",action="store_true",help="exercise the full numerical entry point")
+    opts=parser.parse_args()
+    here=Path(__file__).resolve().parent
+    root=here.parents[1]
+    rel=here.relative_to(root)
+    revision=subprocess.check_output(["git","rev-parse",opts.revision],cwd=root,text=True).strip()
+    original=Path(os.environ.get("COWATCH_ARTIFACTS",root/"artifacts/short-video-co-watch"))
+    archive=original/"KuaiRand-Pure.tar.gz"
+    modules=["kuairand_data.py","ranking_study.py","disagreement.py","paired_results.py",
+             "allocation.py","audience_check.py","checks.py","reproduce.sh"]
+    snapshot=subprocess.check_output(["git","ls-tree","-r","--name-only",revision,"--",str(rel)],
+                                     cwd=root,text=True).splitlines()
+    if opts.full:
+        modules=[Path(s).name for s in snapshot if Path(s).parent==rel and Path(s).suffix in (".py",".sh")]
+    with TemporaryDirectory(prefix="cowatch-replay-") as tmp:
+        checkout=Path(tmp)/"source"
+        dest=checkout/rel
+        raw=Path(tmp)/"inputs"
+        dest.mkdir(parents=True)
+        raw.mkdir()
+        for name in modules:
+            content=subprocess.check_output(["git","show",f"{revision}:{rel}/{name}"],cwd=root)
+            (dest/name).write_bytes(content)
+        shutil.copyfile(archive,raw/archive.name)
+        env={**os.environ,"COWATCH_ARTIFACTS":str(raw),"OPENBLAS_NUM_THREADS":"2","OMP_NUM_THREADS":"2"}
+        def run(*cmd):
+            subprocess.run(cmd,cwd=checkout,env=env,check=True)
+        if opts.full:
+            for f in ("pyproject.toml","uv.lock",".python-version"):
+                (checkout/f).write_bytes(subprocess.check_output(["git","show",f"{revision}:{f}"],cwd=root))
+            (raw/"dense").mkdir()
+            shutil.copyfile(original/"dense/KuaiRec.zip",raw/"dense/KuaiRec.zip")
+            env["UV_PROJECT_ENVIRONMENT"]=sys.prefix
+            run("bash",dest/"reproduce.sh","all")
+            run(sys.executable,dest/"figure.py")
+        else:
+            run("bash",dest/"reproduce.sh","prepare")
+            for phase in ("develop","test"):
+                for script in ("ranking_study.py","disagreement.py","paired_results.py","allocation.py"):
+                    run(sys.executable,dest/script,phase)
+            run(sys.executable,dest/"checks.py")
+            for phase in ("freeze","test"):
+                run(sys.executable,dest/"audience_check.py",phase)
+        outputs=[*sorted((dest/"results").glob("*")),dest/"frozen-model.json",
+                 dest/"decision-settings.json",dest/"audience-frozen.json"]
+        if opts.full:
+            expected={str(Path(s).relative_to(rel)) for s in snapshot if
+                      Path(s).parent==rel/"results" and Path(s).suffix in (".json",".csv",".png")
+                      and not Path(s).name.startswith("replay-")}
+            expected.update(("frozen-model.json","decision-settings.json","audience-frozen.json"))
+            actual={str(path.relative_to(dest)) for path in outputs}
+            if actual!=expected:
+                raise ValueError(f"Missing {expected-actual}, extra {actual-expected}")
+        elif len(outputs)!=19:
+            raise ValueError(f"Unexpected output count {len(outputs)}")
+        evidence={}
+        for path in outputs:
+            name=path.relative_to(dest)
+            digest=sha(path)
+            if sha(here/name)!=digest:
+                raise ValueError(f"Mismatched replay: {name}")
+            if opts.full:
+                published=subprocess.check_output(["git","show",f"{revision}:{rel}/{name}"],cwd=root)
+                if hashlib.sha256(published).hexdigest()!=digest:
+                    raise ValueError(f"Stored result differs at source revision: {name}")
+            evidence[str(name)]=digest
+        record={"source_revision":revision,"archive_sha256":sha(archive),
+                "lock_sha256":sha(root/"uv.lock"),"python":sys.version.split()[0],
+                "numpy":importlib.metadata.version("numpy"),"scipy":importlib.metadata.version("scipy"),
+                "byte_identical":evidence}
+        if opts.full:
+            record["dense_archive_sha256"]=sha(original/"dense/KuaiRec.zip")
+        opts.record.write_text(json.dumps(record,indent=2)+"\n")
+        print(f"{len(evidence)} outputs regenerated byte-for-byte from archive and committed code.")
+
+
+if __name__=="__main__":
+    main()

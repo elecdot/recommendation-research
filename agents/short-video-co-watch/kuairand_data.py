@@ -163,12 +163,13 @@ class Graph:
 
 
 class Environment:
-    def __init__(self):
+    def __init__(self, *, donor_only_profile_reference=False):
         self.catalog = Catalog.load()
         hist = read_events(HIST, range(10), 20220408, 20220421)
         hist = hist[first_exposure(hist.u, hist.v)]
         donor = hist[FOLD[hist.u] < 4]
-        self.profile = Profile(hist, self.catalog)
+        reference = donor if donor_only_profile_reference else hist
+        self.profile = Profile(hist, self.catalog,reference=reference)
         self.item_n, item_y = totals(donor.v, donor.y, N_ITEMS)
         self.standard_rate = rate(self.item_n, item_y, donor.y.mean(), 12)
         random = read_events(RANDOM, range(4), 20220422, 20220426)
