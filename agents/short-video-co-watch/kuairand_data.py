@@ -90,9 +90,10 @@ class Catalog:
 class Profile:
     """Viewer activity and content preferences measured before the evaluation window."""
 
-    def __init__(self, history, catalog):
+    def __init__(self, history, catalog, reference=None):
         self.user_n, self.user_y = totals(history.u, history.y, N_USERS)
-        self.overall = history.y.mean()
+        reference = history if reference is None else reference
+        self.overall = reference.y.mean()
         self.by_group = {}
         for field in ("tag", "length", "author"):
             raw = getattr(catalog, field)
@@ -101,7 +102,8 @@ class Profile:
             shape = (N_USERS, len(levels))
             shown = sparse.csr_matrix((np.ones(len(col)), (history.u, col)), shape=shape)
             long = sparse.csr_matrix((history.y.astype(float), (history.u, col)), shape=shape)
-            self.by_group[field] = (item_group, shown, long, np.bincount(col, minlength=len(levels)) / len(col))
+            frequency = np.bincount(item_group[reference.v], minlength=len(levels)) / len(reference)
+            self.by_group[field] = (item_group, shown, long, frequency)
 
     def lookup(self, user, video, field):
         group, shown, long, freq = self.by_group[field]
