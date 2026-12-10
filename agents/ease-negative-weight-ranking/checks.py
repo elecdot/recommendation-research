@@ -5,6 +5,8 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 import numpy as np
+from city import cohort
+from city import score as city_scores
 from data import ART
 from fit import fit, inverse, target_blocks
 from graph import restricted, walk
@@ -13,11 +15,36 @@ from paths import measure_paths
 from popularity import scores as popularity_scores
 from ridge_limit import construct
 from scipy import optimize, sparse
-from scoring import Fold, components, cutoff, measure
+from scoring import Components, Fold, components, cutoff, measure
+
+
+def check_local_catalog():
+    city = np.array([0, 0, 0, 1, 1, 1, -1])
+    history = sparse.csr_matrix(
+        [[1, 0, 0, 0, 0, 0, 0], [0, 0, 0, 1, 1, 0, 0], [0, 0, 1, 1, 0, 0, 0], [1, 0, 0, 0, 0, 0, 0]],
+        dtype=np.float32,
+    )
+    targets = sparse.csr_matrix(
+        [[0, 1, 0, 0, 1, 0, 0], [0, 0, 0, 0, 0, 1, 0], [0, 1, 0, 0, 0, 0, 0], [0, 0, 0, 0, 0, 1, 0]],
+        dtype=np.float32,
+    )
+    empty = sparse.csr_matrix(history.shape)
+    f, modal, _ = cohort(Fold(history, targets, empty, empty, np.arange(4)), city)
+    np.testing.assert_array_equal(f.sample, [0, 1])
+    np.testing.assert_array_equal(modal, [0, 1])
+    p = np.asarray([[8, 3, 2, 7, 5, 1, 10], [7, 1, 2, 10, 9, 5, 11]], np.float32)
+    comp = Components(
+        p, np.zeros_like(p), None, np.ones((2, 1), np.float32), np.zeros((1, 7), np.float32), None, 0
+    )
+    local = city_scores(comp, f, modal, city, [(0, 0)], True)
+    mapped = city_scores(comp, f, modal, city, [(0, 0)], False)
+    np.testing.assert_allclose(local[:, 0], [1, 1])
+    np.testing.assert_allclose(mapped[:, 0], [1 / np.log2(4), 1 / np.log2(3)])
 
 
 def main():
     ART.mkdir(parents=True, exist_ok=True)
+    check_local_catalog()
     rng = np.random.default_rng(9741)
     x = sparse.csr_matrix(rng.random((32, 88)) < 0.15, dtype=np.float32)
     x = sparse.hstack([x, sparse.csr_matrix((32, 6), dtype=np.float32)]).tocsr()

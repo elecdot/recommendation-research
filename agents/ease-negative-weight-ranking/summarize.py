@@ -1,5 +1,8 @@
 """Pair all comparisons by test user and report the frozen primary intervals."""
 
+import argparse
+import json
+
 import numpy as np
 from data import ART
 from scipy import sparse, stats
@@ -24,7 +27,7 @@ def contrast(left, right, comparisons=1):
     }
 
 
-def main():
+def main(with_followup=False):
     primary, controls, context, pathways, cells = [], [], [], [], []
     choices = read_rows(RESULTS / "choices.csv")
     graphs = []
@@ -65,6 +68,8 @@ def main():
                 "normalized": np.load(folder / f"events-popularity-{density}.npy"),
                 **dict(np.load(folder / "events-graph-full.npz")),
             }
+            if with_followup:
+                extra["log_prior"] = np.load(folder / f"events-additive-{density}.npy")
             if name != "ml-20m":
                 extra["nonnegative"] = np.load(folder / "events-nonnegative.npy")
                 extra["unsigned_walk_mixture"] = np.load(folder / "events-walk-mixture.npy")
@@ -176,7 +181,15 @@ def main():
             )
         )
     write_rows(RESULTS / "matched-interactions.csv", rows)
+    budgets = []
+    for dataset in ("yelp", "beer"):
+        for mode in ("missing", "all"):
+            note = json.loads((ART / dataset / f"two-hop-{mode}.json").read_text())
+            budgets.append(dict(dataset=dataset, term=mode, **note))
+    write_rows(RESULTS / "limit-budgets.csv", budgets)
 
 
 if __name__ == "__main__":
-    main()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--followup", action="store_true")
+    main(parser.parse_args().followup)

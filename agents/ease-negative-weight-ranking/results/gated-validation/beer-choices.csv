@@ -1,0 +1,5 @@
+model,direct_positive,z,w,t,ndcg100
+full,0,2.5,-0.5,5.0,0.241891431
+without_indirect_negative,0,4.0,-0.5,0,0.228919372
+without_indirect_weights,1,4.0,-0.5,0,0.228954393
+separate_mean_only,0,4.0,0.0,0,0.228797727

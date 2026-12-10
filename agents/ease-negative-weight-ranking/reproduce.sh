@@ -60,7 +60,34 @@ case "${1:-check}" in
         "$python" "$study/summarize.py"
         "$python" "$study/verify.py"
         ;;
+    followup)
+        "$python" "$study/repeated_thinning.py"
+        "$python" "$study/transplant.py"
+        "$python" "$study/additive.py" val yelp p01 32 64 128 256 512 1024 2048
+        "$python" "$study/additive.py" val beer p01 8 32 64 128 512 2048 8192
+        "$python" "$study/additive.py" val ml-20m full 125 500 1000 2000 8000
+        "$python" "$study/additive.py" test ml-20m full
+        "$python" "$study/additive.py" test yelp p01
+        "$python" "$study/additive.py" test beer p01
+        "$python" "$study/city.py" val
+        "$python" "$study/city.py" test
+        "$python" "$study/sign_reach.py"
+        "$python" "$study/summarize.py" --followup
+        ;;
+    review)
+        "$python" "$study/source_check.py"
+        "$python" "$study/direct_challenger.py" val
+        "$python" "$study/direct_challenger.py" test
+        for dataset in yelp beer; do "$python" "$study/gated_magnitudes.py" val "$dataset"; done
+        for dataset in yelp beer; do "$python" "$study/gated_magnitudes.py" test "$dataset"; done
+        ;;
+    external)
+        for stage in prepare base walk gate-val gate-test outcome; do
+            "$python" "$study/external.py" "$stage"
+        done
+        ;;
     paper)
+        export SOURCE_DATE_EPOCH=1796860800 FORCE_SOURCE_DATE=1 TZ=UTC
         "$python" "$study/figure.py"
         (cd "$study" && pandoc report.md --pdf-engine=xelatex --standalone -V papersize=a4 \
             -V geometry:margin=21mm -V fontsize=11pt -V mainfont='TeX Gyre Pagella' \
@@ -68,5 +95,5 @@ case "${1:-check}" in
             -V colorlinks=true -V urlcolor=teal -V linestretch=1.12 -o report.pdf)
         ;;
     check) "$python" "$study/checks.py" ;;
-    *) echo "Expected prepare, validate, controls, test, paper or check" >&2; exit 2 ;;
+    *) echo "Expected prepare, validate, controls, test, followup, review, external, paper or check" >&2; exit 2 ;;
 esac

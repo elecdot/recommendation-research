@@ -15,6 +15,8 @@ Place the four public downloads below in `artifacts/ease-negative-weights/`. The
 
 The Yelp preprocessing cross-check also reads the two public split text files in the pinned LightGCN checkout. It compares every training interaction and the held-out user memberships with the authors' CSV. Use revision `947ca2b3b1d2d3545b114145710cb06c4e57b3d2` under `third_party/LightGCN-PyTorch/`. The two text digests are pinned in the loader. [Environment setup](../../environments/lightgcn/README.md) · [Yelp source files](https://github.com/gusye1234/LightGCN-PyTorch/tree/947ca2b3b1d2d3545b114145710cb06c4e57b3d2/data/yelp2018)
 
+For the geographic follow-up, put `entity_list.txt`, `relation_list.txt` and `kg_final.txt.zip` from KGAT revision `c03737be46ac26a0b5431efe149828e982ffbbfb` in the artifact directory's `kgat-yelp/` subdirectory. The geographic loader verifies all three digests and the LightGCN original-business-ID mapping. The KGAT relations for city and state are 0 and 16. Only a business with both labels is assigned to a market. [Pinned KGAT files](https://github.com/xiangwang1223/knowledge_graph_attention_network/tree/c03737be46ac26a0b5431efe149828e982ffbbfb/Data/yelp2018) · [Geographic loader and cohort](city.py)
+
 ## Commands
 
 ```sh
@@ -25,9 +27,15 @@ bash "$study/reproduce.sh" check
 bash "$study/reproduce.sh" validate
 bash "$study/reproduce.sh" controls
 bash "$study/reproduce.sh" test
+bash "$study/reproduce.sh" followup
+bash "$study/reproduce.sh" review
+bash "$study/reproduce.sh" external
+bash "$study/reproduce.sh" paper
 ```
 
 For a fresh comparison with the versioned tables, set `EASE_RESULTS_DIR` to an empty directory before these commands. `EASE_ARTIFACT_DIR` selects the source and fitted-matrix directory. Validation caches each completed ridge and its candidate grid for resumption. The default results directory holds the tables accompanying the report. Large, regenerable matrices and test-user metric arrays live in the ignored artifact directory. Reusing an artifact directory assumes the same code, input checksums and split. The data extent and exact user counts are in [splits.json](results/splits.json). The fitting and evaluation design are in the [protocol](protocol.md).
+
+The pilot and its primary-source comparison were recorded at `034dbbd`. The primary scoring protocol and numerical reference checks were recorded at `97b4284`. Commit `d0558f6` freezes 249 named choices across nine fitting and evaluation settings. Regenerating those choices from 53 adjudicated validation tables reproduced SHA-256 `3a25d8bcac0d5cff66c69c793da8c61101c491a101131f521a0d7ef18b2000d0` before running the main test. The later 1M residual transplant and additive log-popularity challenge are labeled as sensitivities in the protocol. The initial coarse and refined tables are in [validation](results/validation). The [finalists](results/final-validation) include the additional validation users.
 
 ## Comparability with the original results
 
