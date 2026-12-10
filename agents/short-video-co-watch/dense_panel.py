@@ -12,7 +12,7 @@ for name in ("OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "MKL_NUM_THREADS", "BLIS
 import numpy as np
 from scipy.optimize import minimize
 from scipy.special import expit, logit
-from scipy.stats import t as student
+from scipy.stats import spearmanr, t as student
 
 from dense_data import (
     CALIBRATION, DEVELOPMENT, REFERENCE, SEED, TEST, conditions, donor_statistics,
@@ -184,7 +184,7 @@ def develop(work, panel):
             print(f"{family} {kind} {budget} development ampl={amplitudes} Brier={brier.min(axis=1)}", flush=True)
 
 
-def replay(y, common, model, dates, family, population, rank_amplitudes=None):
+def replay(y, common, model, dates, family, population, rank_amplitudes=None, blocks=None):
     tasks = common["tasks"]
     users = np.arange(population.start, population.stop)
     always, agree, _ = signals(model)
@@ -200,6 +200,10 @@ def replay(y, common, model, dates, family, population, rank_amplitudes=None):
         batch = tasks[idx]
         labels = observations(y, users, batch, idx, family == "injected")
         visible = (labels >= 0).all(axis=2)
+        if blocks is not None:
+            group = blocks["id"][idx]
+            np.add.at(blocks["n"].T, group, visible.T)
+            np.add.at(blocks["twice_coin"].T, group, ((labels[:, :, 1] + labels[:, :, 2]) * visible).T)
         date = dates[users[:, None, None], batch]
         dated = visible & (date[:, :, 0] > 0) & (date[:, :, 0] < date[:, :, 1]) & (date[:, :, 0] < date[:, :, 2])
         positive = labels[:, :, 0] == 1
@@ -214,6 +218,8 @@ def replay(y, common, model, dates, family, population, rank_amplitudes=None):
                 base_choice = choice
             left, right = labels[:, :, 1], labels[:, :, 2]
             value = np.where(choice, right, left)
+            if blocks is not None:
+                np.add.at(blocks[method].T, group, (value * visible).T)
             hidden = pa[:, :, 0] * np.where(choose1, right, left) + (1 - pa[:, :, 0]) * np.where(choose0, right, left)
             unknown_score = pa * p1 + (1 - pa) * p0
             blind_value = np.where(unknown_score[:, :, 1] > unknown_score[:, :, 0], right, left)
@@ -298,10 +304,16 @@ def development_precision(work, out, panel):
 def evaluate(work, out, panel):
     out.mkdir(parents=True, exist_ok=True)
     outcomes, audiences, contrasts, gains, audits, rank_rows = [], [], [], {}, [], []
+    base_values = {}
     for family in FAMILIES:
         common = packs(work / f"common-{family}.npz")
         tasks = common["tasks"]
         y = panel["repeat"] if family == "repeat" else panel["long"]
+        if family == "long":
+            profile_count = (y[TEST][:, panel["items"][:512]] >= 0).sum(axis=1)
+            pairs = np.unique(tasks[:, 1:], axis=0)
+            gap = np.abs(common["rate"][pairs[:, 0]] - common["rate"][pairs[:, 1]])
+            print(f"test profile mean={profile_count.mean():.5f}; candidate reference rate gap (median,p90)={np.quantile(gap, [0.5, 0.9])}")
         for kind, budget in conditions(family):
             model = packs(work / f"model-{family}-{kind}-{budget}.npz")
             rank_amplitudes = np.load(work / f"rank-{family}-{kind}-{budget}.npy")
@@ -311,6 +323,7 @@ def evaluate(work, out, panel):
             mean_n = model["n"].sum(axis=2).mean()
             _, _, sign = signals(model)
             spec = dict(target=family, sampling=kind, donors=2 * budget if budget else "all")
+            base_values[family, kind, budget] = avg(base["value"], counts)
             audiences.append(dict(**spec, triplets=len(tasks), candidate_pairs=len(np.unique(tasks[:, 1:], axis=0)),
                                   donor_mean=float(mean_n), favored_fraction=float(model["affinity"].mean()),
                                   same_sign_fraction=float(sign.mean()), test_viewers=int((counts > 0).sum()),
@@ -356,16 +369,120 @@ def evaluate(work, out, panel):
                 for method in POLICIES[1:]:
                     mean, low, high = interval(gains[family, kind, budget, method] - gains[family, "uniform", budget, method])
                     contrasts.append(dict(**spec, comparison=f"{method}_gain_targeted_minus_uniform", gain=mean, low95=low, high95=high))
+            # Descriptive comparisons of already frozen policies. A fair coin's
+            # conditional value is the better alternative minus half the disagreement.
+            base_comparisons = {
+                "base_minus_coin": avg(base["value"] - base["oracle"] + 0.5 * base["discordant"], counts),
+                "base_observed_minus_single_blind": avg(base["value"] - base["single_blind_value"], counts),
+            }
+            if budget and family != "injected":
+                base_comparisons["base_full_minus_sampled"] = base_values[family, "full", 0] - base_values[family, kind, budget]
+            if kind == "targeted":
+                base_comparisons["base_targeted_minus_uniform"] = base_values[family, kind, budget] - base_values[family, "uniform", budget]
+            for name, differences in base_comparisons.items():
+                mean, low, high = interval(differences)
+                contrasts.append(dict(**spec, comparison=name, gain=mean, low95=low, high95=high))
     csv_table(out / "dense-ranking.csv", outcomes)
     csv_table(out / "dense-audiences.csv", audiences)
     csv_table(out / "dense-contrasts.csv", contrasts)
     csv_table(out / "dense-sensitivity.csv", audits)
     csv_table(out / "dense-rank-tuned.csv", rank_rows)
+    long_gains = np.array([v for (family, _, _, method), v in gains.items() if family == "long" and method != "base"])
+    n = long_gains.shape[1]
+    critical = student.ppf(1 - 0.05 / (2 * len(long_gains)), n - 1)
+    upper = long_gains.mean(axis=1) + critical * long_gains.std(axis=1, ddof=1) / np.sqrt(n)
+    print(f"largest simultaneous 95% long-view upper bound: {upper.max():.9f}")
+
+
+def block_records(y, common, model, dates, family, population):
+    pairs, group = np.unique(common["tasks"][:, 1:], axis=0, return_inverse=True)
+    assert np.unique(pairs).size == pairs.size
+    shape = (population.stop - population.start, len(pairs))
+    records = {key: np.zeros(shape, np.int16) for key in ("n", "twice_coin", *POLICIES)}
+    records["id"] = group
+    totals = replay(y, common, model, dates, family, population, blocks=records)
+    assert np.array_equal(records["n"].sum(axis=1), totals["base"]["count"])
+    for method in POLICIES:
+        assert np.array_equal(records[method].sum(axis=1), totals[method]["value"])
+    return records
+
+
+def crossed_interval(delta, counts):
+    """Independently resample viewers and candidate pairs, keeping within-pair anchors intact."""
+    delta = np.ascontiguousarray(delta, dtype=np.float64)
+    counts = np.ascontiguousarray(counts, dtype=np.float64)
+    people, pairs = counts.shape
+    rng = np.random.default_rng(SEED + 6)
+    rates = avg(delta.sum(axis=1), counts.sum(axis=1))
+    assert np.isfinite(rates).all()
+    batches = []
+    for _ in range(50):
+        pair_weight = rng.multinomial(pairs, np.full(pairs, 1 / pairs), size=100).T.astype(np.float64)
+        viewer_weight = rng.multinomial(people, np.full(people, 1 / people), size=100).T
+        denom = counts @ pair_weight
+        available = denom > 0
+        per_viewer = np.divide(delta @ pair_weight, denom, out=np.zeros_like(denom), where=available)
+        batches.append(np.stack((
+            (rates[:, None] * viewer_weight).sum(axis=0) / people,
+            per_viewer.sum(axis=0) / available.sum(axis=0),
+            (per_viewer * viewer_weight).sum(axis=0) / (available * viewer_weight).sum(axis=0),
+        )))
+    bounds = np.quantile(np.concatenate(batches, axis=1), [0.025, 0.975], axis=1)
+    return dict(
+        gain=rates.mean(), viewer_low=bounds[0, 0], viewer_high=bounds[1, 0],
+        block_low=bounds[0, 1], block_high=bounds[1, 1],
+        crossed_low=bounds[0, 2], crossed_high=bounds[1, 2],
+    )
+
+
+def crossed(work, out, panel):
+    out.mkdir(parents=True, exist_ok=True)
+    rows = []
+    for family, kind, budget in (("long", "full", 0), ("injected", "uniform", 64)):
+        common = packs(work / f"common-{family}.npz")
+        model = packs(work / f"model-{family}-{kind}-{budget}.npz")
+        test = block_records(panel["long"], common, model, panel["date"], family, TEST)
+        n = test["n"]
+        all_pairs = np.arange(n.shape[1])
+        differences = {p: test[p] - test["base"] for p in POLICIES[1:]}
+        differences["agree_minus_always"] = test["agree"] - test["always"]
+        if family == "long":
+            dev = block_records(panel["long"], common, model, panel["date"], family, DEVELOPMENT)
+            thin = block_records(panel["long"], common, packs(work / "model-long-uniform-16.npz"),
+                                 panel["date"], family, TEST)
+            assert np.array_equal(n, thin["n"])
+            differences["base_minus_coin"] = test["base"] - 0.5 * test["twice_coin"]
+            differences["base_full_minus_uniform32"] = test["base"] - thin["base"]
+        for comparison, delta in differences.items():
+            scopes = {"all": all_pairs}
+            dev_delta, corr = None, ""
+            if family == "long" and comparison in POLICIES[1:]:
+                dev_delta = dev[comparison] - dev["base"]
+                dev_by_pair = np.nanmean(avg(dev_delta.astype(float), dev["n"]), axis=0)
+                held_by_pair = np.nanmean(avg(delta.astype(float), n), axis=0)
+                corr = float(spearmanr(dev_by_pair, held_by_pair).statistic)
+                order = np.argsort(-dev_by_pair, kind="stable")
+                cut = int(np.ceil(len(order) / 10))
+                scopes.update(development_top_tenth=order[:cut], remainder=order[cut:])
+            for scope, selected in scopes.items():
+                sub_n, sub_delta = n[:, selected], delta[:, selected]
+                by_pair = np.nanmean(avg(sub_delta.astype(float), sub_n), axis=0)
+                dev_gain = ""
+                if dev_delta is not None:
+                    dev_gain = np.nanmean(avg(dev_delta[:, selected].sum(axis=1).astype(float), dev["n"][:, selected].sum(axis=1)))
+                rows.append(dict(
+                    target=family, comparison=comparison, selection=scope, candidate_pairs=len(selected),
+                    viewers=n.shape[0], choices=int(sub_n.sum()), dev_gain=dev_gain,
+                    **crossed_interval(sub_delta, sub_n), held_pair_p10=np.quantile(by_pair, 0.1),
+                    held_pair_median=np.median(by_pair), held_pair_p90=np.quantile(by_pair, 0.9),
+                    all_pair_development_test_spearman=corr,
+                ))
+    csv_table(out / "dense-crossed.csv", rows)
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("stage", choices=("prepare", "develop", "precision", "evaluate"))
+    parser.add_argument("stage", choices=("prepare", "develop", "precision", "evaluate", "crossed"))
     parser.add_argument("--work", type=Path, default=WORK)
     parser.add_argument("--results", type=Path, default=HERE / "results")
     args = parser.parse_args()
@@ -377,6 +494,8 @@ def main():
         develop(args.work, panel)
     elif args.stage == "precision":
         development_precision(args.work, args.results, panel)
+    elif args.stage == "crossed":
+        crossed(args.work, args.results, panel)
     else:
         evaluate(args.work, args.results, panel)
 
