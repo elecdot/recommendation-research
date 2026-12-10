@@ -88,6 +88,7 @@ case "${1:-check}" in
         done
         "$python" "$study/verify.py" --manifest
         ;;
+    snapshot) "$python" "$study/snapshot.py" ;;
     paper)
         export SOURCE_DATE_EPOCH=1796860800 FORCE_SOURCE_DATE=1 TZ=UTC
         "$python" "$study/figure.py"
@@ -97,5 +98,5 @@ case "${1:-check}" in
             -V colorlinks=true -V urlcolor=teal -V linestretch=1.12 -o report.pdf)
         ;;
     check) "$python" "$study/checks.py" ;;
-    *) echo "Expected fetch, prepare, validate, controls, test, followup, review, external, paper or check" >&2; exit 2 ;;
+    *) echo "Expected fetch, prepare, validate, controls, test, followup, review, external, snapshot, paper or check" >&2; exit 2 ;;
 esac

@@ -1,0 +1,9 @@
+dataset,ridge,storage,orientation,path,bytes,sha256
+beer,32.0,p01,history_item_by_candidate_CSR,beer/selected-ridge-32-p01.npz,53419032,ad919a633a516a477fc873b411af8a88e16c3364d96e77879a8d9b358c5d16fc
+beer,2048.0,p01,history_item_by_candidate_CSR,beer/selected-ridge-2048-p01.npz,49107224,5fe81d7d96def402af635c06899a8899bb1963675a667be18c8d1f040041ee41
+gowalla,512.0,p01,history_item_by_candidate_CSR,gowalla/selected-ridge-512-p01.npz,94319308,525245c4dc74b4603d00ae325c70c2ba282487e35b563d7b582d45e44c4c5f36
+ml-20m,500.0,full,candidate_by_warm_history_item_float32,ml-20m/weights-full-500.npy,1617326784,f5ab18a47ab3c87e7c6187e652be010c4e15a3268423c2a19e15d0420b973e45
+ml-20m,1000.0,full,candidate_by_warm_history_item_float32,ml-20m/weights-full-1000.npy,1617326784,addef9b4d0bf941fc8a391b8d98f55617068b2351234b683f6a5713c63a60587
+yelp,128.0,p01,history_item_by_candidate_CSR,yelp/selected-ridge-128-p01.npz,79644086,86bcd7ebe5d8a99013f770723cdd24a82ac4a06b4eef06033c8268ef5f974808
+yelp,256.0,p01,history_item_by_candidate_CSR,yelp/selected-ridge-256-p01.npz,79721998,39a2ccd24b4c8f01103b0016b52b5f9bdfdf08839f7c19ae13f903182489ca0b
+yelp,1024.0,p01,history_item_by_candidate_CSR,yelp/selected-ridge-1024-p01.npz,78280142,f4a5719b470030b0229345a1485e253c32136b60a4d28974c28125a20b9e3dab
