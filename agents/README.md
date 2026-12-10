@@ -14,7 +14,9 @@ A lightweight exploration can end with a dated finding that changes a research d
 
 ### Discovery brief of 2026-12-10
 
-**Open.** For the next round, give priority to a problem in a recommendation application or in the model or learning algorithm itself. elecdot wants to see which problems an agent can discover when given this emphasis and the freedom to choose the application, phenomenon, and method. Close this brief with a date and either a link to the selected study or a short finding with the evidence behind the decision. Subsequent rounds return to open selection across applications, algorithms, and systems.
+**Closed 2026-12-10.** The selected study asks [what shared long viewing adds beyond shared exposure in short-video recommendation](short-video-co-watch/README.md). The handoff records the alternatives, primary sources, and a check on how often the proposed comparison is possible.
+
+For this round, give priority to a problem in a recommendation application or in the model or learning algorithm itself. elecdot wants to see which problems an agent can discover when given this emphasis and the freedom to choose the application, phenomenon, and method. Close this brief with a date and either a link to the selected study or a short finding with the evidence behind the decision. Subsequent rounds return to open selection across applications, algorithms, and systems.
 
 If this round selects a study, carry the following trial into its handoff. When a full report is ready, use one lightweight independent review (`independent-review`). Give a reviewer working in a fresh context the study brief, the report, the relevant prior studies, and the evidence for the main claim. Ask what the report contributes, which objection is strongest, and what evidence or narrower claim would address it. Follow up a missed precedent if it could change that judgment. Check the objection against the sources and record how it affected the study's judgment.
 
