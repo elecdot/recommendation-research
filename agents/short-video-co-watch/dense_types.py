@@ -327,8 +327,11 @@ def evaluate(panel, work, out):
         half_estimates = model["excess"] / (8 + model["v_half"])
         contrasts = half_estimates[:, 1] - half_estimates[:, 0]
         same_sign = contrasts[:, :, 0] * contrasts[:, :, 1] > 1e-10
+        pairs = np.unique(tasks[:, 1:], axis=0)
+        shared_tags = (panel["tags"][pairs[:, 0]] * panel["tags"][pairs[:, 1]]).sum(axis=1)
         design.append(dict(case=case, viewers=shape[0], candidate_pairs=shape[1], triplets=len(tasks),
             choices=int(count.sum()), mean_donors=donor_counts.sum(axis=1).mean(),
+            candidate_pairs_without_shared_tag=int((shared_tags == 0).sum()),
             donor_high_fraction=(donor_counts[:, 1] / donor_counts.sum(axis=1)).mean(),
             test_high_fraction=type_counts[1].sum() / count.sum(), median_reference_appeal_gap=np.median(common["pair_rate_gap"]),
             source_opposite_typed_slopes=(model["typed"][:, 0] * model["typed"][:, 1] < 0).mean(),
