@@ -138,8 +138,13 @@ def run(name, stage):
     if stage == "val":
         fold = load_fold(folder, "val", 1024)
         cases = packed(folder, ridge, a, b, fold)
-        levels = sorted({b * v for v in (-4, -2, -1, -0.5, 0, 0.5, 1, 2, 4)})
-        rules = [(0, z, w, t) for z, w, t in product(levels, levels, [-b, 0, 0.5 * b, b, 2 * b])]
+        # Keep the second-stage comparison identified even if the first-stage
+        # global ranker selected no history-specific residual.
+        unit = max(1.0, abs(b))
+        oriented = unit if b >= 0 else -unit
+        levels = sorted({b, *(unit * v for v in (-4, -2, -1, -0.5, 0, 0.5, 1, 2, 4))})
+        residual_levels = list(dict.fromkeys([-oriented, 0, .5*oriented, oriented, 2*oriented, b]))
+        rules = [(0, z, w, t) for z, w, t in product(levels, levels, residual_levels)]
         rules += [(1, z, w, 0) for z, w in product(levels, repeat=2)]
         values = evaluate(cases, rules, [100])[:, :, 0].mean(0)
         scored = dict(zip(rules, values))
@@ -165,7 +170,7 @@ def run(name, stage):
             _, z, w, t = p
 
             def near(v):
-                step = 0.25 * max(abs(v), abs(b))
+                step = 0.25 * max(abs(v), unit)
                 return (v - step, v, v + step)
 
             extra.update(
