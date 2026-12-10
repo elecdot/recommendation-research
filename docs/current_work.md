@@ -1,12 +1,8 @@
 # Current work
 
-**As of 2026-12-10.** elecdot is open to an application-led thesis. A promising finding would explain when a design choice helps a lightweight recommender and under what conditions another application could use it. The application, meaning of collaborative structure, method, and evaluation remain open. Resource constraints motivate the search. [Research charter](01_research_charter.md#research-scope)
+**As of 2026-12-10.** elecdot is reading classic work in recommender systems and developing an independent view of which problems are worth pursuing and what evidence would settle them. The thesis question, application, meaning of collaborative structure, method, and evaluation remain open. Resource constraints motivate the work. An application-led finding could inform the thesis if it explains when a design choice helps a lightweight recommender and under what conditions another application could use it. [Research charter](01_research_charter.md#research-scope)
 
-## Next discussion
-
-An open thesis question is how to tell which collaborative information a lightweight model should retain. The layer-matching and short-video studies supply two concrete comparisons. In each, where did the added information change which items were selected, and did those changes help on held-out users? Discuss how a designer could identify such information before storing it and which assumptions would need testing in another application. elecdot decides which question and findings to adopt.
-
-## Evidence available for that discussion
+## Evidence from completed studies
 
 - The agent chose the phone-cache question. The observation that the same successor table could both recover and displace hits led to the follow-up on which rows to send. elecdot chose bytes per refresh as its primary outcome, subject to preserving ranking quality. [Cache study](../agents/on-device-candidate-budget/README.md) · [Successor-row study](../agents/successor-row-value/README.md)
 - elecdot describes layer matching as an agent-initiated study with human guidance. Its opening note compared two scoring rules for candidates cached on a phone. The completed study tested whether storing separate layer representations improved ranking over a pooled representation at matched sizes. [Opening questions](../agents/layer-matches/2026-12-02-lightgcn-questions.md) · [Layer-matching study](../agents/layer-matches/README.md)
