@@ -1,6 +1,6 @@
-# On-device recommendation research
+# Lightweight recommendation research
 
-This undergraduate thesis investigates which collaborative information and computations matter for recommendation quality under device resource constraints. Smartphones are the representative setting. The application, system boundary, and method are research choices. LightGCN is one starting point.
+This undergraduate thesis explores lightweight recommendation and the collaborative information that makes a difference to users' recommendations. Resource-constrained environments motivate the work. The application, method, and deployment setting are research choices. LightGCN is one starting point.
 
 ## Where to start
 
@@ -8,7 +8,7 @@ This undergraduate thesis investigates which collaborative information and compu
 | --- | --- |
 | Understand the thesis, its scope, and what counts as evidence | [Research charter](docs/01_research_charter.md) |
 | Prepare for the next supervisor discussion or resume the main research question | [Current work](docs/current_work.md) |
-| Start or resume a question led by an agent across sessions | [Agent-led studies](agents/README.md) |
+| Discover a research question or continue an agent-led study | [Agent-led studies](agents/README.md) |
 | Work in this repository as an agent | [AGENTS.md](AGENTS.md) |
 
 ## Research environment

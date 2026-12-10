@@ -1,6 +1,6 @@
 # Research Charter
 
-## On-Device Recommendation Research
+## Lightweight Recommendation Research
 
 | Project detail | Record |
 | --- | --- |
@@ -11,7 +11,7 @@
 
 ## Purpose
 
-This project investigates efficient recommendation on resource-constrained devices, with smartphones as a representative application setting. It is conducted within an undergraduate thesis and developed through independent exploration and weekly discussions with the supervisor.
+This undergraduate thesis investigates lightweight recommendation and the collaborative information such methods use. Resource-constrained environments motivate the work. A smartphone is one possible deployment setting. The research develops through independent exploration and weekly discussions with the supervisor.
 
 The aim extends beyond the minimum thesis requirements.
 
@@ -22,19 +22,18 @@ Future graduate work may focus on large language model training and inference, a
 
 ## Research scope
 
-> Under a clearly specified on-device recommendation setting and resource constraints, which information and computations determine recommendation quality and resource use, and how can the trade-off between them be improved?
+> Which collaborative signals matter for recommendation, and how can lightweight methods learn, preserve, or use them?
 
-This question can be refined through reading, implementation, experiments, and discussion.
+A question may arise from a recommendation that serves users poorly, an unexplained model behavior, a disagreement in the literature, or a costly operation in a deployed system. An application finding or algorithmic contribution can anchor the thesis in its own right. The meaning of collaborative structure stays open until a particular claim calls for a definition.
 
 | Study choice | Alternatives a study can investigate | When clarification becomes necessary |
 | --- | --- | --- |
-| System boundary | How training, inference, personalization updates, and data storage are distributed between devices and servers. | When a research claim depends on a deployment arrangement or the cost of a particular stage is evaluated. |
+| Application | Whom a recommendation serves, what they are trying to do, and which observations reflect success. | When an interpretation depends on what user behavior or an evaluation outcome means. |
 | Collaborative structure | Relationships in embedding space, interaction graphs, neighborhoods, preference rankings, or other relevant structures. | A preservation claim needs a defined object, a measure of its change, and a connection to recommendation. |
 | Technical approach | Graph collaborative filtering, representation compression, binarization, and other potentially relevant methods. | When evidence supports sustained work on a specific problem and approach. |
-| Resources and evaluation | Data, hardware, candidate sets, and relevant storage, latency, energy, or communication budgets. | When designing comparisons or making efficiency claims. |
+| System boundary | Where training, inference, personalization updates, and data storage take place. | When a research claim depends on a deployment arrangement or the cost of a particular stage is evaluated. |
+| Evaluation | Task outcomes, ranking quality, or evidence that distinguishes explanations of model behavior. Resource costs may include storage, latency, energy, or communication. | Choose outcomes that answer the question. For an efficiency claim, specify the relevant cost, stage, and measurement conditions. |
 | Research outputs | Problem analysis, reproducible findings, methodological improvements, system implementations, and possible follow-up research. | As findings develop and priorities are discussed. |
-
-The on-device setting remains a basis for judging relevance. Each direction pursued in depth should explain which practical stage it concerns, what deployment conditions it assumes, and why it matters under device resource constraints.
 
 An individual experiment may fix local assumptions to make a comparison possible. Their scope is that experiment unless adopted as a project decision.
 
@@ -47,7 +46,7 @@ Work is organized around the uncertainty that is currently most useful to resolv
 3. **What next step would be most informative?** Choose reading or experiments that distinguish explanations, test a key premise, or close a relevant knowledge gap.
 4. **How does the result change our judgment?** Explain whether to investigate further, gather additional evidence, revise the question, or set the direction aside.
 
-Focused investment becomes appropriate when a problem can be expressed through its setting, claim, comparison, and method of evaluation. If a key premise fails, the problem has insufficient value, or the effort becomes disproportionate, preserve the findings and reassess.
+Focused investment becomes appropriate when there is a credible way to answer a question that could change what users are recommended, how a model is understood, or how a system is built or evaluated. As a comparison takes shape, specify its setting, claim, and method of evaluation. If a key premise fails, the problem has insufficient value, or the effort becomes disproportionate, preserve the findings and reassess.
 
 Review checkpoints emerge from these decisions. Weekly discussions provide regular opportunities for correction without imposing fixed quotas for papers or experiments.
 
@@ -57,7 +56,7 @@ Review checkpoints emerge from these decisions. Weekly discussions provide regul
 
 elecdot chooses questions to explore independently and takes responsibility for reading, implementation, documentation, and proposing interpretations. Questions affecting research goals, substantial resource commitments, or the scope of conclusions are brought into weekly one-on-one discussions with the supervisor. Additional resources may be requested when a study warrants them.
 
-Agents can assist elecdot with explanation, retrieval, implementation, and review. An agent can also lead a study around a specific question across sessions. Its record carries the evidence, interpretation, uncertainty, and next step. elecdot decides whether a finding or proposal enters the main research program. [Agent-led studies](../agents/README.md)
+Agents can assist elecdot with explanation, retrieval, implementation, and review. An agent can also discover and select a question independently and carry it through a complete study. Its findings, methods, or evidence can support further work in their own right. elecdot decides which questions and findings enter the thesis mainline. [Agent-led studies](../agents/README.md)
 
 ### Weekly discussions
 
@@ -103,9 +102,10 @@ Publication, a leading benchmark result, and continued research are possible asp
 
 Revise the charter when an accepted decision changes the project's purpose, scope, responsibilities, or standards of evidence. Record the date, change, and rationale here. Reopen an accepted decision when new evidence undermines a premise, an agreed reconsideration condition occurs, or reconsideration is explicitly requested.
 
-Keep the active question and next step in the [current work summary](current_work.md). Keep sources, configurations, observations, and interpretations with the study that produced them. A weekly discussion can record a decision and its rationale there or in a dated discussion note. When a problem has converged, a research proposal can bring together its setting, hypothesis, baselines, evaluation plan, and resource needs.
+Keep elecdot's active thesis question and next step in the [current work summary](current_work.md). Keep sources, configurations, observations, and interpretations with the study that produced them. A weekly discussion can record a decision and its rationale there or in a dated discussion note. When a problem has converged, a research proposal can bring together its setting, hypothesis, baselines, evaluation plan, and resource needs.
 
 | Version | Date | Reason for revision |
 | --- | --- | --- |
 | 0.1 | 2026-12-01 | Established the thesis context, exploratory scope, and evidence standards. |
 | 0.2 | 2026-12-01 | Recorded elecdot's decision on agent-led studies and moved the dated starting state into the current work summary so progress can be maintained independently. |
+| 0.3 | 2026-12-10 | Opened the thesis to application and algorithmic contributions in lightweight recommendation. Earlier studies grew around concrete device budgets, and elecdot wants agents to discover and complete valuable questions independently of thesis adoption. |

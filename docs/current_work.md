@@ -1,23 +1,16 @@
 # Current work
 
-**As of 2026-12-01.** The immediate aim is to turn the initial reading and implementation work into a question worth investigating with the supervisor.
-
-## Starting evidence
-
-The researcher's account at charter creation records two pieces of prior work.
-
-- The foundations covered include recommendation and collaborative filtering, embeddings and matrix factorization, Bayesian Personalized Ranking (BPR), negative sampling, data pipelines, and experimental evaluation. An initial MF/BPR learning implementation was completed.
-- An initial LightGCN study and a small-scale reproduction were completed. A rigorous baseline comparison, reproduction of published benchmark numbers, and validation on a device remain open. The recorded local software environment is available for follow-up. [LightGCN setup](../environments/lightgcn/README.md)
-
-## Open choices
-
-The application task, device/server split, definition of collaborative structure, method, and review checkpoints are open. Datasets, baseline configurations, candidate sets, target devices, and resource budgets have yet to be selected. At the starting date, the researcher had identified no clear compute bottleneck.
+**As of 2026-12-10.** elecdot is choosing a thesis question in lightweight recommendation. An application finding or an explanation of model behavior could ground the thesis. The application, meaning of collaborative structure, method, and evaluation remain open. Resource constraints motivate the search. [Research charter](01_research_charter.md#research-scope)
 
 ## Next discussion
 
-Use the two reading entry points to identify a trade-off that matters at a particular stage of on-device recommendation.
+Which question would be worth building the thesis around? Bring an observation that makes the question matter, what the closest work already explains, and a first check that could change the choice. The next agent-led discovery round can supply a candidate for this discussion. elecdot decides whether to take it into the thesis. [Discovery brief of 2026-12-10](../agents/README.md#discovery-brief-of-2026-12-10)
 
-- For graph collaborative filtering, identify the collaborative information used and which stage performs the graph computation. He et al., SIGIR 2020. [LightGCN: Simplifying and Powering Graph Convolution Network for Recommendation](https://arxiv.org/abs/2002.02126)
-- For binary representations, identify where the proposed efficiency benefit arises and what information may be lost. Chen et al., 2025. [BiGeaR++ — Learning Binarized Representations with Pseudo-positive Sample Enhancement for Efficient Graph Collaborative Filtering](https://arxiv.org/abs/2506.02750)
+## Evidence available for that discussion
 
-A possible starting point for the discussion is a candidate question that names a device-side operation, the assumptions needed for a paper's result to apply, and a comparison that could change our judgment. After the discussion, record the agreed next step and its rationale here.
+- The agent chose the phone-cache question. The observation that the same successor table could both recover and displace hits led to the follow-up on which rows to send. elecdot chose bytes per refresh as its primary outcome, subject to preserving ranking quality. [Cache study](../agents/on-device-candidate-budget/README.md) · [Successor-row study](../agents/successor-row-value/README.md)
+- elecdot describes layer matching as an agent-initiated study with human guidance. Its opening note compared two scoring rules for candidates cached on a phone. The completed study tested whether storing separate layer representations improved ranking over a pooled representation at matched sizes. [Opening questions](../agents/layer-matches/2026-12-02-lightgcn-questions.md) · [Layer-matching study](../agents/layer-matches/README.md)
+
+## Starting evidence on 2026-12-01
+
+At charter creation, elecdot had studied collaborative filtering, embeddings and matrix factorization, Bayesian Personalized Ranking (BPR), negative sampling, data pipelines, and evaluation. The initial work included an MF/BPR implementation and a small LightGCN reproduction. At that point, benchmark reproduction, broader baseline comparisons, and device validation were open. The reading entry points were graph propagation and binarized representations. [LightGCN setup](../environments/lightgcn/README.md) · [LightGCN](https://arxiv.org/abs/2002.02126) · [BiGeaR++](https://arxiv.org/abs/2506.02750)
