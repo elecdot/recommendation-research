@@ -119,6 +119,15 @@ def freeze():
                     best[family] = (rank, row)
         for family, (_, row) in sorted(best.items()):
             chosen.append(dict(family=family, **row))
+        distinct = [
+            r
+            for r in pool
+            if r["reference"] == "item"
+            and r["signal"] == "actual"
+            and abs(float(r["a"]) - float(r["b"])) >= 0.25
+        ]
+        challenger = max(distinct, key=lambda r: float(r["ndcg100"]))
+        chosen.append(dict(family="untied_challenger", **challenger))
         # One common fitted matrix lets us change either sign with the other fixed.
         for label, ridge in [
             ("fixed", float(best["signed"][1]["ridge"])),

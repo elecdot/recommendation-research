@@ -44,7 +44,7 @@ def run(name, stage):
     freq = x.getnnz(axis=0)
     path = RESULTS / "walk-mixture-validation" / f"{name}.csv"
     if stage == "val":
-        if path.exists():
+        if path.exists() and any(float(r["mix"]) < 0 for r in read_rows(path)):
             return
         rows = []
         fold = load_fold(folder, "val", 1024)
@@ -52,7 +52,8 @@ def run(name, stage):
             base = walk(x, alpha)
             for penalty, limit in product((0, 0.5), (50, 200, 0)):
                 g = transition(base, freq, penalty, limit)
-                pairs = list(product((0, 0.25, 0.5, 0.75, 1), (0, 0.25, 0.5, 0.75, 1)))
+                mixes = (-4, -2, -1, -0.5, -0.25, 0, 0.25, 0.5, 0.75, 1)
+                pairs = list(product(mixes, (0, 0.25, 0.5, 0.75, 1)))
                 values = evaluate(fold, g, freq, pairs, [100])[:, :, 0, 0].mean(0)
                 for (mix, beta), v in zip(pairs, values):
                     rows.append(

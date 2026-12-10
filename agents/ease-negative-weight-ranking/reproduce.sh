@@ -34,6 +34,7 @@ case "${1:-check}" in
         ;;
     controls)
         "$python" "$study/paths.py" val
+        "$python" "$study/beer_utility.py" val
         "$python" "$study/popularity.py" val ml-20m full 125 500 1000 2000 8000
         "$python" "$study/popularity.py" val yelp p01 32 64 128 256 512 1024 2048
         "$python" "$study/popularity.py" val beer p01 8 32 64 128 512 2048 8192
@@ -46,7 +47,9 @@ case "${1:-check}" in
         for dataset in ml-20m yelp beer; do "$python" "$study/study.py" test "$dataset" full; done
         for fit in full cap8 matched; do "$python" "$study/study.py" test ml-1m "$fit" --densities full; done
         "$python" "$study/paths.py" test
+        "$python" "$study/beer_utility.py" test
         "$python" "$study/donors.py"
+        "$python" "$study/breakdown.py"
         "$python" "$study/popularity.py" test ml-20m full
         "$python" "$study/popularity.py" test yelp p01
         "$python" "$study/popularity.py" test beer p01
@@ -55,7 +58,15 @@ case "${1:-check}" in
         for dataset in yelp beer; do "$python" "$study/long_walk.py" test "$dataset"; done
         for dataset in yelp beer; do "$python" "$study/ridge_limit.py" test "$dataset"; done
         "$python" "$study/summarize.py"
+        "$python" "$study/verify.py"
+        ;;
+    paper)
+        "$python" "$study/figure.py"
+        (cd "$study" && pandoc report.md --pdf-engine=xelatex --standalone -V papersize=a4 \
+            -V geometry:margin=21mm -V fontsize=11pt -V mainfont='TeX Gyre Pagella' \
+            -V CJKmainfont='Noto Serif CJK SC' -V monofont='DejaVu Sans Mono' \
+            -V colorlinks=true -V urlcolor=teal -V linestretch=1.12 -o report.pdf)
         ;;
     check) "$python" "$study/checks.py" ;;
-    *) echo "Expected prepare, validate, controls, test or check" >&2; exit 2 ;;
+    *) echo "Expected prepare, validate, controls, test, paper or check" >&2; exit 2 ;;
 esac

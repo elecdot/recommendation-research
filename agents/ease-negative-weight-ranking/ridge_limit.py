@@ -112,10 +112,12 @@ def construct(folder, gated=True):
 
 def run(name, stage, gated):
     folder = ART / name
-    path = construct(folder, gated)
     key = f"{name}-{'missing' if gated else 'all'}"
     result = RESULTS / "ridge-limit-validation" / f"{key}.csv"
     final = result.with_name(f"{key}-final.csv")
+    if stage == "val" and final.exists():
+        return
+    path = construct(folder, gated)
     x = sparse.load_npz(folder / "fit-full.npz").tocsr()
 
     def score(fold, pairs, ks):

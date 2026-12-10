@@ -39,8 +39,14 @@ def run(name, tag, density):
 
     with components(folder, tag, ridge, density, combined) as comp:
         length, traits = descriptors(comp.counts)
-        distance, ids = cKDTree(traits[:n]).query(traits[n:], k=8)
-        output = {key: [] for key in ("own", "mean", "donor")}
+        distance, ids = cKDTree(traits[:n]).query(traits[n:], k=32)
+        unit = np.empty((n, h.shape[1]), np.float32)
+        for start in range(0, n, 64):
+            sl = slice(start, min(start + 64, n))
+            unit[sl] = (comp.magnitude[sl] - comp.counts[sl] @ comp.means) / np.maximum(
+                1, length[sl, None]
+            )
+        output = {key: [] for key in ("own", "mean", "donor", "pooled32")}
         for start in range(0, len(test.sample), 32):
             end = min(start + 32, len(test.sample))
             here = slice(n + start, n + end)
@@ -51,13 +57,19 @@ def run(name, tag, density):
             output["own"].append(evaluate(own, labels))
             output["mean"].append(evaluate(base, labels))
             borrowed = []
-            for other in ids[start:end].T:
-                donor_residual = comp.magnitude[other] - comp.counts[other] @ comp.means
-                ratio = length[here] / np.maximum(1, length[other])
-                borrowed.append(
-                    evaluate(base + np.float32(b) * ratio[:, None] * donor_residual, labels)
-                )
+            multiplier = np.float32(b) * length[here, None]
+            for other in ids[start:end, :8].T:
+                borrowed.append(evaluate(base + multiplier * unit[other], labels))
             output["donor"].append(np.mean(borrowed, axis=0))
+            neighbors = sparse.csr_matrix(
+                (
+                    np.full((end - start) * 32, 1 / 32, np.float32),
+                    ids[start:end].ravel(),
+                    np.arange(end - start + 1) * 32,
+                ),
+                shape=(end - start, n),
+            )
+            output["pooled32"].append(evaluate(base + multiplier * (neighbors @ unit), labels))
     output = {key: np.concatenate(v) for key, v in output.items()}
     np.savez_compressed(folder / f"events-donor-{density}.npz", **output)
     rows = []
@@ -73,7 +85,7 @@ def run(name, tag, density):
                     "ndcg": f"{v.mean():.9f}",
                     "own_minus": f"{paired.mean():.9f}",
                     "paired_se": f"{paired.std(ddof=1) / np.sqrt(len(v)):.9f}",
-                    "median_match_distance": f"{np.median(distance):.6f}",
+                    "median_match_distance": f"{np.median(distance[:, :8]):.6f}",
                 }
             )
     write_rows(RESULTS / "donors" / f"{name}-{density}.csv", rows)

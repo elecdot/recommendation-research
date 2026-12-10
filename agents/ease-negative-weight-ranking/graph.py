@@ -58,9 +58,11 @@ def run(name, tag, stage):
     key = f"{name}-{tag}"
     path = RESULTS / "graph-validation" / f"{key}.csv"
     if stage == "val":
+        if path.exists():
+            return
         fold = load_fold(folder, "val", sample_size=1024)
         rows = []
-        for alpha in (0.5, 1, 1.5):
+        for alpha in (0, 0.5, 1, 1.5):
             base = walk(x, alpha)
             for beta in (0, 0.25, 0.5, 0.75, 1):
                 for limit in (0, 100, 500):

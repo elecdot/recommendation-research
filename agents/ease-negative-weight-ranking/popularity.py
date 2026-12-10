@@ -33,6 +33,15 @@ def run(name, density, stage, ridges):
     freq = sparse.load_npz(folder / "fit-full.npz").getnnz(axis=0)
     path = RESULTS / "popularity-validation" / f"{name}-{density}.csv"
     selected_path = path.with_name(f"{name}-{density}-final.csv")
+    beta_grid = [-0.5, -0.25, -0.125, -0.0625, 0, 0.0625, 0.125, 0.25, 0.5, 1]
+    if name == "beer":
+        beta_grid = [-2, -1, -0.75] + beta_grid
+    if (
+        stage == "val"
+        and selected_path.exists()
+        and min(float(r["beta"]) for r in read_rows(path)) <= min(beta_grid)
+    ):
+        return
     small = load_fold(folder, "val", 1024)
     if stage == "val":
         rows = []
@@ -41,7 +50,7 @@ def run(name, density, stage, ridges):
                 pairs = list(
                     product(
                         (-8, -4, -2, -1, -0.5, 0, 0.5, 1, 2, 4, 8),
-                        (-0.5, -0.25, -0.125, -0.0625, 0, 0.0625, 0.125, 0.25, 0.5, 1),
+                        beta_grid,
                     )
                 )
                 values = scores(comp, small, freq, pairs, [100])[:, :, 0, 0].mean(0)

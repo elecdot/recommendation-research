@@ -2,7 +2,7 @@
 
 import numpy as np
 from data import ART
-from scipy import stats
+from scipy import sparse, stats
 from study import KS, RESULTS, SETTINGS, read_rows, write_rows
 
 
@@ -27,6 +27,26 @@ def contrast(left, right, comparisons=1):
 def main():
     primary, controls, context, pathways, cells = [], [], [], [], []
     choices = read_rows(RESULTS / "choices.csv")
+    graphs = []
+    for name, fit in dict.fromkeys((n, t) for n, t, _ in SETTINGS):
+        graph = sparse.load_npz(ART / name / f"fit-{fit}.npz").tocsr()
+        degree = graph.getnnz(axis=0)
+        direct = (graph.T @ graph).nnz - np.count_nonzero(degree)
+        n = graph.shape[1]
+        graphs.append(
+            {
+                "dataset": name,
+                "fit": fit,
+                "profiles": graph.shape[0],
+                "catalog": n,
+                "fit_events": graph.nnz,
+                "median_profile": np.median(np.diff(graph.indptr)),
+                "warm_items": np.count_nonzero(degree),
+                "direct_pairs": direct,
+                "direct_fraction": f"{direct / (n * (n - 1)):.9f}",
+            }
+        )
+    write_rows(RESULTS / "graphs.csv", graphs)
     for name, tag, density in SETTINGS:
         folder = ART / name
         file = f"{name}-{tag}-{density}"
@@ -68,7 +88,16 @@ def main():
                 **extra,
                 **{
                     m: ev[m]
-                    for m in ("tied", "background", "degree", "support", "signed", "clip", "absolute")
+                    for m in (
+                        "tied",
+                        "background",
+                        "degree",
+                        "support",
+                        "signed",
+                        "clip",
+                        "absolute",
+                        "untied_challenger",
+                    )
                 },
             }.items():
                 for index, k in enumerate(KS):
