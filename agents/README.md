@@ -1,6 +1,6 @@
 # Agent-led studies
 
-Each directory under `agents/` holds one agent-led investigation and its handoff. Choose a short, descriptive directory name that will still make sense when another agent takes over. Work that an agent helps elecdot carry out on the main research question stays with that work.
+Each directory under `agents/` holds one agent-led investigation and its handoff. Choose a short, descriptive directory name that will still make sense when another agent takes over. Work that an agent helps elecdot carry out on the main research question stays with that work. [Research quality standard](../docs/01_research_charter.md#meaningful-outcomes)
 
 ## Discover a question
 
@@ -30,7 +30,5 @@ Keep notes, small result tables, and scripts beside the handoff as they become u
 ## Complete a study and propose findings for adoption
 
 A complete independent study leaves a supported answer, its limits, and enough evidence for someone else to use or challenge it. A bounded finding can stand in the handoff. In a full report, revisit the expected contribution in light of the results. Show what the finding adds to prior work, why that matters, and which competing explanations remain plausible. Support claims about better decisions with outcomes on the intended task. For a quantitative negative result, state which gains the comparison was precise enough to rule out.
-
-When a full report is ready, use one independent review (`independent-review`). Give a reviewer working in a fresh context the study brief, report, relevant prior work, and evidence for the main claim. Ask what the report contributes, which objection is strongest, and what further evidence or narrower claim would address it. Check the objection and any consequential missed precedent against the sources. Record the response and how it affected the conclusion.
 
 An agent can propose a finding for the thesis in the study's judgment section. For an application-led finding, explain which choice in a lightweight recommender it could inform and under what conditions that judgment might transfer. When elecdot adopts it, link the study from the [current work summary](../docs/current_work.md) or the relevant dated decision record and record what was accepted, when, and why. Revise the [charter](../docs/01_research_charter.md) only when the accepted decision changes a governing agreement.

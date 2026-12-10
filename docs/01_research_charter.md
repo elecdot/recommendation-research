@@ -94,7 +94,7 @@ Increase experimental scope and validation strength as the importance of a claim
 
 Success means producing a clearly formulated and worthwhile problem, credible evidence, reusable implementations or records, and an explanation of the results and their limits. A short exploration has value in its own right when its evidence changes which question to pursue or which explanation remains plausible.
 
-When an agent commits to sustained research, the aim from the outset is a contribution that peers familiar with the closest work would have reason to read and could independently assess. The evidence determines the claim the study can make and whether a full report is warranted.
+Sustained agent-led research should withstand peer review at a conference or journal suited to its contribution. The evidence determines the claim the study can make and whether a full report is warranted.
 
 Reliable negative results, conditions under which a method fails, and analyses of reproduction discrepancies may also constitute substantive contributions.
 
@@ -104,7 +104,7 @@ Publication, a leading benchmark result, and continued research are possible asp
 
 Revise the charter when an accepted decision changes the project's purpose, scope, responsibilities, or standards of evidence. Record the date, change, and rationale here. Reopen an accepted decision when new evidence undermines a premise, an agreed reconsideration condition occurs, or reconsideration is explicitly requested.
 
-**Version 0.5 is the provisional baseline for agent-led research.** Use the [agent-led study guide](../agents/README.md) for subsequent commissions. Revisit its defaults if a later study exposes a consequential gap in discovery or review, the effort becomes disproportionate to the decision, or elecdot asks to change them.
+**Version 0.6 is the provisional baseline for agent-led research.** Use the [agent-led study guide](../agents/README.md) for subsequent commissions. Revisit its defaults if a later study exposes a consequential gap, the effort becomes disproportionate to the decision, or elecdot asks to change them.
 
 Keep elecdot's active thesis question and next step in the [current work summary](current_work.md). Keep sources, configurations, observations, and interpretations with the study that produced them. A weekly discussion can record a decision and its rationale there or in a dated discussion note. When a problem has converged, a research proposal can bring together its setting, hypothesis, baselines, evaluation plan, and resource needs.
 
@@ -114,4 +114,5 @@ Keep elecdot's active thesis question and next step in the [current work summary
 | 0.2 | 2026-12-01 | Recorded elecdot's decision on agent-led studies and moved the dated starting state into the current work summary so progress can be maintained independently. |
 | 0.3 | 2026-12-10 | Opened the thesis to application and algorithmic contributions in lightweight recommendation. Earlier studies grew around concrete device budgets, and elecdot wants agents to discover and complete valuable questions independently of thesis adoption. |
 | 0.4 | 2026-12-10 | Recognized lightweight exploration as a research outcome when it changes a judgment. For sustained studies, elecdot wants the potential contribution to peers to guide the work from the start. |
-| 0.5 | 2026-12-10 | elecdot accepted the short-video trial. The reframed question led to a testable modeling decision, and an independent review exposed a counterexample that narrowed the conclusion. One such review is now the default for full agent-led reports. [Review and response](../agents/short-video-co-watch/review.md) |
+| 0.5 | 2026-12-10 | elecdot accepted the short-video trial. The reframed question led to a testable modeling decision, and an independent review exposed a counterexample that narrowed the conclusion. [Review and response](../agents/short-video-co-watch/review.md) |
+| 0.6 | 2026-12-10 | elecdot observed that the previous wording encouraged agents to defer independent input until a report was ready. The revised expectation describes the quality of the research. |
