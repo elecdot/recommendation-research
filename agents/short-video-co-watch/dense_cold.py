@@ -163,7 +163,7 @@ def records(y, common, model, family):
     n_users = EVALUATION.stop - EVALUATION.start
     n = np.zeros((n_users, len(pairs)), np.int16)
     values = {p: np.zeros_like(n) for p in (*BASES, *UPDATES)}
-    metrics = {p: np.zeros((n_users, 4)) for p in values}
+    metrics = {p: np.zeros((n_users, 6)) for p in values}
     slopes = study.signals(model)[:2]
     for idx, labels, pa, states in score_batches(y, common, model, family, EVALUATION):
         visible = (labels >= 0).all(axis=2)
@@ -180,16 +180,21 @@ def records(y, common, model, family):
             val = choice_values(p, labels)
             np.add.at(values[name].T, group, (val * visible).T)
             logloss = -(labels[:, :, 1:] * np.log(p) + (1 - labels[:, :, 1:]) * np.log1p(-p)).mean(axis=2)
+            error = p - labels[:, :, 1:]
+            squared = (error**2).mean(axis=2)
+            level = error.mean(axis=2)**2
+            contrast = ((error[:, :, 0] - error[:, :, 1]) / 2)**2
             metrics[name] += np.stack([
                 (visible & (choice != blind_choice)).sum(axis=1), (visible & rev).sum(axis=1),
-                (visible * ((p - labels[:, :, 1:])**2).mean(axis=2)).sum(axis=1), (visible * logloss).sum(axis=1),
+                (visible * squared).sum(axis=1), (visible * logloss).sum(axis=1),
+                (visible * level).sum(axis=1), (visible * contrast).sum(axis=1),
             ], axis=1)
     return n, values, metrics
 
 
 def evaluate(panel, work, out):
     y = panel["long"]
-    rows, comparisons, stored, actions = [], [], {}, {}
+    rows, comparisons, decompositions, stored, actions = [], [], [], {}, {}
     reference_tasks = reference_n = None
     reference_excess = None
     with (out / "dense-cold-development.csv").open() as fp:
@@ -232,6 +237,14 @@ def evaluate(panel, work, out):
         contrasts.extend((f"{p}_minus_best", p, best) for p in UPDATES)
         for name, test, control in contrasts:
             compare(family, budget, name, values[test] - values[control], (metrics[test][:, 3] - metrics[control][:, 3]) / counts)
+            if name in ("broad_minus_blind", "broad_minus_expected", "always_minus_best"):
+                deltas = (metrics[test] - metrics[control]) / counts[:, None]
+                assert np.allclose(deltas[:, 2], deltas[:, 4] + deltas[:, 5], atol=1e-12)
+                summaries = {}
+                for field, column in (("brier", 2), ("shared_level", 4), ("candidate_contrast", 5)):
+                    mean, low, high = study.interval(deltas[:, column])
+                    summaries.update({field: mean, f"{field}_viewer_low": low, f"{field}_viewer_high": high})
+                decompositions.append(dict(target=family, profile_positions=budget, comparison=name, **summaries))
         for name, test, control in (("fallback_actual_minus_blind", "actual", "blind"),
                                     ("fallback_pair_minus_best", "pair", "best")):
             def selected(key):
@@ -247,6 +260,7 @@ def evaluate(panel, work, out):
         compare("long", "0-vs-512", name, d0 - d512, l0 - l512)
     study.csv_table(out / "dense-cold-ranking.csv", rows)
     study.csv_table(out / "dense-cold-contrasts.csv", comparisons)
+    study.csv_table(out / "dense-cold-brier.csv", decompositions)
 
 
 def main():
