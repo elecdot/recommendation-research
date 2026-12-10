@@ -14,7 +14,7 @@ A lightweight exploration can end with a dated finding that changes a research d
 
 ### Discovery brief of 2026-12-10
 
-**Closed 2026-12-10.** The selected study asks [what shared long viewing adds beyond shared exposure in short-video recommendation](short-video-co-watch/README.md). The handoff records the alternatives, primary sources, and a check on how often the proposed comparison is possible.
+**Closed 2026-12-10.** The selected study asks [when a viewer’s response to one video should change which other video is recommended after exposure patterns change](short-video-co-watch/README.md). Its [research proposal](short-video-co-watch/proposal.md) develops the initial co-watch question, the closest precedents, and the evidence that could distinguish an audience effect from a useful change in candidate order.
 
 For this round, give priority to a problem in a recommendation application or in the model or learning algorithm itself. elecdot wants to see which problems an agent can discover when given this emphasis and the freedom to choose the application, phenomenon, and method. Close this brief with a date and either a link to the selected study or a short finding with the evidence behind the decision. Subsequent rounds return to open selection across applications, algorithms, and systems.
 
