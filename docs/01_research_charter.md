@@ -92,7 +92,9 @@ Increase experimental scope and validation strength as the importance of a claim
 
 ### Meaningful outcomes
 
-Success means producing a clearly formulated and worthwhile problem, credible evidence, reusable implementations or records, and an explanation of the results and their limits. On that foundation, the project aims to produce findings or improvements of research value.
+Success means producing a clearly formulated and worthwhile problem, credible evidence, reusable implementations or records, and an explanation of the results and their limits. A short exploration has value in its own right when its evidence changes which question to pursue or which explanation remains plausible.
+
+When an agent commits to sustained research, the aim from the outset is a contribution that peers familiar with the closest work would have reason to read and could independently assess. The evidence determines the claim the study can make and whether a full report is warranted.
 
 Reliable negative results, conditions under which a method fails, and analyses of reproduction discrepancies may also constitute substantive contributions.
 
@@ -109,3 +111,4 @@ Keep elecdot's active thesis question and next step in the [current work summary
 | 0.1 | 2026-12-01 | Established the thesis context, exploratory scope, and evidence standards. |
 | 0.2 | 2026-12-01 | Recorded elecdot's decision on agent-led studies and moved the dated starting state into the current work summary so progress can be maintained independently. |
 | 0.3 | 2026-12-10 | Opened the thesis to application and algorithmic contributions in lightweight recommendation. Earlier studies grew around concrete device budgets, and elecdot wants agents to discover and complete valuable questions independently of thesis adoption. |
+| 0.4 | 2026-12-10 | Recognized lightweight exploration as a research outcome when it changes a judgment. For sustained studies, elecdot wants the potential contribution to peers to guide the work from the start. |
