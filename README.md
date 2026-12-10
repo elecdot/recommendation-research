@@ -29,3 +29,5 @@ The earlier LightGCN reproduction has its own uv project, pinned upstream revisi
 Start a mainline reading or discussion note under `docs/` when there is evidence or a decision to keep. A mainline study with runnable code can use `experiments/<question>/` for its scripts, configuration, and results. Link the relevant record from [current work](docs/current_work.md).
 
 Keep compact evidence alongside the question that produced it. Large local downloads, checkpoints, and raw logs can live under `artifacts/<question>/`, which Git ignores. Record how to retrieve or regenerate any such artifact used in a finding.
+
+The [artifact inventory and restore commands](artifacts/README.md) locate the short-video inputs and the archived data, fitted models and event-level results from the three earlier studies.
