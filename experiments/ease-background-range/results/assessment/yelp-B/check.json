@@ -1,0 +1,44 @@
+{
+ "setting": "yelp-B",
+ "screen_lock": "5a1727d32210b2fd4f2e443672aa3bf3a1c02ab2d7c106f4f148d1cd12890fb7",
+ "assessment_code": {
+  "assess.py": "3dab31b914bd32233498f9e93dd5f3d86021db4028abda4ccc13b2956553783c",
+  "score_scale.py": "3c56e849369668b0f25db871a918ee54b28f0f578a87d2d1db16490c301f131b",
+  "range_rank.py": "e094ab64c36a65a5ab2004c6589888eb1738ec0bf2eeb1b730061696b5ad38d3",
+  "range_rank.cpp": "a6b969bff33f21d243bb4df5c6377ea0b0d361b1ed1c726239e73db6c66d6a67"
+ },
+ "event_sha256": "be11e15f5ed19174311866b0b384208bfbb56aa44d4dbd5e75773346b9406225",
+ "effect_sha256": "83e5596cd6e48bc20db877461e50cb9e6ed69ed3c72339697468f360cbc9412d",
+ "max_old_gain_error": 0.0,
+ "max_mean_degree_coordinate_error": 0.0,
+ "ties": {
+  "zero-degree": {
+   "mean_at_boundary": 1.0,
+   "median_at_boundary": 1.0,
+   "users_boundary_tied": 0,
+   "changed_top100_order": 0,
+   "changed_top100_members": 0
+  },
+  "zero-full": {
+   "mean_at_boundary": 1.0,
+   "median_at_boundary": 1.0,
+   "users_boundary_tied": 0,
+   "changed_top100_order": 0,
+   "changed_top100_members": 0
+  },
+  "ray-degree": {
+   "mean_at_boundary": 1.0,
+   "median_at_boundary": 1.0,
+   "users_boundary_tied": 0,
+   "changed_top100_order": 0,
+   "changed_top100_members": 0
+  },
+  "ray-full": {
+   "mean_at_boundary": 1.0,
+   "median_at_boundary": 1.0,
+   "users_boundary_tied": 0,
+   "changed_top100_order": 0,
+   "changed_top100_members": 0
+  }
+ }
+}

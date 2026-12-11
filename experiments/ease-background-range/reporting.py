@@ -9,6 +9,7 @@ from tempfile import TemporaryDirectory
 
 import numpy as np
 import scipy
+from scipy.stats import t
 from workspace import CACHE,DATA,HERE,OLD,OLD_CACHE,OUT,REAL,ROOT,SETTINGS,digest,read,read_json,write_json,write_rows
 from pure_null import INPUTS,MASTER
 from chain_stability import CHAINS,EXTRA
@@ -74,6 +75,16 @@ def tables():
             relative.append(dict(analysis=mode,reference=s,real_relative=rel(s),world_mean=vals.mean(),
                        world_median=np.median(vals),world_max=vals.max(),at_least_real=int((vals>=rel(s)).sum())))
     write_rows(OUT/"relative-descriptive.csv",relative)
+    changes=[]
+    for s in SETTINGS:
+        with np.load(CACHE/s/"assessment-events.npz") as events:
+            for old,new in (("old_native","finite_native"),("old_models","finite_models")):
+                before,after=events[old],events[new]
+                diff=(after[1]-after[0])-(before[1]-before[0])
+                for j,k in enumerate((20,100,500)):
+                    v=diff[:,j];m=float(v.mean());w=t.isf(.025,len(v)-1)*v.std(ddof=1)/np.sqrt(len(v))
+                    changes.append(dict(setting=s,old=old,new=new,k=k,change=m,user_lo=m-w,user_hi=m+w))
+    write_rows(OUT/"paired-change.csv",changes)
     cs=read(OUT/"curves.csv")
     f={(r["setting"],int(r["cap"]),r["family"]):r for r in cs}
     ws=SETTINGS[3:];rows=[]

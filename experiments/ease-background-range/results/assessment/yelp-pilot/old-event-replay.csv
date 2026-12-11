@@ -1,0 +1,10 @@
+setting,contrast,quantity,k,users,max_abs_user_error,mean_signed_error,mean_abs_user_error,nonidentical_values,users_above_1e_12
+yelp-pilot,old_models,off,20,1418,0.0,0.0,0.0,0,0
+yelp-pilot,old_models,off,100,1418,0.0,0.0,0.0,0,0
+yelp-pilot,old_models,off,500,1418,1.4344776649855007e-06,1.0116203561251769e-09,1.0116203561251769e-09,1,1
+yelp-pilot,old_models,on,20,1418,0.0,0.0,0.0,0,0
+yelp-pilot,old_models,on,100,1418,0.0,0.0,0.0,0,0
+yelp-pilot,old_models,on,500,1418,0.0,0.0,0.0,0,0
+yelp-pilot,old_models,on_minus_off,20,1418,0.0,0.0,0.0,0,0
+yelp-pilot,old_models,on_minus_off,100,1418,0.0,0.0,0.0,0,0
+yelp-pilot,old_models,on_minus_off,500,1418,1.4344776649855007e-06,-1.0116203561251769e-09,1.0116203561251769e-09,1,1

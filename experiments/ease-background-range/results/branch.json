@@ -1,0 +1,36 @@
+{
+ "working_branch": "advance_to_independent_review",
+ "eligible_for_review_of_next_phase": true,
+ "assessments_are_development_replays": true,
+ "recurrence_interval_scope": "operational, reused world draws and past settings; not prospective",
+ "real_banks": [
+  "yelp-pilot",
+  "yelp-A",
+  "yelp-B"
+ ],
+ "magnitude_threshold": 0.002,
+ "world_frequency_boundary": 0.2,
+ "primary_numeric_pass_all_three_banks": {
+  "finite": true,
+  "formula": true,
+  "tail": true
+ },
+ "direct_numeric_pass_all_three_banks": {
+  "finite": true,
+  "formula": true,
+  "tail": true
+ },
+ "ray_probe_numeric_pass_by_bank": {
+  "yelp-pilot": true,
+  "yelp-A": true,
+  "yelp-B": true
+ },
+ "largest_128_stress_upper_with_ray": 0.29227319650798933,
+ "largest_tail_stress_upper_with_ray": 0.11734615615494873,
+ "post_tail_unclosed_real": [],
+ "post_tail_unclosed_worlds": [],
+ "endpoint_beta_hits": 0,
+ "screening_manifest_sha256": "5326b829c504123c4285db36cf85a457aa73f9e47485a5ee5eb705b104d3598d",
+ "direct_manifest_sha256": "bc6f522e5a979fa439c8ed0dcd58262850e71ff7881356a1063c6d2fd1042e65",
+ "ray_manifest_sha256": "be599459ba46ede0215719e35a0867ec155dacaea447517d4bc622432c160204"
+}
