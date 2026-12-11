@@ -3,6 +3,7 @@
 import argparse
 import json
 from itertools import combinations
+from pathlib import Path
 from statistics import median
 
 import numpy as np
@@ -12,7 +13,7 @@ from curveball import checkpoints
 from margins import digest_matrix, realize
 from movie_profiles import MOVIE_DATA, MOVIE_OUT, digest
 from nulls import fit_bank, fit_null
-from pure_null import CUTOFFS, assess
+from pure_null import CUTOFFS, assess, source_digest
 from ranking import FAMILIES, Fold, Scorer, best, select_rules
 from scipy import sparse
 from study import write_rows
@@ -144,6 +145,12 @@ def select():
     ]
     write_rows(MOVIE_OUT / "choices.csv", rows)
     locked = {
+        "scoring_source_sha256": source_digest(),
+        "confirmation_source_sha256": digest(Path(__file__)),
+        "cohort_source_sha256": digest(Path(__file__).with_name("movie_profiles.py")),
+        "diagnostic_source_sha256": digest(
+            Path(__file__).with_name("chain_stability.py")
+        ),
         "train_sha256": manifest["train_sha256"],
         "split_sha256": digest(MOVIE_OUT / "split.json"),
         "bank_sha256": digest(bank_path),
@@ -200,6 +207,16 @@ def check_full_sort(sc, fold, table, native_bg, beta, events):
 def final():
     frozen_path = MOVIE_OUT / "frozen.json"
     locked = json.loads(frozen_path.read_text())
+    assert source_digest() == locked["scoring_source_sha256"]
+    assert digest(Path(__file__)) == locked["confirmation_source_sha256"]
+    assert (
+        digest(Path(__file__).with_name("movie_profiles.py"))
+        == locked["cohort_source_sha256"]
+    )
+    assert (
+        digest(Path(__file__).with_name("chain_stability.py"))
+        == locked["diagnostic_source_sha256"]
+    )
     assert digest(MOVIE_OUT / "split.json") == locked["split_sha256"]
     assert digest(MOVIE_OUT / "grid.csv") == locked["grid_sha256"]
     assert digest(MOVIE_OUT / "choices.csv") == locked["choices_sha256"]
@@ -227,6 +244,12 @@ def final():
         cohort, table, 1.0, [(*bg, 0), (*bg, b)], CUTOFFS, degree_centered=True
     )
     effects["native_nonzero_challenger"] = (challenger[:, 0], challenger[:, 1])
+    nominee = locked["choices"]["nonzero_challenger"]
+    nominated = sc.evaluate(cohort, table, scale, [nominee], CUTOFFS)
+    effects["selected_nonzero_minus_degree"] = (
+        effects["selected_full_minus_degree"][0],
+        nominated[:, 0],
+    )
     rows = []
     for name, (off, on) in effects.items():
         for j, k in enumerate(CUTOFFS):

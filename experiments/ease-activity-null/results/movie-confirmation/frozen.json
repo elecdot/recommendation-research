@@ -1,0 +1,47 @@
+{
+  "scoring_source_sha256": "9e8ee8c51c9c94a172a30c9281eaaf4da719ffa6a97c1f55c34505ac9b987a9a",
+  "confirmation_source_sha256": "79f9dd54219e437fc0088b24185306d0fce701759e41209c2b66665ea8ff14e7",
+  "cohort_source_sha256": "6886aa052cbc13acada73d7859e2294b1fbd4c88a884b195a512b1a27a18bc31",
+  "diagnostic_source_sha256": "d08e0127e4cc00f704f4d9d71b52db030a45d7d3b4de5f02cdf575f84457d86a",
+  "train_sha256": "260c2d1c66733acf552ca964a880eec236309f0dfcbda5b0dbdd86b663f884f4",
+  "split_sha256": "1f1adf32217397767d84ea37ea9e8fe56eafd681375f4d0d58f6661b73328878",
+  "bank_sha256": "1ef76186620996edb9333898ca866d0bc241e68d0be7623b8aefae9c50a5ac88",
+  "table_sha256": "44d047cb9b28c08a0216863814a19f696a29f3ae80eafbfe95902fa3387a1a11",
+  "scale": 2.2407362883455693,
+  "grid_sha256": "b1877c2f189a728085e3dd1fd73856fcb663ff3ff371c167bd4c470467127b03",
+  "choices_sha256": "c4104d55529bb7f264de54a574a78ad03c0e7b0060b0e2d583eaa9a273941315",
+  "choices": {
+    "degree_null": [
+      0.75,
+      -0.75,
+      0
+    ],
+    "plus_observed_residual": [
+      0.75,
+      -0.75,
+      0
+    ],
+    "nonzero_challenger": [
+      0.75,
+      -1,
+      0.25
+    ],
+    "original_background": [
+      -0.25,
+      0,
+      0
+    ],
+    "observed_only": [
+      -0.25,
+      0,
+      0.25
+    ]
+  },
+  "reference_length": 128,
+  "reference_check_passed": true,
+  "empirical_fit": {
+    "cutoff": 3.4718570532277226e-05,
+    "retained": 4043317,
+    "negative": 3144885
+  }
+}

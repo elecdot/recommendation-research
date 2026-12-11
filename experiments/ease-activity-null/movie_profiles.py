@@ -19,6 +19,7 @@ MOVIE_DATA = CACHE / "movie-32m"
 MOVIE_OUT = OUT / "movie-confirmation"
 SINCE = 1577836800  # 2020-01-01T00:00:00Z
 OLD = DATA.parent / "ml-20m"
+SOURCE_MD5 = "d472be332d4daa821edc399621853b57"
 
 
 def digest(path, algorithm="sha256"):
@@ -36,12 +37,16 @@ def unique_links(archive, dataset):
                 movie = int(r["movieId"])
                 links[int(code)].append(movie)
                 occurrences[movie] += 1
-    return {code: ids[0] for code, ids in links.items() if len(ids) == 1 and occurrences[ids[0]] == 1}
+    return {
+        code: ids[0]
+        for code, ids in links.items()
+        if len(ids) == 1 and occurrences[ids[0]] == 1
+    }
 
 
 def profiles(stream, lookup):
     """Yield date-eligible users, total positive ratings and their distinct mapped positives."""
-    assert next(stream).strip() == b"userId,movieId,rating,timestamp"
+    assert next(stream).decode("utf-8-sig").strip() == "userId,movieId,rating,timestamp"
     previous = 0
     eligible = True
     likes = mapped_count = 0
@@ -82,7 +87,7 @@ def digest_ids(ids):
 def prepare(archive_path, checksum_path):
     (published,) = re.findall(r"\b[0-9a-fA-F]{32}\b", checksum_path.read_text())
     published = published.lower()
-    assert digest(archive_path, "md5") == published
+    assert published == SOURCE_MD5 and digest(archive_path, "md5") == published
     old_archive = OLD.parent / "ml-20m.zip"
     assert (
         digest(old_archive)

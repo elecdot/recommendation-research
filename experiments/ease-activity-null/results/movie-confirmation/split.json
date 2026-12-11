@@ -1,0 +1,37 @@
+{
+  "source_32m_md5": "d472be332d4daa821edc399621853b57",
+  "source_32m_sha256": "e4a68655d7386b8f95f2f2424b2ff975dfdd15ffd59e0d864a14dca43e99d6ee",
+  "catalog_sha256": "f7999d6aaa09a6a102967a3b290abed10e423b60ea8c8f8b62a3310fabf5aa4f",
+  "catalog_items": 20108,
+  "uniquely_mapped_catalog_items": 18789,
+  "users_after_date": 21529,
+  "positive_ratings_after_date": 1947901,
+  "mapped_positive_ratings": 1536166,
+  "distinct_mapped_positives": 1536166,
+  "eligible_train_users": 4124,
+  "eligible_evaluation_users": 13908,
+  "train_users": 4124,
+  "train_edges": 95487,
+  "warm_items": 4208,
+  "train_sha256": "260c2d1c66733acf552ca964a880eec236309f0dfcbda5b0dbdd86b663f884f4",
+  "user_id_hashes": {
+    "train": "de06ff01da8205ce2a0dc6c945cb672e49379d205433238702f66b7c377c68d0",
+    "screen": "ab1e01cf3b993dd3ed3dedb4d15507b1a485c55598dd50e71ad41bc59b2a7284",
+    "final": "56d0935da76eb81d27e9496cca1e4179e087d97caed741275a51df3afc47aa84"
+  },
+  "screen": {
+    "users": 1024,
+    "history_edges": 20966,
+    "target_edges": 83936,
+    "history_sha256": "79501636cee3f4690c0d2a7820f659063b6866e1d0521cabc06162be0e3dadcc",
+    "target_sha256": "315ca75987877497cdeb20cd1d11eda7ceab12a2bf34d1a35423accdb7b2106c",
+    "cold_targets": 4557
+  },
+  "final": {
+    "users": 5000,
+    "history_edges": 99974,
+    "target_edges": 399999,
+    "history_sha256": "f04ef7c0f0ec441eb510e328c97382aee97d0ca2fce1c9afdbb5bffa602509c3",
+    "target_sha256": "51c8b8f675994b80acf2991be7039eccf232edc447daa87824a7b84d4cfc421f"
+  }
+}

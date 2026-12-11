@@ -13,3 +13,20 @@
 Add two independently rewired observed-start training chains at the same 64/128 checkpoints to compare against four margin-only starts. Before opening final outcomes, check the pooled screening-score drift and the contrasting-start gap against 1.5 times the median independent same-start single-chain distance, for both the full table and the projected scores. If either exceeds that bound, double once to 256, repeat, and disclose residual instability. Use the four margin-start endpoints for the selected scorer. Report the screening-score precision directly even when different starts agree. The primary interval is conditional on this fit, screening and reference bank. A model check specific to movie margins would require its own pure-null worlds.
 
 The publisher's MD5 for the 32M archive is `d472be332d4daa821edc399621853b57`. The preparation script also records its SHA-256. The selector opens training and screening files. A separate entry point verifies the frozen choices, weight bank and reference table before scoring final users. [Publisher checksum](https://files.grouplens.org/datasets/movielens/ml-32m.zip.md5) · [Cohort preparation](movie_profiles.py) · [Selection and final assessment](movie_confirmation.py)
+
+**Screening clarification before final assessment.** The full and degree-only winners both select $\beta=0$. The screen-nominated nonzero rule has $(a,c,b)=(0.75,-1,0.25)$. Report the prespecified $\beta=0.25$ switch at the degree winner's background and also its exact nominated scoring rule versus the degree winner as a descriptive comparison. Both use the completed screening search. The primary remains the selected native switch. The deterministic screening replay must reproduce the recorded grid and choices hashes before the lock commit.
+
+## Reproduction from the repository root
+
+Use the archived MovieLens-20M catalog and release zip from the earlier study. Download the 32M archive and its checksum to the ignored artifact directory. The training/reference stage writes the frozen model and choices. The final stage reads that frozen record.
+
+```sh
+study=experiments/ease-activity-null
+cache=artifacts/ease-activity-null
+curl --fail --location --output "$cache/ml-32m.zip" https://files.grouplens.org/datasets/movielens/ml-32m.zip
+curl --fail --location --output "$cache/ml-32m.zip.md5" https://files.grouplens.org/datasets/movielens/ml-32m.zip.md5
+export OPENBLAS_NUM_THREADS=8 OMP_NUM_THREADS=8
+uv run --locked python "$study/movie_profiles.py" "$cache/ml-32m.zip" "$cache/ml-32m.zip.md5"
+uv run --locked python "$study/movie_confirmation.py" select
+uv run --locked python "$study/movie_confirmation.py" final
+```
