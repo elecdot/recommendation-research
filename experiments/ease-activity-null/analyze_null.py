@@ -130,12 +130,14 @@ def summarize(length, first, last):
         for w in worlds
     )
     center = read_csv(OUT / "degree-centered-fixed.csv")
-    native = next(
-        float(r["diff"])
+    native_row = next(
+        r
         for r in center
         if (r["reference"], r["background_anchor"], r["k"])
         == ("native_magnitude", "degree_null", "100")
     )
+    native = float(native_row["diff"])
+    yelp_relative = native / float(native_row["ndcg_off"])
     rows = []
     for name in (r["contrast"] for r in worlds[0]["effects"] if r["k"] == 100):
         effects = [
@@ -143,6 +145,7 @@ def summarize(length, first, last):
             for w in worlds
         ]
         values = np.array([r["diff"] for r in effects])
+        relative = values / np.array([r["off"] for r in effects])
         width = (
             t.ppf(0.975, len(values) - 1) * values.std(ddof=1) / np.sqrt(len(values))
         )
@@ -158,6 +161,9 @@ def summarize(length, first, last):
                 "maximum": values.max(),
                 "mean_off": np.mean([r["off"] for r in effects]),
                 "mean_on": np.mean([r["on"] for r in effects]),
+                "mean_relative": relative.mean(),
+                "median_relative": np.median(relative),
+                "at_least_yelp_relative": int((relative >= yelp_relative).sum()),
                 "positive": int((values > 0).sum()),
                 "zero": int((values == 0).sum()),
                 "paired_lo_above_zero": sum(r["lo"] > 0 for r in effects),
@@ -188,6 +194,7 @@ def summarize(length, first, last):
         "first": first,
         "last": last,
         "yelp_native": native,
+        "yelp_relative": yelp_relative,
         "at_least_yelp": hits,
         "rate": hits / n,
         "exact95_low": two_lo,
