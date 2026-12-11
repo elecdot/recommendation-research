@@ -10,9 +10,9 @@ Yelp 先导实验中，把 EASE 负权重的绝对值记为 $m$，把保留用�
 
 训练使用 Yelp2018 原划分的 13,710 个用户、38,048 个目录物品和 325,096 条互动。每个模拟世界的输入只有带标签的度数与随机种子。先用最高剩余列度构造一张满足边际的简单二部图，再用 Curveball 重配独占的物品，抽到原地步也计数。实证训练图与四张参照训练图分别抽取、分别拟合。每次使用正则强度 256，在全目录按系数绝对值保留前 1%，保留阈值上的并列值。正分、候选背景、缩放系数都从该世界的训练数据重算。参照先在每张图内按精确的来源和目标物品度数汇总非对角负幅度，再跨四次拟合取平均。[零模型与裁剪](../../experiments/ease-activity-null/nulls.py) · [数据源、划分与输入摘要](../../experiments/ease-activity-null/protocol.md)
 
-1,024 位筛选用户与 1,418 位评估用户分别生成。两组各自保留每位用户的互动总数、输入长度和每件物品在该组的总出现数。均匀地从生成的完整档案中抽取输入，剩余物品作为目标。输入与目标互斥，两者各自的物品频次可随遮蔽变化。模型能看到模拟历史，评价物品频次只进入生成器。目录、输入屏蔽、并列次序与 NDCG 的理想分母沿用先导实验。[生成和边际断言](../../experiments/ease-activity-null/evaluation_null.py) · [作者数据遮蔽规则](../ease-negative-weight-ranking/author_data.py)
+1,024 位筛选用户与 1,418 位评估用户分别生成。两组各自保留每位用户的互动总数、输入长度和每件物品在该组的总出现数。同一商户在训练和评价中的流行度仍按原目录对齐。均匀地从生成的完整档案中抽取输入，剩余物品作为目标。筛选组由 14,419 条输入和 57,864 条目标构成，评估组对应 19,033 和 76,148 条。输入与目标互斥，两者各自的物品频次可随遮蔽变化。模型能看到模拟历史，评价物品频次只进入生成器。目录、输入屏蔽、并列次序与 NDCG 的理想分母沿用先导实验。[生成和边际断言](../../experiments/ease-activity-null/evaluation_null.py) · [作者数据遮蔽规则](../ease-negative-weight-ranking/author_data.py)
 
-每份模拟都在自己的筛选用户上走完原有五个模型族的粗网格与局部细化。主读数固定度数模型入选的背景，打开完整模型在该世界选中的残差系数。另报训练尺度残差、两个各自调参模型的差、固定 Yelp 系数的结果和只按训练流行度排序的基线。用户配对区间以该世界的拟合和选择为条件。重现概率以独立模拟世界为单位。[打分与选参](../../experiments/ease-activity-null/ranking.py) · [各模拟世界的生成和评估](../../experiments/ease-activity-null/pure_null.py)
+每份模拟都在自己的筛选用户上走完原有五个模型族的粗网格与局部细化。主读数固定度数模型入选的背景，打开完整模型在该世界选中的残差系数。另报训练尺度残差、两个各自调参模型的差、固定 Yelp 系数的结果和只按训练流行度排序的基线。用户配对区间描述给定拟合和选择下的用户间波动。同一评价组的用户还受固定物品总数约束，重现频率及其二项区间以独立模拟世界为单位。[打分与选参](../../experiments/ease-activity-null/ranking.py) · [各模拟世界的生成和评估](../../experiments/ease-activity-null/pure_null.py)
 
 ## 链长与参照精度
 
@@ -26,7 +26,9 @@ Yelp 先导实验中，把 EASE 负权重的绝对值记为 $m$，把保留用�
 | 全目录可选候选上的参照分 | 5.09% | 3.65% | 10.28% |
 | 正分排名前 100 个候选上的参照分 | 7.09% | 5.02% | 14.14% |
 
-四链均值从 32 到 64 时的分数差为 5.00086%，从 64 到 128 为 5.09%，两次都超过事先设的 5% 容差。加入独立链后分数差降至 3.65%。两种起点各取四条链所得表值相差 10.76%，相应参照分相差 5.06%，均低于同起点的单链间波动。采用 128 次行对尝试/用户生成模拟图。八链结果支持这个长度用于估计汇总参照；四次抽样和稀有单元格仍有明显噪声，每个世界独立抽取自己的四张参照图，将这种噪声计入重现频率。[四链判据](../../experiments/ease-activity-null/results/chain-length-decision-128.csv) · [八链判据](../../experiments/ease-activity-null/results/chain-length-decision-128-eight.csv)
+四链均值从 32 到 64 时的分数差为 5.00086%，从 64 到 128 为 5.09%，两次都超过事先设的 5% 容差。加入独立链后分数差降至 3.65%。两种起点各取四条链所得表值相差 10.76%，相应参照分相差 5.06%，均低于同起点的单链间波动。采用 128 次行对尝试/用户生成模拟图。八链结果支持这个长度用于估计汇总参照。四次抽样和稀有单元格仍有明显噪声，每个世界独立抽取自己的四张参照图，将这种噪声计入重现频率。[四链判据](../../experiments/ease-activity-null/results/chain-length-decision-128.csv) · [八链判据](../../experiments/ease-activity-null/results/chain-length-decision-128-eight.csv)
+
+两组独立的四条链在延长时是否沿同一方向变化？将每组 128 时的均值减去 64 时的均值，在与上表相同的权重下计算两个变化向量的夹角余弦。按完整表得到 0.007，按用户参照分得到 0.009，按正分前 100 名得到 −0.023。两组变化幅度相近，方向接近正交。这项事后检查支持有限抽样起伏的解释。[两组变化向量的投影](../../experiments/ease-activity-null/results/chain-drift-alignment.csv)
 
 评价用户的档案比训练用户更长，所以在两组评价边际上另做了检查。取每条链与自身初始图的边重叠率，减去同一初始图与其他三条链终点的平均重叠率。筛选组和评估组在长度 4 的最大绝对差分别为 9.05 和 8.56 个百分点，长度 128 时分别为 0.036 和 0.082 个百分点。评估组最热门 100 件物品两两同现次数的均方根，在长度 4 时跨链为 2.31–6.94，长度 128 时为 2.32–2.37。上述诊断针对进入比较的统计量，完整矩阵分布的混合时间仍未知。[评价图诊断](../../experiments/ease-activity-null/results/evaluation-chain-check-128.csv)
 
@@ -41,3 +43,49 @@ Yelp 先导实验中，把 EASE 负权重的绝对值记为 $m$，把保留用�
 | 第二组长链 | (−2, 1) | +0.004660 [0.003375, 0.005945] | +0.004660 |
 
 对两个入选背景在 1,024 位筛选用户上交叉复算。三组参照下，$(−2.5,2)$ 都比 $(−2,1)$ 高 0.00021–0.00030，但先导和第二组的局部细化都没有考察前者。因此约千分之一的增量差包含了有限搜索对候选背景的取舍。固定系数时，两组长链给出的差距仅为 0.000129。以上敏感性检查保留最初的判定线，并补报两条重选参判定线。[筛选集交叉核对](../../experiments/ease-activity-null/results/degree-choice-sensitivity.csv)
+
+## 24 份纯零模拟的排名结果
+
+**0/24 达到预设的 Yelp 增量 +0.004586。** 在固定度数背景下打开本世界选中的残差，NDCG@100 从平均 0.034365 变为 0.034499，平均差为 **+0.000135**，跨世界均值的 95% t 区间为 **[+0.000028, +0.000241]**。14 份提高，7 份降低，3 份为零。最大的 +0.000676 也低于 +0.002，以及两次长链重选参的 +0.003570 和 +0.004660。零次命中的单侧精确二项 95% 上界为 **11.73%**，双侧 95% 区间为 **[0, 14.25%]**。按模拟前约定的 20% 分界，应转入独立真实数据确认。[重现频率](../../experiments/ease-activity-null/results/pure-null/recurrence-1-24.csv) · [两组真实参照的敏感性](../../experiments/ease-activity-null/results/pure-null/reference-sensitivity-1-24.csv)
+
+![24 个模拟世界的固定背景收益与三组真实 Yelp 对照](../../experiments/ease-activity-null/results/pure-null/world-gains.png)
+
+每个绿色点是一份独立模拟。紫色点来自相同的 Yelp 开发用户，线段为给定该次拟合与选择的用户配对 95% 区间。横轴单位为 0.001 NDCG@100。[矢量图](../../experiments/ease-activity-null/results/pure-null/world-gains.pdf)
+
+| 模拟中改变的打分规则 | 平均 ΔNDCG@100 | 中位数 | 24 份的最小值至最大值 |
+| --- | ---: | ---: | ---: |
+| 固定本世界度数背景，打开选中的原始单位残差 | +0.000135 | +0.000093 | −0.000283 至 +0.000676 |
+| 固定本世界度数背景，统一打开 $\beta=1.75$ | +0.000179 | +0.000161 | −0.000238 至 +0.000679 |
+| 完整模型与度数模型各自选参 | +0.000083 | 0.000000 | −0.000387 至 +0.000691 |
+| 整套冻结 Yelp 原始单位系数，打开其残差 | −0.000898 | −0.001055 | −0.001645 至 −0.000040 |
+
+21 份模拟选中正残差系数，3 份选中零。度数模型有 21 份把两个背景系数都选到了搜索上界 +5。完整模型相对度数模型在筛选用户上的平均增量为 +0.000395，在独立评估用户上为 +0.000083。直接按训练流行度排序的 NDCG@100 平均为 0.035325，23 份超过度数模型。这些结果说明，只有度数结构时，这套流程也能选中残差并得到小幅改善。按本世界的基线换算，主增量平均为 0.396%，最大的相对增量为 1.979%，历史 Yelp 为 2.965%。[各世界的筛选结果](../../experiments/ease-activity-null/results/pure-null/choices.csv) · [汇总比较](../../experiments/ease-activity-null/results/pure-null/summary-1-24.csv) · [逐次配对结果](../../experiments/ease-activity-null/results/pure-null/effects.csv)
+
+在前 20 名，模拟主增量均值为 +0.000166，真实 Yelp 为 +0.001406，真实用户区间跨零。在前 500 名，模拟均值为 +0.000329，最大 +0.001011，真实 Yelp 为 +0.017176。注册的重现判断使用前 100 名。生成实验同时改变了训练结构与评价档案，能够检验两端度数与整套拟合流程能多常产生目标量级。真实数据中的地点、共同曝光、偏好以及正负分在这些结构下的共同校准，仍是不同的机制解释。[各截断点](../../experiments/ease-activity-null/results/pure-null/cutoffs-1-24.csv)
+
+## 核验
+
+24 个世界一共使用 120 张不同的 EASE 拟合图和 48 张不同的评价图。由原始边际与种子重跑第 1 份模拟，五张训练图、两组模拟档案和五个入选规则全部重现。更换 BLAS 与 OpenMP 线程数后，436 项筛选平均分的最大绝对差为 $3.25\times10^{-8}$。逐用户 NDCG@20 和 @100 一致，@500 的最大绝对差为 $5.22\times10^{-6}$。另一次独立复核重建了第 7 份模拟的筛选和评估档案及三套真实 Yelp 打分，并从逐用户记录复算 432 项评价汇总，核查了 10,500 行候选系数与入选规则。[重复运行记录](../../experiments/ease-activity-null/results/pure-null/replay-world-1.json) · [五次拟合的图与阈值](../../experiments/ease-activity-null/results/pure-null/fits.csv) · [两组评价档案的种子与摘要](../../experiments/ease-activity-null/results/pure-null/cohorts.csv)
+
+## 复现
+
+从仓库根目录运行。Yelp 划分、真实系数和先导结果的恢复步骤见前一项研究。模拟代码与核验后的生成器见 `c7a13b5`，四链与八链的实测对照见 `7860edf`。本机使用锁定环境的 Python 3.12.16、NumPy 2.5.5、SciPy 1.18.1 和 GCC 13.3.0。模拟主种子为 20261211，每个世界的每张图、每个初态及每份遮蔽使用分开的子种子。小型 JSON 和逐用户分数保存在忽略追踪的 `artifacts/ease-activity-null/pure-null-128/world-*/`。每个世界完成后导出图哈希、系数筛选表、赢家、各项配对差和代码指纹。[输入恢复](../ease-negative-weight-ranking/reproduction.md) · [世界和结果审计](../../experiments/ease-activity-null/analyze_null.py)
+
+```sh
+exp=experiments/ease-activity-null
+export OPENBLAS_NUM_THREADS=7 OMP_NUM_THREADS=7
+uv run --locked python "$exp/chain_stability.py" --extend 128
+uv run --locked python "$exp/chain_stability.py" --extend 128 --eight
+uv run --locked python "$exp/evaluation_null.py" --length 64
+uv run --locked python "$exp/evaluation_null.py" --length 128
+uv run --locked python "$exp/matched_yelp.py" --length 128
+uv run --locked python "$exp/matched_yelp.py" --length 128 --second
+uv run --locked python "$exp/matched_yelp.py" --length 128 --compare-choices
+export OPENBLAS_NUM_THREADS=3 OMP_NUM_THREADS=3
+uv run --locked python "$exp/pure_null.py" --length 128 --workers 2 --worlds 1 2
+export OPENBLAS_NUM_THREADS=2 OMP_NUM_THREADS=2
+uv run --locked python "$exp/pure_null.py" --length 128 --workers 3 --worlds 3 24
+uv run --locked python "$exp/analyze_null.py" --length 128 --eight --worlds 1 24
+uv run --locked python "$exp/replay_world.py" --length 128 --world 1
+uv run --locked python "$exp/world_figure.py"
+```

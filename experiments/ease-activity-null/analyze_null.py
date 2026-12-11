@@ -226,6 +226,58 @@ def summarize(length, first, last):
             }
         )
     write_rows(RESULTS / f"reference-sensitivity-{first}-{last}.csv", sensitivity)
+    cutoffs = []
+    for k in CUTOFFS:
+        yelp = next(
+            r
+            for r in center
+            if (r["reference"], r["background_anchor"], r["k"])
+            == ("native_magnitude", "degree_null", str(k))
+        )
+        null = [
+            next(
+                r["diff"]
+                for r in w["effects"]
+                if r["contrast"] == "native_selected" and r["k"] == k
+            )
+            for w in worlds
+        ]
+        cutoffs.append(
+            {
+                "k": k,
+                "yelp_gain": yelp["diff"],
+                "yelp_lo": yelp["lo"],
+                "yelp_hi": yelp["hi"],
+                "null_mean": np.mean(null),
+                "null_median": np.median(null),
+                "null_min": min(null),
+                "null_max": max(null),
+            }
+        )
+    write_rows(RESULTS / f"cutoffs-{first}-{last}.csv", cutoffs)
+    choices = [{r["family"]: r for r in w["choices"]} for w in worlds]
+    full = [r["plus_observed_residual"] for r in choices]
+    degree = [r["degree_null"] for r in choices]
+    write_rows(
+        RESULTS / f"selection-summary-{first}-{last}.csv",
+        [
+            {
+                "worlds": n,
+                "positive_b": sum(r["b"] > 0 for r in full),
+                "zero_b": sum(r["b"] == 0 for r in full),
+                "negative_b": sum(r["b"] < 0 for r in full),
+                "degree_both_backgrounds_at_plus_five": sum(
+                    r["a"] == r["c"] == 5 for r in degree
+                ),
+                "mean_screen_full_minus_degree": np.mean(
+                    [
+                        a["screen_ndcg100"] - d["screen_ndcg100"]
+                        for a, d in zip(full, degree)
+                    ]
+                ),
+            }
+        ],
+    )
     print(checkpoint)
 
 

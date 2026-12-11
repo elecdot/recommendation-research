@@ -118,6 +118,47 @@ def table_distance(x, h, positive):
     return distance
 
 
+def compare_drift_directions(tables, lengths, distance):
+    """Project independent blocks' 64-to-128 changes onto one another with a shared denominator."""
+    before, after = lengths
+    center = np.mean(list(tables.values()), axis=0)
+    rows = []
+    for start in ("both", "observed", "margins"):
+        changes = []
+        for block in (CHAINS, EXTRA):
+            changes.append(
+                np.mean(
+                    [
+                        tables[s, after] - tables[s, before]
+                        for s in block
+                        if start == "both" or block[s] == start
+                    ],
+                    axis=0,
+                )
+            )
+        left, right = changes
+        # Polarization uses differences whose midpoint is always center.
+        radii = [
+            distance(center + d / 2, center - d / 2)
+            for d in (left, right, (left + right) / 2)
+        ]
+        for name in radii[0]:
+            a, b, pooled = (r[name] for r in radii)
+            cross = (4 * pooled**2 - a**2 - b**2) / 2
+            rows.append(
+                {
+                    "start": start,
+                    "metric": name,
+                    "block_1_rms": a,
+                    "block_2_rms": b,
+                    "pooled_rms": pooled,
+                    "normalized_inner_product": cross,
+                    "cosine": cross / (a * b) if a * b else np.nan,
+                }
+            )
+    write_rows(OUT / "chain-drift-alignment.csv", rows)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
@@ -168,6 +209,8 @@ def main():
         ]
         record("between_starts", f"observed-{t}", f"margins-{t}", *starts)
     write_rows(OUT / f"chain-length-distances{suffix}.csv", rows)
+    if args.eight:
+        compare_drift_directions(tables, lengths, distance)
     for row in rows:
         if row["comparison"] in ("pooled_length", "between_starts"):
             print(row, flush=True)
