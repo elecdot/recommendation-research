@@ -24,6 +24,26 @@ def tables():
                  direct=effects[s,variant+"_direct"]["diff"],world_hits=r["hits"],upper_one95=r["upper_one95"],
                  stress_hits=r["stress_hits"],stress_upper_one95=r["stress_upper_one95"],numeric_criterion=decision))
     write_rows(OUT/"decision.csv",decisions)
+    independent=[]
+    for mode in ("finite","formula","tail"):
+        for s in REAL:
+            k=mode+"_direct";x=effects[s,k];r=rates[k,s]
+            independent.append(dict(analysis=mode,reference=s,native_direct=x["diff"],user_lo=x["lo"],user_hi=x["hi"],
+                   world_hits=r["hits"],upper_one95=r["upper_one95"],stress_hits=r["stress_hits"],
+                   stress_upper_one95=r["stress_upper_one95"],numeric_criterion=float(x["diff"])>=.002
+                   and float(x["lo"])>0 and float(r["upper_one95"])<.2))
+    write_rows(OUT/"direct-decision.csv",independent)
+    write_rows(OUT/"direct-screen-comparison.csv",[dict(setting=s,**r) for s in SETTINGS
+                                                   for r in read(OUT/"screen"/s/"direct-vs-full.csv")])
+    relative=[]
+    for mode in ("old","finite","formula","tail"):
+        key=mode+"_native"
+        rel=lambda s:float(effects[s,key]["diff"])/float(effects[s,key]["off"])
+        vals=np.array([rel(s) for s in SETTINGS[3:]])
+        for s in REAL:
+            relative.append(dict(analysis=mode,reference=s,real_relative=rel(s),world_mean=vals.mean(),
+                       world_median=np.median(vals),world_max=vals.max(),at_least_real=int((vals>=rel(s)).sum())))
+    write_rows(OUT/"relative-descriptive.csv",relative)
     cs=read(OUT/"curves.csv")
     f={(r["setting"],int(r["cap"]),r["family"]):r for r in cs}
     ws=SETTINGS[3:];rows=[]

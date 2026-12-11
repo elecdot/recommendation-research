@@ -11,9 +11,12 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run --locked python "$exp/range_rank
 OMP_NUM_THREADS=3 OPENBLAS_NUM_THREADS=3 uv run --locked python "$exp/cache_training.py"
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 uv run --locked python "$exp/screen.py" --workers 3
 uv run --locked python "$exp/screen.py" --seal
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 uv run --locked python "$exp/direct_audit.py" --workers 3
 ```
 
 For the actual overlapping run, start the fit reconstruction, then run `screen.py yelp-pilot yelp-A yelp-B` with two threads, and `batch_screen.py` with the same thread environment. The latter waits for the corresponding banks and CPU slots. The bank reconstructor uses the original two workers with three threads for worlds 1–2 and three workers with two threads for 3–24.
+
+The original waiting scheduler received SIGTERM before finishing world 1. The three real locks remained valid. The world screens continued using `resumable_screen.py world-001` and subsequent explicit world lists. It uses the same score kernel, order of users, finite grid and tie rules and writes checksummed-input groups of 384 coordinates under the per-world cache. When a job stops, rerun the same command. The updated waiting scheduler uses this runner too.
 
 Commit the verified screening manifest and its locks before assessment. The assessment command compares the manifest byte-for-byte with its committed copy, validates each lock and uses the original scoring implementation for the finite native switches. To assess and summarize:
 

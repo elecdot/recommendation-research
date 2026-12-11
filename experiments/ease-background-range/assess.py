@@ -19,6 +19,9 @@ def checked(setting):
     manifest=OUT/"screen/manifest.json"
     archived=subprocess.check_output(["git","show",f"HEAD:{manifest.relative_to(ROOT)}"],cwd=ROOT)
     assert archived==manifest.read_bytes(), "Commit the 27 screening locks before assessment"
+    direct=OUT/"screen/direct-manifest.json"
+    assert subprocess.check_output(["git","show",f"HEAD:{direct.relative_to(ROOT)}"],cwd=ROOT)==direct.read_bytes()
+    assert all(digest(OUT/"screen"/setting/f)==h for f,h in read_json(direct)["files"][setting].items())
     path=OUT/"screen"/setting/"lock.json";m=read_json(manifest)
     assert set(m["locks"])==set(SETTINGS) and digest(path)==m["locks"][setting]
     lock=read_json(path)
@@ -53,6 +56,7 @@ def measure(setting):
         r=tuple(r);legacy[r]=None;return ("f",r)
     def add(name,x,y):requests[name]=(x,y)
     oldd=lock["old"]["degree_null"];oldf=lock["old"]["plus_observed_residual"]
+    contenders={r["analysis"]:r["two_rule_nominee"] for r in read(OUT/"screen"/setting/"direct-vs-full.csv")}
     new=lock["sets"]["finite"];nd=new["degree"];nf=new["full"]
     add("old_native",n(oldd,0),n(oldd,oldf[2]))
     add("old_models",f(oldd),f(oldf))
@@ -72,10 +76,19 @@ def measure(setting):
         add(tag+"_models",f(d),f(ff))
         if tag in lock["direct"]:
             add(tag+"_direct",n(d,0),n(d,lock["direct"][tag]["b"]))
+            nominee=n(d,lock["direct"][tag]["b"]) if contenders[tag]=="direct" else f(ff)
+            add(tag+"_screen_nominated_minus_degree",n(d,0),nominee)
     def eval_old(rr,s,native_mode,kind):
         v=sc.evaluate(fold,table,s,rr,CUTS,degree_centered=native_mode)
         return {(kind,r):v[:,i] for i,r in enumerate(rr)}
     events=eval_old(list(native),1.,True,"n")|eval_old(list(legacy),scale,False,"f")
+    scaled={}
+    for tag,fs in lock["sets"].items():
+        a,c,_=fs["degree"];b=fs["full"][2]
+        off=("scaled",(a,c,0));on=("scaled",(a,c,b))
+        scaled[off[1]]=None;scaled[on[1]]=None
+        add(tag+"_fitted_scale",off,on)
+    events|=eval_old(list(scaled),scale,True,"scaled")
     limits=lock["limits"]
     lims=list(dict.fromkeys(tuple(r) for fs in limits.values() for r in fs.values()))
     z,ray=evaluate(sc,fold,table,scale,lims,limit=True,ks=CUTS,user=True)
@@ -179,13 +192,15 @@ def summarize():
         overall.append(dict(contrast=c,worlds=n,mean=m,mean_lo=lo,mean_hi=hi,
                         median=np.median(vals),minimum=vals.min(),maximum=vals.max(),positive=int(sum(vals>0)),
                         zero=int(sum(vals==0)),above_002=int(sum(vals>=.002))))
-    for label in ("finite","formula","tail","old"):
-        name=label+"_native";v=np.array([metric(s,name) for s in ws])
+    modes=[(label,label+"_native") for label in ("finite","formula","tail","old")]
+    modes += [(label+"_direct",label+"_direct") for label in ("finite","formula","tail")]
+    for label,name in modes:
+        v=np.array([metric(s,name) for s in ws])
         anchors={s:metric(s,name) for s in REAL}|{"historical_fixed":.004585745194059803,
                  "historical_A":.003570315701040706,"historical_B":.004659859158362186,"practical":.002}
         for target,threshold in anchors.items():
             hits=v>=threshold; hit=int(hits.sum())
-            key="tail_plateau" if label=="tail" else "plateau"
+            key="tail_plateau" if label.startswith("tail") else "plateau"
             u=sum(not h and not all(locks[s][key].values()) for s,h in zip(ws,hits))
             lo,hi=cp(hit,n,.025);one=cp(hit,n,.05)[1];worst=cp(hit+u,n,.05)[1]
             rates.append(dict(analysis=label,threshold_source=target,threshold=threshold,worlds=n,hits=hit,rate=hit/n,

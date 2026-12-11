@@ -3,7 +3,7 @@ import time
 from concurrent.futures import ProcessPoolExecutor, wait, FIRST_COMPLETED
 from multiprocessing import get_context
 from workspace import CACHE,OUT,REAL,SETTINGS
-from screen import train
+from resumable_screen import train_one as train
 
 
 def run():
