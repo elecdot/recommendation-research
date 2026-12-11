@@ -21,7 +21,12 @@ def checked(setting):
     assert archived==manifest.read_bytes(), "Commit the 27 screening locks before assessment"
     direct=OUT/"screen/direct-manifest.json"
     assert subprocess.check_output(["git","show",f"HEAD:{direct.relative_to(ROOT)}"],cwd=ROOT)==direct.read_bytes()
+    assert read_json(direct)["code"]==digest(HERE/"direct_audit.py")
     assert all(digest(OUT/"screen"/setting/f)==h for f,h in read_json(direct)["files"][setting].items())
+    ray=OUT/"screen/ray-manifest.json"
+    assert subprocess.check_output(["git","show",f"HEAD:{ray.relative_to(ROOT)}"],cwd=ROOT)==ray.read_bytes()
+    assert read_json(ray)["code"]==digest(HERE/"limit_gate.py")
+    assert read_json(ray)["files"][setting]==digest(OUT/"screen"/setting/"ray-gate.json")
     path=OUT/"screen"/setting/"lock.json";m=read_json(manifest)
     assert set(m["locks"])==set(SETTINGS) and digest(path)==m["locks"][setting]
     lock=read_json(path)
@@ -34,13 +39,19 @@ def interval(values):
     return mean,float(mean-w),float(mean+w)
 
 
+def assessment_implementation():
+    return {f:digest(HERE/f) for f in ("assess.py","score_scale.py","range_rank.py","range_rank.cpp")}
+
+
 def measure(setting):
     lock=checked(setting)
+    signature=assessment_implementation()
     result=OUT/"assessment"/setting
     outfile=result/"effects.csv"
     if (result/"check.json").exists():
         v=read_json(result/"check.json")
         assert v["screen_lock"]==digest(OUT/"screen"/setting/"lock.json") and digest(outfile)==v["effect_sha256"]
+        assert v["assessment_code"]==signature and digest(CACHE/setting/"assessment-events.npz")==v["event_sha256"]
         print(setting,"assessment already verified",flush=True)
         return
     sc,table,scale=load_model(setting)
@@ -57,6 +68,7 @@ def measure(setting):
     def add(name,x,y):requests[name]=(x,y)
     oldd=lock["old"]["degree_null"];oldf=lock["old"]["plus_observed_residual"]
     contenders={r["analysis"]:r["two_rule_nominee"] for r in read(OUT/"screen"/setting/"direct-vs-full.csv")}
+    probe=read_json(OUT/"screen"/setting/"ray-gate.json")["selected"]
     new=lock["sets"]["finite"];nd=new["degree"];nf=new["full"]
     add("old_native",n(oldd,0),n(oldd,oldf[2]))
     add("old_models",f(oldd),f(oldf))
@@ -70,7 +82,7 @@ def measure(setting):
     add("finite_degree_minus_cap5_degree",n(cap5["degree"],0),n(nd,0))
     add("cap5_full_minus_old_full",f(oldf),f(cap5["full"]))
     add("finite_full_minus_cap5_full",f(cap5["full"]),f(nf))
-    for tag,selected in list(lock["sets"].items())+[(f"cap_{s}",r) for s,r in lock["curves"].items()]:
+    for tag,selected in list(lock["sets"].items())+[("ray_probe",probe)]+[(f"cap_{s}",r) for s,r in lock["curves"].items()]:
         d,ff=selected["degree"],selected["full"]
         add(tag+"_native",n(d,0),n(d,ff[2]))
         add(tag+"_models",f(d),f(ff))
@@ -159,8 +171,9 @@ def measure(setting):
     np.savez_compressed(root/"assessment-events.npz",**computed)
     tt=ties(sc,fold,table,scale,{f"{name}-{fam}":tuple(r) for name,fs in limits.items() for fam,r in fs.items()})
     write_rows(outfile,rows)
+    assert assessment_implementation()==signature
     write_json(result/"check.json",dict(setting=setting,screen_lock=digest(OUT/"screen"/setting/"lock.json"),
-               assessment_code={f:digest(HERE/f) for f in ("assess.py","score_scale.py","range_rank.py","range_rank.cpp")},
+               assessment_code=signature,
                event_sha256=digest(root/"assessment-events.npz"),effect_sha256=digest(outfile),
                max_old_gain_error=drift,max_mean_degree_coordinate_error=basis_gap,ties=tt))
     print(setting,"assessment archived",flush=True)
@@ -178,6 +191,7 @@ def summarize():
         scale_rows.extend(read(out/"score-scale.csv"))
         if (out/"old-event-replay.csv").is_file():replications.extend(read(out/"old-event-replay.csv"))
         record=read_json(out/"check.json");assert record["event_sha256"]==digest(CACHE/s/"assessment-events.npz")
+        assert record["assessment_code"]==assessment_implementation()
         rows=read(out/"effects.csv")
         with np.load(CACHE/s/"assessment-events.npz") as raw:
             for r in rows:
@@ -214,7 +228,7 @@ def summarize():
         overall.append(dict(contrast=c,worlds=n,mean=m,mean_lo=lo,mean_hi=hi,
                         median=np.median(vals),minimum=vals.min(),maximum=vals.max(),positive=int(sum(vals>0)),
                         zero=int(sum(vals==0)),above_002=int(sum(vals>=.002))))
-    modes=[(label,label+"_native") for label in ("finite","formula","tail","old")]
+    modes=[(label,label+"_native") for label in ("finite","formula","tail","ray_probe","old")]
     modes += [(label+"_direct",label+"_direct") for label in ("finite","formula","tail")]
     for label,name in modes:
         v=np.array([metric(s,name) for s in ws])
@@ -222,11 +236,14 @@ def summarize():
                  "historical_A":.003570315701040706,"historical_B":.004659859158362186,"practical":.002}
         for target,threshold in anchors.items():
             hits=v>=threshold; hit=int(hits.sum())
-            key="tail_plateau" if label.startswith("tail") else "plateau"
+            key="tail_plateau" if label.startswith("tail") or label=="ray_probe" else "plateau"
             u=sum(not h and not all(locks[s][key].values()) for s,h in zip(ws,hits))
+            uu=sum(not h and (not all(locks[s][key].values()) or any(
+                read_json(OUT/"screen"/s/"ray-gate.json")["triggered"].values())) for s,h in zip(ws,hits))
             lo,hi=cp(hit,n,.025);one=cp(hit,n,.05)[1];worst=cp(hit+u,n,.05)[1]
             rates.append(dict(analysis=label,threshold_source=target,threshold=threshold,worlds=n,hits=hit,rate=hit/n,
-                       exact95_lo=lo,exact95_hi=hi,upper_one95=one,unclosed_nonhits=u,stress_hits=hit+u,stress_upper_one95=worst))
+                       exact95_lo=lo,exact95_hi=hi,upper_one95=one,unclosed_nonhits=u,stress_hits=hit+u,stress_upper_one95=worst,
+                       unclosed_including_ray=uu,stress_hits_with_ray=hit+uu,stress_upper_with_ray=cp(hit+uu,n,.05)[1]))
     write_rows(OUT/"world-summary.csv",overall);write_rows(OUT/"recurrence.csv",rates)
     write_rows(OUT/"world-changes.csv",[dict(world=s,old=metric(s,"old_native"),expanded=metric(s,"finite_native"),
                 change=metric(s,"finite_native")-metric(s,"old_native"),formula=metric(s,"formula_native"),

@@ -2,26 +2,45 @@
 import argparse
 from pathlib import Path
 import platform
+import json
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
 import numpy as np
 import scipy
-from workspace import CACHE,DATA,HERE,OUT,REAL,ROOT,SETTINGS,digest,read,read_json,write_json,write_rows
+from workspace import CACHE,DATA,HERE,OLD,OLD_CACHE,OUT,REAL,ROOT,SETTINGS,digest,read,read_json,write_json,write_rows
 from pure_null import INPUTS,MASTER
+from chain_stability import CHAINS,EXTRA
+from nulls import SEEDS
 from candidates import COARSE,RADII
 from screen import formula
 
 
 def tables():
     data_hashes={f:digest(DATA/f) for f in INPUTS};assert data_hashes==INPUTS
+    real_empirical=digest(DATA/"selected-ridge-256-p01.npz")
+    assert real_empirical=="39a2ccd24b4c8f01103b0016b52b5f9bdfdf08839f7c19ae13f903182489ca0b"
+    refs=[]
+    for bank,ids,directory in zip(REAL,(SEEDS,CHAINS,EXTRA),("", "matched-yelp","matched-yelp-second")):
+        graphs=[]
+        for seed in ids:
+            path=OLD_CACHE/f"null-{seed}.npz" if not directory else OLD_CACHE/"chain-length"/f"{seed}-128.npz"
+            graph=""
+            if directory:
+                with np.load(path) as f:graph=json.loads(str(f["metadata"]))["graph_sha256"]
+                graphs.append(graph)
+            refs.append(dict(setting=bank,seed=seed,attempts_per_user=SEEDS[seed] if not directory else 128,
+                             file=path.name,file_sha256=digest(path),archived_graph_sha256=graph))
+        if directory:assert graphs==read_json(OLD/"results"/directory/"run.json")["reference_graphs"]
+    write_rows(OUT/"real-reference-inputs.csv",refs)
     write_json(OUT/"run.json",dict(python=platform.python_version(),numpy=np.__version__,scipy=scipy.__version__,
                 uv_lock_sha256=digest(ROOT/"uv.lock"),inputs_sha256=data_hashes,world_master_seed=MASTER,
                 world_ids=list(range(1,25)),reference_length=128,synthetic_references=4,ridge=256,
-                global_catalog_fraction=.01,screen_users=1024,assessment_users=1418,cutoffs=[20,100,500],
+                real_empirical_bank_sha256=real_empirical,global_catalog_fraction=.01,screen_users=1024,assessment_users=1418,cutoffs=[20,100,500],
                 finite_sha256=digest(HERE/"candidates.csv"),limit_sha256=digest(HERE/"limit-candidates.csv"),
                 screen_manifest=digest(OUT/"screen/manifest.json"),direct_manifest=digest(OUT/"screen/direct-manifest.json"),
+                ray_manifest=digest(OUT/"screen/ray-manifest.json"),
                 code_sha256={p.name:digest(p) for p in sorted(HERE.glob("*.py"))}|{"range_rank.cpp":digest(HERE/"range_rank.cpp")}))
     effects={(r["setting"],r["contrast"]):r for r in read(OUT/"effects.csv") if r["k"]=="100"}
     rates={(r["analysis"],r["threshold_source"]):r for r in read(OUT/"recurrence.csv")}

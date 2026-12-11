@@ -1,6 +1,6 @@
 # Reproduce the background-range study
 
-The [protocol](protocol.md) and [fixed coefficient list](candidates.csv) determine the finite estimand. The original study is at [revision 7b152ed](../../agents/ease-activity-null/pure-null-study.md). Use the repository's locked uv environment and the Yelp inputs described in that study. No movie files are needed.
+The [protocol](protocol.md) and [fixed coefficient list](candidates.csv) determine the finite estimand. The source baseline was commit `7b152ed`; see the [original study](../../agents/ease-activity-null/pure-null-study.md) for the Yelp inputs. Use the repository's locked uv environment. No movie files are needed.
 
 The reconstruction checks the old source fingerprint, training file digest, row and column margins, all five graph hashes, counts of kept and negative coefficients, and each graph's cutoff. It stores the empirical sparse bank and the separate four reference tables under the ignored `artifacts/ease-background-range/world-*/` directories. A completed cache can be resumed.
 
@@ -11,6 +11,7 @@ OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run --locked python "$exp/range_rank
 OMP_NUM_THREADS=3 OPENBLAS_NUM_THREADS=3 uv run --locked python "$exp/cache_training.py"
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 uv run --locked python "$exp/screen.py" --workers 3
 uv run --locked python "$exp/screen.py" --seal
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 uv run --locked python "$exp/limit_gate.py"
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 uv run --locked python "$exp/direct_audit.py" --workers 3
 ```
 
