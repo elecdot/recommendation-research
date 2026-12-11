@@ -1,0 +1,11 @@
+{
+  "use": "Reserved, unscored cohort for a separate effective-density comparison",
+  "eligibility": "Same as the registered high-activity MovieLens 32M evaluation pool",
+  "eligible_users": 13908,
+  "permutation": "numpy.random.default_rng(3212102).permutation over ascending eligible 32M user IDs",
+  "start_inclusive": 6024,
+  "stop_exclusive": 13908,
+  "users": 7884,
+  "id_encoding": "ordered little-endian signed int64",
+  "id_sha256": "816b21dfabf8ab9e92a74b691112ce1a41e55b7f132b576e3ef3e19196f83176"
+}
