@@ -23,7 +23,7 @@ Commit the verified screening manifest and its locks before assessment. The asse
 ```sh
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 uv run --locked python "$exp/assess.py" --workers 3
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run --locked python "$exp/assess.py" --summarize
-OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run --locked python "$exp/check_events.py"
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 uv run --locked python "$exp/check_events.py"
 uv run --locked python "$exp/reporting.py" --figure
 ```
 

@@ -1,7 +1,6 @@
 """Directly sort every catalog item for a fixed sample of two locked assessment settings."""
 import numpy as np
 from assess import checked
-from ranking import subset
 from range_rank import components
 from settings import fold_for,load_model
 from workspace import CACHE,CUTS,OUT,write_rows
@@ -11,7 +10,15 @@ def check(setting):
     lock=checked(setting);sc,table,scale=load_model(setting)
     fold=fold_for(setting,"assessment")
     users=np.sort(np.random.default_rng(202612129).choice(len(fold.sample),32,replace=False))
-    small=subset(fold,users);p,e,z,r,labels,m,n=next(components(sc,small,table,scale))
+    # Preserve the historical matrix multiplication batches before changing the
+    # rank algorithm. Otherwise near ties can reflect a different BLAS reduction.
+    selected=[[] for _ in range(7)];begin=0
+    for block in components(sc,fold,table,scale):
+        end=begin+len(block[0]);take=users[(users>=begin)&(users<end)]-begin
+        if len(take):
+            for parts,arr in zip(selected,block):parts.append(arr[take])
+        begin=end
+    p,e,z,r,labels,m,n=[np.concatenate(parts) for parts in selected]
     cases={}
     for tag in ("finite","formula","tail"):
         d,f=lock["sets"][tag]["degree"],lock["sets"][tag]["full"]

@@ -1,17 +1,28 @@
 """Derive the registered decision table and a descriptive plot without selecting any models."""
 import argparse
 from pathlib import Path
+import platform
 import shutil
 import subprocess
 from tempfile import TemporaryDirectory
 
 import numpy as np
-from workspace import CACHE,OUT,REAL,SETTINGS,read,read_json,write_rows
+import scipy
+from workspace import CACHE,DATA,HERE,OUT,REAL,ROOT,SETTINGS,digest,read,read_json,write_json,write_rows
+from pure_null import INPUTS,MASTER
 from candidates import COARSE,RADII
 from screen import formula
 
 
 def tables():
+    data_hashes={f:digest(DATA/f) for f in INPUTS};assert data_hashes==INPUTS
+    write_json(OUT/"run.json",dict(python=platform.python_version(),numpy=np.__version__,scipy=scipy.__version__,
+                uv_lock_sha256=digest(ROOT/"uv.lock"),inputs_sha256=data_hashes,world_master_seed=MASTER,
+                world_ids=list(range(1,25)),reference_length=128,synthetic_references=4,ridge=256,
+                global_catalog_fraction=.01,screen_users=1024,assessment_users=1418,cutoffs=[20,100,500],
+                finite_sha256=digest(HERE/"candidates.csv"),limit_sha256=digest(HERE/"limit-candidates.csv"),
+                screen_manifest=digest(OUT/"screen/manifest.json"),direct_manifest=digest(OUT/"screen/direct-manifest.json"),
+                code_sha256={p.name:digest(p) for p in sorted(HERE.glob("*.py"))}|{"range_rank.cpp":digest(HERE/"range_rank.cpp")}))
     effects={(r["setting"],r["contrast"]):r for r in read(OUT/"effects.csv") if r["k"]=="100"}
     rates={(r["analysis"],r["threshold_source"]):r for r in read(OUT/"recurrence.csv")}
     decisions=[]
@@ -63,9 +74,16 @@ def tables():
                       fit_file=item,fit_file_sha256=f["files"][item],original_code_sha256=lock["source"]))
     assert len(fits)==120 and len({r["graph_sha256"] for r in fits})==120
     write_rows(OUT/"reconstructed-fits.csv",fits)
-    edge=[]
+    edge=[];limrows=[]
     for s in SETTINGS:
         lock=read_json(OUT/"screen"/s/"lock.json")
+        tail="512" if "512" in lock["curves"] else "128"
+        for fam in ("degree","full"):
+            central=lock["curve_values"]["128"][fam];last=lock["curve_values"][tail][fam]
+            zero=lock["limit_scores"]["zero"][fam];ray=lock["limit_scores"]["ray"][fam]
+            limrows.append(dict(setting=s,family=fam,finite_128=central,tail_cap=tail,finite_tail=last,
+                        hard_zero=zero,exact_ray=ray,zero_minus_128=zero-central,ray_minus_128=ray-central,
+                        ray_minus_tail=ray-last,ray_above_tail_by_0002=ray-last>.0002))
         all_rules={tuple(float(r[x]) for x in ("a","c","b")) for r in read(OUT/"screen"/s/"finite.csv")}
         for mode,fs in lock["sets"].items():
             a,c,b=fs["full"]
@@ -74,6 +92,7 @@ def tables():
             edge.append(dict(setting=s,analysis=mode,a=a,c=c,b=b,background_radius=max(abs(a),abs(c)),
                              max_abs_b_at_background=bound,full_at_abs_b_boundary=abs(b)==bound))
     write_rows(OUT/"beta-boundaries.csv",edge)
+    write_rows(OUT/"limit-frontier.csv",limrows)
 
 
 def figure():

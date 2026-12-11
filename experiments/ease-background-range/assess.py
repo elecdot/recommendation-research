@@ -130,9 +130,29 @@ def measure(setting):
     old_actual={r["k"]:r["diff"] for r in rows if r["contrast"]=="old_native"}
     drift=max(abs(old_actual[k]-prior[k]) for k in CUTS)
     assert drift<2e-6, (setting,drift)
+    replay=[]
+    def compare_events(name,original):
+        repeat=computed[name]
+        assert repeat.shape==original.shape==(2,1418,3)
+        for label,v,w in (("off",repeat[0],original[0]),("on",repeat[1],original[1]),
+                          ("on_minus_off",repeat[1]-repeat[0],original[1]-original[0])):
+            for j,k in enumerate(CUTS):
+                delta=v[:,j]-w[:,j]
+                replay.append(dict(setting=setting,contrast=name,quantity=label,k=k,users=len(delta),
+                     max_abs_user_error=float(np.max(abs(delta))),mean_signed_error=float(delta.mean()),
+                     mean_abs_user_error=float(np.mean(abs(delta))),nonidentical_values=int(np.count_nonzero(delta)),
+                     users_above_1e_12=int(np.count_nonzero(abs(delta)>1e-12))))
+                assert abs(delta.mean())<2e-6
     if setting not in REAL:
         with np.load(OLD_CACHE/"pure-null-128"/setting/"events.npz") as previous:
-            np.testing.assert_allclose(computed["old_native"].mean(1),previous["native_selected"].mean(1),atol=2e-6,rtol=0)
+            compare_events("old_native",previous["native_selected"])
+            compare_events("old_models",previous["selected_full_minus_degree"])
+    elif setting==REAL[0]:
+        with np.load(OLD_CACHE/"check-users.npz") as previous:
+            np.testing.assert_array_equal(previous["validation_positions"],fold.sample)
+            np.testing.assert_array_equal(previous["cutoffs"],CUTS)
+            compare_events("old_models",previous["ndcg"][:,:2].transpose(1,0,2))
+    if replay:write_rows(result/"old-event-replay.csv",replay)
     basis_gap=max(float(np.max(abs(events[n(s["degree"],0)].mean(0)-events[f(s["degree"])].mean(0)))) for s in lock["sets"].values())
     assert basis_gap<2e-5, (setting,basis_gap)
     root=CACHE/setting;root.mkdir(parents=True,exist_ok=True)
@@ -152,10 +172,11 @@ def cp(k,n,alpha):
 
 
 def summarize():
-    locks={s:checked(s) for s in SETTINGS};all_rows=[];checks=[];curves=[];selected=[];tie_rows=[];scale_rows=[]
+    locks={s:checked(s) for s in SETTINGS};all_rows=[];checks=[];curves=[];selected=[];tie_rows=[];scale_rows=[];replications=[]
     for s,lock in locks.items():
         out=OUT/"assessment"/s
         scale_rows.extend(read(out/"score-scale.csv"))
+        if (out/"old-event-replay.csv").is_file():replications.extend(read(out/"old-event-replay.csv"))
         record=read_json(out/"check.json");assert record["event_sha256"]==digest(CACHE/s/"assessment-events.npz")
         rows=read(out/"effects.csv")
         with np.load(CACHE/s/"assessment-events.npz") as raw:
@@ -183,6 +204,7 @@ def summarize():
     write_rows(OUT/"effects.csv",all_rows);write_rows(OUT/"reconstruction.csv",checks)
     write_rows(OUT/"choices.csv",selected);write_rows(OUT/"curves.csv",curves);write_rows(OUT/"ties.csv",tie_rows)
     write_rows(OUT/"score-scale.csv",scale_rows)
+    write_rows(OUT/"old-event-replay.csv",replications)
     by={(r["setting"],r["contrast"],int(r["k"])):r for r in all_rows}
     metric=lambda s,c:float(by[s,c,100]["diff"])
     overall=[];rates=[];ws=SETTINGS[3:];n=len(ws)
