@@ -3,13 +3,14 @@
 import argparse
 import csv
 import json
+from itertools import product
 from statistics import median
 
 import numpy as np
 from check_ranks import paired_difference
 from nulls import CACHE, OUT
 from pure_null import CUTOFFS, MASTER, RESULTS, seeds
-from ranking import FAMILIES, best
+from ranking import FAMILIES, best, validation_cohorts
 from scipy.stats import beta, t
 from study import write_rows
 
@@ -19,8 +20,9 @@ def read_csv(path):
         return list(csv.DictReader(stream))
 
 
-def stability(length):
-    data = read_csv(OUT / "chain-length-distances.csv")
+def stability(length, eight=False):
+    suffix = "-eight" if eight else ""
+    data = read_csv(OUT / f"chain-length-distances{suffix}.csv")
     pooled = next(
         r
         for r in data
@@ -38,10 +40,10 @@ def stability(length):
     ]
     fits = {
         f"{r['seed']}-{r['length']}": r["start"]
-        for r in read_csv(OUT / "chain-length-fits.csv")
+        for r in read_csv(OUT / f"chain-length-fits{suffix}.csv")
     }
     same = [r for r in pairs if fits[r["left"]] == fits[r["right"]]]
-    assert len(pairs) == 6 and len(same) == 2
+    assert (len(pairs), len(same)) == ((28, 12) if eight else (6, 2))
     records = []
     for metric in (
         "table_rel_rms",
@@ -65,7 +67,7 @@ def stability(length):
     accepted = (
         all(r["within_noise"] for r in records[:2]) and records[1]["late_change"] < 0.05
     )
-    write_rows(OUT / f"chain-length-decision-{length}.csv", records)
+    write_rows(OUT / f"chain-length-decision-{length}{suffix}.csv", records)
     return accepted, records
 
 
@@ -82,9 +84,17 @@ def audit(world, directory):
         )
     scored = {(r["a"], r["c"], r["b"]): r["ndcg100"] for r in record["grid"]}
     grid = (-4, -2, -1, 0, 1, 2, 4)
-    assert all((a, c, b) in scored for a in grid for c in grid for b in (*grid, 1.75))
+    coarse = {r: scored[r] for r in product(grid, grid, sorted((*grid, 1.75)))}
+    for family, admissible in FAMILIES.items():
+        winner = best(coarse, family)
+        axes = [
+            tuple(v + step * max(1, abs(v)) for step in (-0.25, 0, 0.25))
+            for v in winner
+        ]
+        assert all(rule in scored for rule in product(*axes) if admissible(rule))
     winners = {r["family"]: (r["a"], r["c"], r["b"]) for r in record["choices"]}
-    assert winners == {name: best(scored, name) for name in FAMILIES}
+    replay_order = coarse | {r: scored[r] for r in sorted(set(scored) - set(coarse))}
+    assert winners == {name: best(replay_order, name) for name in FAMILIES}
     with np.load(directory / "events.npz") as events:
         assert len(record["effects"]) == len(events.files) * len(CUTOFFS) == 18
         for r in record["effects"]:
@@ -113,6 +123,11 @@ def summarize(length, first, last):
     )
     assert len({r["union_sha256"] for w in worlds for r in w["cohorts"]}) == 2 * len(
         worlds
+    )
+    sizes = [(f.h.nnz, f.y.nnz) for f in validation_cohorts()]
+    assert all(
+        [(r["history_edges"], r["target_edges"]) for r in w["cohorts"]] == sizes
+        for w in worlds
     )
     center = read_csv(OUT / "degree-centered-fixed.csv")
     native = next(
@@ -144,7 +159,11 @@ def summarize(length, first, last):
                 "mean_off": np.mean([r["off"] for r in effects]),
                 "mean_on": np.mean([r["on"] for r in effects]),
                 "positive": int((values > 0).sum()),
+                "zero": int((values == 0).sum()),
+                "paired_lo_above_zero": sum(r["lo"] > 0 for r in effects),
+                "paired_hi_below_zero": sum(r["hi"] < 0 for r in effects),
                 "at_least_0_002": int((values >= 0.002).sum()),
+                "at_least_0_0045": int((values >= 0.0045).sum()),
             }
         )
     primary = [
@@ -179,15 +198,37 @@ def summarize(length, first, last):
     }
     write_rows(RESULTS / f"summary-{first}-{last}.csv", rows)
     write_rows(RESULTS / f"recurrence-{first}-{last}.csv", [checkpoint])
+    sensitivity = []
+    for cohort in ("matched-yelp", "matched-yelp-second"):
+        effect = next(
+            float(r["diff"])
+            for r in read_csv(OUT / cohort / "effects.csv")
+            if r["contrast"] == "native_selected" and r["k"] == "100"
+        )
+        count = sum(v >= effect for v in primary)
+        lower, upper = rate_interval(count, n, 0.025)
+        sensitivity.append(
+            {
+                "yelp_replay": cohort,
+                "gain": effect,
+                "worlds": n,
+                "at_least_gain": count,
+                "rate": count / n,
+                "exact95_low": lower,
+                "exact95_high": upper,
+            }
+        )
+    write_rows(RESULTS / f"reference-sensitivity-{first}-{last}.csv", sensitivity)
     print(checkpoint)
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--length", type=int, required=True)
+    parser.add_argument("--eight", action="store_true")
     parser.add_argument("--worlds", nargs=2, type=int)
     args = parser.parse_args()
-    accepted, records = stability(args.length)
+    accepted, records = stability(args.length, args.eight)
     print("Training-length criterion passed:", accepted, records[:2])
     if args.worlds:
         assert accepted

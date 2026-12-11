@@ -13,17 +13,18 @@ from scoring import membership
 from study import write_rows
 
 CHAINS = {61101: "observed", 61102: "observed", 61103: "margins", 61104: "margins"}
+EXTRA = {61121: "observed", 61122: "observed", 61123: "margins", 61124: "margins"}
 LENGTHS = (4, 16, 32, 64)
 ARCHIVE = CACHE / "chain-length"
 
 
-def collect(x, lengths):
+def collect(x, lengths, chains, suffix):
     initial = realize(x.getnnz(axis=1), x.getnnz(axis=0), 61100)
     freq = x.getnnz(axis=0)
     expected_degree = np.unique(freq[freq > 0])
     records, tables = [], {}
     ARCHIVE.mkdir(parents=True, exist_ok=True)
-    for seed, start in CHAINS.items():
+    for seed, start in chains.items():
         origin = x if start == "observed" else initial
         missing = [t for t in lengths if not (ARCHIVE / f"{seed}-{t}.npz").exists()]
         for attempts, unchanged, graph in (
@@ -55,7 +56,7 @@ def collect(x, lengths):
                 np.testing.assert_array_equal(saved["degree"], expected_degree)
                 tables[seed, length] = saved["mean"]
                 records.append(json.loads(str(saved["metadata"])))
-        write_rows(OUT / "chain-length-fits.csv", records)
+        write_rows(OUT / f"chain-length-fits{suffix}.csv", records)
     return tables
 
 
@@ -113,10 +114,23 @@ def main():
     parser.add_argument(
         "--extend", type=int, help="additional checkpoint in pairs per row"
     )
+    parser.add_argument(
+        "--eight",
+        action="store_true",
+        help="pool eight independent chains at the two late lengths",
+    )
     args = parser.parse_args()
-    lengths = (*LENGTHS, args.extend) if args.extend else LENGTHS
+    if args.eight and not args.extend:
+        parser.error("--eight requires the late --extend length")
+    lengths = (
+        (args.extend // 2, args.extend)
+        if args.eight
+        else ((*LENGTHS, args.extend) if args.extend else LENGTHS)
+    )
+    chains = CHAINS | EXTRA if args.eight else CHAINS
+    suffix = "-eight" if args.eight else ""
     x = sparse.load_npz(DATA / "fit-full.npz").tocsr()
-    tables = collect(x, lengths)
+    tables = collect(x, lengths, chains, suffix)
     distance = metrics(x)
     rows = []
 
@@ -125,10 +139,10 @@ def main():
             dict(comparison=comparison, left=left, right=right, **distance(a, b))
         )
 
-    pooled = {t: np.mean([tables[s, t] for s in CHAINS], axis=0) for t in lengths}
+    pooled = {t: np.mean([tables[s, t] for s in chains], axis=0) for t in lengths}
     for before, after in pairwise(lengths):
         record("pooled_length", before, after, pooled[before], pooled[after])
-        for s in CHAINS:
+        for s in chains:
             record(
                 "within_chain",
                 f"{s}-{before}",
@@ -137,14 +151,14 @@ def main():
                 tables[s, after],
             )
     for t in lengths:
-        for i, j in combinations(CHAINS, 2):
+        for i, j in combinations(chains, 2):
             record("between_chain", f"{i}-{t}", f"{j}-{t}", tables[i, t], tables[j, t])
         starts = [
-            np.mean([tables[s, t] for s in CHAINS if CHAINS[s] == start], axis=0)
+            np.mean([tables[s, t] for s in chains if chains[s] == start], axis=0)
             for start in ("observed", "margins")
         ]
         record("between_starts", f"observed-{t}", f"margins-{t}", *starts)
-    write_rows(OUT / "chain-length-distances.csv", rows)
+    write_rows(OUT / f"chain-length-distances{suffix}.csv", rows)
     for row in rows:
         if row["comparison"] in ("pooled_length", "between_starts"):
             print(row, flush=True)
