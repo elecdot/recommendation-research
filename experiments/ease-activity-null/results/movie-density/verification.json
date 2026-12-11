@@ -1,0 +1,27 @@
+{
+  "screen_code_and_decision_commit": "4cf363f",
+  "screen_freeze_commit": "081061a",
+  "evidence_commit_prior_stage": "ea921bb",
+  "score_code_and_data": "frozen.json",
+  "python": "3.12.16",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "uv_lock_sha256": "fbc425c3b20878cf3a87415e85d8bb7f6d1706337cb3c98e0dfe5e79531dab9f",
+  "events_sha256": "f8cd3135a1bbab53ce94bf2de275978f66c93e93bfb926027228b1c04e674374",
+  "validation_script_sha256": "7b9e26eb43e78d25562ee80dcbd5795644bb1c3536e636200cdbc95b02700021",
+  "reserve_users": 7884,
+  "users_with_one_or_more_cold_targets": 4083,
+  "per_level_rows": 132,
+  "endpoint_rows": 27,
+  "paired_rows_checked": 159,
+  "max_summary_absolute_error": 1.1102230246251565e-16,
+  "max_user_interaction_identity_error": 2.7755575615628914e-17,
+  "stable_sort_sample": "assessment.json",
+  "commands_from_root": [
+    "OPENBLAS_NUM_THREADS=8 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 NUMEXPR_NUM_THREADS=1 uv run --locked python -u experiments/ease-activity-null/movie_density_fit.py",
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 uv run --locked python -u experiments/ease-activity-null/movie_density_reserve.py prepare",
+    "OPENBLAS_NUM_THREADS=8 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 NUMEXPR_NUM_THREADS=1 uv run --locked python -u experiments/ease-activity-null/movie_density_reserve.py assess",
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run --locked python experiments/ease-activity-null/movie_density_figure.py",
+    "OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run --locked python experiments/ease-activity-null/movie_density_review.py"
+  ]
+}
