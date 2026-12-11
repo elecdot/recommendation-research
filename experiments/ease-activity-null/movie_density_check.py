@@ -4,7 +4,13 @@ from fractions import Fraction
 
 import numpy as np
 from movie_density import budgets, degree_tables, empirical_levels, threshold
-from movie_density_rank import CompactScores, plateau, radius_path, winners
+from movie_density_rank import (
+    CompactScores,
+    direct_native,
+    plateau,
+    radius_path,
+    winners,
+)
 from movie_density_reserve import interaction
 from ranking import Fold, Scorer
 from scipy import sparse
@@ -55,6 +61,23 @@ def check_budgets():
         )
         expected = np.where(weight > 0, weight, np.where(keep, weight, 0))
         np.testing.assert_array_equal(bank.toarray(), expected)
+        raw_mag = np.maximum(-weight.astype(float), 0)
+        archived_mag = np.maximum(-archived.astype(float), 0)
+        assert archived_mag.sum() < raw_mag.sum()
+        np.testing.assert_allclose(row["archived_high_negative_l1"], archived_mag.sum())
+        np.testing.assert_allclose(row["negative_mass"], raw_mag[keep].sum())
+        np.testing.assert_allclose(
+            row["fraction_of_archived_high_negative_l1"],
+            raw_mag[keep].sum() / archived_mag.sum(),
+        )
+        np.testing.assert_allclose(
+            row["fraction_of_archived_high_negative_l2_squared"],
+            (raw_mag[keep] ** 2).sum() / (archived_mag**2).sum(),
+        )
+        np.testing.assert_allclose(
+            records[name]["fraction_of_unpruned_reference_negative_l1"],
+            raw_mag[keep].sum() / raw_mag.sum(),
+        )
         assert (
             row["retained_negative"]
             == records[name]["retained_negative"]
@@ -119,6 +142,21 @@ def check_ranking():
     ties = np.zeros_like(scored)
     p, m, e, native, z, _ = compact.features(0, users)
     native_amp = []
+    degree = (0.75, -0.75, 0.0)
+    b_values = [-2.0, 0.0, 0.25, 2.0]
+    direct, direct_rows = direct_native(
+        sc,
+        fold,
+        table,
+        scale,
+        [(*degree[:2], b) for b in b_values] + [(0.0, 0.0, 128.0)],
+        degree,
+        k,
+    )
+    assert (
+        direct["candidates"] == b_values
+    )  # the 128 from another raw background is ineligible
+    direct_oracle = []
     for u in range(users):
         hist, target = h[u].indices, y[u].indices
         elig = np.setdiff1d(np.arange(n), hist)
@@ -127,6 +165,24 @@ def check_ranking():
             long[compact.cols] = short[u]
         amp = m0[elig] - nu[elig]
         native_amp.append(amp - np.mean(amp))
+        base = p0.astype(np.float32) + np.float32(degree[0]) * e0.astype(np.float32)
+        base += np.float32(degree[1] * scale) * nu.astype(np.float32)
+        r0 = m0.astype(np.float32) - nu.astype(np.float32)
+        direct_oracle.append(
+            [
+                np.isin(
+                    elig[
+                        np.argsort(-(base + np.float32(b) * r0)[elig], kind="stable")[
+                            :k
+                        ]
+                    ],
+                    target,
+                )
+                @ compact.discount
+                / compact.ideal[min(k, len(target))]
+                for b in b_values
+            ]
+        )
         for j, (a, c, b) in enumerate(limits):
             g = (
                 a * e0
@@ -148,6 +204,14 @@ def check_ranking():
                     same &= p0[elig] == p0[top[-1]]
                 ties[mode, j, u] = same.sum()
     np.testing.assert_allclose(scored, ref, rtol=0, atol=2e-15)
+    means = np.mean(direct_oracle, axis=0)
+    np.testing.assert_allclose(
+        [r["screen_ndcg"] for r in direct_rows], means, rtol=0, atol=2e-15
+    )
+    selected_index = max(
+        range(len(b_values)), key=lambda i: (means[i], -abs(b_values[i]))
+    )
+    assert direct["beta"] == b_values[selected_index]
     np.testing.assert_allclose(tie_rows, ties.mean(2))
     assert np.any(scored[0] != scored[1])  # p=0 tie and finite-ray tie differ
     want = np.sqrt(np.mean(np.concatenate(native_amp) ** 2))

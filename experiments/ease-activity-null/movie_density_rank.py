@@ -28,6 +28,37 @@ def winners(coords, scores):
     }
 
 
+def direct_native(sc, fold, table, scale, finite, degree, cutoff=100):
+    """Candidate b values come from this raw background; scores fix the native background."""
+    a, c, off = degree
+    assert off == 0 and scale > 0
+    admissible = sorted({b for x, z, b in finite if (x, z) == (a, c)})
+    assert 0 in admissible
+    native = [(a, c * scale, b) for b in admissible]
+    ndcg = sc.evaluate(fold, table, 1.0, native, (cutoff,), degree_centered=True)[
+        :, :, 0
+    ].mean(0)
+    j = max(range(len(native)), key=lambda i: (ndcg[i], -abs(admissible[i])))
+    rows = [
+        {
+            "raw_degree_a": a,
+            "raw_degree_c": c,
+            "native_alpha": a,
+            "native_gamma": c * scale,
+            "beta": b,
+            "screen_ndcg": float(ndcg[i]),
+            "cutoff": cutoff,
+            "selected": i == j,
+        }
+        for i, b in enumerate(admissible)
+    ]
+    return {
+        "beta": admissible[j],
+        "screen_ndcg": float(ndcg[j]),
+        "candidates": admissible,
+    }, rows
+
+
 def radius_path(coords, scores, radii):
     path = []
     for cap in radii:

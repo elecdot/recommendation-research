@@ -218,6 +218,7 @@ def assess():
             "selected": (*bg, beta),
             "fixed175": (*bg, 1.75),
             "nonzero": (*bg, nonzero[2]),
+            "direct_native": (*bg, spec["direct_native"]["beta"]),
         }
         if label in ("yelp", "movie"):
             for donor in ("yelp", "movie"):
@@ -249,6 +250,7 @@ def assess():
             "native_selected": (v["off"], v["selected"]),
             "fixed175": (v["off"], v["fixed175"]),
             "nominated_nonzero_beta": (v["off"], v["nonzero"]),
+            "direct_native_beta": (v["off"], v["direct_native"]),
             "full_minus_degree": (legacy[:, 0], legacy[:, 1]),
             "nominated_nonzero_rule_minus_degree": (legacy[:, 0], legacy[:, 2]),
         }
@@ -297,10 +299,13 @@ def assess():
         for key, (off, on) in endpoint.items()
         for r in summarize("endpoints", key, CUTOFFS, off, on)
     ]
-    for key, (off, on) in interaction(
-        events["yelp_fixed175"], events["movie_fixed175"]
-    ).items():
-        stats.extend(summarize("endpoints", "fixed175_" + key, CUTOFFS, off, on))
+    for secondary in ("fixed175", "direct_native_beta"):
+        for key, (off, on) in interaction(
+            events["yelp_" + secondary], events["movie_" + secondary]
+        ).items():
+            stats.extend(
+                summarize("endpoints", secondary + "_" + key, CUTOFFS, off, on)
+            )
     if locked["all_density_tail_triggered"]:
         for cap in (256, 512):
             contrasts = interaction(

@@ -146,6 +146,9 @@ def empirical_levels(bank, warm_items, levels=LEVELS):
         and not np.any(bank.diagonal())
     )
     mags = -bank.data[bank.data < 0]
+    stored_high = mags.astype(np.float64)
+    high_l1 = float(stored_high.sum())
+    high_l2_squared = float(stored_high @ stored_high)
     positive = int(np.count_nonzero(bank.data > 0))
     pair_count = warm_items * (warm_items - 1)
     for name, count in budgets(warm_items, levels).items():
@@ -155,11 +158,20 @@ def empirical_levels(bank, warm_items, levels=LEVELS):
         selected.data[(selected.data < 0) & (selected.data > -cut)] = 0
         selected.eliminate_zeros()
         assert selected.nnz == positive + info["retained_negative"]
+        kept = stored_high[mags >= cut]
+        l2_squared = float(kept @ kept)
         yield (
             name,
             selected,
             {
                 **info,
+                "archived_high_negative_l1": high_l1,
+                "fraction_of_archived_high_negative_l1": info["negative_mass"]
+                / high_l1,
+                "retained_negative_l2_squared": l2_squared,
+                "archived_high_negative_l2_squared": high_l2_squared,
+                "fraction_of_archived_high_negative_l2_squared": l2_squared
+                / high_l2_squared,
                 "positive": positive,
                 "combined_support": selected.nnz,
                 "combined_density": selected.nnz / pair_count,
@@ -224,5 +236,7 @@ def degree_tables(blocks, codes, levels=LEVELS):
             **rec,
             "raw_strict_negatives": raw_count,
             "raw_negative_mass": raw_mass,
+            "fraction_of_unpruned_reference_negative_l1": rec["negative_mass"]
+            / raw_mass,
         }
     return tables, records

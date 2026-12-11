@@ -33,7 +33,14 @@ from movie_density import (
     write_json,
 )
 from movie_density_candidates import build, tail_coordinates
-from movie_density_rank import CompactScores, plateau, radius_path, rules, winners
+from movie_density_rank import (
+    CompactScores,
+    direct_native,
+    plateau,
+    radius_path,
+    rules,
+    winners,
+)
 from movie_profiles import MOVIE_DATA
 from nulls import RIDGE, fitted_blocks
 from pure_null import source_digest
@@ -261,9 +268,8 @@ def fit():
     common_ids = [i for i, rule in enumerate(coords) if rule in common]
     limits = rules(LIMIT)
     assert len(coords) == len(set(coords)) and len(limits) == len(set(limits))
-    bank_masses = -bank.data[bank.data < 0].astype(np.float64)
     last_count = 0
-    info, budget_rows, fit_rows = {}, [], []
+    info, budget_rows, fit_rows, direct_rows = {}, [], [], []
     radius_rows, primary_scores = [], {}
     for level, selected, row in empirical_levels(
         bank, len(np.flatnonzero(train.getnnz(axis=0)))
@@ -286,6 +292,10 @@ def fit():
         path = radius_path(coords, scores, (5, 8, 16, 32, 64, 128))
         radius_rows.extend({"level": level, **r} for r in path)
         nominated = winners(coords, scores)
+        direct, direct_grid = direct_native(
+            sc, screen, table, scale, coords, nominated["degree_null"]
+        )
+        direct_rows.extend({"level": level, **r} for r in direct_grid)
         limit_scores, ties = screen_scores.limits(limits)
         zero_modes = {}
         rows = []
@@ -337,17 +347,11 @@ def fit():
             )
         gridfile = RESULTS / f"grid-{level}.csv"
         write_rows(gridfile, rows)
-        mag = sc.negative.data.astype(np.float64)
         budget_rows.append(
             {
                 "level": level,
                 **row,
                 "new_negatives_since_previous": row["retained_negative"] - last_count,
-                "negative_mass_share_of_high": row["negative_mass"]
-                / np.sum(bank_masses),
-                "negative_squared_mass": mag @ mag,
-                "negative_squared_mass_share_of_high": (mag @ mag)
-                / (bank_masses @ bank_masses),
                 **screen_scores.screen_rms(nominated["plus_observed_residual"][2]),
             }
         )
@@ -355,6 +359,7 @@ def fit():
         info[level] = {
             "scale": scale,
             "choices": nominated,
+            "direct_native": direct,
             "limits": zero_modes,
             "cap128_plateau": plateau(path, (32, 64, 128)),
             "table_sha256": digest(table_path),
@@ -405,6 +410,7 @@ def fit():
     write_rows(RESULTS / "search-radius.csv", radius_rows)
     write_rows(RESULTS / "empirical-budgets.csv", budget_rows)
     write_rows(RESULTS / "choices.csv", fit_rows)
+    write_rows(RESULTS / "direct-native-screen.csv", direct_rows)
     locked = {
         "inputs": code,
         "levels": info,
@@ -419,6 +425,7 @@ def fit():
             for f in (
                 "empirical-budgets.csv",
                 "choices.csv",
+                "direct-native-screen.csv",
                 "search-radius.csv",
                 "reference-fits.csv",
                 "reference-precision.csv",
