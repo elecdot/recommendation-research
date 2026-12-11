@@ -1,0 +1,45 @@
+{
+  "stage_one_grid_sha256": "b7bf92caaa9d72b8f915f73cba57843c1c15e3f2818e7bb2441e897557aa1f44",
+  "stage_one_grid_size": 4338,
+  "archived_movie_rules": 452,
+  "archived_movie_rules_missing_from_stage_one": 58,
+  "archived_movie_backgrounds_missing_from_stage_one": 10,
+  "additional_candidates": 198,
+  "additional_sha256": "b9433d734d2213ddaba9e08b381e39d70215328066db2226cc65f11d9792c21a",
+  "all_six_levels": 4536,
+  "conditional_tail_coordinates": 1152,
+  "conditional_tail_sha256": "96f0d0c91bdf4695ba763351303bd3aec6e48b7e135404749a14fd6844206b15",
+  "old_winners_in_stage_one": [
+    {
+      "a": 0.75,
+      "c": -0.75,
+      "b": 0.0,
+      "included": false
+    },
+    {
+      "a": 0.75,
+      "c": -0.75,
+      "b": 0.0,
+      "included": false
+    },
+    {
+      "a": 0.75,
+      "c": -1.0,
+      "b": 0.25,
+      "included": false
+    },
+    {
+      "a": -0.25,
+      "c": 0.0,
+      "b": 0.0,
+      "included": false
+    },
+    {
+      "a": -0.25,
+      "c": 0.0,
+      "b": 0.25,
+      "included": false
+    }
+  ],
+  "construction": "Only old coordinate columns; add prior movie triples and the common absolute/relative b families at their backgrounds."
+}
