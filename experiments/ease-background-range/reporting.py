@@ -1,0 +1,104 @@
+"""Derive the registered decision table and a descriptive plot without selecting any models."""
+import argparse
+from pathlib import Path
+import shutil
+import subprocess
+from tempfile import TemporaryDirectory
+
+import numpy as np
+from workspace import CACHE,OUT,REAL,SETTINGS,read,read_json,write_rows
+from candidates import COARSE,RADII
+from screen import formula
+
+
+def tables():
+    effects={(r["setting"],r["contrast"]):r for r in read(OUT/"effects.csv") if r["k"]=="100"}
+    rates={(r["analysis"],r["threshold_source"]):r for r in read(OUT/"recurrence.csv")}
+    decisions=[]
+    for variant in ("finite","formula","tail"):
+        for s in REAL:
+            x=effects[s,variant+"_native"];r=rates[variant,s]
+            decision=(float(x["diff"])>=.002 and float(x["lo"])>0 and float(r["upper_one95"])<.2)
+            decisions.append(dict(analysis=variant,reference=s,old_native=effects[s,"old_native"]["diff"],
+                 new_native=x["diff"],user_lo=x["lo"],user_hi=x["hi"],models=effects[s,variant+"_models"]["diff"],
+                 direct=effects[s,variant+"_direct"]["diff"],world_hits=r["hits"],upper_one95=r["upper_one95"],
+                 stress_hits=r["stress_hits"],stress_upper_one95=r["stress_upper_one95"],numeric_criterion=decision))
+    write_rows(OUT/"decision.csv",decisions)
+    cs=read(OUT/"curves.csv")
+    f={(r["setting"],int(r["cap"]),r["family"]):r for r in cs}
+    ws=SETTINGS[3:];rows=[]
+    for cap in (5,8,16,32,64,128):
+        for fam in ("degree","full"):
+            v=np.array([float(f[s,cap,fam]["screen_ndcg100"])-float(f[s,5,fam]["screen_ndcg100"]) for s in ws])
+            rows.append(dict(cap=cap,family=fam,worlds=len(ws),mean_gain_over_cap5=v.mean(),q25=np.quantile(v,.25),
+                      median=np.median(v),q75=np.quantile(v,.75),at_radius_cap=sum(f[s,cap,fam]["at_radius_cap"]=="True" for s in ws)))
+    write_rows(OUT/"radius-summary.csv",rows)
+    fits=[]
+    for s in SETTINGS[3:]:
+        lock=read_json(CACHE/s/"bank-lock.json")
+        for f in lock["fits"]:
+            item="bank.npz" if f["fit"]==0 else f"ref-{f['fit']}.npz"
+            fits.append(dict(world=f["world"],fit=f["fit"],start_seed=f["start_seed"],chain_seed=f["chain_seed"],
+                      graph_sha256=f["graph_sha256"],cutoff=f["cutoff"],retained=f["retained"],negative=f["negative"],
+                      fit_file=item,fit_file_sha256=f["files"][item],original_code_sha256=lock["source"]))
+    assert len(fits)==120 and len({r["graph_sha256"] for r in fits})==120
+    write_rows(OUT/"reconstructed-fits.csv",fits)
+    edge=[]
+    for s in SETTINGS:
+        lock=read_json(OUT/"screen"/s/"lock.json")
+        all_rules={tuple(float(r[x]) for x in ("a","c","b")) for r in read(OUT/"screen"/s/"finite.csv")}
+        for mode,fs in lock["sets"].items():
+            a,c,b=fs["full"]
+            eligible=(formula(RADII)|COARSE) if mode=="formula" else all_rules
+            bound=max(abs(y) for x,z,y in eligible if (x,z)==(a,c))
+            edge.append(dict(setting=s,analysis=mode,a=a,c=c,b=b,background_radius=max(abs(a),abs(c)),
+                             max_abs_b_at_background=bound,full_at_abs_b_boundary=abs(b)==bound))
+    write_rows(OUT/"beta-boundaries.csv",edge)
+
+
+def figure():
+    e={(r["setting"],r["contrast"]):r for r in read(OUT/"effects.csv") if r["k"]=="100"}
+    radius=read(OUT/"radius-summary.csv")
+    body=r"""\documentclass[border=7pt]{standalone}
+\usepackage{fontspec,xeCJK,pgfplots}
+\setmainfont{TeX Gyre Heros}\setCJKmainfont{Noto Sans CJK SC}\pgfplotsset{compat=1.18}
+\definecolor{deg}{HTML}{166F75}\definecolor{full}{HTML}{805075}
+\begin{document}\begin{tikzpicture}
+\begin{axis}[width=6.9cm,height=5cm,xmin=.6,xmax=6.4,xtick={1,2,3,4,5,6},
+xticklabels={5,8,16,32,64,128},xlabel={有限候选的背景半径},ylabel={筛选增量（$\times10^{-3}$）},
+title={24 个世界：相对半径 5 的筛选变化},ymajorgrids,grid style={gray!20},
+scaled y ticks=false,legend style={draw=none,font=\small},legend pos=north west]"""
+    for fam,col,label in (("degree","deg","度数"),("full","full","完整")):
+        rr=[r for r in radius if r["family"]==fam]
+        body+="\n"+r"\addplot["+col+",thick,mark=*] coordinates {"+' '.join(f"({i},{1000*float(r['median']):.8f})" for i,r in enumerate(rr,1))+"};\n"
+        body+=r"\addlegendentry{"+label+"（中位数）}\n"
+    body+=r"""\end{axis}
+\begin{axis}[at={(7.7cm,0)},anchor=south west,width=7.4cm,height=5cm,
+ytick={0,1,2,3},yticklabels={零世界,Yelp B,Yelp A,Yelp 先导},ymin=-.55,ymax=3.6,
+title={历史与扩展的固定背景开关},xlabel={$\Delta$NDCG@100（$\times10^{-3}$）},
+scaled x ticks=false,xmajorgrids,grid style={gray!20},legend style={draw=none,font=\small},
+legend pos=south east]"""
+    for contrast,col,offset,legend in (("old_native","gray",-.09,"历史"),("finite_native","deg",.09,"扩展")):
+        for y,s in enumerate((None,REAL[2],REAL[1],REAL[0])):
+            if s:
+                d=e[s,contrast];m,lo,hi=[float(d[k])*1000 for k in ("diff","lo","hi")]
+            else:
+                vals=[float(e[s,contrast]["diff"])*1000 for s in SETTINGS[3:]]
+                m,lo,hi=np.median(vals),min(vals),max(vals)
+            yy=y+offset
+            body+=f"\n\\addplot[{col},thick,forget plot] coordinates {{({lo:.8f},{yy}) ({hi:.8f},{yy})}};\n"
+            body+=f"\\addplot[{col},only marks,mark=*,forget plot] coordinates {{({m:.8f},{yy})}};\n"
+        body+=f"\\addlegendimage{{{col},thick,mark=*}}\\addlegendentry{{{legend}}}\n"
+    body+=r"\end{axis}\end{tikzpicture}\end{document}"
+    with TemporaryDirectory(prefix="ease-range-plot-") as temp:
+        path=Path(temp)
+        (path/"range.tex").write_text(body)
+        subprocess.run(["xelatex","-interaction=batchmode","-halt-on-error","range.tex"],cwd=path,check=True)
+        shutil.copyfile(path/"range.pdf",OUT/"range.pdf")
+        subprocess.run(["pdftocairo","-png","-singlefile","-r","160",str(OUT/"range.pdf"),str(OUT/"range")],check=True)
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--figure",action="store_true");args=p.parse_args()
+    tables()
+    if args.figure:figure()

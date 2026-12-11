@@ -10,6 +10,7 @@ from scipy.stats import beta, t
 from workspace import CACHE,CUTS,HERE,OLD,OLD_CACHE,OUT,REAL,ROOT,SETTINGS,digest,read,read_json,write_json,write_rows
 from range_rank import evaluate
 from screen import implementation,ties
+from score_scale import measure_scale
 from settings import fold_for,load_model,old_folder,old_rows
 from pure_null import popularity_ndcg
 
@@ -39,7 +40,10 @@ def measure(setting):
         assert v["screen_lock"]==digest(OUT/"screen"/setting/"lock.json") and digest(outfile)==v["effect_sha256"]
         print(setting,"assessment already verified",flush=True)
         return
-    sc,table,scale=load_model(setting); fold=fold_for(setting,"assessment")
+    sc,table,scale=load_model(setting)
+    scale_rows=measure_scale(sc,fold_for(setting,"screen").h,table,scale,lock)
+    write_rows(result/"score-scale.csv",scale_rows)
+    fold=fold_for(setting,"assessment")
     assert len(fold.sample)==1418 and scale==lock["scale"]
     native={};legacy={};requests={}
     def n(d,b):
@@ -123,6 +127,7 @@ def measure(setting):
     tt=ties(sc,fold,table,scale,{f"{name}-{fam}":tuple(r) for name,fs in limits.items() for fam,r in fs.items()})
     write_rows(outfile,rows)
     write_json(result/"check.json",dict(setting=setting,screen_lock=digest(OUT/"screen"/setting/"lock.json"),
+               assessment_code={f:digest(HERE/f) for f in ("assess.py","score_scale.py","range_rank.py","range_rank.cpp")},
                event_sha256=digest(root/"assessment-events.npz"),effect_sha256=digest(outfile),
                max_old_gain_error=drift,max_mean_degree_coordinate_error=basis_gap,ties=tt))
     print(setting,"assessment archived",flush=True)
@@ -134,9 +139,10 @@ def cp(k,n,alpha):
 
 
 def summarize():
-    locks={s:checked(s) for s in SETTINGS};all_rows=[];checks=[];curves=[];selected=[];tie_rows=[]
+    locks={s:checked(s) for s in SETTINGS};all_rows=[];checks=[];curves=[];selected=[];tie_rows=[];scale_rows=[]
     for s,lock in locks.items():
         out=OUT/"assessment"/s
+        scale_rows.extend(read(out/"score-scale.csv"))
         record=read_json(out/"check.json");assert record["event_sha256"]==digest(CACHE/s/"assessment-events.npz")
         rows=read(out/"effects.csv")
         with np.load(CACHE/s/"assessment-events.npz") as raw:
@@ -163,6 +169,7 @@ def summarize():
             for key,v in d.items():tie_rows.append(dict(setting=s,phase=phase,choice=key,**v))
     write_rows(OUT/"effects.csv",all_rows);write_rows(OUT/"reconstruction.csv",checks)
     write_rows(OUT/"choices.csv",selected);write_rows(OUT/"curves.csv",curves);write_rows(OUT/"ties.csv",tie_rows)
+    write_rows(OUT/"score-scale.csv",scale_rows)
     by={(r["setting"],r["contrast"],int(r["k"])):r for r in all_rows}
     metric=lambda s,c:float(by[s,c,100]["diff"])
     overall=[];rates=[];ws=SETTINGS[3:];n=len(ws)
@@ -174,7 +181,8 @@ def summarize():
                         zero=int(sum(vals==0)),above_002=int(sum(vals>=.002))))
     for label in ("finite","formula","tail","old"):
         name=label+"_native";v=np.array([metric(s,name) for s in ws])
-        anchors={s:metric(s,name) for s in REAL}|{"historical_fixed":.004585745194059803,"practical":.002}
+        anchors={s:metric(s,name) for s in REAL}|{"historical_fixed":.004585745194059803,
+                 "historical_A":.003570315701040706,"historical_B":.004659859158362186,"practical":.002}
         for target,threshold in anchors.items():
             hits=v>=threshold; hit=int(hits.sum())
             key="tail_plateau" if label=="tail" else "plateau"

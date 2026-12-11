@@ -20,6 +20,12 @@ Commit the verified screening manifest and its locks before assessment. The asse
 ```sh
 OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 uv run --locked python "$exp/assess.py" --workers 3
 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run --locked python "$exp/assess.py" --summarize
+OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 uv run --locked python "$exp/check_events.py"
+uv run --locked python "$exp/reporting.py" --figure
 ```
 
 For fast exact screening, rules with equal $(a,c)$ are grouped into small intervals of $b$. Each item's affine score lies between its two endpoint values. If its upper score is strictly below the catalog's $K$th largest lower score, at least $K$ other eligible items outrank it throughout the interval. Retaining equality preserves boundary ties. The test in `range_rank.py` compares this procedure against an unrestricted stable sort on every candidate and both normalized tie policies. The main run additionally checks every previously evaluated screening rule in its own setting against the earlier archived score.
+
+Two descriptive checks separate a change in calibration from a change in score units. `score_scale.py` uses only the screening histories to measure the candidate-centered RMS of each selected degree scorer and its native residual, and overlap with the old top 100. After all choices are frozen, the assessment replays the previously reported privileged evaluation-frequency comparator on each synthetic cohort, checks its means against the original publication, and measures the remaining gap above the new degree winner. Neither diagnostic supplies features or labels to the selector.
+
+On any fixed ray, if $g_i>g_j$, the score $p_i+R g_i$ exceeds $p_j+R g_j$ for all $R>(p_j-p_i)_+/(g_i-g_j)$. A finite catalog has finitely many such pairs. Equal $g$ leaves the decision to $p$, then the catalog ID. Setting $p=0$ instead ties directly on ID; this can change zero-score or equal-degree recommendations. This statement concerns each listed direction, not a global optimum over continuous directions.
