@@ -1,0 +1,154 @@
+"""Compare refitted degree tables across lengths, initial states and independent chains."""
+
+import argparse
+import json
+from itertools import combinations, pairwise
+
+import numpy as np
+from curveball import checkpoints
+from margins import digest_matrix, realize
+from nulls import CACHE, DATA, OUT, fit_null
+from scipy import sparse
+from scoring import membership
+from study import write_rows
+
+CHAINS = {61101: "observed", 61102: "observed", 61103: "margins", 61104: "margins"}
+LENGTHS = (4, 16, 32, 64)
+ARCHIVE = CACHE / "chain-length"
+
+
+def collect(x, lengths):
+    initial = realize(x.getnnz(axis=1), x.getnnz(axis=0), 61100)
+    freq = x.getnnz(axis=0)
+    expected_degree = np.unique(freq[freq > 0])
+    records, tables = [], {}
+    ARCHIVE.mkdir(parents=True, exist_ok=True)
+    for seed, start in CHAINS.items():
+        origin = x if start == "observed" else initial
+        missing = [t for t in lengths if not (ARCHIVE / f"{seed}-{t}.npz").exists()]
+        for attempts, unchanged, graph in (
+            checkpoints(origin, seed, missing) if missing else ()
+        ):
+            length = attempts // x.shape[0]
+            print(
+                f"Fitting chain {seed} from {start}, {length} attempted pairs per row",
+                flush=True,
+            )
+            degree, mean, fit = fit_null(graph)
+            metadata = dict(
+                seed=seed,
+                start=start,
+                length=length,
+                attempts=attempts,
+                unchanged=unchanged,
+                graph_sha256=digest_matrix(graph),
+                **fit,
+            )
+            dest = ARCHIVE / f"{seed}-{length}.npz"
+            temp = dest.with_suffix(".partial.npz")
+            np.savez_compressed(
+                temp, degree=degree, mean=mean, metadata=json.dumps(metadata)
+            )
+            temp.replace(dest)
+        for length in lengths:
+            with np.load(ARCHIVE / f"{seed}-{length}.npz") as saved:
+                np.testing.assert_array_equal(saved["degree"], expected_degree)
+                tables[seed, length] = saved["mean"]
+                records.append(json.loads(str(saved["metadata"])))
+        write_rows(OUT / "chain-length-fits.csv", records)
+    return tables
+
+
+def metrics(x):
+    freq = x.getnnz(axis=0)
+    warm = np.flatnonzero(freq)
+    _, codes, counts = np.unique(freq[warm], return_inverse=True, return_counts=True)
+    pairs = counts[:, None] * counts[None, :] - np.diag(counts)
+    h = sparse.load_npz(DATA / "val-history.npz").tocsr()
+    screen = np.sort(
+        np.random.default_rng(78291).choice(h.shape[0], 1024, replace=False)
+    )
+    h = h[np.sort(np.random.default_rng(61105).choice(screen, 128, replace=False))]
+    profile = (h[:, warm] @ membership(codes, np.ones(len(codes), float)).T).toarray()
+    cold_count = x.shape[1] - len(warm) - (h.getnnz(axis=1) - profile.sum(axis=1))
+    eligible = np.column_stack([counts - profile, cold_count])
+    positive = sparse.load_npz(DATA / "selected-ridge-256-p01.npz").maximum(0)
+    p = (h @ positive).toarray()
+    p[h.nonzero()] = -np.inf
+    top = np.argsort(-p, kind="stable")[:, :100]
+    groups = np.full(x.shape[1], len(counts))
+    groups[warm] = codes
+    near_top = np.stack(
+        [np.bincount(groups[items], minlength=len(counts) + 1) for items in top]
+    )
+
+    def centered_scores(table):
+        scores = np.column_stack([profile @ table, np.zeros(len(profile))])
+        return scores - np.average(scores, axis=1, weights=eligible)[:, None]
+
+    def distance(a, b):
+        diff = a - b
+        midpoint = (a + b) / 2
+
+        def relative(w, numerator, denominator):
+            return np.sqrt(np.sum(w * numerator**2) / np.sum(w * denominator**2))
+
+        return {
+            "table_rel_rms": relative(pairs, diff, midpoint),
+            "rare_table_rel_rms": relative(pairs * (pairs <= 1000), diff, midpoint),
+            "common_table_rel_rms": relative(pairs * (pairs > 1000), diff, midpoint),
+            "score_rel_rms": relative(
+                eligible, centered_scores(diff), centered_scores(midpoint)
+            ),
+            "top100_score_rel_rms": relative(
+                near_top, centered_scores(diff), centered_scores(midpoint)
+            ),
+        }
+
+    return distance
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--extend", type=int, help="additional checkpoint in pairs per row"
+    )
+    args = parser.parse_args()
+    lengths = (*LENGTHS, args.extend) if args.extend else LENGTHS
+    x = sparse.load_npz(DATA / "fit-full.npz").tocsr()
+    tables = collect(x, lengths)
+    distance = metrics(x)
+    rows = []
+
+    def record(comparison, left, right, a, b):
+        rows.append(
+            dict(comparison=comparison, left=left, right=right, **distance(a, b))
+        )
+
+    pooled = {t: np.mean([tables[s, t] for s in CHAINS], axis=0) for t in lengths}
+    for before, after in pairwise(lengths):
+        record("pooled_length", before, after, pooled[before], pooled[after])
+        for s in CHAINS:
+            record(
+                "within_chain",
+                f"{s}-{before}",
+                f"{s}-{after}",
+                tables[s, before],
+                tables[s, after],
+            )
+    for t in lengths:
+        for i, j in combinations(CHAINS, 2):
+            record("between_chain", f"{i}-{t}", f"{j}-{t}", tables[i, t], tables[j, t])
+        starts = [
+            np.mean([tables[s, t] for s in CHAINS if CHAINS[s] == start], axis=0)
+            for start in ("observed", "margins")
+        ]
+        record("between_starts", f"observed-{t}", f"margins-{t}", *starts)
+    write_rows(OUT / "chain-length-distances.csv", rows)
+    for row in rows:
+        if row["comparison"] in ("pooled_length", "between_starts"):
+            print(row, flush=True)
+
+
+if __name__ == "__main__":
+    main()

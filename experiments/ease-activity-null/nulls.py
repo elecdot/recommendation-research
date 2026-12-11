@@ -45,15 +45,10 @@ def prune(values, keys, k):
     return v[keep], groups[keep], threshold
 
 
-def aggregate_blocks(blocks, codes, catalog, keep_count=None):
+def retained_weights(blocks, catalog, make_keys, keep_count=None):
     # The global cutoff can only rise as target blocks are added. This keeps
     # boundary ties and drops the dense working bank as each block is consumed.
     k = keep_count or catalog**2 - int(np.ceil(0.99 * (catalog**2 - 1)))
-    n = len(codes)
-    sizes = np.bincount(codes)
-    nclass = len(sizes)
-    groupsize = sizes[:, None] * sizes[None, :]
-    groupsize[np.diag_indices(nclass)] -= sizes
     values, keys = [], []
     bound = 0.0
     saved = 0
@@ -61,14 +56,28 @@ def aggregate_blocks(blocks, codes, catalog, keep_count=None):
         flat = block.ravel()
         take = np.flatnonzero(abs(flat) >= bound) if bound > 0 else np.flatnonzero(flat)
         values.append(flat[take])
-        keys.append((codes[take % n] * nclass + codes[start + take // n]).astype(np.int32))
+        keys.append(make_keys(start, take))
         saved += len(take)
         if saved > 2 * k:
             v, g, bound = prune(values, keys, k)
             values, keys, saved = [v], [g], len(v)
-    v, g, bound = prune(values, keys, k)
+    return prune(values, keys, k)
+
+
+def aggregate_blocks(blocks, codes, catalog, keep_count=None):
+    n = len(codes)
+    sizes = np.bincount(codes)
+    nclass = len(sizes)
+    groupsize = sizes[:, None] * sizes[None, :] - np.diag(sizes)
+
+    def group(start, take):
+        return (codes[take % n] * nclass + codes[start + take // n]).astype(np.int32)
+
+    v, g, bound = retained_weights(blocks, catalog, group, keep_count)
     negative = v < 0
-    mass = np.bincount(g[negative], weights=-v[negative], minlength=nclass**2).reshape(nclass, nclass)
+    mass = np.bincount(g[negative], weights=-v[negative], minlength=nclass**2).reshape(
+        nclass, nclass
+    )
     means = np.divide(mass, groupsize, out=np.zeros_like(mass), where=groupsize > 0)
     np.testing.assert_allclose(
         (groupsize * means).sum(), -v[negative].sum(dtype=np.float64), rtol=1e-10
@@ -81,18 +90,44 @@ def aggregate_blocks(blocks, codes, catalog, keep_count=None):
     }
 
 
-def fit_null(y, ridge=RIDGE):
-    pop = y.getnnz(axis=0)
-    x = y[:, pop > 0].tocsr()
-    degrees, classes = np.unique(pop[pop > 0], return_inverse=True)
+def fitted_blocks(x, ridge):
     dual = x.shape[0] < x.shape[1]
     gram = (x @ x.T if dual else x.T @ x).toarray(order="F")
     precision = inverse(gram, ridge)
     del gram
+    yield from target_blocks(x, precision, dual)
+
+
+def fit_null(y, ridge=RIDGE):
+    pop = y.getnnz(axis=0)
+    x = y[:, pop > 0].tocsr()
+    degrees, classes = np.unique(pop[pop > 0], return_inverse=True)
     means, metadata = aggregate_blocks(
-        target_blocks(x, precision, dual), classes.astype(np.int32), len(pop)
+        fitted_blocks(x, ridge), classes.astype(np.int32), len(pop)
     )
     return degrees, means, metadata
+
+
+def fit_bank(y, ridge=RIDGE):
+    """Return the pruned empirical fit in history-by-candidate orientation."""
+    warm = np.flatnonzero(y.getnnz(axis=0))
+    n = len(warm)
+    dtype = np.int32 if n * n <= np.iinfo(np.int32).max else np.int64
+
+    def position(start, take):
+        return (start * n + take).astype(dtype)
+
+    values, pos, bound = retained_weights(
+        fitted_blocks(y[:, warm].tocsr(), ridge), y.shape[1], position
+    )
+    bank = sparse.csr_matrix(
+        (values, (warm[pos % n], warm[pos // n])), shape=(y.shape[1], y.shape[1])
+    )
+    return bank, {
+        "cutoff": bound,
+        "retained": int(bank.nnz),
+        "negative": int(np.count_nonzero(values < 0)),
+    }
 
 
 def check_pruning():
@@ -106,14 +141,18 @@ def check_pruning():
         ((s, b[s : s + 2]) for s in range(0, n, 2)), codes, n + 3, keep_count=60
     )
     threshold = np.sort(abs(b).ravel())[-60]
-    assert threshold == record["cutoff"] and record["retained"] == np.count_nonzero(abs(b) >= threshold)
+    assert threshold == record["cutoff"] and record["retained"] == np.count_nonzero(
+        abs(b) >= threshold
+    )
     for i in range(4):
         for j in range(4):
             targets, sources = np.where(
                 (codes[:, None] == j) & (codes[None, :] == i) & ~np.eye(n, dtype=bool)
             )
             v = b[targets, sources]
-            np.testing.assert_allclose(w[i, j], np.where(v <= -threshold, -v, 0).mean(dtype=float))
+            np.testing.assert_allclose(
+                w[i, j], np.where(v <= -threshold, -v, 0).mean(dtype=float)
+            )
 
 
 def check_dense_reference():
@@ -125,6 +164,12 @@ def check_dense_reference():
     weights = (-precision / precision.diagonal()).astype(np.float32)
     np.fill_diagonal(weights, 0)
     weights[abs(weights) < np.quantile(abs(weights), 0.99)] = 0
+    bank, empirical = fit_bank(x, ridge=1)
+    np.testing.assert_allclose(bank.toarray(), weights, atol=1e-7)
+    assert (
+        empirical["retained"] == record["retained"]
+        and empirical["cutoff"] == record["cutoff"]
+    )
     neg = np.maximum(-weights, 0)
     freq = x.getnnz(axis=0)
     distinct = ~np.eye(len(freq), dtype=bool)
@@ -181,7 +226,10 @@ def main():
                     "median_jaccard": np.median(common / (size0 + size - common)),
                 }
             )
-        print(f"Refitting ridge {RIDGE} after {attempts} attempted trades, seed {seed}.", flush=True)
+        print(
+            f"Refitting ridge {RIDGE} after {attempts} attempted trades, seed {seed}.",
+            flush=True,
+        )
         degree, mean, rec = fit_null(y)
         np.savez_compressed(CACHE / f"null-{seed}.npz", degree=degree, mean=mean)
         fits.append(dict(seed=seed, trades_per_row=last, **rec))

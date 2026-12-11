@@ -18,8 +18,18 @@ def subset(fold, users):
 
 
 class Scorer:
-    def __init__(self):
-        train = sparse.load_npz(DATA / "fit-full.npz").tocsr()
+    def __init__(self, train=None, weights=None):
+        if train is None and weights is None:
+            train = sparse.load_npz(DATA / "fit-full.npz").tocsr()
+            bank_path = DATA / "selected-ridge-256-p01.npz"
+            with bank_path.open("rb") as stream:
+                assert (
+                    file_digest(stream, "sha256").hexdigest()
+                    == "39a2ccd24b4c8f01103b0016b52b5f9bdfdf08839f7c19ae13f903182489ca0b"
+                )
+            weights = sparse.load_npz(bank_path).tocsr()
+        if train is None or weights is None or weights.shape != (train.shape[1], train.shape[1]):
+            raise ValueError("The training graph and empirical item bank must have the same catalog.")
         self.freq = train.getnnz(axis=0)
         self.warm = np.flatnonzero(self.freq)
         pop = self.freq[self.warm]
@@ -27,13 +37,6 @@ class Scorer:
         self.degree_hist = membership(self.codes, np.ones(len(pop), np.float32))
         octave = np.floor(np.log2(pop)).astype(int)
         self.octave_hist = membership(octave, np.ones(len(pop), np.float32))
-        bank_path = DATA / "selected-ridge-256-p01.npz"
-        with bank_path.open("rb") as stream:
-            assert (
-                file_digest(stream, "sha256").hexdigest()
-                == "39a2ccd24b4c8f01103b0016b52b5f9bdfdf08839f7c19ae13f903182489ca0b"
-            )
-        weights = sparse.load_npz(bank_path).tocsr()
         self.positive = weights.maximum(0)
         self.negative = (-weights).maximum(0)
         self.positive.eliminate_zeros()
@@ -103,40 +106,11 @@ def best(scored, name):
     return max(choices, key=lambda r: (scored[r], -abs(r[2]), -abs(r[1]), -abs(r[0])))
 
 
-def main():
-    scorer = Scorer()
-    tables = {}
-    for seed in SEEDS:
-        with np.load(CACHE / f"null-{seed}.npz") as f:
-            np.testing.assert_array_equal(f["degree"], scorer.degree)
-            tables[seed] = f["mean"]
-    pooled = np.mean(list(tables.values()), axis=0)
-    scale = scorer.scale(pooled)
-    full = load_fold(DATA, "val")
-    screen = load_fold(DATA, "val", 1024)
-    rest = np.setdiff1d(full.sample, screen.sample)
-    old_extra = np.random.default_rng(48791).choice(rest, 2048, False)
-    check = subset(full, np.setdiff1d(rest, old_extra))
-    assert len(check.sample) == 1418 and not np.intersect1d(screen.sample, check.sample).size
-
+def select_rules(scorer, screen, pooled, scale):
     grid = [-4, -2, -1, 0, 1, 2, 4]
     rules = list(product(grid, grid, sorted([*grid, 1.75])))
     values = scorer.evaluate(screen, pooled, scale, rules, [100])[:, :, 0].mean(0)
     scored = dict(zip(rules, values))
-    original = (
-        ROOT / "agents/ease-negative-weight-ranking/results/validation/yelp-full-p01-256-refined.csv"
-    )
-    with original.open() as f:
-        reference = next(
-            float(r["ndcg100"])
-            for r in csv.DictReader(f)
-            if r["reference"] == "item"
-            and r["signal"] == "actual"
-            and float(r["a"]) == -2
-            and float(r["b"]) == 1.75
-        )
-    np.testing.assert_allclose(scored[-2, 0, 1.75], reference, atol=2e-6, rtol=0)
-
     extra = set()
     for family, admissible in FAMILIES.items():
         a, c, b = best(scored, family)
@@ -151,6 +125,43 @@ def main():
     extra = sorted(extra - set(scored))
     more = scorer.evaluate(screen, pooled, scale, extra, [100])[:, :, 0].mean(0)
     scored.update(zip(extra, more))
+    return scored
+
+
+def validation_cohorts():
+    full = load_fold(DATA, "val")
+    screen = load_fold(DATA, "val", 1024)
+    rest = np.setdiff1d(full.sample, screen.sample)
+    old_extra = np.random.default_rng(48791).choice(rest, 2048, False)
+    check = subset(full, np.setdiff1d(rest, old_extra))
+    assert len(check.sample) == 1418 and not np.intersect1d(screen.sample, check.sample).size
+    return screen, check
+
+
+def main():
+    scorer = Scorer()
+    tables = {}
+    for seed in SEEDS:
+        with np.load(CACHE / f"null-{seed}.npz") as f:
+            np.testing.assert_array_equal(f["degree"], scorer.degree)
+            tables[seed] = f["mean"]
+    pooled = np.mean(list(tables.values()), axis=0)
+    scale = scorer.scale(pooled)
+    screen, check = validation_cohorts()
+    scored = select_rules(scorer, screen, pooled, scale)
+    original = (
+        ROOT / "agents/ease-negative-weight-ranking/results/validation/yelp-full-p01-256-refined.csv"
+    )
+    with original.open() as f:
+        reference = next(
+            float(r["ndcg100"])
+            for r in csv.DictReader(f)
+            if r["reference"] == "item"
+            and r["signal"] == "actual"
+            and float(r["a"]) == -2
+            and float(r["b"]) == 1.75
+        )
+    np.testing.assert_allclose(scored[-2, 0, 1.75], reference, atol=2e-6, rtol=0)
     write_rows(
         OUT / "selection.csv",
         [{"a": a, "c": c, "b": b, "screen_ndcg100": v} for (a, c, b), v in sorted(scored.items())],
