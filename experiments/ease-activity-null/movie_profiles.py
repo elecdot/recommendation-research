@@ -4,7 +4,7 @@ import argparse
 import csv
 import json
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from hashlib import file_digest, sha256
 from io import TextIOWrapper
 from pathlib import Path
@@ -28,12 +28,15 @@ def digest(path, algorithm="sha256"):
 
 def unique_links(archive, dataset):
     links = defaultdict(list)
+    occurrences = Counter()
     with archive.open(f"{dataset}/links.csv") as source:
         for r in csv.DictReader(TextIOWrapper(source, encoding="utf-8-sig")):
             code = r["imdbId"].strip()
             if code.isdigit() and int(code) > 0:
-                links[int(code)].append(int(r["movieId"]))
-    return {code: ids[0] for code, ids in links.items() if len(ids) == 1}
+                movie = int(r["movieId"])
+                links[int(code)].append(movie)
+                occurrences[movie] += 1
+    return {code: ids[0] for code, ids in links.items() if len(ids) == 1 and occurrences[ids[0]] == 1}
 
 
 def profiles(stream, lookup):

@@ -160,6 +160,43 @@ def select():
     print("Movie screening choices frozen", rows, flush=True)
 
 
+def check_full_sort(sc, fold, table, native_bg, beta, events):
+    ids = np.sort(
+        np.random.default_rng(3212107).choice(
+            len(fold.sample), min(128, len(fold.sample)), False
+        )
+    )
+    discount = 1 / np.log2(np.arange(max(CUTOFFS)) + 2)
+    ideal = np.r_[0, np.cumsum(discount)]
+    raw_table = np.asarray(table, np.float32)
+    checked = np.empty((2, len(ids), len(CUTOFFS)))
+    for i, u in enumerate(ids):
+        hist = fold.h.indices[fold.h.indptr[u] : fold.h.indptr[u + 1]]
+        true = fold.y.indices[fold.y.indptr[u] : fold.y.indptr[u + 1]]
+        pop = sc.freq[hist]
+        pop = pop[pop > 0]
+        p = np.asarray(sc.positive[hist].sum(axis=0)).ravel()
+        m = np.asarray(sc.negative[hist].sum(axis=0)).ravel()
+        e = sc.mean[np.floor(np.log2(pop)).astype(int)].sum(axis=0)
+        ref = np.zeros_like(p)
+        ref[sc.warm] = raw_table[np.searchsorted(sc.degree, pop)].sum(axis=0)[sc.codes]
+        background = p + native_bg[0] * e + native_bg[1] * ref
+        for j, b in enumerate((0.0, beta)):
+            score = background + b * (m - ref)
+            score[hist] = -np.inf
+            top = np.argsort(-score, kind="stable")[: max(CUTOFFS)]
+            dcg = (np.isin(top, true) * discount).cumsum()
+            checked[j, i] = [dcg[k - 1] / ideal[min(k, len(true))] for k in CUTOFFS]
+    difference = checked - np.stack(events)[:, ids]
+    np.testing.assert_allclose(difference.mean(1), 0, atol=2e-6, rtol=0)
+    return {
+        "users": len(ids),
+        "max_abs_user_error": dict(
+            zip(map(str, CUTOFFS), abs(difference).max(axis=(0, 1)))
+        ),
+    }
+
+
 def final():
     frozen_path = MOVIE_OUT / "frozen.json"
     locked = json.loads(frozen_path.read_text())
@@ -182,6 +219,9 @@ def final():
     full = locked["choices"]["plus_observed_residual"]
     effects = assess(sc, cohort, table, scale, degree, full)
     bg = (degree[0], degree[1] * scale)
+    full_sort = check_full_sort(
+        sc, cohort, table, bg, full[2], effects["native_selected"]
+    )
     b = locked["choices"]["nonzero_challenger"][2]
     challenger = sc.evaluate(
         cohort, table, 1.0, [(*bg, 0), (*bg, b)], CUTOFFS, degree_centered=True
@@ -205,6 +245,7 @@ def final():
     )
     write_rows(MOVIE_OUT / "final.csv", rows)
     details = {
+        "independent_full_sort": full_sort,
         "frozen_sha256": digest(frozen_path),
         "cold_targets": int(cohort.y[:, sc.freq == 0].nnz),
         "targets": cohort.y.nnz,
