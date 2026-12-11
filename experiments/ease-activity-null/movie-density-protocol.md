@@ -56,6 +56,9 @@ Only after the independent search audit supports the branch, record the scientif
 ```sh
 uv run --locked python "$exp/movie_density_reserve.py" prepare
 uv run --locked python "$exp/movie_density_reserve.py" assess
+uv run --locked python "$exp/movie_density_figure.py"
 ```
 
 The raw inputs and initial split are recoverable from the [original movie procedure](movie-confirmation.md). New local tables and per-user events live in `artifacts/ease-activity-null/movie-density/`; the small reviewable manifests, coefficients and outcomes belong in `experiments/ease-activity-null/results/movie-density/`. Each stage verifies its source, input and selection fingerprints. Screening may omit trailing cold catalog columns only when at least $k$ earlier eligible cold candidates are guaranteed to precede every omitted one; it always restores the IDCG from the complete target count. The reserve finite primary uses the full catalog and stable-ID tie order.
+
+The [figure script](movie_density_figure.py) reads the six observed finite-128 switches and the **directly paired** low-minus-high interval from the final summaries; it does not infer an interaction interval from the marginal intervals. It places the realized support densities on a log axis, marks mechanically zero switches and shows the registered +0.002 interaction reference. It exports a standalone PDF and PNG. For a visibly synthetic preview before release, add `--fixture-prefix /tmp/movie-density-preview`; this reads no real data.
