@@ -112,6 +112,32 @@ def tables():
                              max_abs_b_at_background=bound,full_at_abs_b_boundary=abs(b)==bound))
     write_rows(OUT/"beta-boundaries.csv",edge)
     write_rows(OUT/"limit-frontier.csv",limrows)
+    primary_tests={mode:all(d["numeric_criterion"] for d in decisions if d["analysis"]==mode)
+                   for mode in ("finite","formula","tail")}
+    direct_tests={mode:all(d["numeric_criterion"] for d in independent if d["analysis"]==mode)
+                  for mode in ("finite","formula","tail")}
+    probe_tests={s:(float(effects[s,"ray_probe_native"]["diff"])>=.002 and
+                   float(effects[s,"ray_probe_native"]["lo"])>0 and
+                   float(rates["ray_probe",s]["upper_one95"])<.2) for s in REAL}
+    late={s:read_json(OUT/"screen"/s/"lock.json") for s in SETTINGS}
+    remaining_real=[s for s in REAL if not all(late[s]["tail_plateau"].values())]
+    remaining_world=[s for s in SETTINGS[3:] if not all(late[s]["tail_plateau"].values())]
+    first_stress=max(float(rates["finite",s]["stress_upper_with_ray"]) for s in REAL)
+    final_stress=max(float(rates["tail",s]["stress_upper_with_ray"]) for s in REAL)
+    ready=(all(primary_tests.values()) and all(direct_tests.values()) and all(probe_tests.values())
+           and not remaining_real and len(remaining_world)<=4 and final_stress<.2)
+    write_json(OUT/"branch.json",dict(
+        working_branch="advance_to_independent_review" if ready else "investigate_before_prospective_assessment",
+        eligible_for_review_of_next_phase=ready,assessments_are_development_replays=True,
+        recurrence_interval_scope="operational, reused world draws and past settings; not prospective",
+        real_banks=list(REAL),magnitude_threshold=.002,world_frequency_boundary=.2,
+        primary_numeric_pass_all_three_banks=primary_tests,direct_numeric_pass_all_three_banks=direct_tests,
+        ray_probe_numeric_pass_by_bank=probe_tests,largest_128_stress_upper_with_ray=first_stress,
+        largest_tail_stress_upper_with_ray=final_stress,post_tail_unclosed_real=remaining_real,
+        post_tail_unclosed_worlds=remaining_world,
+        endpoint_beta_hits=sum(r["full_at_abs_b_boundary"] for r in edge if r["setting"] in SETTINGS[3:] and r["analysis"]=="finite"),
+        screening_manifest_sha256=digest(OUT/"screen/manifest.json"),direct_manifest_sha256=digest(OUT/"screen/direct-manifest.json"),
+        ray_manifest_sha256=digest(OUT/"screen/ray-manifest.json")))
 
 
 def figure():

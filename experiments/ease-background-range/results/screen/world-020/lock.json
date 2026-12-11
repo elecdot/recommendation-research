@@ -1,0 +1,274 @@
+{
+ "setting": "world-020",
+ "scale": 0.9996614072033907,
+ "screen_users": 1024,
+ "finite_sha256": "b7bf92caaa9d72b8f915f73cba57843c1c15e3f2818e7bb2441e897557aa1f44",
+ "limit_sha256": "3cdbaea095223b7b210db1ddfef381ceb6f43e4f6f19e0b099ce573e4afacf90",
+ "screen_code": {
+  "workspace.py": "152f53f0a1ff9f287ca18f93b1a05bbcb383e4109197844901106b342035cc37",
+  "candidates.py": "9b15fa475fae097b8227e6b973fd3f97278770aa23cffc7ed63c56024008049a",
+  "settings.py": "ae5164561a928ceaa24476a805c0f08cd33c7e5087f02d41e0b3b0311dd8f5d2",
+  "range_rank.py": "e094ab64c36a65a5ab2004c6589888eb1738ec0bf2eeb1b730061696b5ad38d3",
+  "range_rank.cpp": "a6b969bff33f21d243bb4df5c6377ea0b0d361b1ed1c726239e73db6c66d6a67",
+  "screen.py": "54504b9f4a88e8647b155039a47b5b25b5bf87487cc36cc39042afccf8f3d47d"
+ },
+ "score_digests": {
+  "finite.csv": "58849f9e28e237121be42613cd10977e76081429a277d8973e6cd484fa2f63ab",
+  "limits.csv": "ef5e04d127988656b76a973403286f7e128f70163fd5f9ccbde61cf5834b4d4e"
+ },
+ "old_rules": 454,
+ "max_old_screen_error": 7.632783294297951e-17,
+ "old": {
+  "degree_null": [
+   5.0,
+   5.0,
+   0.0
+  ],
+  "plus_observed_residual": [
+   5.0,
+   5.0,
+   0.0
+  ],
+  "nonzero_challenger": [
+   5.0,
+   4.0,
+   1.0
+  ],
+  "original_background": [
+   5.0,
+   0.0,
+   0.0
+  ],
+  "observed_only": [
+   5.0,
+   0.0,
+   2.1875
+  ]
+ },
+ "sets": {
+  "finite": {
+   "degree": [
+    16.0,
+    4.0,
+    0.0
+   ],
+   "full": [
+    32.0,
+    -8.0,
+    1.0
+   ]
+  },
+  "formula": {
+   "degree": [
+    16.0,
+    4.0,
+    0.0
+   ],
+   "full": [
+    32.0,
+    -8.0,
+    1.0
+   ]
+  },
+  "tail": {
+   "degree": [
+    16.0,
+    4.0,
+    0.0
+   ],
+   "full": [
+    32.0,
+    -8.0,
+    1.0
+   ]
+  }
+ },
+ "direct": {
+  "finite": {
+   "b": 0.0,
+   "screen_ndcg100": 0.03639415574417848
+  },
+  "formula": {
+   "b": 0,
+   "screen_ndcg100": 0.03639415574417848
+  },
+  "tail": {
+   "b": 0.0,
+   "screen_ndcg100": 0.03639415574417848
+  }
+ },
+ "curves": {
+  "5": {
+   "degree": [
+    5.0,
+    5.0,
+    0.0
+   ],
+   "full": [
+    5.0,
+    5.0,
+    0.0
+   ]
+  },
+  "8": {
+   "degree": [
+    8.0,
+    8.0,
+    0.0
+   ],
+   "full": [
+    8.0,
+    8.0,
+    -1.0
+   ]
+  },
+  "16": {
+   "degree": [
+    16.0,
+    4.0,
+    0.0
+   ],
+   "full": [
+    16.0,
+    8.0,
+    -2.0
+   ]
+  },
+  "32": {
+   "degree": [
+    16.0,
+    4.0,
+    0.0
+   ],
+   "full": [
+    32.0,
+    -8.0,
+    1.0
+   ]
+  },
+  "64": {
+   "degree": [
+    16.0,
+    4.0,
+    0.0
+   ],
+   "full": [
+    32.0,
+    -8.0,
+    1.0
+   ]
+  },
+  "128": {
+   "degree": [
+    16.0,
+    4.0,
+    0.0
+   ],
+   "full": [
+    32.0,
+    -8.0,
+    1.0
+   ]
+  }
+ },
+ "curve_values": {
+  "5": {
+   "degree": 0.0357688931454522,
+   "full": 0.0357688931454522
+  },
+  "8": {
+   "degree": 0.03604488348646509,
+   "full": 0.03607107542601755
+  },
+  "16": {
+   "degree": 0.03639415574417848,
+   "full": 0.0364121289740066
+  },
+  "32": {
+   "degree": 0.03639415574417848,
+   "full": 0.036456640679577434
+  },
+  "64": {
+   "degree": 0.03639415574417848,
+   "full": 0.036456640679577434
+  },
+  "128": {
+   "degree": 0.03639415574417848,
+   "full": 0.036456640679577434
+  }
+ },
+ "plateau": {
+  "degree": true,
+  "full": true
+ },
+ "tail_plateau": {
+  "degree": true,
+  "full": true
+ },
+ "limits": {
+  "zero": {
+   "degree": [
+    1.0,
+    0.25,
+    0.0
+   ],
+   "full": [
+    1.0,
+    0.125,
+    -0.25
+   ]
+  },
+  "ray": {
+   "degree": [
+    1.0,
+    0.25,
+    0.0
+   ],
+   "full": [
+    1.0,
+    0.125,
+    -0.25
+   ]
+  }
+ },
+ "limit_scores": {
+  "zero": {
+   "degree": 0.03609057334811969,
+   "full": 0.036297821242324044
+  },
+  "ray": {
+   "degree": 0.03609057334811969,
+   "full": 0.036297821242324044
+  }
+ },
+ "ties": {
+  "zero-degree": {
+   "mean_at_boundary": 1.0,
+   "median_at_boundary": 1.0,
+   "users_boundary_tied": 0,
+   "changed_top100_order": 0,
+   "changed_top100_members": 0
+  },
+  "zero-full": {
+   "mean_at_boundary": 1.0,
+   "median_at_boundary": 1.0,
+   "users_boundary_tied": 0,
+   "changed_top100_order": 0,
+   "changed_top100_members": 0
+  },
+  "ray-degree": {
+   "mean_at_boundary": 1.0,
+   "median_at_boundary": 1.0,
+   "users_boundary_tied": 0,
+   "changed_top100_order": 0,
+   "changed_top100_members": 0
+  },
+  "ray-full": {
+   "mean_at_boundary": 1.0,
+   "median_at_boundary": 1.0,
+   "users_boundary_tied": 0,
+   "changed_top100_order": 0,
+   "changed_top100_members": 0
+  }
+ }
+}
