@@ -1,0 +1,311 @@
+{
+  "study": "Independent full-catalog endpoint and archived pairing audit; 2026-12-12",
+  "selection_lock_commit": "081061a",
+  "selection_lock_sha256": "593fa56037cce34fc2f81883c7030de6505bd17d01dbcff368658a3ce73101ab",
+  "archive_event_sha256": "f8cd3135a1bbab53ce94bf2de275978f66c93e93bfb926027228b1c04e674374",
+  "archive_split_sha256": "ab7f78240e28e4e57035e024a8446336cb792cd1d649b9e57098b82b8fe0aef6",
+  "scope": {
+    "reserve_users": 7884,
+    "catalog_items": 20108,
+    "cutoffs": [
+      20,
+      100,
+      500
+    ],
+    "endpoints": [
+      "yelp",
+      "movie"
+    ],
+    "endpoint_contrasts": 16,
+    "distinct_rank_rules_per_endpoint": [
+      7,
+      6
+    ],
+    "independent_scoring_threads": 1,
+    "production_threads": 8,
+    "method": "Rebuild positive and each negative endpoint from the original CSR bank, rebuild native table from four terminal margin-start files, sum training-dependent octave backgrounds, and stable-sort all eligible catalog items using ascending ID on ties. Individual archive differences are reported rather than replacing the locked events."
+  },
+  "training": {
+    "warm_movie": 4208,
+    "warm_yelp": 36432,
+    "number_of_pairs_movie": 17703056,
+    "number_of_pairs_yelp": 1327254192,
+    "yelp_negative_links": 8080131,
+    "bank_positive": 898432,
+    "negative_budgets": [
+      107774,
+      177031,
+      354061,
+      708122,
+      1416244,
+      3144885
+    ],
+    "strict_neg_boundary_ties": [
+      1,
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "empirical_high_CSR_bytes_identical": true,
+    "positive_value_sha256": "0bfcc92555f73ba6e17ee98d19e5d274955cfebc778e80cbd690c934439a0a94",
+    "reference_checkpoint_hashes_verified": 12,
+    "degree_table_mass_and_threshold_records_verified": 72,
+    "pooled_four_endpoint_tables_verified": 6,
+    "finite_per_density": 4536,
+    "ray_directions_per_density": 290,
+    "all_six_reference_gates_and_finite_winners_recomputed": true
+  },
+  "archive": {
+    "verified_level_cutoff_rows": 132,
+    "verified_endpoint_rows": 27,
+    "mask_seed": 3212111,
+    "history_edges": 158522,
+    "cold_history": 9196,
+    "target_edges": 634417,
+    "cold_targets": 36581,
+    "all_masks_reconstructed_from_complete_profiles": true,
+    "I100": 0.0016128949378293122,
+    "paired95": [
+      0.0013116220114663024,
+      0.001914167864192322
+    ],
+    "on_low_minus_high": 0.0013345003425497119,
+    "off_low_minus_high": -0.00027839459527960063,
+    "direct_I100": 0,
+    "fixed175_I100": 0.0003473839619506104,
+    "fixed_high_calibration_low_minus_high": 0.00017950066784992011,
+    "fixed_high_calibration_95": [
+      -0.00004271352940703177,
+      0.000401714865106872
+    ]
+  },
+  "full_sort": {
+    "I100": 0.0016128969910186746,
+    "paired95": [
+      0.0013116240610486468,
+      0.0019141699209887025
+    ],
+    "I100_mean_abs_difference_from_archive": 2.053189362451191e-9,
+    "max_individual_difference_over_all_endpoints_rules_cutoffs": 0.0008462780801244962,
+    "max_abs_difference_in_an_endpoint_rule_cutoff_mean": 1.0734120752466974e-7,
+    "by_endpoint_and_contrast": {
+      "yelp_native_selected": {
+        "max_user_error_by_cut": [
+          0,
+          0,
+          0.00000763663793
+        ],
+        "changed_off_on_entries_by_cut": [
+          0,
+          0,
+          8
+        ],
+        "max_mean_error": 8.766218861921971e-10
+      },
+      "yelp_fixed175": {
+        "max_user_error_by_cut": [
+          0,
+          0.0000596701423,
+          0.0000440112155
+        ],
+        "changed_off_on_entries_by_cut": [
+          0,
+          2,
+          9
+        ],
+        "max_mean_error": 1.0430048824616733e-8
+      },
+      "yelp_nominated_nonzero_beta": {
+        "max_user_error_by_cut": [
+          0,
+          0.0000236477537,
+          0.0000236477537
+        ],
+        "changed_off_on_entries_by_cut": [
+          0,
+          1,
+          10
+        ],
+        "max_mean_error": 3.1879745510110524e-9
+      },
+      "yelp_direct_native_beta": {
+        "max_user_error_by_cut": [
+          0,
+          0,
+          0.00000763663793
+        ],
+        "changed_off_on_entries_by_cut": [
+          0,
+          0,
+          8
+        ],
+        "max_mean_error": 8.766218861921971e-10
+      },
+      "yelp_full_minus_degree": {
+        "max_user_error_by_cut": [
+          0,
+          0,
+          0.00000763663793
+        ],
+        "changed_off_on_entries_by_cut": [
+          0,
+          0,
+          8
+        ],
+        "max_mean_error": 1.2317770137215689e-9
+      },
+      "yelp_nominated_nonzero_rule_minus_degree": {
+        "max_user_error_by_cut": [
+          0,
+          0,
+          0.00000763663793
+        ],
+        "changed_off_on_entries_by_cut": [
+          0,
+          0,
+          6
+        ],
+        "max_mean_error": 1.2317770137215689e-9
+      },
+      "yelp_native_calibration_from_yelp": {
+        "max_user_error_by_cut": [
+          0,
+          0,
+          0.00000763663793
+        ],
+        "changed_off_on_entries_by_cut": [
+          0,
+          0,
+          8
+        ],
+        "max_mean_error": 8.766218861921971e-10
+      },
+      "yelp_native_calibration_from_movie": {
+        "max_user_error_by_cut": [
+          0,
+          0,
+          0.0000106623326
+        ],
+        "changed_off_on_entries_by_cut": [
+          0,
+          0,
+          10
+        ],
+        "max_mean_error": 2.325010850512399e-9
+      },
+      "movie_native_selected": {
+        "max_user_error_by_cut": [
+          0,
+          0.0000161873449,
+          0.00000858292289
+        ],
+        "changed_off_on_entries_by_cut": [
+          0,
+          1,
+          11
+        ],
+        "max_mean_error": 2.0531892852559963e-9
+      },
+      "movie_fixed175": {
+        "max_user_error_by_cut": [
+          0,
+          0,
+          0.0000135305564
+        ],
+        "changed_off_on_entries_by_cut": [
+          0,
+          0,
+          19
+        ],
+        "max_mean_error": 1.6788062051631414e-9
+      },
+      "movie_nominated_nonzero_beta": {
+        "max_user_error_by_cut": [
+          0,
+          0.0000161873449,
+          0.00000858292289
+        ],
+        "changed_off_on_entries_by_cut": [
+          0,
+          1,
+          11
+        ],
+        "max_mean_error": 2.0531892852559963e-9
+      },
+      "movie_direct_native_beta": {
+        "max_user_error_by_cut": [
+          0,
+          0,
+          0.00000776585998
+        ],
+        "changed_off_on_entries_by_cut": [
+          0,
+          0,
+          12
+        ],
+        "max_mean_error": 1.1727449011900148e-9
+      },
+      "movie_full_minus_degree": {
+        "max_user_error_by_cut": [
+          0,
+          0,
+          0.0000146522498
+        ],
+        "changed_off_on_entries_by_cut": [
+          0,
+          0,
+          15
+        ],
+        "max_mean_error": 1.893719736578703e-9
+      },
+      "movie_nominated_nonzero_rule_minus_degree": {
+        "max_user_error_by_cut": [
+          0,
+          0,
+          0.0000146522498
+        ],
+        "changed_off_on_entries_by_cut": [
+          0,
+          0,
+          15
+        ],
+        "max_mean_error": 1.893719736578703e-9
+      },
+      "movie_native_calibration_from_yelp": {
+        "max_user_error_by_cut": [
+          0.00084628,
+          0.00051986,
+          0.00051986
+        ],
+        "changed_off_on_entries_by_cut": [
+          2,
+          4,
+          18
+        ],
+        "max_mean_error": 1.0734120747812881e-7
+      },
+      "movie_native_calibration_from_movie": {
+        "max_user_error_by_cut": [
+          0,
+          0.0000161873449,
+          0.00000858292289
+        ],
+        "changed_off_on_entries_by_cut": [
+          0,
+          1,
+          11
+        ],
+        "max_mean_error": 2.0531892852559963e-9
+      }
+    },
+    "changed_count_convention": "Off and on entries, not unique users when a zero switch repeats an entry. Maxima displayed to eight significant digits in the log; the global maximum was rechecked directly.",
+    "same_thread_note": "On the discrepant original batches of the two native/fixed175 rules per endpoint, independent stable sort, ordinary same-thread scorer and the kernel on identical features agreed exactly. The 8-thread archive differs slightly on near-tied candidate scores.",
+    "worst_cross_check": "singlethread-v-original same scorer: max [0.0008462780801244962, 0.0005198624983607791, 0.0005198624983607791] unique users changed [1, 2, 9] signed error [1.0734120752466974e-07, 7.064226548913711e-08, 6.84685904859468e-08]\nworst discrepancy at user position 4173 @ 20 compatible single adjacent rank swap 14 15 gap 0.0 scores [0.09626566618680954, 0.09626566618680954] published/one-thread metrics 0.5009671038263184 0.5018133819064429\n"
+  },
+  "files": {
+    "runnable_python": "ease-movie-independent-fullsort-20261212.py",
+    "full_sort_run_log": "ease-movie-independent-fullsort-20261212.log"
+  }
+}

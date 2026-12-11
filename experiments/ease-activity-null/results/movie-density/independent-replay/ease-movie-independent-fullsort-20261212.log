@@ -1,0 +1,23 @@
+bank/background equality, rules yelp 7
+yelp native_selected per-user max [0.00000000e+00 0.00000000e+00 7.63663793e-06] change>1e-12 [0 0 8] mean-max 8.766218861921971e-10
+same-thread check yelp native_selected u 3314 cut 500 sort-vs-kernel-on-identical-features 0.0 sort-vs-ordinary-same-thread 0.0 same-thread-ordinary-vs-archive 7.63663793268421e-06
+yelp fixed175 per-user max [0.00000000e+00 5.96701423e-05 4.40112155e-05] change>1e-12 [0 2 9] mean-max 1.0430048824616733e-08
+same-thread check yelp fixed175 u 2400 cut 100 sort-vs-kernel-on-identical-features 0.0 sort-vs-ordinary-same-thread 0.0 same-thread-ordinary-vs-archive 5.9670142277146176e-05
+yelp nominated_nonzero_beta per-user max [0.00000000e+00 2.36477537e-05 2.36477537e-05] change>1e-12 [ 0  1 10] mean-max 3.1879745510110524e-09
+yelp direct_native_beta per-user max [0.00000000e+00 0.00000000e+00 7.63663793e-06] change>1e-12 [0 0 8] mean-max 8.766218861921971e-10
+yelp full_minus_degree per-user max [0.00000000e+00 0.00000000e+00 7.63663793e-06] change>1e-12 [0 0 8] mean-max 1.2317770137215689e-09
+yelp nominated_nonzero_rule_minus_degree per-user max [0.00000000e+00 0.00000000e+00 7.63663793e-06] change>1e-12 [0 0 6] mean-max 1.2317770137215689e-09
+yelp native_calibration_from_yelp per-user max [0.00000000e+00 0.00000000e+00 7.63663793e-06] change>1e-12 [0 0 8] mean-max 8.766218861921971e-10
+yelp native_calibration_from_movie per-user max [0.00000000e+00 0.00000000e+00 1.06623326e-05] change>1e-12 [ 0  0 10] mean-max 2.325010850512399e-09
+bank/background equality, rules movie 6
+movie native_selected per-user max [0.00000000e+00 1.61873449e-05 8.58292289e-06] change>1e-12 [ 0  1 11] mean-max 2.0531892852559963e-09
+same-thread check movie native_selected u 5456 cut 100 sort-vs-kernel-on-identical-features 0.0 sort-vs-ordinary-same-thread 0.0 same-thread-ordinary-vs-archive 1.6187344932139247e-05
+movie fixed175 per-user max [0.00000000e+00 0.00000000e+00 1.35305564e-05] change>1e-12 [ 0  0 19] mean-max 1.6788062051631414e-09
+same-thread check movie fixed175 u 1613 cut 500 sort-vs-kernel-on-identical-features 0.0 sort-vs-ordinary-same-thread 0.0 same-thread-ordinary-vs-archive 1.3530556449259379e-05
+movie nominated_nonzero_beta per-user max [0.00000000e+00 1.61873449e-05 8.58292289e-06] change>1e-12 [ 0  1 11] mean-max 2.0531892852559963e-09
+movie direct_native_beta per-user max [0.00000000e+00 0.00000000e+00 7.76585998e-06] change>1e-12 [ 0  0 12] mean-max 1.1727449011900148e-09
+movie full_minus_degree per-user max [0.00000000e+00 0.00000000e+00 1.46522498e-05] change>1e-12 [ 0  0 15] mean-max 1.893719736578703e-09
+movie nominated_nonzero_rule_minus_degree per-user max [0.00000000e+00 0.00000000e+00 1.46522498e-05] change>1e-12 [ 0  0 15] mean-max 1.893719736578703e-09
+movie native_calibration_from_yelp per-user max [0.00084628 0.00051986 0.00051986] change>1e-12 [ 2  4 18] mean-max 1.0734120747812881e-07
+movie native_calibration_from_movie per-user max [0.00000000e+00 1.61873449e-05 8.58292289e-06] change>1e-12 [ 0  1 11] mean-max 2.0531892852559963e-09
+all end-to-end primary method total 7884 16 independent I@100 CI 0.0016128969910186746 0.0013116240610486468 0.0019141699209887025
