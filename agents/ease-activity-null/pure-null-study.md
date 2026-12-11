@@ -2,7 +2,9 @@
 
 ## 比较的对象
 
-Yelp 先导实验中，把 EASE 负权重的绝对值记为 $m$，把保留用户度数和物品度数时预测的负幅度记为 $n$。相对于相同的正分和背景，加入已选系数乘以 $m-n$，1,418 位开发用户的 NDCG@100 增加 0.0045857。这个量受参照表估计和系数选择影响。我们检验在只有两端度数的世界里，同一学习和评价流程有多大概率产生这么大的增量。[原始消融](../../experiments/ease-activity-null/results/degree-centered-fixed.csv) · [模拟前协议](../../experiments/ease-activity-null/pure-null-protocol.md)
+对一个用户和一件候选物品，$m$ 是该用户历史物品指向候选的 EASE 负系数绝对值之和，$n$ 是保留用户度数和物品度数时对这个和的估计。相对于相同的正分和背景，加入已选系数乘以 $m-n$，1,418 位开发用户的 NDCG@100 增加 0.0045857。这个量受参照表估计和系数选择影响。我们检验在只有两端度数的世界里，同一学习和评价流程有多大概率产生这么大的增量。[原始消融](../../experiments/ease-activity-null/results/degree-centered-fixed.csv) · [模拟前协议](../../experiments/ease-activity-null/pure-null-protocol.md)
+
+Spišák 等在稀疏训练互动上比较 EASE 与取权重绝对值的打分器，考察没有直接同现的物品是否仍可被找回。这个比较提示负权重的幅度可能有用。要决定排序时是否值得保留具体物品对的负幅度，还需知道其中多少排序信息可以从每人有多少互动、每件物品有多流行来重现。[作者的 RecSys 2024 实验与补充材料](https://github.com/matospiso/recsys24-abs-ease) · [前项研究的比较范围](../ease-negative-weight-ranking/README.md)
 
 如果每个互动独立，发生的对数几率仅由用户截距和物品截距相加决定，那么给定行和、列和以后，所有可行的二元矩阵等概率。原因是某个矩阵的概率正比于 $\exp(\sum_u \alpha_u d_u+\sum_i \theta_i f_i)$，其中 $d_u,f_i$ 分别为两端的度数。Favier 等研究活动度与流行度如何产生表面上的物品相关。这里进一步估计每张随机图经求逆、裁剪、分出负权重之后的幅度。即使单个物品对的偏差在零模型下均值为零，正分与负幅度来自同一拟合，排名又是非线性的，因此前 100 名的收益仍需实测。[Favier 等，活动度模型](https://arxiv.org/html/2610.35765v1) · [Steck，EASE 闭式解](https://arxiv.org/abs/1905.03375)
 
@@ -63,6 +65,12 @@ Yelp 先导实验中，把 EASE 负权重的绝对值记为 $m$，把保留用�
 
 在前 20 名，模拟主增量均值为 +0.000166，真实 Yelp 为 +0.001406，真实用户区间跨零。在前 500 名，模拟均值为 +0.000329，最大 +0.001011，真实 Yelp 为 +0.017176。注册的重现判断使用前 100 名。生成实验同时改变了训练结构与评价档案，能够检验两端度数与整套拟合流程能多常产生目标量级。真实数据中的地点、共同曝光、偏好以及正负分在这些结构下的共同校准，仍是不同的机制解释。[各截断点](../../experiments/ease-activity-null/results/pure-null/cutoffs-1-24.csv)
 
+## 零模型的低基准还留有多少改善空间？
+
+在主结果提交后，另给一个诊断打分器原先只有生成器知道的信息，即评估群体完整档案中每件物品的总出现数。按这个频次对当前用户未输入的物品排序。复原 24 份评估档案并逐份核对摘要后，该打分器的平均 NDCG@100 为 **0.039059**。相对原度数模型 0.034365，平均改善 **+0.004694**，跨世界均值的 95% 区间为 **[+0.004521, +0.004867]**，覆盖 Yelp 的 +0.004586。14/24 份的实际改善达到该线。只给训练频次时平均改善为 +0.000960。可见这些模拟档案的评价尺度容得下 Yelp 量级的改善，但该量级已接近给定整组流行度所揭示的平均空间。注册的 EASE 残差在相同用户上只得到 +0.000135。[逐世界对照](../../experiments/ease-activity-null/results/pure-null/given-cohort-frequency.csv) · [各档位均值与区间](../../experiments/ease-activity-null/results/pure-null/given-cohort-frequency-summary.csv)
+
+这个诊断有一个限定的最优性解释。在精确均匀的固定边际分布下，给定一位用户的输入集合，所有兼容矩阵仍等概率，因为该用户从固定长度档案中抽到这个输入的概率相同。对两个未输入物品 $i,j$，固定其余各列后，有些用户行必须同时包含它们，记这些行数为 $B$。其余需要恰好一个的行之间随机分配 $c_i-B$ 个 $i$ 和 $c_j-B$ 个 $j$。因此 $c_i\geq c_j$ 时，当前用户包含 $i$ 的条件概率至少和 $j$ 一样大。目标数固定使理想 DCG 固定，对所有未输入候选逐对应用这一结论，按评估群体频次排序即可最大化期望二元 NDCG。这一推导限于给定边际和该用户自身历史的决策，逐份实现的排名分数仍有波动，有限长度 Curveball 也只是均匀分布的近似。[小矩阵精确检查和评分实现](../../experiments/ease-activity-null/cohort_frequency.py)
+
 ## 核验
 
 24 个世界一共使用 120 张不同的 EASE 拟合图和 48 张不同的评价图。由原始边际与种子重跑第 1 份模拟，五张训练图、两组模拟档案和五个入选规则全部重现。更换 BLAS 与 OpenMP 线程数后，436 项筛选平均分的最大绝对差为 $3.25\times10^{-8}$。逐用户 NDCG@20 和 @100 一致，@500 的最大绝对差为 $5.22\times10^{-6}$。另一次独立复核重建了第 7 份模拟的筛选和评估档案及三套真实 Yelp 打分，并从逐用户记录复算 432 项评价汇总，核查了 10,500 行候选系数与入选规则。[重复运行记录](../../experiments/ease-activity-null/results/pure-null/replay-world-1.json) · [五次拟合的图与阈值](../../experiments/ease-activity-null/results/pure-null/fits.csv) · [两组评价档案的种子与摘要](../../experiments/ease-activity-null/results/pure-null/cohorts.csv)
@@ -88,4 +96,5 @@ uv run --locked python "$exp/pure_null.py" --length 128 --workers 3 --worlds 3 2
 uv run --locked python "$exp/analyze_null.py" --length 128 --eight --worlds 1 24
 uv run --locked python "$exp/replay_world.py" --length 128 --world 1
 uv run --locked python "$exp/world_figure.py"
+uv run --locked python "$exp/cohort_frequency.py" --length 128 --workers 3
 ```
