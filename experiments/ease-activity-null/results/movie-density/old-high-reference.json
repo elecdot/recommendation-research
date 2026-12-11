@@ -1,0 +1,34 @@
+{
+  "screen_projection_users": 128,
+  "screen_selection_seed": 3212106,
+  "old_mixed_sign_reference_counts": {
+    "0": 3436945,
+    "1": 3436774,
+    "2": 3436674,
+    "3": 3436264
+  },
+  "matched_negative_reference_counts": {
+    "0": 3144885,
+    "1": 3144886,
+    "2": 3144888,
+    "3": 3144885
+  },
+  "unchanged_empirical_negative_value_sha256": "6dcd29646400d1c3f17d0795db248bacf03b0da5e86eb362183129ac1d2028f5",
+  "old_scale": 2.2407362883455693,
+  "new_scale": 2.2397947701569922,
+  "old_reference_sha256": "44d047cb9b28c08a0216863814a19f696a29f3ae80eafbfe95902fa3387a1a11",
+  "relative_distances_native": {
+    "table_rel_rms": 0.006126632631792981,
+    "rare_table_rel_rms": 0.0005516029100383714,
+    "common_table_rel_rms": 0.027654368844098165,
+    "score_rel_rms": 0.0031871040886349423,
+    "top100_score_rel_rms": 0.00015534917564386379
+  },
+  "relative_distances_training_scaled": {
+    "table_rel_rms": 0.006177221216694188,
+    "rare_table_rel_rms": 0.0007357682069673131,
+    "common_table_rel_rms": 0.027801293662932054,
+    "score_rel_rms": 0.0032964744254638596,
+    "top100_score_rel_rms": 0.0002987634204797939
+  }
+}

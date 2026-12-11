@@ -1,0 +1,770 @@
+{
+  "inputs": {
+    "movie_density.py": "a4747a226ba0cd510ba5ccd3b1210e8afefbf2d5b24299af1f39fdb29df5bdba",
+    "movie_density_fit.py": "49617cf4b4cdf4ee11d95cf1e80920129714d3c07696b18d8b2c8f7289e68995",
+    "movie_density_rank.py": "f713ca6ce05b07709da07fb4d5f649a2dc24c614e06e503d107d0cd574a99602",
+    "movie_density_candidates.py": "ceea9000fc563ba79cfc75b8409589aef5ebcf155dad50a9c321db3d47369e3b",
+    "movie_density_reserve.py": "2b045d927544493b259a804cd340fa8132f6d197db19e27b74f2a854dea6bc05",
+    "movie_density_check.py": "389b473f641282e6839d0e2420e7adfb01b07db065d933bc188d0548a290bc3c",
+    "movie_profiles.py": "6886aa052cbc13acada73d7859e2294b1fbd4c88a884b195a512b1a27a18bc31",
+    "movie_confirmation.py": "79f9dd54219e437fc0088b24185306d0fce701759e41209c2b66665ea8ff14e7",
+    "chain_stability.py": "d08e0127e4cc00f704f4d9d71b52db030a45d7d3b4de5f02cdf575f84457d86a",
+    "protocol": "cd6d06b1ff42c9d791f8c9cf7847631709d8066353b10f1134ac8e9daa2399fd",
+    "legacy_scorer": "9e8ee8c51c9c94a172a30c9281eaaf4da719ffa6a97c1f55c34505ac9b987a9a",
+    "finite_grid": "b7bf92caaa9d72b8f915f73cba57843c1c15e3f2818e7bb2441e897557aa1f44",
+    "limit_grid": "3cdbaea095223b7b210db1ddfef381ceb6f43e4f6f19e0b099ce573e4afacf90",
+    "candidate_generator": "9b15fa475fae097b8227e6b973fd3f97278770aa23cffc7ed63c56024008049a",
+    "extra_grid": "b9433d734d2213ddaba9e08b381e39d70215328066db2226cc65f11d9792c21a",
+    "conditional_tail_grid": "96f0d0c91bdf4695ba763351303bd3aec6e48b7e135404749a14fd6844206b15",
+    "coordinate_audit": "accb302c4d6ae431f0d96e700c604c5bc676abd2bc7e1b5b62aa3bfee4c9dba1",
+    "stage_one_gate": "4f1ceafdb379c198f361ee31cd88bb0d15ba76cd68fd7a8b20322e72b4cf83d4",
+    "historical_movie_lock": "96b1e28f040c22f623026ed846a5a957956b496c6c24526214a4c2c6e3468e68",
+    "split": "1f1adf32217397767d84ea37ea9e8fe56eafd681375f4d0d58f6661b73328878",
+    "reserve_registration": "e015e4d902f8d89daa25ec52a5bc766e382b2db7bd1e8e1ef4217d559b7cb05f",
+    "checkpoint_hashes": "4ec1247dd5c6d2ccb341825dfa9f2aba962008f591ac2ac937198d2bbec68b6a"
+  },
+  "levels": {
+    "yelp": {
+      "scale": 2.0447543888968274,
+      "choices": {
+        "degree_null": [
+          0.75,
+          -0.75,
+          0.0
+        ],
+        "plus_observed_residual": [
+          0.75,
+          -0.75,
+          0.0
+        ],
+        "nonzero_challenger": [
+          0.75,
+          -0.75,
+          0.25
+        ],
+        "original_background": [
+          -0.25,
+          0.0,
+          0.0
+        ],
+        "observed_only": [
+          -0.25,
+          0.0,
+          0.25
+        ]
+      },
+      "direct_native": {
+        "beta": 0.0,
+        "screen_ndcg": 0.5116216107371594,
+        "candidates": [
+          -8,
+          -4,
+          -2,
+          -1.5,
+          -1,
+          -0.75,
+          -0.375,
+          -0.25,
+          -0.1875,
+          0.0,
+          0.1875,
+          0.25,
+          0.375,
+          0.75,
+          1.0,
+          1.25,
+          1.5,
+          1.75,
+          2,
+          4,
+          8
+        ]
+      },
+      "limits": {
+        "p0": {
+          "degree_null": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "plus_observed_residual": [
+            1.0,
+            0.0,
+            -0.25
+          ],
+          "nonzero_challenger": [
+            1.0,
+            0.0,
+            -0.25
+          ],
+          "original_background": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "observed_only": [
+            1.0,
+            0.0,
+            -0.25
+          ]
+        },
+        "finite_ray_limit": {
+          "degree_null": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "plus_observed_residual": [
+            1.0,
+            0.0,
+            -0.25
+          ],
+          "nonzero_challenger": [
+            1.0,
+            0.0,
+            -0.25
+          ],
+          "original_background": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "observed_only": [
+            1.0,
+            0.0,
+            -0.25
+          ]
+        }
+      },
+      "cap128_plateau": {
+        "degree_null": true,
+        "plus_observed_residual": true
+      },
+      "table_sha256": "da1fb6bd157f28e71b94b41ddc0ddab3d9a83a7863c77fdd25ebaa56478ea0ad",
+      "bank_value_sha256": "62731de6a2bd53978975e7e08ff4c4099969883fadb0e9b373806b05103e5819",
+      "grid_sha256": "87135017042d6538ec29fc834fff149b45367bf2cfe83684462bca9f6f8897d8"
+    },
+    "p01": {
+      "scale": 2.0690208181206677,
+      "choices": {
+        "degree_null": [
+          0.75,
+          -0.75,
+          0.0
+        ],
+        "plus_observed_residual": [
+          0.75,
+          -0.75,
+          0.25
+        ],
+        "nonzero_challenger": [
+          0.75,
+          -0.75,
+          0.25
+        ],
+        "original_background": [
+          -0.25,
+          0.0,
+          0.0
+        ],
+        "observed_only": [
+          -0.25,
+          0.0,
+          0.25
+        ]
+      },
+      "direct_native": {
+        "beta": 0.0,
+        "screen_ndcg": 0.5116185720466394,
+        "candidates": [
+          -8,
+          -4,
+          -2,
+          -1.5,
+          -1,
+          -0.75,
+          -0.375,
+          -0.25,
+          -0.1875,
+          0.0,
+          0.1875,
+          0.25,
+          0.375,
+          0.75,
+          1.0,
+          1.25,
+          1.5,
+          1.75,
+          2,
+          4,
+          8
+        ]
+      },
+      "limits": {
+        "p0": {
+          "degree_null": [
+            1.0,
+            -0.125,
+            0.0
+          ],
+          "plus_observed_residual": [
+            1.0,
+            0.0,
+            -0.25
+          ],
+          "nonzero_challenger": [
+            1.0,
+            0.0,
+            -0.25
+          ],
+          "original_background": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "observed_only": [
+            1.0,
+            0.0,
+            -0.25
+          ]
+        },
+        "finite_ray_limit": {
+          "degree_null": [
+            1.0,
+            -0.125,
+            0.0
+          ],
+          "plus_observed_residual": [
+            1.0,
+            0.0,
+            -0.25
+          ],
+          "nonzero_challenger": [
+            1.0,
+            0.0,
+            -0.25
+          ],
+          "original_background": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "observed_only": [
+            1.0,
+            0.0,
+            -0.25
+          ]
+        }
+      },
+      "cap128_plateau": {
+        "degree_null": true,
+        "plus_observed_residual": true
+      },
+      "table_sha256": "6c2e81182efd08f5893995556cc1ce2faac2d3ea6406750e828f58aa08c165e0",
+      "bank_value_sha256": "9af3e7884ac99499b6936dc0eecb579abb67a189015133cb8df5162651298865",
+      "grid_sha256": "53340dc07872387f762132ebe4224307788cb73859acef5fa4641491aa8c195c"
+    },
+    "p02": {
+      "scale": 2.1220013509336013,
+      "choices": {
+        "degree_null": [
+          0.75,
+          -0.75,
+          0.0
+        ],
+        "plus_observed_residual": [
+          0.75,
+          -0.75,
+          0.0
+        ],
+        "nonzero_challenger": [
+          0.75,
+          -0.75,
+          0.375
+        ],
+        "original_background": [
+          -0.75,
+          0.0,
+          0.0
+        ],
+        "observed_only": [
+          -0.25,
+          0.0,
+          0.25
+        ]
+      },
+      "direct_native": {
+        "beta": 0.0,
+        "screen_ndcg": 0.5117319145457263,
+        "candidates": [
+          -8,
+          -4,
+          -2,
+          -1.5,
+          -1,
+          -0.75,
+          -0.375,
+          -0.25,
+          -0.1875,
+          0.0,
+          0.1875,
+          0.25,
+          0.375,
+          0.75,
+          1.0,
+          1.25,
+          1.5,
+          1.75,
+          2,
+          4,
+          8
+        ]
+      },
+      "limits": {
+        "p0": {
+          "degree_null": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "plus_observed_residual": [
+            1.0,
+            0.0,
+            -0.25
+          ],
+          "nonzero_challenger": [
+            1.0,
+            0.0,
+            -0.25
+          ],
+          "original_background": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "observed_only": [
+            1.0,
+            0.0,
+            -0.25
+          ]
+        },
+        "finite_ray_limit": {
+          "degree_null": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "plus_observed_residual": [
+            1.0,
+            0.0,
+            -0.25
+          ],
+          "nonzero_challenger": [
+            1.0,
+            0.0,
+            -0.25
+          ],
+          "original_background": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "observed_only": [
+            1.0,
+            0.0,
+            -0.25
+          ]
+        }
+      },
+      "cap128_plateau": {
+        "degree_null": true,
+        "plus_observed_residual": true
+      },
+      "table_sha256": "4f8c3a117f97f437f663928d44ecf291e6ed82512fd584c8405865a0df222b17",
+      "bank_value_sha256": "5f90780fb8b5b51a455a975cc4bc24d1c65f1416b7887a6277f9faac8727b7d4",
+      "grid_sha256": "8e1b703adfbd394df9f72450231e13c21577cb004332fa27f765c4f2d6d11342"
+    },
+    "p04": {
+      "scale": 2.17856874136812,
+      "choices": {
+        "degree_null": [
+          0.75,
+          -0.75,
+          0.0
+        ],
+        "plus_observed_residual": [
+          0.75,
+          -0.75,
+          0.375
+        ],
+        "nonzero_challenger": [
+          0.75,
+          -0.75,
+          0.375
+        ],
+        "original_background": [
+          -0.75,
+          0.0,
+          0.0
+        ],
+        "observed_only": [
+          -0.25,
+          0.0,
+          0.25
+        ]
+      },
+      "direct_native": {
+        "beta": 0.0,
+        "screen_ndcg": 0.5117162155010532,
+        "candidates": [
+          -8,
+          -4,
+          -2,
+          -1.5,
+          -1,
+          -0.75,
+          -0.375,
+          -0.25,
+          -0.1875,
+          0.0,
+          0.1875,
+          0.25,
+          0.375,
+          0.75,
+          1.0,
+          1.25,
+          1.5,
+          1.75,
+          2,
+          4,
+          8
+        ]
+      },
+      "limits": {
+        "p0": {
+          "degree_null": [
+            1.0,
+            -0.125,
+            0.0
+          ],
+          "plus_observed_residual": [
+            1.0,
+            0.0,
+            -0.25
+          ],
+          "nonzero_challenger": [
+            1.0,
+            0.0,
+            -0.25
+          ],
+          "original_background": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "observed_only": [
+            1.0,
+            0.0,
+            -0.25
+          ]
+        },
+        "finite_ray_limit": {
+          "degree_null": [
+            1.0,
+            -0.125,
+            0.0
+          ],
+          "plus_observed_residual": [
+            1.0,
+            0.0,
+            -0.25
+          ],
+          "nonzero_challenger": [
+            1.0,
+            0.0,
+            -0.25
+          ],
+          "original_background": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "observed_only": [
+            1.0,
+            0.0,
+            -0.25
+          ]
+        }
+      },
+      "cap128_plateau": {
+        "degree_null": true,
+        "plus_observed_residual": true
+      },
+      "table_sha256": "5794304bfb401bce3d6b0d1ba8878a674040705a4a42285920d7720f90f62be8",
+      "bank_value_sha256": "bfebb2e8a0d9849276feea4254164cdc49108d6cc7f8cd062463b8ae6174517d",
+      "grid_sha256": "6598b4351d451d7e5e9a353024e083ad2db12c64e373df20fd89448fdb781d0f"
+    },
+    "p08": {
+      "scale": 2.220120300337559,
+      "choices": {
+        "degree_null": [
+          0.75,
+          -0.75,
+          0.0
+        ],
+        "plus_observed_residual": [
+          0.75,
+          -0.75,
+          0.375
+        ],
+        "nonzero_challenger": [
+          0.75,
+          -0.75,
+          0.375
+        ],
+        "original_background": [
+          -0.75,
+          0.0,
+          0.0
+        ],
+        "observed_only": [
+          -0.25,
+          0.0,
+          0.25
+        ]
+      },
+      "direct_native": {
+        "beta": 0.0,
+        "screen_ndcg": 0.51172920009926,
+        "candidates": [
+          -8,
+          -4,
+          -2,
+          -1.5,
+          -1,
+          -0.75,
+          -0.375,
+          -0.25,
+          -0.1875,
+          0.0,
+          0.1875,
+          0.25,
+          0.375,
+          0.75,
+          1.0,
+          1.25,
+          1.5,
+          1.75,
+          2,
+          4,
+          8
+        ]
+      },
+      "limits": {
+        "p0": {
+          "degree_null": [
+            1.0,
+            -0.125,
+            0.0
+          ],
+          "plus_observed_residual": [
+            1.0,
+            0.0,
+            -0.25
+          ],
+          "nonzero_challenger": [
+            1.0,
+            0.0,
+            -0.25
+          ],
+          "original_background": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "observed_only": [
+            1.0,
+            0.0,
+            -0.25
+          ]
+        },
+        "finite_ray_limit": {
+          "degree_null": [
+            1.0,
+            -0.125,
+            0.0
+          ],
+          "plus_observed_residual": [
+            1.0,
+            0.0,
+            -0.25
+          ],
+          "nonzero_challenger": [
+            1.0,
+            0.0,
+            -0.25
+          ],
+          "original_background": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "observed_only": [
+            1.0,
+            0.0,
+            -0.25
+          ]
+        }
+      },
+      "cap128_plateau": {
+        "degree_null": true,
+        "plus_observed_residual": true
+      },
+      "table_sha256": "8564a8a7129c5ae7c1be479c9688bee8438bf609ddda8f5b5dd7d49af2c20bdc",
+      "bank_value_sha256": "b27434accf41f0114f082c8ee65cd5745ba9c61f3a9003df5cf3d25ae6dc11aa",
+      "grid_sha256": "20f39e9da677e477c049935d492120bf6154d72d1b312cfaca6e58747f3ed1a4"
+    },
+    "movie": {
+      "scale": 2.2397947701569922,
+      "choices": {
+        "degree_null": [
+          0.75,
+          -0.75,
+          0.0
+        ],
+        "plus_observed_residual": [
+          0.75,
+          -0.75,
+          0.375
+        ],
+        "nonzero_challenger": [
+          0.75,
+          -0.75,
+          0.375
+        ],
+        "original_background": [
+          -0.75,
+          0.0,
+          0.0
+        ],
+        "observed_only": [
+          -0.25,
+          0.0,
+          0.25
+        ]
+      },
+      "direct_native": {
+        "beta": 0.0,
+        "screen_ndcg": 0.5116547116606477,
+        "candidates": [
+          -8,
+          -4,
+          -2,
+          -1.5,
+          -1,
+          -0.75,
+          -0.375,
+          -0.25,
+          -0.1875,
+          0.0,
+          0.1875,
+          0.25,
+          0.375,
+          0.75,
+          1.0,
+          1.25,
+          1.5,
+          1.75,
+          2,
+          4,
+          8
+        ]
+      },
+      "limits": {
+        "p0": {
+          "degree_null": [
+            1.0,
+            -0.125,
+            0.0
+          ],
+          "plus_observed_residual": [
+            1.0,
+            0.0,
+            -0.25
+          ],
+          "nonzero_challenger": [
+            1.0,
+            0.0,
+            -0.25
+          ],
+          "original_background": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "observed_only": [
+            1.0,
+            0.0,
+            -0.25
+          ]
+        },
+        "finite_ray_limit": {
+          "degree_null": [
+            1.0,
+            -0.125,
+            0.0
+          ],
+          "plus_observed_residual": [
+            1.0,
+            0.0,
+            -0.25
+          ],
+          "nonzero_challenger": [
+            1.0,
+            0.0,
+            -0.25
+          ],
+          "original_background": [
+            1.0,
+            0.0,
+            0.0
+          ],
+          "observed_only": [
+            1.0,
+            0.0,
+            -0.25
+          ]
+        }
+      },
+      "cap128_plateau": {
+        "degree_null": true,
+        "plus_observed_residual": true
+      },
+      "table_sha256": "6b7ae7003eb54b403278a7e2cf1adfb636644e39c778ed07474cde4928191a98",
+      "bank_value_sha256": "9dc1b34a59364593d19f8aad45497a38e15d6bd0097a5e86cb8664563f5d18cb",
+      "grid_sha256": "fad2382ff448ccea564a0acb3b6dd9ab40e24cc4b8b5c109257e1d8da2752f98"
+    }
+  },
+  "positive_value_sha256": "0bfcc92555f73ba6e17ee98d19e5d274955cfebc778e80cbd690c934439a0a94",
+  "reserve_mask_seed": 3212111,
+  "reference_checks": {
+    "yelp": true,
+    "p01": true,
+    "p02": true,
+    "p04": true,
+    "p08": true,
+    "movie": true
+  },
+  "reference_gate_pass": true,
+  "all_density_tail_triggered": false,
+  "endpoint_search_gate_pass": true,
+  "outputs": {
+    "empirical-budgets.csv": "1eb25df88d355371085d70f93978a9c7dc087bf7f2ea5422b24eff9dce6ac27c",
+    "choices.csv": "9264210504ead538e15fdef672b3cfa70ad42c527b0120837a496c140b0eaea1",
+    "direct-native-screen.csv": "6d4784d06898df1fb1ad6d0feecaef8598e647cc5124e10c75b028cb5eff7ef2",
+    "search-radius.csv": "a865e421b406fb72ba5675bc03e1413fcde58e04a90b193fd8db572e5900e37c",
+    "reference-fits.csv": "797ab58e6e95e2f57467fea56433111f798944f6d3403caca5174d59f16eaa14",
+    "reference-precision.csv": "0afa08fa0dc42ebc5b24995f072a251851676234ad3503238c63414abbaa19a3",
+    "old-high-reference.json": "fc6ef0aa51ed4e3ce83df19639bbbf61bf676157cf843092bc6c472b177b3789"
+  }
+}
