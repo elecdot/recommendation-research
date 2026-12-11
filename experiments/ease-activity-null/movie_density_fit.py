@@ -34,6 +34,7 @@ from movie_density import (
 )
 from movie_density_candidates import build, tail_coordinates
 from movie_density_rank import CompactScores, plateau, radius_path, rules, winners
+from movie_profiles import MOVIE_DATA
 from nulls import RIDGE, fitted_blocks
 from pure_null import source_digest
 from ranking import Scorer
@@ -63,6 +64,7 @@ def fingerprints():
         "conditional_tail_grid": committed(RESULTS / "tail-candidates.csv"),
         "coordinate_audit": committed(RESULTS / "candidate-registration.json"),
         "stage_one_gate": committed(GATE),
+        "historical_movie_lock": committed(MOVIE_OUT / "frozen.json"),
         "split": committed(MOVIE_OUT / "split.json"),
         "reserve_registration": committed(MOVIE_OUT / "unscored-cohort.json"),
         "checkpoint_hashes": committed(MOVIE_OUT / "reference-fits-128.csv"),
@@ -186,6 +188,55 @@ def check_references(train, screen, positive, tabs):
     return pooled, passed
 
 
+def high_against_old(train, screen, sc, bank, native, scale):
+    """The high empirical fit is unchanged; measure the changed reference on the screen."""
+    original = read_json(MOVIE_OUT / "frozen.json")
+    orig_path = MOVIE_DATA / "pooled.npy"
+    assert digest(orig_path) == original["table_sha256"]
+    old = np.load(orig_path)
+    with (MOVIE_OUT / "reference-fits-128.csv").open() as f:
+        historical = {
+            int(r["chain"]): int(r["negative"])
+            for r in csv.DictReader(f)
+            if r["start"] == "margins" and int(r["length"]) == 128
+        }
+    with (RESULTS / "reference-fits.csv").open() as f:
+        current = {
+            int(r["chain"]): int(r["retained_negative"])
+            for r in csv.DictReader(f)
+            if r["level"] == "movie"
+            and r["start"] == "margins"
+            and int(r["length"]) == 128
+        }
+    assert set(historical) == set(current) == set(range(4))
+    previous = bank.copy()
+    previous.data = np.maximum(-previous.data, 0)
+    previous.eliminate_zeros()
+    assert value_hash(previous) == value_hash(sc.negative)
+    np.testing.assert_allclose(sc.scale(old), original["scale"], rtol=1e-12, atol=0)
+    ids = np.sort(
+        np.random.default_rng(3212106).choice(len(screen.sample), 128, replace=False)
+    )
+    dist = table_distance(train, screen.h[ids], sc.positive)
+    write_json(
+        RESULTS / "old-high-reference.json",
+        {
+            "screen_projection_users": len(ids),
+            "screen_selection_seed": 3212106,
+            "old_mixed_sign_reference_counts": historical,
+            "matched_negative_reference_counts": current,
+            "unchanged_empirical_negative_value_sha256": value_hash(previous),
+            "old_scale": original["scale"],
+            "new_scale": scale,
+            "old_reference_sha256": digest(orig_path),
+            "relative_distances_native": dist(old, native),
+            "relative_distances_training_scaled": dist(
+                old * original["scale"], native * scale
+            ),
+        },
+    )
+
+
 def fit():
     stage_one_gate()
     code = fingerprints()
@@ -227,6 +278,8 @@ def fit():
         np.save(table_path, table)
         scale = sc.scale(table)
         assert np.isfinite(scale) and scale > 0
+        if level == "movie":
+            high_against_old(train, screen, sc, bank, table, scale)
         screen_scores = CompactScores(sc, screen, table, scale, 100)
         scores = screen_scores.finite(coords)
         primary_scores[level] = scores
@@ -369,6 +422,7 @@ def fit():
                 "search-radius.csv",
                 "reference-fits.csv",
                 "reference-precision.csv",
+                "old-high-reference.json",
             )
         },
     }
