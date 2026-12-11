@@ -13,3 +13,18 @@ Write the pilot score as $p+a e+c m_0+b(m-e)$, where $m$ is the observed negativ
 Select coefficients on the original 1,024 screening users and evaluate on the 1,418 validation users outside both that screen and the old 2,048-user finalist adjudication. These are development comparisons on a familiar release. Reserve the published test partition. The main readout is paired user NDCG@100, with 20 and 500 as secondary cutoffs. The 0.002 absolute reference carries over from the original study. Report uncertainty conditional on the fits and validation choice, and report sensitivity to the individual degree tables. [Original experiment](../../agents/ease-negative-weight-ranking/protocol.md) · [Favier et al., expected Gram and activity conditioning](https://arxiv.org/html/2610.35765v1)
 
 **Replay.** The split identifiers in `results/run.json` hash the zero-based validation row positions as little-endian 64-bit integers. Those positions index the archived `val-ids.npy`. SHA-256 of `fit-full.npz` is `e68e651a7a1fca15d9907fc8cd787a4940fb2aac6b27866eba8616b950e205da`. The positive validation history and target files have digests `42b594a6294769963ada2658f80886e9912a765e1e41942809e97a2d6f44bd03` and `268b79bb5f4575de93496dc2b1f1ca034180e706c2666053e6151c20e2ffb0b2`. The fixed-coefficient diagnostic replays the frozen choices after selection using full stable sorting and the same ideal denominator. [Results and commands](../../agents/ease-activity-null/README.md)
+
+## Degree-centered replay after external review, 2026-12-11
+
+The original selector scored $p+a e+c z+b(m-e)$. Write $n$ for the history's summed null magnitude in the units of the observed $m$, and $z=\kappa n$ for the feature actually scored, with the recorded training-only $\kappa=0.9074718514245329$. For either reference $r=d n$, the identical scoring rule is
+
+$$
+s=p+\alpha e+\gamma r+\beta(m-r),\qquad
+(\alpha,\gamma,\beta)=(a-b,\; c\kappa/d+b,\; b).
+$$
+
+Map each frozen rule point for point. The original finite screening grid and local refinements determine which rules were compared. The historical fixed-coefficient check holds $a,c$ fixed and adds $b(m-e)$. To isolate the contribution of $m-r$ at a given background, hold $\alpha,\gamma$ fixed and switch $\beta$ from 0 to the selected 1.75.
+
+Replay that switch at both backgrounds selected on the original screen (the degree-only winner and the full winner). Report $d=\kappa$ to match the feature in the original code and $d=1$ to center on the estimated null magnitude in its native units. Each original winner represents the same scorer under either convention. Holding the winner's background fixed and switching $\beta$ makes the choice of reference consequential. Use the same 1,418 development users, cutoffs, mask, tie order and paired user intervals. All coefficients come from the original screen. [Historical choices](results/choices.csv) · [Degree-centered switches](results/degree-centered-fixed.csv)
+
+The centered replay and the equivalent original-coordinate rules gave identical per-user NDCG at 20 and 100. At 500 the largest per-user discrepancy was $5.7\times 10^{-6}$, consistent with a change in float32 operation order. [Replay and numerical checks](check_ranks.py)

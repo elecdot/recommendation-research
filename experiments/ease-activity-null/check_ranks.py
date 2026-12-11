@@ -1,13 +1,61 @@
-"""Replay the two selected scorers and switch the residual with shared coefficients fixed."""
+"""Replay the frozen Yelp rules and switch each residual at fixed background coefficients."""
 
 import csv
 import json
+from hashlib import sha256
 
 import numpy as np
 from nulls import CACHE, DATA, OUT, SEEDS
-from ranking import Scorer, load_fold
+from ranking import Scorer, load_fold, subset
 from scipy.stats import t
 from study import write_rows
+
+
+def paired_difference(with_residual, without_residual):
+    delta = with_residual - without_residual
+    mean = delta.mean()
+    width = t.ppf(0.975, len(delta) - 1) * delta.std(ddof=1) / np.sqrt(len(delta))
+    return {"diff": mean, "lo": mean - width, "hi": mean + width}
+
+
+def replay_centered(sc, fold, table, fit_scale, selected, original_ndcg, ks):
+    rows = []
+    for basis, ref_scale in (("fitted_scale", fit_scale), ("native_magnitude", 1.0)):
+        # The historical c multiplies fit_scale * table. Here gamma multiplies ref_scale * table.
+        null, full = [(a - b, c * fit_scale / ref_scale + b, b) for a, c, b in selected]
+        rules = [null, full, (*null[:2], full[2]), (*full[:2], null[2])]
+        values = sc.evaluate(fold, table, ref_scale, rules, ks, degree_centered=True)
+
+        # Cross-check all four scorers in the original ranking.py coordinates.
+        equivalent = [
+            (alpha + beta, (gamma - beta) * ref_scale / fit_scale, beta)
+            for alpha, gamma, beta in rules
+        ]
+        legacy = sc.evaluate(fold, table, fit_scale, equivalent, ks)
+        # At 500, float32 summation order can exchange nearly tied items.
+        for direct, replay in ((values[:, :2], original_ndcg), (values, legacy)):
+            np.testing.assert_allclose(direct, replay, atol=1e-5, rtol=0)
+        for anchor, off, on in (("degree_null", 0, 2), ("full", 3, 1)):
+            for j, k in enumerate(ks):
+                without = values[:, off, j]
+                with_residual = values[:, on, j]
+                rows.append(
+                    {
+                        "reference": basis,
+                        "reference_scale": ref_scale,
+                        "background_anchor": anchor,
+                        "alpha": rules[on][0],
+                        "gamma": rules[on][1],
+                        "beta_off": rules[off][2],
+                        "beta_on": rules[on][2],
+                        "k": k,
+                        "users": len(without),
+                        "ndcg_off": without.mean(),
+                        "ndcg_on": with_residual.mean(),
+                        **paired_difference(with_residual, without),
+                    }
+                )
+    write_rows(OUT / "degree-centered-fixed.csv", rows)
 
 
 def main():
@@ -18,16 +66,21 @@ def main():
     real = choices["plus_observed_residual"]
     rules = [degree, real, (*degree[:2], real[2]), (*real[:2], 0.0)]
     with (OUT / "run.json").open() as stream:
-        scale = json.load(stream)["degree_scale"]
+        run = json.load(stream)
+    scale = run["degree_scale"]
     tables = []
     for seed in SEEDS:
         with np.load(CACHE / f"null-{seed}.npz") as f:
+            np.testing.assert_array_equal(f["degree"], sc.degree)
             tables.append(f["mean"])
-    null = np.asarray(scale * np.mean(tables, axis=0), np.float32)
+    table = np.mean(tables, axis=0)
+    np.testing.assert_allclose(sc.scale(table), scale, rtol=1e-12, atol=0)
+    null = np.asarray(scale * table, np.float32)
     full = load_fold(DATA, "val")
     first = np.sort(np.random.default_rng(78291).choice(full.h.shape[0], 1024, False))
     rest = np.setdiff1d(np.arange(full.h.shape[0]), first)
     users = np.setdiff1d(rest, np.random.default_rng(48791).choice(rest, 2048, False))
+    assert sha256(users.astype("<i8").tobytes()).hexdigest() == run["assessment_id_sha256"]
     ks = (20, 100, 500)
     discount = 1 / np.log2(np.arange(500) + 2)
     ideal = np.r_[0, np.cumsum(discount)]
@@ -57,8 +110,6 @@ def main():
     rows = []
     for label, left, right in [("hold_null_calibration", 2, 0), ("hold_full_calibration", 1, 3)]:
         for j, k in enumerate(ks):
-            delta = events[:, left, j] - events[:, right, j]
-            width = t.ppf(0.975, len(delta) - 1) * delta.std(ddof=1) / np.sqrt(len(delta))
             rows.append(
                 {
                     "comparison": label,
@@ -66,16 +117,15 @@ def main():
                     "a": rules[left][0],
                     "c": rules[left][1],
                     "added_b": rules[left][2],
-                    "diff": delta.mean(),
-                    "lo": delta.mean() - width,
-                    "hi": delta.mean() + width,
+                    **paired_difference(events[:, left, j], events[:, right, j]),
                 }
             )
     write_rows(OUT / "fixed-calibration.csv", rows)
     np.savez_compressed(
         CACHE / "check-users.npz", validation_positions=users, ndcg=events, cutoffs=ks, rules=rules
     )
-    print("Reproduced all six selected-rule means by full sorting on the 1,418 development users.")
+    replay_centered(sc, subset(full, users), table, scale, (degree, real), events[:, :2], ks)
+    print(f"Checked both selected rules and both centered ablations on {len(users)} development users.")
 
 
 if __name__ == "__main__":

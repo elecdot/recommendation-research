@@ -63,7 +63,8 @@ class Scorer:
         spread = deviation(null_mean)
         return deviation(actual) / spread if spread > 0 else 1.0
 
-    def evaluate(self, fold, table, scale, rules, cutoffs):
+    def evaluate(self, fold, table, scale, rules, cutoffs, *, degree_centered=False):
+        """Use (a,c,b) on (e,ref,m-e), or (alpha,gamma,beta) on (e,ref,m-ref)."""
         ks = np.asarray(cutoffs, np.int32)
         out = np.empty((len(fold.sample), len(rules), len(ks)))
         for start in range(0, len(out), 32):
@@ -73,11 +74,11 @@ class Scorer:
             p = (h @ self.positive).toarray(order="C")
             m = (h @ self.negative).toarray(order="C")
             e = (hw @ self.octave_hist.T).toarray() @ self.mean
-            residual = np.ascontiguousarray(m - e)
             profile = (hw @ self.degree_hist.T).toarray()
             null = np.zeros_like(p)
             by_degree = profile @ np.asarray(scale * table, dtype=np.float32)
             null[:, self.warm] = by_degree[:, self.codes]
+            residual = np.ascontiguousarray(m - (null if degree_centered else e))
             labels = fold.labels(start, end)
             for a in sorted({r[0] for r in rules}):
                 ids = [i for i, r in enumerate(rules) if r[0] == a]
