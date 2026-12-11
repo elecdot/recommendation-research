@@ -61,19 +61,23 @@ def collect(x, lengths, chains, suffix):
 
 
 def metrics(x):
-    freq = x.getnnz(axis=0)
-    warm = np.flatnonzero(freq)
-    _, codes, counts = np.unique(freq[warm], return_inverse=True, return_counts=True)
-    pairs = counts[:, None] * counts[None, :] - np.diag(counts)
     h = sparse.load_npz(DATA / "val-history.npz").tocsr()
     screen = np.sort(
         np.random.default_rng(78291).choice(h.shape[0], 1024, replace=False)
     )
     h = h[np.sort(np.random.default_rng(61105).choice(screen, 128, replace=False))]
+    positive = sparse.load_npz(DATA / "selected-ridge-256-p01.npz").maximum(0)
+    return table_distance(x, h, positive)
+
+
+def table_distance(x, h, positive):
+    freq = x.getnnz(axis=0)
+    warm = np.flatnonzero(freq)
+    _, codes, counts = np.unique(freq[warm], return_inverse=True, return_counts=True)
+    pairs = counts[:, None] * counts[None, :] - np.diag(counts)
     profile = (h[:, warm] @ membership(codes, np.ones(len(codes), float)).T).toarray()
     cold_count = x.shape[1] - len(warm) - (h.getnnz(axis=1) - profile.sum(axis=1))
     eligible = np.column_stack([counts - profile, cold_count])
-    positive = sparse.load_npz(DATA / "selected-ridge-256-p01.npz").maximum(0)
     p = (h @ positive).toarray()
     p[h.nonzero()] = -np.inf
     top = np.argsort(-p, kind="stable")[:, :100]
@@ -92,7 +96,12 @@ def metrics(x):
         midpoint = (a + b) / 2
 
         def relative(w, numerator, denominator):
-            return np.sqrt(np.sum(w * numerator**2) / np.sum(w * denominator**2))
+            if not np.any(w):
+                return np.nan
+            error, energy = np.sum(w * numerator**2), np.sum(w * denominator**2)
+            if energy == 0:
+                return 0.0 if error == 0 else np.inf
+            return np.sqrt(error / energy)
 
         return {
             "table_rel_rms": relative(pairs, diff, midpoint),
