@@ -85,6 +85,29 @@ def tables():
                     v=diff[:,j];m=float(v.mean());w=t.isf(.025,len(v)-1)*v.std(ddof=1)/np.sqrt(len(v))
                     changes.append(dict(setting=s,old=old,new=new,k=k,change=m,user_lo=m-w,user_hi=m+w))
     write_rows(OUT/"paired-change.csv",changes)
+    path_rows=[];limit_readout=[]
+    for pop,settings in [(s,(s,)) for s in REAL]+[("24 null worlds",SETTINGS[3:])]:
+        series={}
+        for s in settings:
+            with np.load(CACHE/s/"assessment-events.npz") as events:
+                series[s]=[events[key][0,:,1] for key in ("old_native","cap_5_native","finite_native","tail_native")]
+        stages=("old","cap5","cap128","tail")
+        for i,stage in enumerate(stages):
+            val=float(np.mean([series[s][i].mean() for s in settings]))
+            m=lo=hi=""
+            if i:
+                samples=[series[s][i]-series[s][i-1] for s in settings]
+                v=samples[0] if len(settings)==1 else np.array([delta.mean() for delta in samples])
+                m=float(v.mean());w=t.isf(.025,len(v)-1)*v.std(ddof=1)/np.sqrt(len(v));lo=m-w;hi=m+w
+            path_rows.append(dict(population=pop,stage=stage,assessment_ndcg100=val,previous=stages[i-1] if i else "",
+                      paired_change=m,change_lo=lo,change_hi=hi,interval_unit="users" if len(settings)==1 else "worlds",
+                      interval_n=1418 if len(settings)==1 else len(settings)))
+        for model in ("finite_models","limit_zero_models","limit_ray_models"):
+            limit_readout.append(dict(population=pop,model=model,
+                        degree_score=np.mean([float(effects[s,model]["off"]) for s in settings]),
+                        full_score=np.mean([float(effects[s,model]["on"]) for s in settings]),
+                        full_minus_degree=np.mean([float(effects[s,model]["diff"]) for s in settings])))
+    write_rows(OUT/"degree-path.csv",path_rows);write_rows(OUT/"limit-readout.csv",limit_readout)
     cs=read(OUT/"curves.csv")
     f={(r["setting"],int(r["cap"]),r["family"]):r for r in cs}
     ws=SETTINGS[3:];rows=[]
@@ -162,7 +185,7 @@ def figure():
 \begin{axis}[width=6.9cm,height=5cm,xmin=.6,xmax=6.4,xtick={1,2,3,4,5,6},
 xticklabels={5,8,16,32,64,128},xlabel={有限候选的背景半径},ylabel={筛选增量（$\times10^{-3}$）},
 title={24 个世界：相对半径 5 的筛选变化},ymajorgrids,grid style={gray!20},
-scaled y ticks=false,legend style={draw=none,font=\small},legend pos=north west]"""
+scaled y ticks=false,legend style={draw=none,font=\small},legend pos=south east]"""
     for fam,col,label in (("degree","deg","度数"),("full","full","完整")):
         rr=[r for r in radius if r["family"]==fam]
         body+="\n"+r"\addplot["+col+",thick,mark=*] coordinates {"+' '.join(f"({i},{1000*float(r['median']):.8f})" for i,r in enumerate(rr,1))+"};\n"
