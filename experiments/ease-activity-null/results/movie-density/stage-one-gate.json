@@ -1,0 +1,31 @@
+{
+  "movie_density_proceed": true,
+  "decision_date": "2026-12-12",
+  "screen_seal_commit": "1b12779",
+  "stage_one_evidence_commit": "ea921bb",
+  "rationale": "The wider search changed small gains in matched margin-only worlds. The registered native switches in all three real Yelp banks remained practically positive, and none of the 24 worlds reached its matched comparator. Three initial non-plateau worlds raised the provisional stress upper bound above 20%; the registered common tail was evaluated and closed these cases. Independent replay of 4,176 outcome rows confirms the finite, direct, formula-only, tail and finite-ray decision. Proceed to movie training and screening. Reserve construction still requires a separate committed selection lock and successful endpoint checks.",
+  "finite_real_gains_ndcg100": {
+    "yelp-pilot": 0.0038271333309145943,
+    "yelp-A": 0.003570315701040706,
+    "yelp-B": 0.0036390288909351537
+  },
+  "worlds": 24,
+  "hits_per_real_comparator": 0,
+  "cap128_stress_hits": 3,
+  "tail_stress_hits": 0,
+  "tail_stress_one_sided_95_upper": 0.11734615615494882,
+  "evidence_sha256": {
+    "experiments/ease-background-range/results/branch.json": "4a8c425201786a6c774a6c9161e9306f9eefdd0b098c605e6016e678a4a480f9",
+    "experiments/ease-background-range/results/decision.csv": "755dbfea6ec1b736eb2872e6aa9efb06c2aca8899a0b9408eca222fa10f122cb",
+    "experiments/ease-background-range/results/direct-decision.csv": "ee4210abaf5677339e077bc5e98e38180b0b2224248e0c5d2ddc4775f04eba7f",
+    "experiments/ease-background-range/results/recurrence.csv": "a1db491666367651a1cbdb7d9c498652efe00c1ade8282eadbf1f84417e40c48",
+    "experiments/ease-background-range/results/screen/manifest.json": "5326b829c504123c4285db36cf85a457aa73f9e47485a5ee5eb705b104d3598d",
+    "experiments/ease-background-range/results/screen/direct-manifest.json": "bc6f522e5a979fa439c8ed0dcd58262850e71ff7881356a1063c6d2fd1042e65",
+    "experiments/ease-background-range/results/screen/ray-manifest.json": "be599459ba46ede0215719e35a0867ec155dacaea447517d4bc622432c160204"
+  },
+  "screen_run": {
+    "command_from_root": "OPENBLAS_NUM_THREADS=8 OMP_NUM_THREADS=8 MKL_NUM_THREADS=8 NUMEXPR_NUM_THREADS=1 uv run --locked python -u experiments/ease-activity-null/movie_density_fit.py",
+    "cpu": "13th Gen Intel Core i9-13900H",
+    "python_workers": 1
+  }
+}
