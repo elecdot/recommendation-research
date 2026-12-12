@@ -2,6 +2,7 @@
 
 import argparse
 import csv
+import gzip
 import json
 from hashlib import sha256
 from math import isfinite
@@ -23,6 +24,48 @@ def sha(p):
     return sha256(p.read_bytes()).hexdigest()
 
 
+def grid_records(p):
+    with gzip.open(p, "rt") as f:
+        data = {}
+        for line in f:
+            name, h, doc = json.loads(line)
+            serialized = (
+                json.dumps(doc, ensure_ascii=False, indent=2, allow_nan=False) + "\n"
+            ).encode()
+            assert h == sha256(serialized).hexdigest() and name not in data
+            data[name] = doc
+    return data
+
+
+def grid_changes(a, b):
+    """Compare every untimed log and each recorded validation, screen and pooled mean."""
+
+    def untimed(x):
+        return {k: v for k, v in x.items() if k not in ("compile_seconds", "construction_seconds")}
+
+    def scores(x, path=()):
+        if isinstance(x, list):
+            for i, r in enumerate(x):
+                yield from scores(r, path + (i,))
+        elif isinstance(x, dict):
+            for k, r in x.items():
+                if k in ("screen", "validation", "pooled") and isinstance(r, (float, int)):
+                    yield path + (k,), r
+                else:
+                    yield from scores(r, path + (k,))
+
+    assert a.keys() == b.keys()
+    diffs = []
+    same = 0
+    for name in a:
+        same += untimed(a[name]) == untimed(b[name])
+        left, right = dict(scores(a[name])), dict(scores(b[name]))
+        assert left.keys() == right.keys(), name
+        diffs.extend(abs(left[k] - right[k]) for k in left)
+    assert diffs and all(map(isfinite, diffs))
+    return len(a), same, len(diffs), diffs.count(0.0), max(diffs)
+
+
 def keyed(p, keys):
     rows = read(p)
     data = {tuple(row[k] for k in keys.split()): row for row in rows}
@@ -32,6 +75,36 @@ def keyed(p, keys):
 
 def tables(src):
     specs = [
+        ("results/development/attribution.csv", "switch game factor k", "delta"),
+        ("results/development/edge-inventory.csv", "endpoints", "edges eligible_l1_share"),
+        (
+            "results/development/label-projection.csv",
+            "replicate table",
+            "selected_gain frozen_gain",
+        ),
+        ("results/development/paths.csv", "game path component", "delta"),
+        ("results/development/mapped.csv", "population k added reference", "delta"),
+        (
+            "results/development/market-placebos.csv",
+            "kind replicate",
+            "mapped_mix market_sequence within_market unknown_order",
+        ),
+        (
+            "results/development/identity-exposure.csv",
+            "method",
+            "source_share_singleton mass_singleton",
+        ),
+        (
+            "results/development/branch-0-59.csv",
+            "number feature",
+            "incremental_bytes best_beta ndcg100",
+        ),
+        (
+            "results/development/orthogonal.csv",
+            "",
+            "matrix cell candidate_identity source_identity",
+        ),
+        ("results/development/screen-replacements.csv", "method beta", "screen100 gain"),
         ("results/worlds/winners.csv", "world pool rule", "a c beta direct_beta full_a full_c"),
         ("results/worlds/outcomes.csv", "world pool contrast k", "delta"),
         ("results/worlds/recurrence.csv", "pool contrast k", "observed world_mean hits"),
@@ -61,6 +134,11 @@ def tables(src):
         specs.extend(
             [
                 (f"results/{name}/selection.csv", "family feature anchor", "b pooled"),
+                (
+                    f"results/{name}/identity.csv",
+                    "groups reuse_positive",
+                    "classes mass_one mass_eff_lt8",
+                ),
                 (
                     f"results/{name}/propagation.csv",
                     "operator mode count choice",
@@ -173,6 +251,18 @@ def compare(replay, final):
                 len(names),
                 sum(load(src / p)[key] == load(dest / p)[key] for p in names),
             )
+    local = "results/worlds/local-lock.json"
+    if present(local):
+        first, second = (load(place / local)["selection"] for place in (src, dest))
+        assert first.keys() == second.keys()
+        for field in ("degree", "full", "direct"):
+            record(
+                "screens",
+                local,
+                field,
+                len(first),
+                sum(first[k][field] == second[k][field] for k in first),
+            )
     for filename, ids, attrs in (
         ("results/worlds/training.csv", "world", "graph_sha256 bank_sha256"),
         ("results/resolution/assessments.csv", "world", "inputs targets scores"),
@@ -201,7 +291,7 @@ def compare(replay, final):
             old = clone / ART.relative_to(ROOT) / "two-thread" / tag / PATH / row_file
             if old.exists():
                 first = keyed(old, "label")
-                for kind in ("file_sha256", "valid_ndcg100"):
+                for kind in ("payload_bytes", "file_sha256", "valid_ndcg100"):
                     same = sum(base[k][kind] == first[k][kind] for k in base)
                     d = (
                         max(abs(float(base[k][kind]) - float(first[k][kind])) for k in base)
@@ -209,6 +299,26 @@ def compare(replay, final):
                         else None
                     )
                     record("sensitivity", str(row_file), "two_thread_" + kind, len(base), same, d)
+        logs = folder / "development.jsonl.gz"
+        first_pass = clone / ART.relative_to(ROOT) / "calibration-sensitivity" / tag
+        if present(logs) or (first_pass / "ready").is_file():
+            public = grid_records(src / logs)
+            if (dest / logs).is_file():
+                replica = grid_records(dest / logs)
+                n, q, m, k, d = grid_changes(public, replica)
+                record("development", str(logs), "records excluding durations", n, q)
+                record("development", str(logs), "recorded metric fields", m, k, d)
+            if (first_pass / "ready").is_file():
+                old = {str(p.relative_to(first_pass)): load(p) for p in first_pass.rglob("*.json")}
+                n, q, m, k, d = grid_changes({p: public[p] for p in old}, old)
+                record(
+                    "sensitivity",
+                    str(logs),
+                    "earlier calibration records excluding durations",
+                    n,
+                    q,
+                )
+                record("sensitivity", str(logs), "earlier recorded metric fields", m, k, d)
         path = folder / "pre-assessment.json"
         if present(path):
             orig, new = load(src / path), load(dest / path)
@@ -222,7 +332,8 @@ def compare(replay, final):
                 "ks",
                 "grid_logs",
             ):
-                record("lock", str(path), field, 1, int(orig[field] == new[field]))
+                stage = "timed_log_hash" if field == "grid_logs" else "lock"
+                record(stage, str(path), field, 1, int(orig[field] == new[field]))
         for role in {"bright": ["test"], "fsq": ["test", "chronology", "suffix"], "yelp": []}[tag]:
             file = folder / (role + "-cohort.json")
             if present(file):

@@ -1,13 +1,59 @@
 """Explain numerical differences in a second build without modifying either set of scores."""
 
 import argparse
+import json
 import os
 from pathlib import Path
+from tempfile import TemporaryDirectory
 
 import numpy as np
-from common import OUT, ROOT, digest, load
+from common import OUT, ROOT, digest, load, save_arrays
 from study import write_rows
-from worlds import BANKS, WORK, Scorer, cohort, degree_reference, evaluate, training
+from worlds import (
+    BANKS,
+    WORK,
+    Scorer,
+    cohort,
+    degree_reference,
+    evaluate,
+    screen_model,
+    training,
+)
+
+
+def check_all():
+    """Recompute all candidate values, including numerically insensitive ones, from fitted graphs."""
+    assert os.environ["OPENBLAS_NUM_THREADS"] == "1" and os.environ["OMP_NUM_THREADS"] == "2"
+    rows = []
+    with TemporaryDirectory(prefix="ease-screen-") as root:
+        for w in range(1, 4):
+            sc = Scorer(*training(w))
+            fold = cohort(w, "screen")
+            for k in BANKS:
+                d = degree_reference(sc, k)
+                rec, scores = screen_model(sc, fold, d, sc.scale(d))
+                path = Path(root) / "all-points.npz"
+                save_arrays(
+                    path,
+                    rules=np.asarray(list(scores), np.float64),
+                    scores=np.asarray(list(scores.values())),
+                )
+                original = load(OUT / "worlds" / "screen" / f"{w:02}-{k}.json")
+                for field, value in json.loads(json.dumps(rec)).items():
+                    assert original[field] == value
+                assert digest(path) == original["scores_sha256"]
+                rows.append(
+                    {
+                        "world": w,
+                        "reference": k,
+                        "count": len(scores),
+                        "blas": 1,
+                        "omp": 2,
+                        "sha256": digest(path),
+                    }
+                )
+                print(w, k, len(scores), "scores match byte for byte", flush=True)
+    write_rows(OUT / "posthoc/replay-full-screens.csv", rows)
 
 
 def check(dest):
@@ -57,5 +103,14 @@ def check(dest):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("clone")
-    check(parser.parse_args().clone)
+    parser.add_argument("clone", nargs="?")
+    parser.add_argument(
+        "--all", action="store_true", help="Verify all six arrays from the original fits."
+    )
+    args = parser.parse_args()
+    if bool(args.clone) == args.all:
+        parser.error("Supply either a two-thread clone or --all.")
+    if args.all:
+        check_all()
+    else:
+        check(args.clone)
