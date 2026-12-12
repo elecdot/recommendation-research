@@ -26,7 +26,17 @@ def training_model(name, ridge=256):
     from nulls import DATA
     from scipy import sparse
 
-    return sparse.load_npz(DATA / f"selected-ridge-{ridge}-p01.npz").tocsr()
+    archived = DATA / f"selected-ridge-{ridge}-p01.npz"
+    if archived.exists():
+        return sparse.load_npz(archived).tocsr()
+    from common import CACHE
+    from nulls import fit_bank
+
+    path = CACHE / "yelp" / f"bank-{ridge}.npz"
+    if not path.exists():
+        bank, _ = fit_bank(yelp_train()[0], ridge)
+        sparse.save_npz(path, bank)
+    return sparse.load_npz(path).tocsr()
 
 
 def development(name, role):

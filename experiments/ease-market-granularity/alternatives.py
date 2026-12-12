@@ -53,6 +53,32 @@ def alternate_group(enc, src, mode):
     if mode == "nonzero_mean":
         q = source_mean(sc.negative, codes, sc.freq, sc.positive)
         return Branch(q)
+    if mode == "strict_broadcast":
+        q = source_mean(sc.negative, codes, sc.freq, sc.positive)
+        return Branch(drop_small_cells(sc,q,sc.positive))
+    if mode in ("positive_ratio","density_ratio","positive_plain","density_plain"):
+        numerator=sc.positive if mode.startswith("positive") else sc.positive.sign()
+        q=source_mean(numerator,codes,sc.freq)
+        if mode.endswith("_ratio"):
+            rho=source_mean(sc.positive.sign(),codes,sc.freq)
+            assert np.array_equal(rho.table.indptr,q.table.indptr)
+            assert np.array_equal(rho.table.indices,q.table.indices)
+            prob=rho.table.data
+            q.table.data=np.divide(q.table.data,1-prob,out=np.zeros_like(prob),where=prob<1)
+            q.table.eliminate_zeros()
+        # Fixed constants place the probes on roughly the 256-ridge scale; no M lookup.
+        q.table.data*=np.float32(.25 if mode.startswith("positive") else 1/1024)
+        return Branch(q)
+    if mode in ("mask_only","boost_only","residualized"):
+        q=source_mean(sc.negative,codes,sc.freq,sc.positive)
+        if mode=="mask_only":
+            return Branch(explicit=subtract_at_support(q,sc.positive))
+        plain=source_mean(sc.negative,codes,sc.freq)
+        if mode=="boost_only":
+            q.table=(q.table-plain.table).tocsr()
+            q.table.eliminate_zeros()
+            return Branch(q)
+        return Branch(plain,-subtract_at_support(q,sc.positive))
     if mode == "cooc":
         cooc = (enc.x.T @ enc.x).tocsr()
         cooc.setdiag(0)
