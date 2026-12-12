@@ -1,0 +1,41 @@
+{
+  "walk": {
+    "family": "walk",
+    "alpha": 0.375,
+    "penalty": 0.125,
+    "limit": 0,
+    "ridge": "",
+    "screen": 0.16319568004416515,
+    "nnz": 6459940,
+    "error": "",
+    "validation": 0.1602886193736006,
+    "pooled": 0.1612576395971221,
+    "sha256": "c54fbe75b0dd5f31de1e5faac51e40bf73fa0aee377070c4dbd9e6e79a967ba1"
+  },
+  "compact_walk": {
+    "family": "compact_walk",
+    "alpha": 0.4375,
+    "penalty": 0.0625,
+    "limit": 256,
+    "ridge": "",
+    "screen": 0.16006697402660774,
+    "nnz": 4664239,
+    "error": "",
+    "validation": 0.157169485484963,
+    "pooled": 0.1581353149988446,
+    "sha256": "064cda3a61bd221315310fec393541225ca7a82a8efa3951780ba96fe8c137f1"
+  },
+  "nnridge": {
+    "family": "nnridge",
+    "alpha": "",
+    "penalty": "",
+    "limit": 0,
+    "ridge": 512,
+    "screen": 0.158455793313168,
+    "nnz": 6396859,
+    "error": 9.997876552457993e-06,
+    "validation": 0.1567939390584966,
+    "pooled": 0.1573478904767204,
+    "sha256": "56c3fa0c56269e6bf737a4ccf855fbe230fbe7a67479cd2c02ed16d24e349f28"
+  }
+}

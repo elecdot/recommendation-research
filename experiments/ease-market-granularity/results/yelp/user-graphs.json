@@ -1,0 +1,30 @@
+{
+  "resource": {
+    "method": "resource",
+    "cap": 1024,
+    "screen": 0.13850831044503023,
+    "validation": 0.13703944234679752,
+    "pooled": 0.13752906504620843
+  },
+  "cosine_select": {
+    "method": "cosine_select",
+    "cap": 0,
+    "screen": 0.1384507311353228,
+    "validation": 0.13697298629731472,
+    "pooled": 0.13746556790998407
+  },
+  "cosine": {
+    "method": "cosine",
+    "cap": 256,
+    "screen": 0.15386330397211365,
+    "validation": 0.15239699995832381,
+    "pooled": 0.15288576796292042
+  },
+  "svd": {
+    "method": "svd",
+    "cap": 128,
+    "screen": 0.14009477834835,
+    "validation": 0.13751165937920895,
+    "pooled": 0.1383726990355893
+  }
+}
