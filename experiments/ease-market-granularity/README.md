@@ -9,11 +9,12 @@
 ```bash
 study=experiments/ease-market-granularity
 uv run --locked python "$study/verify_evidence.py"
+uv run --locked python "$study/verify_spatial.py" --quality-only
 uv run --locked python "$study/reproduce.py" run check
 uv run --locked python "$study/reproduce.py" list
 ```
 
-第一条读取仓库内的 CSV、JSON 和选参归档，核对源文件哈希、1,004 份开发记录、分组误差等式、模拟重现次数、保护性区间、六块交互和稀疏验证。它不从原始签到重新生成榜单。第二条在小例上检验施加边际约束、两端组均值、存储格式、负表非负回归、并列评分、交叉排序和反例。第三条列出完整流程，第一列是阶段名，第二列为进程的默认线程数。有差别时另注 BLAS 或 OpenMP 线程数。真实 Yelp 筛选使用单线程 BLAS 和四线程 OpenMP。零表示仅在复现副本里封存选择。
+第一条读取仓库内的 CSV、JSON 和选参归档，核对源文件哈希、1,004 份开发记录、分组误差等式、模拟重现次数、保护性区间、六块交互和稀疏验证。它不从原始签到重新生成榜单。第二条复核已开队列上的地理与计数补充比较、开发选择和目标分解。第三条在小例上检验施加边际约束、两端组均值、存储格式、负表非负回归、并列评分、交叉排序和反例。第四条列出完整流程，第一列是阶段名，第二列为进程的默认线程数。有差别时另注 BLAS 或 OpenMP 线程数。真实 Yelp 筛选使用单线程 BLAS 和四线程 OpenMP。零表示仅在复现副本里封存选择。
 
 ## 入口索引
 
@@ -27,6 +28,7 @@ uv run --locked python "$study/reproduce.py" list
 | 总分改善来自哪个位置 | [打开原结果后增加的诊断](utility-design.md) | [位置与组内成员](results/assessment/fsq-test/crossed-order.csv)、[匹配排序](results/assessment/fsq-test/within-auc.csv)、[正边补分](results/assessment/fsq-test/reward.csv) |
 | 输入长度和训练结构能否改变结论 | [新队列与预先约定](fragment/design.md)、[标签检验](fragment/label-checks.md) | [16 项变化](fragment/results/test-primary.csv)、[逐块变化](fragment/results/test-block-variation.csv)、[分组来源](fragment/results/labels.csv) |
 | 只凭地区统计能否取代配对 | [闭式期望](group-prior.md)、[稀疏挑战](transfer/design.md)、[对手](transfer/selection.md)、[剪枝裁决](transfer/pruning-plan.md) | [Gowalla 新用户](transfer/results/results.csv)、[同为暖候选](transfer/results/warm-pairs.csv)、[留边比例](transfer/results/pruning.csv)、[耗时](transfer/results/cpu.csv) |
+| 距离已知后，保留负边索引和幅度各有什么价值 | [事后设计与独立审阅追加项](transfer/spatial-extension.md) | [证据与结论](transfer/spatial-results.md)、[单项](results/assessment/fsq-test/spatial-additions.csv)、[互补性](results/assessment/fsq-test/spatial-count.csv)、[实现](transfer/spatial_cost.cpp) |
 
 ### 阅读原始输出
 
@@ -70,6 +72,8 @@ uv run --locked python experiments/ease-market-granularity/reproduce.py run
 `init` 使用本地已提交版本创建一个新副本，路径必须不存在。它链接上述前置资料，在副本内将已发表的汇总移出计算路径，避免缓存跳过拟合。计算量以多次大矩阵求逆和全目录排序为主。运行器按阶段执行，局部并行。只在这个副本内为三个独立决策点记录本地提交。任何外部发布都不属于此流程。复现时的耗时、临时文件哈希及新锁哈希会受机器和运行方式影响。数值临界的个别名次也可能受并行乘法影响。对照时先查输入、次数、实际支持、赢家和逐项均值。
 
 可在副本内分次传入 `run check cohorts markets resolution` 等阶段。顺序和线程参数由 `reproduce.py list` 输出。三个正式选择记录分别是 [首批评估](results/fsq/pre-assessment.json)、[切段与长度](fragment/results/lock.json) 及 [Gowalla](transfer/results/lock.json)。原始计算的关键版本为 `e6dd505`、`8540602`、`5762ac7`、`885eac4`、`b1a1ddd`、`6c9b5e1`、`85b5fcc`、`1ed480f`。全流程不把重复运行记为新验证。
+
+如某个进程中断，先检查完整输出及哈希，再续跑对应步骤。可用 `reproduce.py list markets` 看末尾的一基步骤号，`reproduce.py run markets --steps 8 15` 只在前七步已经完成的副本内执行后八步。正式评估的准备、封存与检验依赖始终不变。新增的 `spatial` 与 `spatial-pricing` 两步在稀疏验证之后执行，分别处理事后地理解释和单线程计时。
 
 ### 单独核对数值可复现性
 

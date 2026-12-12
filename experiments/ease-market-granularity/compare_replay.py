@@ -4,6 +4,7 @@ import argparse
 import csv
 import json
 from hashlib import sha256
+from math import isfinite
 from pathlib import Path
 
 from reproduce import ART, MARKER, PATH, ROOT
@@ -25,8 +26,72 @@ def sha(p):
 def keyed(p, keys):
     rows = read(p)
     data = {tuple(row[k] for k in keys.split()): row for row in rows}
-    assert len(rows) == len(data)
+    assert len(rows) == len(data), (p, keys)
     return data
+
+
+def tables(src):
+    specs = [
+        ("results/worlds/winners.csv", "world pool rule", "a c beta direct_beta full_a full_c"),
+        ("results/worlds/outcomes.csv", "world pool contrast k", "delta"),
+        ("results/worlds/recurrence.csv", "pool contrast k", "observed world_mean hits"),
+        (
+            "results/worlds/cross.csv",
+            "world fit_evaluation",
+            "observed market_mean independent_donor exact_group_gated exact_group swapped_M",
+        ),
+        ("results/worlds/cross-mean.csv", "contrast", "delta"),
+        ("results/resolution/draws.csv", "world contrast ties component", "delta"),
+        ("results/resolution/real.csv", "contrast ties component", "delta"),
+        ("results/resolution/frequencies.csv", "bank contrast", "real mean hits"),
+        ("fragment/results/test-primary.csv", "name", "delta lo16 hi16"),
+        ("fragment/results/test-scores.csv", "block arm score", "mean"),
+        ("fragment/results/test-sensitivity.csv", "variant term", "delta"),
+        ("fragment/results/labels.csv", "arm depth lhs rhs", "delta"),
+        ("fragment/results/reward.csv", "dataset metric lhs rhs", "delta"),
+        ("transfer/results/results.csv", "id", "delta lo_16 hi_16"),
+        ("transfer/results/pruning.csv", "id", "delta lo_22 hi_22"),
+        ("transfer/results/scores.csv", "model k", "ndcg"),
+        ("transfer/results/deployed.csv", "arm k", "ndcg recall warm_ndcg"),
+        ("transfer/results/prices.csv", "label", "validation payload workspace"),
+        ("transfer/results/warm-pairs.csv", "id", "delta"),
+        ("transfer/results/extra-pairs.csv", "id", "delta"),
+    ]
+    for name in ("fsq", "bright", "yelp"):
+        specs.extend(
+            [
+                (f"results/{name}/selection.csv", "family feature anchor", "b pooled"),
+                (
+                    f"results/{name}/propagation.csv",
+                    "operator mode count choice",
+                    "lambda nu pooled",
+                ),
+            ]
+        )
+    for root in (*sorted((src / "results/assessment").iterdir()), src / "transfer/results"):
+        for f, keys, cols in (
+            ("conditional", "id", "delta"),
+            ("propagation", "id", "delta lo_37 hi_37"),
+            ("scores", "model k", "ndcg"),
+            ("support", "lhs rhs", "delta"),
+            ("popularity", "model", "item_recall"),
+            ("crossed-order", "group lhs rhs term", "delta"),
+            ("within-auc", "group controls lhs rhs", "delta"),
+            ("reward", "dataset metric lhs rhs", "delta"),
+            ("review-controls", "lhs rhs", "delta"),
+            ("walk-retention", "lhs rhs k", "delta"),
+            ("extended-pairs", "lhs rhs k", "delta"),
+            ("ranking-change", "label", "any_order any_set"),
+            ("spatial-followup", "model k", "ndcg recall"),
+            ("spatial-additions", "lhs rhs", "delta lo_84 hi_84"),
+            ("spatial-count", "lhs rhs", "delta lo_48 hi_48"),
+            ("spatial-depth", "arm k", "ndcg recall"),
+            ("spatial-reach-36", "addition reach", "delta"),
+        ):
+            path = root / (f + ".csv")
+            if path.is_file() and not (root.name == "results" and f == "scores"):
+                specs.append((str(path.relative_to(src)), keys, cols))
+    return specs
 
 
 def compare(replay, final):
@@ -68,6 +133,56 @@ def compare(replay, final):
             continue
         ok = sha(src / name) == sha(dest / name)
         record("scope", name, "bytes", 1, int(ok))
+    for name, attrs in (
+        ("fragment/results/test.json", "users history target storage"),
+        ("transfer/results/test-cohort.json", "history target"),
+        ("transfer/results/assessed.json", "score_archive"),
+        ("fragment/results/lock.json", "choices models"),
+        ("transfer/results/lock.json", "roster questions binary catalog models"),
+    ):
+        if not present(name):
+            continue
+        ref, new = load(src / name), load(dest / name)
+        for field in attrs.split():
+            a, b = ref[field], new[field]
+            if isinstance(a, dict):
+                assert a.keys() == b.keys()
+                record("lock", name, field, len(a), sum(v == b[k] for k, v in a.items()))
+            else:
+                record(
+                    "lock"
+                    if "lock.json" in name
+                    else "mask"
+                    if field != "score_archive"
+                    else "records",
+                    name,
+                    field,
+                    1,
+                    int(a == b),
+                )
+    screen = "results/worlds/screen-lock.json"
+    if present(screen):
+        ref, new = load(src / screen), load(dest / screen)
+        assert ref["screens"].keys() == new["screens"].keys()
+        for key in ("selection", "scores_sha256"):
+            names = [Path("results/worlds/screen") / p for p in ref["screens"]]
+            record(
+                "screens",
+                screen,
+                key,
+                len(names),
+                sum(load(src / p)[key] == load(dest / p)[key] for p in names),
+            )
+    for filename, ids, attrs in (
+        ("results/worlds/training.csv", "world", "graph_sha256 bank_sha256"),
+        ("results/resolution/assessments.csv", "world", "inputs targets scores"),
+    ):
+        if not present(filename):
+            continue
+        a, b = keyed(src / filename, ids), keyed(dest / filename, ids)
+        assert a.keys() == b.keys()
+        for key in attrs.split():
+            record("worlds", filename, key, len(a), sum(a[x][key] == b[x][key] for x in a))
     for tag in ("bright", "fsq", "yelp"):
         folder = Path("results") / tag
         row_file = folder / "models.csv"
@@ -97,7 +212,16 @@ def compare(replay, final):
         path = folder / "pre-assessment.json"
         if present(path):
             orig, new = load(src / path), load(dest / path)
-            for field in ("training", "labels", "arms", "contrasts"):
+            for field in (
+                "training",
+                "labels",
+                "arms",
+                "contrasts",
+                "nominees",
+                "roles",
+                "ks",
+                "grid_logs",
+            ):
                 record("lock", str(path), field, 1, int(orig[field] == new[field]))
         for role in {"bright": ["test"], "fsq": ["test", "chronology", "suffix"], "yelp": []}[tag]:
             file = folder / (role + "-cohort.json")
@@ -125,8 +249,9 @@ def compare(replay, final):
                 len(hashes),
                 sum(v == y["packed"]["indices"][k] for k, v in hashes.items()),
             )
-            values = {k: v for f in x.values() for k, v in f["files"].items()}
-            second = {k: v for f in y.values() for k, v in f["files"].items()}
+            values = {(p, k): v for p, f in x.items() for k, v in f["files"].items()}
+            second = {(p, k): v for p, f in y.items() for k, v in f["files"].items()}
+            assert values.keys() == second.keys()
             record(
                 "records",
                 str(folder),
@@ -134,33 +259,19 @@ def compare(replay, final):
                 len(values),
                 sum(v == second[k] for k, v in values.items()),
             )
-    plans = [
-        ("results/worlds/recurrence.csv", "pool contrast k", "observed world_mean hits"),
-        ("results/resolution/frequencies.csv", "bank contrast", "real mean hits"),
-        ("fragment/results/test-primary.csv", "name", "delta lo16 hi16"),
-        ("fragment/results/test-scores.csv", "block arm score", "mean"),
-        ("transfer/results/results.csv", "id", "delta lo_16 hi_16"),
-        ("transfer/results/pruning.csv", "id", "delta lo_22 hi_22"),
-        ("transfer/results/scores.csv", "model k", "ndcg"),
-    ]
-    for root in sorted((src / "results/assessment").iterdir()):
-        for f, keys, cols in (
-            ("conditional", "id", "delta"),
-            ("propagation", "id", "delta lo_37 hi_37"),
-            ("scores", "model k", "ndcg"),
-            ("support", "lhs rhs", "delta"),
-            ("popularity", "model", "item_recall"),
-        ):
-            path = root / (f + ".csv")
-            if path.is_file():
-                plans.append((str(path.relative_to(src)), keys, cols))
-    for path, keys, numbers in plans:
+    for path, keys, numbers in tables(src):
         if not present(path):
             continue
         original, replica = keyed(src / path, keys), keyed(dest / path, keys)
         assert original.keys() == replica.keys(), path
         for key in numbers.split():
-            shift = [abs(float(original[k][key]) - float(replica[k][key])) for k in original]
+            assert all(bool(original[k][key]) == bool(replica[k][key]) for k in original)
+            shift = [
+                abs(float(original[k][key]) - float(replica[k][key]))
+                for k in original
+                if original[k][key]
+            ]
+            assert shift and all(map(isfinite, shift)), (path, key)
             record("outcomes", path, key, len(shift), shift.count(0.0), max(shift))
     diff = [r for r in results if r["entries"] != r["identical"]]
     print("Completed", len(results), "checks,", len(diff), "non-identical")

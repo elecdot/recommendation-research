@@ -286,6 +286,29 @@ def stages():
             (1, "verify_evidence.py"),
         ],
     )
+    yield (
+        "spatial",
+        [
+            (1, "transfer/spatial_check.py fit bright fsq"),
+            (1, "transfer/spatial_check.py score bright fsq"),
+            (1, "transfer/spatial_additions.py fit transfer bright fsq"),
+            (1, "transfer/spatial_additions.py score transfer bright fsq"),
+            (1, "transfer/count_audit.py fit bright transfer fsq"),
+            (1, "transfer/count_audit.py score bright transfer fsq"),
+            (1, "transfer/spatial_cost.py validate transfer bright fsq"),
+            (1, "transfer/spatial_cost.py score transfer bright fsq"),
+            (1, "transfer/spatial_cost.py depth transfer bright fsq"),
+            (1, "verify_spatial.py --quality-only"),
+        ],
+    )
+    yield (
+        "spatial-pricing",
+        [
+            (1, "transfer/spatial_check.py time bright fsq"),
+            (1, "transfer/spatial_cost.py time transfer bright fsq"),
+            (1, "verify_spatial.py"),
+        ],
+    )
 
 
 def freeze(which):
@@ -321,8 +344,14 @@ def freeze(which):
         )
 
 
-def run(selected, execute):
+def run(selected, execute, steps=None):
     all_jobs = dict(stages())
+    if steps is not None:
+        if len(selected) != 1:
+            raise ValueError("Choose exactly one stage when using --steps.")
+        first, last = steps
+        if not (1 <= first <= last <= len(all_jobs[selected[0]])):
+            raise ValueError("The inclusive step range must lie inside this stage.")
     if (
         execute
         and selected != ["check"]
@@ -330,7 +359,9 @@ def run(selected, execute):
     ):
         raise RuntimeError("Use init first. Published workspaces are read-only to this runner.")
     for label in selected or all_jobs:
-        for threads, task in all_jobs[label]:
+        for index, (threads, task) in enumerate(all_jobs[label], 1):
+            if steps and not first <= index <= last:
+                continue
             blas = 1 if label.startswith("fit-") or task.startswith("branch_probe.py") else threads
             omp = {
                 "thread_audit.py 2": 3,
@@ -340,7 +371,7 @@ def run(selected, execute):
             overrides = [
                 f"({kind} {n})" for kind, n in (("BLAS", blas), ("OpenMP", omp)) if n != threads
             ]
-            print(label, threads, task, *overrides, flush=True)
+            print(label, threads, task, *overrides, f"[{index}/{len(all_jobs[label])}]", flush=True)
             if not threads:
                 if execute:
                     freeze(task)
@@ -366,10 +397,17 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("command", choices=("list", "init", "run"))
     p.add_argument("arguments", nargs="*")
+    p.add_argument(
+        "--steps",
+        nargs=2,
+        type=int,
+        metavar=("FIRST", "LAST"),
+        help="For one stage only, inclusive 1-based steps. Keep prerequisites in place.",
+    )
     options = p.parse_args()
     if options.command == "init":
-        if len(options.arguments) != 1:
+        if len(options.arguments) != 1 or options.steps:
             p.error("Supply the new clone's directory.")
         isolated(options.arguments[0])
     else:
-        run(options.arguments, options.command == "run")
+        run(options.arguments, options.command == "run", options.steps)

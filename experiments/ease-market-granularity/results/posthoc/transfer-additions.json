@@ -1,0 +1,86 @@
+{
+  "source": "97683abdaad53fe88e0b55496159fe1b822a9ae125f42a2d9ed1d703980d90ab",
+  "screen": 512,
+  "validation": 512,
+  "summary": {
+    "nonzero_cells": 1367156,
+    "edges": 3902774,
+    "singleton_fraction": 0.4895915316174599,
+    "mass_singles": 0.05449239116829811,
+    "mass_lt8": 0.27356945301528895,
+    "rel_error": 0.6180258833256275
+  },
+  "choices": {
+    "M": {
+      "multiplier": 2392.1559051790973,
+      "tick": 0.03125,
+      "slope": 74.75487203684679,
+      "pooled": 0.37404944228018855,
+      "upper_or_lower_limit": false
+    },
+    "nonzero_M": {
+      "multiplier": 2392.1559051790973,
+      "tick": 0.03125,
+      "slope": 74.75487203684679,
+      "pooled": 0.37404944228018855,
+      "upper_or_lower_limit": false
+    },
+    "binary": {
+      "multiplier": 0.12282588508992906,
+      "tick": 0.015625,
+      "slope": 0.0019191544545301416,
+      "pooled": 0.37336488731618367,
+      "upper_or_lower_limit": false
+    },
+    "S": {
+      "multiplier": 3040.970775150939,
+      "tick": 0.001953125,
+      "slope": 5.939396045216678,
+      "pooled": 0.3731604514434538,
+      "upper_or_lower_limit": false
+    },
+    "C": {
+      "multiplier": 3981.6311243465234,
+      "tick": 0.0009765625,
+      "slope": 3.8883116448696518,
+      "pooled": 0.3732023023440267,
+      "upper_or_lower_limit": false
+    },
+    "G": {
+      "multiplier": 2953.4982073111505,
+      "tick": 0.00048828125,
+      "slope": 1.4421377965386477,
+      "pooled": 0.3731375981241216,
+      "upper_or_lower_limit": false
+    },
+    "M-D": {
+      "multiplier": 2506.6652983831314,
+      "tick": 0.03125,
+      "slope": 78.33329057447285,
+      "pooled": 0.37421079376996663,
+      "upper_or_lower_limit": false
+    },
+    "P": {
+      "multiplier": 110.46839744152307,
+      "tick": -0.001953125,
+      "slope": -0.21575858875297474,
+      "pooled": 0.373326272631638,
+      "upper_or_lower_limit": false
+    },
+    "W": {
+      "multiplier": 14.312276417486409,
+      "tick": -0.0009765625,
+      "slope": -0.013976832438951571,
+      "pooled": 0.3732758237872625,
+      "upper_or_lower_limit": false
+    },
+    "W4": {
+      "multiplier": 61.93031969325863,
+      "tick": 0.015625,
+      "slope": 0.9676612452071661,
+      "pooled": 0.3744673371232269,
+      "upper_or_lower_limit": false
+    }
+  },
+  "grid": "e0f789bfd8d505b27e94a59e3d58f825e130b794ed514586a235cf78c2c66687"
+}
