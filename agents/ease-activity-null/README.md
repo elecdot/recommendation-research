@@ -47,7 +47,7 @@
 
 2026-12-12 更新：12 月 11 日登记的另 7,884 位电影用户**已经评估**。在 [Yelp 背景搜索复核](../ease-background-range/README.md)之后，固定电影正分，以**负支持率** 0.6088% 和 17.7646% 为端点，比较六档。低减高的残差开关增量为 +0.001613 [0.001312, 0.001914]；低档关闭残差，高档开启后减分，区间上界低于 +0.002。[同域密度研究、图与逐档结果](../ease-negative-support-density/README.md)
 
-可进一步检验的是：在实际背景上直接校准并允许关闭残差，以及在 Yelp 内保留市场或城市条件后是否仍有额外配对信息。Yelp 的 1,418 人和历史测试集已有开发使用记录；上述 7,884 人也不再是未开队列。BeerAdvocate 的验证样本量仍需单独判断。[历史测试集使用记录](../ease-negative-weight-ranking/external-protocol.md)
+2026-12-12，原 1,024 位 Yelp 筛选用户上，固定每个已定位位置的城市和州、让未定位商户原位不动，只换同城商户次序，NDCG@100 仍提高 0.00229–0.00277。接下来值得检验能否用历史中的市场与热度计数替代具体商户对的负幅度。Yelp 的 1,418 人和历史测试集已有开发使用记录，上述 7,884 位电影用户也已评估。BeerAdvocate 的验证样本量仍需单独判断。[排序诊断与后续问题](../../experiments/ease-market-order/README.md) · [历史测试集使用记录](../ease-negative-weight-ranking/external-protocol.md)
 
 本次排名前的采样器、评分协议和数据图检查保存在 `2ec8890`。从仓库根目录使用锁定的 uv 环境和上一项研究的 Yelp 划分与已留存的 ridge-256 稀疏权重表。该权重表 SHA-256 为 `39a2ccd24b4c8f01103b0016b52b5f9bdfdf08839f7c19ae13f903182489ca0b`。零模型的四份度数表保存在忽略追踪的 `artifacts/ease-activity-null/`，流式裁剪不写出完整稠密物品权重矩阵。[输入恢复与原划分](../ease-negative-weight-ranking/reproduction.md) · [先导参数及验证行顺序摘要](../../experiments/ease-activity-null/results/run.json)
 
