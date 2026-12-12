@@ -1,6 +1,7 @@
 """Compile fixed rankers into packed arrays and call the same CPU scorer on every method."""
 
 import ctypes
+import itertools
 import os
 import subprocess
 from functools import cache
@@ -17,7 +18,7 @@ class MatrixView(ctypes.Structure):
 
 class ModelView(ctypes.Structure):
     _fields_ = (
-        [(k, ctypes.c_int) for k in ("items", "classes", "rank", "pivots")]
+        [(k, ctypes.c_int) for k in ("items", "classes", "rank", "pivots", "strategy")]
         + [
             ("second", ctypes.c_float),
             ("base", MatrixView),
@@ -26,7 +27,7 @@ class ModelView(ctypes.Structure):
         ]
         + [
             (k, ctypes.c_void_p)
-            for k in ("degree", "reference", "u", "v", "support", "extra", "bias")
+            for k in ("degree", "reference", "u", "v", "support", "extra", "bias", "pivot_prior")
         ]
     )
 
@@ -91,7 +92,7 @@ def pack_sparse(blob, name, matrix, groups=None, no_values=False):
 
 def structure(n):
     assert 0 < n < 65535
-    return {"config": np.array([n, 0, 0, -1], np.int32), "second": np.zeros(1, np.float32)}
+    return {"config": np.array([n, 0, 0, -1, 0], np.int32), "second": np.zeros(1, np.float32)}
 
 
 def pack_graph(matrix):
@@ -100,8 +101,39 @@ def pack_graph(matrix):
     return obj
 
 
+def pack_propagation(operator, freq, mode, cap, lam, nu):
+    """One stored matrix even when both passes consume it."""
+    from pivots import center_vector
+
+    assert operator.nnz == 0 or np.min(operator.data) >= 0
+    obj = pack_graph(operator)
+    if lam == nu == 0:
+        return obj
+    obj["config"][3] = cap
+    obj["config"][4] = {"hard": 1, "all": 1, "soft": 2, "static": 3, "single": 4}[mode]
+    obj["second"][0] = lam
+    if nu:
+        obj["pivot_prior"] = -np.float32(nu) * center_vector(operator, freq)
+    if mode == "static":
+        # Reorder each row once. Reading its prefix implements static truncation.
+        cols = obj["base_item"].copy()
+        vals = obj["base_value"].copy()
+        ptrs = obj["base_offset"]
+        for i, j in itertools.pairwise(ptrs):
+            order = np.argsort(-vals[i:j], kind="stable")
+            cols[i:j] = cols[i:j][order]
+            vals[i:j] = vals[i:j][order]
+        obj["base_item"] = cols
+        obj["base_value"] = vals
+    return obj
+
+
 def pack_linear(sc, degree, a, c, b, branch, spec, *, mask_weight=None):
     """Compile p + a*e + c*D + b*X. c already includes any −b from centering."""
+    if mask_weight is not None and (branch.explicit is None or branch.groups is None):
+        raise ValueError(
+            "An independent correction needs both the shared table and its masked values."
+        )
     blob = structure(len(sc.freq))
     base = sc.positive
     if a != 0:
@@ -150,6 +182,8 @@ def pack_linear(sc, degree, a, c, b, branch, spec, *, mask_weight=None):
 
 def quantize(blob):
     """Independent symmetric int8 scale per stored sparse row, signed values."""
+    if blob["config"][4] == 3:
+        raise ValueError("Static row prefixes require the original float32 order.")
     out = blob.copy()
     for name in ("base", "octave", "proxy"):
         if name + "_value" not in blob:
@@ -180,7 +214,7 @@ class Runtime:
         self.arrays = blob
         self.model = ModelView()
         m = self.model
-        m.items, m.classes, m.rank, m.pivots = map(int, blob["config"])
+        m.items, m.classes, m.rank, m.pivots, m.strategy = map(int, blob["config"])
         m.second = blob["second"][0]
         assert m.items < 65535 and m.rank >= 0
         for name in ("base", "octave", "proxy"):
@@ -208,7 +242,7 @@ class Runtime:
             row = getattr(m, name)
             for key, _ in MatrixView._fields_:
                 setattr(row, key, ptr(blob.get(name + "_" + key)))
-        for key in ("degree", "reference", "u", "v", "support", "extra", "bias"):
+        for key in ("degree", "reference", "u", "v", "support", "extra", "bias", "pivot_prior"):
             setattr(m, key, ptr(blob.get(key)))
         if m.classes:
             assert blob["reference"].shape == (m.classes, m.classes)
@@ -230,6 +264,10 @@ class Runtime:
             assert len(blob["extra"]) == len(blob["base_item"])
         if "support" in blob:
             assert len(blob["support"]) == m.items
+        if "pivot_prior" in blob:
+            assert len(blob["pivot_prior"]) == m.items
+        if m.strategy == 3:
+            assert "base_value" in blob
         self.fn = engine()
 
     @classmethod

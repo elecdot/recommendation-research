@@ -112,7 +112,27 @@ def main():
                 assert np.all(np.isneginf(scores[~eligible]))
     g = Runtime(pack_graph(sc.positive))
     np.testing.assert_allclose(g.predict(h, raw=True)[-1][eligible], p[eligible], atol=1e-7)
-    print("Packed scores, all-cold/tie order, masks, int8 decoding and stable ranking verified.")
+    from pivots import Propagation
+    from serving import pack_propagation
+
+    for mode, cap in (("hard", 12), ("all", 0), ("soft", 12), ("static", 9), ("single", 0)):
+        propagation = Propagation(sc.positive, sc.freq, mode, cap)
+        parts = propagation.run(h)
+        blob = pack_propagation(sc.positive, sc.freq, mode, cap, 6.0, 24.0)
+        expected = parts.first + 6 * parts.second - 24 * parts.prior
+        _, _, _, actual = Runtime(blob).predict(h, raw=True)
+        np.testing.assert_allclose(actual[eligible], expected[eligible], atol=5e-6)
+    shared = build(enc, "group:both:reuse")
+    for b, t in ((0.0, 2.0), (1.25, 0.0), (1.25, 1.25), (1.75, -0.75)):
+        blob = pack_linear(sc, degree, -2.5, 2.0, b, shared, "group:both:reuse", mask_weight=t)
+        _, _, _, actual = Runtime(blob).predict(h, raw=True)
+        expected = (
+            p - 2.5 * e + 2 * d + b * shared.groups.score(h) + t * (h @ shared.explicit).toarray()
+        )
+        np.testing.assert_allclose(actual[eligible], expected[eligible], atol=5e-6)
+    print(
+        "Packed scores, grouped reuse, pivot variants, ties, masks, int8 and stable ranks verified."
+    )
 
 
 if __name__ == "__main__":
