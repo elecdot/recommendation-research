@@ -1,6 +1,6 @@
 # EASE 的负权重需要保留到多细？
 
-2026-12-13 · 独立研究记录 · [16 页研究报告](report.pdf) · [离线开销与排名比较](explorer.html) · [实验与复现](../../experiments/ease-market-granularity/README.md) · [审阅与回应](review.md)
+2026-12-13 · 独立研究记录 · [17 页研究报告](report.pdf) · [离线开销与排名比较](explorer.html) · [实验与复现](../../experiments/ease-market-granularity/README.md) · [审阅与回应](review.md)
 
 ## 问题
 
@@ -34,6 +34,8 @@
 
 在 Gowalla 新用户上，闭式市场期望胜过共现图和 EASE，却输给区域热度与球面距离。只允许暖候选时仍输给距离规则。这限制了将市场零模型直接包装成新方法的价值。[闭式推导](../../experiments/ease-market-granularity/group-prior.md) · [实际部署](../../experiments/ease-market-granularity/transfer/results/deployed.csv)
 
+**有地理信息时，计数与幅度的优劣也会换位。** 在已看过的队列上，固定距离、热度和直接图的联合分数。Foursquare 随机、时间两组，统计候选收到多少条负边，比累加幅度分别高 .000869 和 .000613。已有计数，再允许联合校准幅度，两组增益的 48 项区间上界都低于 .000052。Gowalla 的对应上界为 .001452。计数仍需要逐对索引，在 Foursquare 的整体数组是 52.05 MB，单独的地理组合为 32.96 MB。这些事后比较限制了幅度不可少的说法，也不支持宣称索引可省。[地理对照、互补性与实现](../../experiments/ease-market-granularity/transfer/spatial-results.md)
+
 ## 下一步
 
-本轮给出机制与费用结论，暂停继续在已开队列上搜索。若再投入，建议换一个决策问题，研究只依赖可用历史的正边校准能否在新用户上同时改善直接图与覆盖。Foursquare 长度干预仍封存 19,823 名用户。只有开发证据先超过等成本的正表、直接图与可用的地理对手，才值得为新规则启用它们。是否将本项纳入论文主线由 elecdot 决定。
+本轮给出机制与费用结论，暂停继续在已开队列上搜索。若再投入，建议换一个决策问题，研究只依赖可用历史的正边校准能否在新用户上同时改善直接图与覆盖。Foursquare 长度干预仍封存 19,823 名用户。只有开发证据先超过等成本的正表、直接图、负边计数与可用的地理对手，才值得为新规则启用它们。是否将本项纳入论文主线由 elecdot 决定。

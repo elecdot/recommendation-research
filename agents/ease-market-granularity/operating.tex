@@ -80,7 +80,26 @@ V 加入 W 后得 0.302240，比距离组合低 0.067255。仅暖候选时 V 仍
 F 为 0.224617，G 为 0.179812。共同斜率为 16，摊开负边位置的差值是 \(-0.043566\)，16 项同时区间 [−0.046773, −0.040360]。在保留 M 的同时给正边加分，H 比 F 高 0.004058 [0.002332, 0.005785]。但按训练总量匹配的统一正边补分也有类似效果，尚不能归因于负幅度的组内细节。
 \refnote{复核见 \file{transfer/design.md}、\file{group-prior.md} 与 \file{transfer/results/}。时间和存储只适用于表中打包版本。使用全目录时，距离与同区域热度均能为部分未在训练中出现的地点提供分数。}
 
-\topic{14}{什么结论值得保留？}{判断与适用边界}
+\topic{14}{有了距离和共现图，负边还剩多少价值？}{事后检验}
+\lead{Foursquare 上，数负边比加总负幅度更好。只计数仍然需要具体物品之间的配对。}
+用直接图 W、球面距离和全局期望的联合分数 Z 作基准。距离项为
+\(
+ (1+d_j)^\gamma\sum_{i\in h}(1+\mathrm{km}_{ij}/r)^{-1}
+\)。
+Foursquare 与 Gowalla 选出同样的 \((\gamma,r)=(1,0.5)\)，Brightkite 为 \((0.75,25)\)。在固定 Z 上一次加一项，另选有正负号的斜率。直接图的二跳项取每行四个入口，扣去按入口总量计算的期望。
+\chart{spatial.tex}
+\note{\textbf{图 7}\quad 各项相对 Z 的 \metric{} 增量，单位 \(10^{-3}\)。横线给出本次 84 项配对同时区间。各斜率只由开发用户选择。Gowalla 的 Z 已在测试前规定，其他平台的地理对照和图中所有加项都是事后检查。未启用传播后缀或新的测试用户。}
+\sub{每次只加一个分数，哪些信息有用？}
+Foursquare 随机和时间组，负边计数 \(h\z[M>0]\) 比负幅度 \(hM\) 分别高 0.000869 和 0.000613。随机组计数带来的 0.001299 中，0.001286 来自和历史有直接共访的候选。Gowalla 的负幅度收益主要来自没有直接共访的暖候选，增加 0.002048，但直接邻居和冷候选分别损失 0.000771 和 0.000389。各类都用同一个理想列表分母。
+
+Brightkite 的四入口二跳比负幅度高 0.001763，同时区间 [0.000634, 0.002892]。在 Gowalla 上，两者差 0.000229，区间包含零。计数不保证普遍优于幅度，同一分支的作用也会随基准改变。
+
+加入计数后再联合调节幅度，Foursquare 两组相对单独计数的变化为 \(-0.000008\) 和 \(+0.000016\)，48 项区间上界均低于 0.000052。开发时选出的幅度系数已缩至单独调节时的 \(1/64\)。Gowalla 上联合幅度提高 0.000732，区间 [0.000011, 0.001452]。只凭前两组无法保证可以统一删掉幅度。
+\sub{只存索引也需要付费}
+Foursquare 共 9,471,585 条保留负边。基准的常驻数组为 32.96 MB，加负幅度为 89.94 MB，只加负边计数为 52.05 MB。四入口二跳复用同一张 W 表，连同前缀和期望为 34.13 MB。三种实物版本都做了历史屏蔽和全目录前百选择。
+\refnote{负边数等于所有保留边数减正边数。前两组只加全部保留边的计数，也各自获得了 0.000866 和 0.000753。独立审阅后的对照与解释见 \file{transfer/spatial-results.md}，数值核对见 \file{verify_spatial.py}。}
+
+\topic{15}{什么结论值得保留？}{判断与适用边界}
 \sub{1\quad 信息价值与模型选择是两个证据层次}
 \textbf{可支持的机制贡献。} 在同一分数规则上分别改变负边幅度、负边位置和给正边的分组补分，把市场边际模拟、真实地点的留出排序及同一批查询的受控变化连起来。实验给出两个可以复现的反例。零模型也能产生看似需要逐对信息的收益。一个总分胜出的分组替代，也可能丢失原有的逐对排序信息。
 
@@ -100,7 +119,7 @@ F 为 0.224617，G 为 0.179812。共同斜率为 16，摊开负边位置的差�
 \tile{\textbf{下一步判断}\quad 保留本研究作为协同信息的机制证据。若目标是提出更好的学习方法，下一项研究应在独立数据上验证随输入变化的正边校准，预先要求同时挑战正表校准、直接图和地理基线。仅靠继续放宽分组粒度，很难解决目前暴露出的取舍。}
 \refnote{后续实现对照见 \file{results/assessment/fsq-suffix/extended-pairs.csv} 与 \file{walk-retention.csv}。费用来自 \file{results/posthoc/paired-walk-cost.csv}。校正族、前瞻性和探索性结果的区别见配套研究交接。}
 
-\topic{15}{证据、复核与文献}{研究记录}
+\topic{16}{证据、复核与文献}{研究记录}
 \lead{原始数据、可执行比较、聚合证据分层保存。复算一个结论无须先重建全部训练图。}
 \sub{评估和复核记录}
 {\tabfont\begin{tabularx}{\linewidth}{@{}llL@{}}\toprule
@@ -112,7 +131,7 @@ F 为 0.224617，G 为 0.179812。共同斜率为 16，摊开负边位置的差�
 剩余 Gowalla & \file{1ed480f} & 历史重叠排除、地理对手、22 项联合校正\\
 \bottomrule\end{tabularx}}
 
-独立审阅促成了未校正的组均值、固定正分交换负表、期望共现强度、保留真实负支持的 S、H 与扣除 D 的单独检查。小例用直接矩阵逆、整数方程和完整排序核对。原始用户名不进入版本库。另用独立实现重建主实验和新 Gowalla 的测试掩码，并对这些队列的前 128 个用户做完整排序核对。
+不同上下文的 AI 审阅促成了未校正的组均值、固定正分交换负表、期望共现强度、保留真实负支持的 S、H 与扣除 D 的单独检查。小例用直接矩阵逆、整数方程和完整排序核对。原始用户名不进入版本库。另用独立实现重建主实验和新 Gowalla 的测试掩码，并对这些队列的前 128 个用户做完整排序核对。
 
 首次后缀运行因缺少一份用于衡量量化前后名次的对照列表而中断。保留原记录，另用 \file{29700f5} 重跑全部 67 个版本，11 份已有抽查排名逐位一致，没有新增参评模型。Gowalla 静态版因浮点累加次序改变了 107 人的内部名次，其中 9 人的指标变化，前百集合都相同。逐人复算重现全部差异。
 \sub{主要原始资料}
@@ -120,7 +139,7 @@ F 为 0.224617，G 为 0.179812。共同斜率为 16，摊开负边位置的差�
 \item \href{https://arxiv.org/pdf/1905.03375}{Steck (2019), Embarrassingly Shallow Autoencoders for Sparse Data}。闭式解及条件关联。\href{https://doi.org/10.1145/3640457.3688179}{Spišák 等 (2024)} 与\href{https://github.com/matospiso/recsys24-abs-ease}{作者代码}给出取绝对值和裁剪的直接对照。
 \item \href{https://doi.org/10.1103/PhysRevE.91.042812}{Carstens (2015)} 和 \href{https://arxiv.org/pdf/2210.06843}{Stamm 等}讨论边际保持与邻域约束。\href{https://jmlr.org/papers/volume8/banerjee07a/banerjee07a.pdf}{Banerjee 等 (2007)} 给出双端重建，\href{https://arxiv.org/pdf/1606.09126}{Brossard 与 Leuridan}讨论缩放收敛。
 \item \href{https://www.nature.com/articles/srep06140}{Zeng 等 (2014)}、\href{https://storage.googleapis.com/gweb-research2023-media/pubtools/6749.pdf}{S-Walk}、\href{https://arxiv.org/pdf/1711.02512}{加权查询扩充}与\href{https://arxiv.org/pdf/2606.21540}{Mem-GF 预印本}约束了对传播与稀疏计算新颖性的表述。
-\item \href{https://castells.github.io/papers/sigir2018.pdf}{Cañamares 与 Castells (2018)}、\href{https://proceedings.mlr.press/v48/schnabel16.pdf}{Schnabel 等 (2016)}讨论流行度与选择偏差。\href{https://binbenliu.github.io/papers/poi_kdd13.pdf}{Liu 等 (2013)}研究地区偏好和热度。
+\item \href{https://castells.github.io/papers/sigir2018.pdf}{Cañamares 与 Castells (2018)}、\href{https://proceedings.mlr.press/v48/schnabel16.pdf}{Schnabel 等 (2016)}讨论流行度与选择偏差。\href{https://binbenliu.github.io/papers/poi_kdd13.pdf}{Liu 等 (2013)}研究地区偏好和热度。\href{https://doi.org/10.1145/2009916.2009962}{Ye 等 (2011)} 已联合地理信号与协同过滤。
 \item \href{https://sites.google.com/site/yangdingqi/home/foursquare-dataset}{Foursquare 发布页}及 \href{https://exascale.info/assets/pdf/yang2016tist.pdf}{Yang 等}。\href{https://snap.stanford.edu/data/loc-Brightkite.html}{Brightkite} 与 \href{https://snap.stanford.edu/data/loc-gowalla.html}{Gowalla} 采用 \href{https://cs.stanford.edu/people/jure/pubs/mobile-kdd11.pdf}{Cho 等}和 \href{https://snap.stanford.edu/citing.html}{SNAP} 的资料。
 \end{enumerate}}
 \sub{如何复核}

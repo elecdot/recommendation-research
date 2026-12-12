@@ -296,6 +296,51 @@ def quality():
     fig.save("quality.tex")
 
 
+def additions():
+    """Paired NDCG changes in thousandths, with the common comparison family."""
+    chart = Drawing(76)
+    arms = [("M", "负幅度", "Sky"), ("binary", "负边数", "Coral"), ("W4", "四入口二跳", "Teal")]
+    cases = [
+        ("Foursquare 随机", A / "fsq-test"),
+        ("Foursquare 时间", A / "fsq-chronology"),
+        ("Brightkite", A / "bright-test"),
+        ("Gowalla", E / "transfer/results"),
+    ]
+
+    def xx(value):
+        return 64 + 20.5 * value
+
+    for tick in (-1, 0, 1, 2, 3, 4):
+        x = xx(tick)
+        chart.line(x, 7.3, x, 67.0, "Slate,thin" if tick == 0 else "Grid,thin")
+        chart.label(x, 3.7, rf"\({tick}\)", style="Slate")
+    chart.label(0, 73, r"\bfseries 用户与基准 Z", "west")
+    chart.label(167, 73, r"\bfseries 增量", "east")
+    for col, (_, title, color) in enumerate(arms):
+        x = 47 + 32 * col
+        chart.dot(x, 73, color, 1.1)
+        chart.label(x + 3, 73, title, "west", color)
+    for i, (label, dest) in enumerate(cases):
+        rows = read(dest / "spatial-additions.csv")
+        height = 59.7 - i * 15
+        chart.label(0, height + 2.3, label, "west")
+        z = float(only(rows, lhs="M", rhs="Z")["right"])
+        chart.label(0, height - 2.5, f"Z   {z:.5f}", "west", "Slate")
+        if i:
+            chart.line(0, height + 7.5, 167, height + 7.5, "Grid,thin")
+        for j, (key, _, color) in enumerate(arms):
+            y = height + (1 - j) * 4.6
+            row = only(rows, lhs=key, rhs="Z")
+            v, lo, hi = [1000 * float(row[k]) for k in ("delta", "lo_84", "hi_84")]
+            assert -1 < lo <= v <= hi < 4
+            chart.line(xx(lo), y, xx(hi), y, color + ",line width=.8pt")
+            for edge in (lo, hi):
+                chart.line(xx(edge), y - .85, xx(edge), y + .85, color + ",thin")
+            chart.dot(xx(v), y, color, 1)
+            chart.label(167, y, rf"\({v:+.3f}\)", "east", color)
+    chart.save("spatial.tex")
+
+
 def main():
     TMP.mkdir(parents=True, exist_ok=True)
     waterfall()
@@ -303,6 +348,7 @@ def main():
     contexts()
     compression()
     quality()
+    additions()
     env = os.environ.copy()
     env.update(
         SOURCE_DATE_EPOCH="1797091200",
