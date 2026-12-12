@@ -12,6 +12,7 @@ from common import (
     digest,
     fold_hash,
     load,
+    local_sources,
     read,
     save_arrays,
     save_json,
@@ -48,7 +49,7 @@ def baseline(p, e, d, a, c, scale):
     return p + np.float32(a) * e + np.float32(c * scale) * d
 
 
-def scores(sc, fold, name, record, refs):
+def scores(sc, fold, name, record, refs, local):
     degree = degree_reference(sc, name)
     scale = record["scale"]
     np.testing.assert_allclose(scale, sc.scale(degree), rtol=1e-10)
@@ -92,6 +93,10 @@ def scores(sc, fold, name, record, refs):
         tail_bg = baseline(p, e, d, *tail["degree"][:2], scale)
         block["tail_off"] = rank(tail_bg, labels)
         block["tail_M"] = rank(tail_bg + np.float32(tail["full"][2]) * (m - d), labels)
+        local_bg = baseline(p, e, d, *local["degree"][:2], scale)
+        block["local_off"] = rank(local_bg, labels)
+        for tag, beta in (("local_M", local["full"][2]), ("local_direct_M", local["direct"])):
+            block[tag] = rank(local_bg + np.float32(beta) * (m - d), labels)
         for key, values in block.items():
             if key not in events:
                 events[key] = np.empty((len(fold.sample), len(KS)))
@@ -103,6 +108,9 @@ def scores(sc, fold, name, record, refs):
 
 def comparisons():
     pairs = [("full_vs_degree", "full", "legacy_off"), ("tail_M-D", "tail_M", "tail_off")]
+    pairs.extend(
+        [("local_M-D", "local_M", "local_off"), ("local_direct_M-D", "local_direct_M", "local_off")]
+    )
     for tag in ("transfer", "direct", "fixed"):
         for left, right in (
             ("M", "D"),
@@ -127,6 +135,9 @@ def comparisons():
 
 def run(world):
     lock = load(RESULT / "screen-lock.json")
+    local = load(RESULT / "local-lock.json")
+    assert local["screen_lock"] == digest(RESULT / "screen-lock.json")
+    assert local["source"] == local_sources("local_search.py")
     assert lock["source"] == screen_sources() and lock["reference_fits"] == digest(
         OUT / "market-reference-fits.csv"
     )
@@ -149,6 +160,7 @@ def run(world):
         "targets_count": fold.y.nnz,
         "cold_targets": fold.y[:, sc.freq == 0].nnz,
         "screen_lock": digest(RESULT / "screen-lock.json"),
+        "local_lock": digest(RESULT / "local-lock.json"),
     }
     for name in BANKS:
         path = RESULT / "screen" / f"{world:02d}-{name}.json"
@@ -158,7 +170,9 @@ def run(world):
             sc.negative.indptr, sc.negative.indices, sc.negative.data
         )
         assert record["table_sha256"] == array_hash(degree_reference(sc, name))
-        events = scores(sc, fold, name, record, refs)
+        refined = local["selection"][path.name]
+        assert refined["scores_sha256"] == digest(WORK / str(world) / f"local-{name}.npz")
+        events = scores(sc, fold, name, record, refs, refined)
         dest = WORK / str(world) / f"events-{name}.npz"
         save_arrays(dest, **events)
         details[name + "_events_sha256"] = digest(dest)
@@ -176,6 +190,7 @@ def summarize():
         folder = WORK / str(world)
         rec = load(folder / "assessment.json")
         assert rec["screen_lock"] == digest(RESULT / "screen-lock.json")
+        assert rec["local_lock"] == digest(RESULT / "local-lock.json")
         details.append(rec)
         for name in BANKS:
             path = folder / f"events-{name}.npz"
@@ -197,6 +212,17 @@ def summarize():
     summary = []
     for (name, contrast, k), v in values.items():
         observed, sim = v[0], np.asarray(v[1:])
+        alternatives = {}
+        for label, cutoff in (("002", 0.002), ("prior", 0.003827133330914594)):
+            counts = binomial(int((sim >= cutoff).sum()), len(sim))
+            alternatives["above_" + label] = counts["hits"]
+            alternatives.update(
+                {
+                    label + "_" + key: val
+                    for key, val in counts.items()
+                    if key not in ("hits", "trials")
+                }
+            )
         summary.append(
             {
                 "pool": name,
@@ -207,10 +233,11 @@ def summarize():
                 "median": float(np.median(sim)),
                 "min": min(sim),
                 "max": max(sim),
+                "q05": float(np.quantile(sim, 0.05)),
+                "q95": float(np.quantile(sim, 0.95)),
                 "world_mean_lo": paired(sim)["lo"],
                 "world_mean_hi": paired(sim)["hi"],
-                "above_002": int((sim >= 0.002).sum()),
-                "above_prior": int((sim >= 0.003827133330914594).sum()),
+                **alternatives,
                 **binomial(int((sim >= observed).sum()), len(sim)),
             }
         )
