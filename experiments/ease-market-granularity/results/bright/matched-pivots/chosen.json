@@ -1,0 +1,68 @@
+{
+  "chosen_P_pure_best": {
+    "ridge": 64,
+    "mode": "hard",
+    "depth": 128,
+    "arm": "pure",
+    "lambda": 16.0,
+    "nu": 0.0,
+    "screen": 0.24909975147062552,
+    "validation": 0.23558961560702646,
+    "pooled": 0.242344683538826
+  },
+  "chosen_P_pure_all": {
+    "ridge": 64,
+    "mode": "all",
+    "depth": 0,
+    "arm": "pure",
+    "lambda": 12.0,
+    "nu": 0.0,
+    "screen": 0.24892934297818822,
+    "validation": 0.23558286030929237,
+    "pooled": 0.24225610164374028
+  },
+  "chosen_P_pure_128": {
+    "ridge": 64,
+    "mode": "hard",
+    "depth": 128,
+    "arm": "pure",
+    "lambda": 16.0,
+    "nu": 0.0,
+    "screen": 0.24909975147062552,
+    "validation": 0.23558961560702646,
+    "pooled": 0.242344683538826
+  },
+  "chosen_P_centered_best": {
+    "ridge": 64,
+    "mode": "hard",
+    "depth": 128,
+    "arm": "centered",
+    "lambda": 16.0,
+    "nu": 0.0,
+    "screen": 0.24909975147062552,
+    "validation": 0.23558961560702646,
+    "pooled": 0.242344683538826
+  },
+  "chosen_P_centered_all": {
+    "ridge": 64,
+    "mode": "all",
+    "depth": 0,
+    "arm": "centered",
+    "lambda": 12.0,
+    "nu": -0.0625,
+    "screen": 0.24904586749443525,
+    "validation": 0.2355049901914842,
+    "pooled": 0.24227542884295972
+  },
+  "chosen_P_centered_128": {
+    "ridge": 64,
+    "mode": "hard",
+    "depth": 128,
+    "arm": "centered",
+    "lambda": 16.0,
+    "nu": 0.0,
+    "screen": 0.24909975147062552,
+    "validation": 0.23558961560702646,
+    "pooled": 0.242344683538826
+  }
+}

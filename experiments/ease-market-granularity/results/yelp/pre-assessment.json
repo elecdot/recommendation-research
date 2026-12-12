@@ -1,0 +1,1294 @@
+{
+  "study": "ease-market-granularity",
+  "platform": "yelp",
+  "split_sha256": null,
+  "training": {
+    "x": "5a6851c81867dada46f1a29b63aba2d6e815fb29a7e967207093dad6dd923186",
+    "catalog": "05db1c99b11c10ecb3a330be8938a573de84e7e8371d5b8b52ee612e95cbd8ba",
+    "positive": "da809acf04711561400c60e9da8e7206d65c222db6f503077c85ea280ec935bf",
+    "negative": "dde0d52e7ae401b0dd940498f5d64cd2f2fd92f96a73baadc1df2883809c216a",
+    "degree": "5680c7c2bfdd57526b9e27b36aa32a00939de0182bb2180f8405363efc4ff258",
+    "market": "e4f38fcccdc5dbc269108573ec8f9d2f98d271b730ea5b38312be31d01143539",
+    "background": [
+      -2.5,
+      1.8149437028490658
+    ],
+    "scale": 0.9074718514245329,
+    "classes": {
+      "backoff": "ac404f5235429570cd9c35eee31d238633653db53b1a55a24203a84eef8d1332",
+      "visits-64": "a894d25046e9ae785e7196e09da97b2474d0d457dc5fb8c22ad7fafde574a4e6",
+      "exact": "aa4e77710f5d55cbbb3e3bc2f442d75dcba28babcd67ae42c548fa11ed72a256",
+      "octave": "aa7047613653216fddd557168652a4ed08902e8771d9a225f866787dccf690b1",
+      "both": "29a97e08b4383bcedf7c53adb7eba700f0198bd03580ee0d0a66601672b9eaa3"
+    },
+    "development": [
+      [
+        "4905d12ca109e287f77dc442a1b85d11fbf9749012287e3cf0b5e2a91a5168e7",
+        "739d32952df22cc3c54a234ba8352290846761759cdf02b46a29366b5bf4f0f5"
+      ],
+      [
+        "2da343dcf6b9fc395d26959676669c6a6f21088f49abed35aac13db43c4ff800",
+        "b4cf3051647e114834fccdecaf2a130009a2f9c9dfa0a453c8b8c02cac1196ff"
+      ]
+    ]
+  },
+  "source": {
+    "agents/ease-negative-weight-ranking/additive.py": "303449a9c9cf6d1bae5f3be4c9830faf3a7fa3995e079305e69f1971e9946fb5",
+    "agents/ease-negative-weight-ranking/author_data.py": "c2dfd8ba419dc6196302e6dbf1f78796ff17c75e2a0824872121e1aff8f15192",
+    "agents/ease-negative-weight-ranking/beer_utility.py": "a1ece635023af81b8c10102fd62c68490bf99cb0ac7557bfcc6a704bdc3a31d5",
+    "agents/ease-negative-weight-ranking/breakdown.py": "cddeb0a169c22993a2ad56c792e3d18f497a4c5ea9aedfcab2cc1bdf40822b4a",
+    "agents/ease-negative-weight-ranking/checks.py": "70e4830cd733b8020b25d59872c32b387f3adcdf3c44d615aeba964eac7f2e91",
+    "agents/ease-negative-weight-ranking/city.py": "b7692d3669a4a2d8a24d0bf1d375bf80403de54e887074058f8acd4f902633f1",
+    "agents/ease-negative-weight-ranking/data.py": "f0bacec5309d9db2213f37a585bfba3926e1bc69e1a0966f53a489d446c0d4d3",
+    "agents/ease-negative-weight-ranking/direct_challenger.py": "73974460576a35ca53437ba31ce3cb23d37ac040506b2331cbbd550d2ff497d2",
+    "agents/ease-negative-weight-ranking/donors.py": "123d731d93aeff6c88b0a94f465ae8ee30682c238dd0eb1c7ee794ab993c7eb5",
+    "agents/ease-negative-weight-ranking/external.py": "a8e7739bb725d050c250d1ee2a1b8ef6ae1e5e87b2c1cb3edee2459d946b8634",
+    "agents/ease-negative-weight-ranking/external_study.py": "d1f11dbed4bf7dfe7b360a2873aea02c8bbb1cbaf619b943f9c824bdcc6f77d3",
+    "agents/ease-negative-weight-ranking/fetch.py": "54e95465aa60f227c536ba6151f01ab772ef8ba0e45e499bdd583ab882acac70",
+    "agents/ease-negative-weight-ranking/figure.py": "27f7090d85baab7ccb7c03cbf49aad5c8521bc5633ce8d614c3079d3ec36ac2b",
+    "agents/ease-negative-weight-ranking/fit.py": "e7a82c999c037e7df810c09e1be30b4d314964ee5caa604691f16e0048dad12f",
+    "agents/ease-negative-weight-ranking/gated_magnitudes.py": "065a6f7e5de6e8f8b13a6c0e4f5be048954720ad52b529673dc3801f298ba766",
+    "agents/ease-negative-weight-ranking/graph.py": "3126ae527dc0ea6f7ca6bee6907bebbc4c0e9fa539e25f6aa0b80c9a1e426989",
+    "agents/ease-negative-weight-ranking/long_walk.py": "39d87cb8300d57c96bfb32b7e00621fc2e75be3ebb20e7815a12969ee88ef213",
+    "agents/ease-negative-weight-ranking/metrics.cpp": "1c2796cbc5123bd7055e9e21e30133975d3561cce1edc0de30b328d1af81d37f",
+    "agents/ease-negative-weight-ranking/nonnegative.cpp": "0e6d530c5e835b2acd56dec6f0f27e77b7b11aa719aab8a2bb88a25d760fa020",
+    "agents/ease-negative-weight-ranking/nonnegative.py": "f723b38e7c77e2e09523d688230c608a60e9054a483e07cfcd5c9c2bd145eaaa",
+    "agents/ease-negative-weight-ranking/paths.py": "b99d38226e68efc3f35cc7f9aa7cb114d9a59ed938e4ddf9b030dcbb3f0ce25d",
+    "agents/ease-negative-weight-ranking/popularity.py": "a606020d018e266e0c1a55b7752654fadba5d5590da7f63652a326c51130d577",
+    "agents/ease-negative-weight-ranking/repeated_thinning.py": "5bd7a6bbf354c25999d9d04de7112840954bcd5736ff1e5c0f9533392204242d",
+    "agents/ease-negative-weight-ranking/ridge_limit.py": "d475802bdee848dec026571496415b6cd3c5d933ddc0ad6ffc941deacdfb5015",
+    "agents/ease-negative-weight-ranking/scoring.py": "c0499ea43f6a014ad18a71c125c32a5a8ba60723c1331ef08e570bd3fd468073",
+    "agents/ease-negative-weight-ranking/sign_reach.py": "573b67ff46c5f26510e1d338fe46ff00ccb8cdeac07e24379d627d33dc0a8683",
+    "agents/ease-negative-weight-ranking/snapshot.py": "d95972739e5fc6c04be7d8c67f5107a034535508d51636f01e9a3d4b88e65fbd",
+    "agents/ease-negative-weight-ranking/source_check.py": "997b85d94b7cb6ebd8bd7019ec904461b6088a5c017865b75ae1c041609100b9",
+    "agents/ease-negative-weight-ranking/study.py": "ca8f08905c927ea82b220534f8ddd2d1207577e12ede4f9dd8af0f3e57ed4257",
+    "agents/ease-negative-weight-ranking/summarize.py": "0589f90df649b226004874ddfe65135071a8039210fcc2ea5bfa727674027dcf",
+    "agents/ease-negative-weight-ranking/transplant.py": "cf946d03981795a0f6cfe438a03c481aae3dfefa4dfe61e2d15ed94286a385bb",
+    "agents/ease-negative-weight-ranking/tuning.py": "cbdae379b3e89a8980dd3c8df2987bde1e007cdaa17e9491c71538ebea5952db",
+    "agents/ease-negative-weight-ranking/verify.py": "01052f651750744caf89728bcc9de02c244ef467d634731d0ce8f849f89eaa45",
+    "experiments/ease-activity-null/analyze_null.py": "2f4f2e67c0a1d0cc682084821f2e80ee021db87b54f06032cec98de450494237",
+    "experiments/ease-activity-null/chain_stability.py": "d08e0127e4cc00f704f4d9d71b52db030a45d7d3b4de5f02cdf575f84457d86a",
+    "experiments/ease-activity-null/check_ranks.py": "a4bb18fdcc2c287a17d1c22c34d8aa8f607332d47381c77b6c1ea2a835c6fd53",
+    "experiments/ease-activity-null/cohort_frequency.py": "049221cb7c6f30137df53443ae54f6bcbe82fdebe7fc8af8c9fa21c25348c219",
+    "experiments/ease-activity-null/curveball.py": "7b43cac3966e12df497054323fe79a237684fda37658dbdee7f9fc11baacca52",
+    "experiments/ease-activity-null/evaluation_null.py": "7d9dc8c6e6bdcd1574adf8c5e64339ba9a674a813430580a4dc6d7429505336f",
+    "experiments/ease-activity-null/margins.py": "f9a8f1e8135ecf2e13a61b7a613f397c5a1502c3c08b49be7a4c40576faa5585",
+    "experiments/ease-activity-null/matched_yelp.py": "14f9dfb12b70a8d52bc199ff145f628a3f74997d3d21dd24a1e3676a79e46829",
+    "experiments/ease-activity-null/movie_confirmation.py": "79f9dd54219e437fc0088b24185306d0fce701759e41209c2b66665ea8ff14e7",
+    "experiments/ease-activity-null/movie_density.py": "a4747a226ba0cd510ba5ccd3b1210e8afefbf2d5b24299af1f39fdb29df5bdba",
+    "experiments/ease-activity-null/movie_density_candidates.py": "ceea9000fc563ba79cfc75b8409589aef5ebcf155dad50a9c321db3d47369e3b",
+    "experiments/ease-activity-null/movie_density_check.py": "389b473f641282e6839d0e2420e7adfb01b07db065d933bc188d0548a290bc3c",
+    "experiments/ease-activity-null/movie_density_figure.py": "1749f9802a838e066a42ac4e17e0c6476ddbd679410ae171b761af7546b20964",
+    "experiments/ease-activity-null/movie_density_fit.py": "49617cf4b4cdf4ee11d95cf1e80920129714d3c07696b18d8b2c8f7289e68995",
+    "experiments/ease-activity-null/movie_density_rank.py": "f713ca6ce05b07709da07fb4d5f649a2dc24c614e06e503d107d0cd574a99602",
+    "experiments/ease-activity-null/movie_density_reserve.py": "2b045d927544493b259a804cd340fa8132f6d197db19e27b74f2a854dea6bc05",
+    "experiments/ease-activity-null/movie_density_review.py": "7b9e26eb43e78d25562ee80dcbd5795644bb1c3536e636200cdbc95b02700021",
+    "experiments/ease-activity-null/movie_profiles.py": "6886aa052cbc13acada73d7859e2294b1fbd4c88a884b195a512b1a27a18bc31",
+    "experiments/ease-activity-null/nulls.py": "c48ce70b971201f7ba0215335c65199a5f47c5bba1a7685c460bb4c6213a5b61",
+    "experiments/ease-activity-null/pure_null.py": "1bdce6e4b5efa7cf599d57f30aea486d695ecc7b82f3dbaee44b2d3df6b3d558",
+    "experiments/ease-activity-null/ranking.py": "1a64f09211abdc427bc6de82d547d8e899c6d9db5914ed238fca923beeea7dfd",
+    "experiments/ease-activity-null/replay_world.py": "d58a8f5ca4d7b7dce64db4fc5afb9f61d338b6e3eddc8e0281b5eaaf6f090907",
+    "experiments/ease-activity-null/world_figure.py": "a5e4a5bc5980a5fb514e3b2673038a481b746c8e54febf496e26e7fe8e0ea948",
+    "experiments/ease-background-range/assess.py": "3dab31b914bd32233498f9e93dd5f3d86021db4028abda4ccc13b2956553783c",
+    "experiments/ease-background-range/batch_screen.py": "e63cba51651b0284644998386ea66f0c6956ca5249162e73baae7a880fcb28e8",
+    "experiments/ease-background-range/cache_training.py": "a00cdac792ee7bb2687a3e7bb119f8b64f2c2274e01fca8a575bcf8bce75305f",
+    "experiments/ease-background-range/candidates.py": "9b15fa475fae097b8227e6b973fd3f97278770aa23cffc7ed63c56024008049a",
+    "experiments/ease-background-range/check_events.py": "c00a6df6307e16e5e2dbd2313fa3a51596ad98e32426c7fe907c66ee3388d248",
+    "experiments/ease-background-range/direct_audit.py": "61f12b9c0e61001ae887babff04833b772a78161507071e6cfff5749065f1c23",
+    "experiments/ease-background-range/limit_gate.py": "bdd904a9167cba2a1d58244f742938f5bda49a54fac5ee718be41d9834133249",
+    "experiments/ease-background-range/range_rank.cpp": "a6b969bff33f21d243bb4df5c6377ea0b0d361b1ed1c726239e73db6c66d6a67",
+    "experiments/ease-background-range/range_rank.py": "e094ab64c36a65a5ab2004c6589888eb1738ec0bf2eeb1b730061696b5ad38d3",
+    "experiments/ease-background-range/reporting.py": "c67a2bbc7fd994723beaba651779a66324683679a7c67d025bd0bbbcd50cdb5c",
+    "experiments/ease-background-range/resumable_screen.py": "fd69631aae0b4b03523fe20a0041dacb0874bf5d0c9c9ed59f9c2e7cbdabeed0",
+    "experiments/ease-background-range/score_scale.py": "3c56e849369668b0f25db871a918ee54b28f0f578a87d2d1db16490c301f131b",
+    "experiments/ease-background-range/screen.py": "54504b9f4a88e8647b155039a47b5b25b5bf87487cc36cc39042afccf8f3d47d",
+    "experiments/ease-background-range/settings.py": "ae5164561a928ceaa24476a805c0f08cd33c7e5087f02d41e0b3b0311dd8f5d2",
+    "experiments/ease-background-range/workspace.py": "152f53f0a1ff9f287ca18f93b1a05bbcb383e4109197844901106b342035cc37",
+    "experiments/ease-market-granularity/additional-selection.md": "1ced8d635ee2fabf6bfd76d518dc2d9fbae6c01533e143c7c83e4889bbbc6291",
+    "experiments/ease-market-granularity/alternatives.py": "73d023da924705c56b04f0a8e89fa4362225d27b2a7627d20b0b03bd07ec9751",
+    "experiments/ease-market-granularity/arms.py": "c39b96db21230d31367672e9f7a8941a7582d276926d979f12d2a8fd345d754d",
+    "experiments/ease-market-granularity/attribution.py": "29d760ae7f39e57bb686da8a11a03782c7c74b5d7f4b7e513ccc1f1720475df3",
+    "experiments/ease-market-granularity/boundary.py": "8bdf2fb06080bd3e7d39f2e773fd5d7817746b52de0efc4121ce3c3449b339ff",
+    "experiments/ease-market-granularity/branch_probe.py": "a69b0c430a5f890fadab39fb86aa9e811eb75b7667d8b2a4d7195c001fc41758",
+    "experiments/ease-market-granularity/calibration.py": "a01a9f5841c648b23d209c8c63638f50eee5040e2d37edde1688bc4290e0d309",
+    "experiments/ease-market-granularity/check_serving.py": "360d5412ac6bef9a828a85995904f28595f9e789bc43974eb71bf37a56fea4c2",
+    "experiments/ease-market-granularity/common.py": "d6a1c3777274f447de112be0149a2582a0eac5102a4e3b508fb530abba7f6ade",
+    "experiments/ease-market-granularity/compact.py": "d64d16bc73fa12e9098133e6bd1f841aaa533402a9667fde989d05e3d49b65d1",
+    "experiments/ease-market-granularity/compact_checks.py": "218941e816ba613ed33f784f5448dc7e6f113911fa3c977cabbe5514db8f1449",
+    "experiments/ease-market-granularity/competitors.py": "3566aeb8eb43a5395febd23ab0737a7dd8cb13c426ca5695f5ec566db6df2e81",
+    "experiments/ease-market-granularity/confirmation.md": "8c12f32e6c0b3ad47a2796b5002d98ac66023d252dc10c100fec458339d3c8e2",
+    "experiments/ease-market-granularity/context.py": "7a98f0e7f2f32325853f08815d5582b85b8335b49741809261af319bd4939eb4",
+    "experiments/ease-market-granularity/contrasts.py": "f6c6546686a842eaece7e18cd141b512c1dc36abc0d28c7a1d53104c6a42269b",
+    "experiments/ease-market-granularity/cross_worlds.py": "be05a6e0e52ea0afc1b03d8ddd5b0c7bc588fad29a0701db633546f5bc99253c",
+    "experiments/ease-market-granularity/dense.py": "ae0a6f63917df5b33b16c82dbab131645b9e4161810b300a4365d1e9b49ad5ba",
+    "experiments/ease-market-granularity/develop.py": "c667c5cfeab46a032daa54c29efcbde4169bddf8372535f904df577f5a12944b",
+    "experiments/ease-market-granularity/diagnostic-design.md": "b8a6e2d6207298e38d8357535b4de19b8d6a30f8e5ed546a1270546bc22f66b7",
+    "experiments/ease-market-granularity/distortion.py": "9abe74f0638a86c2c4392af53cae052e39cf9e709900de1e04b0ed4e3fdf2f69",
+    "experiments/ease-market-granularity/exposure.cpp": "d4d878588e7eeb5cbb3a07047b1967818fe50ab4c3bedc648607a13f36f0d25b",
+    "experiments/ease-market-granularity/exposure.py": "9b02037863b3d741a343e2bd221841ca9ad81439ab98c3b06119c21e1628aadb",
+    "experiments/ease-market-granularity/external-design.md": "f540239e0b2afbefece23e3ecf20c2744d9609456f3e133e55303334e246fc27",
+    "experiments/ease-market-granularity/external_fit.py": "09a8fa9c0a3024c5c27f26c2cc2932ef5e8c3e31d465a2bdcfb504a8a6ba2ca4",
+    "experiments/ease-market-granularity/external_masks.py": "f8d5bacf29572269dec477bff13d5d743ac8fa53fe3f0686140f7b7067baceda",
+    "experiments/ease-market-granularity/extra_reference.py": "c77e52c0fa63564664f0811e18ff328472b8a2ad626f2640275b0383681832f3",
+    "experiments/ease-market-granularity/geo_cohorts.py": "77819e252aefb6d3a7dd84d0333434f615066e968b8b6f374571c07ee4c5edeb",
+    "experiments/ease-market-granularity/geography.py": "ad6790ebc0106d7a22f0bb95d3f42697a71d94192c9e16446b3ab0eaf9c24d6d",
+    "experiments/ease-market-granularity/identity.py": "c90e54c0b819979aa814f563ea18106fe10f467784e8bd1f7f2fec987487057b",
+    "experiments/ease-market-granularity/incidence.cpp": "042974f52f9ddc7ecfe6e6465d88cec957161ca7d08937a69d3e6c09f3f76e89",
+    "experiments/ease-market-granularity/incidence.py": "37a88c2b10ec1e3666327230a05d560a1e044c2a95c60f0be6021aba20ff99fc",
+    "experiments/ease-market-granularity/inference.py": "cbeb5bb0c915f316960c4724155d0580b61c5df5d371241191d5a56fb64bc6b2",
+    "experiments/ease-market-granularity/local_search.py": "748449a75e7c7b79da88ccd7042d13bd6cde4d8a78a8d53f8fae5af624b23d8e",
+    "experiments/ease-market-granularity/locations.py": "e267352828324725df8757581c5d0e400ef11fc73ea05ee04237ecc97d3270bb",
+    "experiments/ease-market-granularity/markets.py": "f69b0f86a642692f2db35d27d76f83dc02875623b04aef5f5e14520c72b777f8",
+    "experiments/ease-market-granularity/matching.py": "05dd54a3909b3ed321a6a303fa88b3cb771123d3d495a7e2c70a935fa74e2cf4",
+    "experiments/ease-market-granularity/mechanism_paths.py": "f3d8d8d10ba67be4d0b429455d37dd59b308a09e1925e97093b1c6a631edd566",
+    "experiments/ease-market-granularity/metrics.py": "9a84a58cb0c187b8dac7670bed7d79149c4a18acc27df35fd313b0e1f9682802",
+    "experiments/ease-market-granularity/model-plan.md": "155eb44b3af065948c638368b3200dd86da36d7d97a1e93eedf1645365fc833b",
+    "experiments/ease-market-granularity/native_scores.py": "c0ce175cb2d5fc59eb15efdd1db61f5791ecb7c60c5d0f5c84e8f305a5ca9c1b",
+    "experiments/ease-market-granularity/nonnegative.cpp": "c895e94d8ee75dafae05f150282b4569a85ce8b9ed19f81300574f877f274341",
+    "experiments/ease-market-granularity/operating-assessment.md": "caabfeffe7874368464f45378063cdbd55fe96d954224d5c6028dbb0e5cc460c",
+    "experiments/ease-market-granularity/operating.py": "c4f4b4f378bfd99e3c109511c916b1f17264b475a5ea6a22840b8fd4bcc9d398",
+    "experiments/ease-market-granularity/package_models.py": "a939eb71746fcf8a8980e429cd7caaf789653d7369506fff566be3b9eaed0bc3",
+    "experiments/ease-market-granularity/pivot_calibration.py": "87347014210a9882a7d0791760ed16036d2886dca10dfcfeabdcecc5194fe5e0",
+    "experiments/ease-market-granularity/pivot_controls.py": "4bd8c454b0abf167601d52847b7a01a83fe7b4a296b789b36761e3dce1f60c0a",
+    "experiments/ease-market-granularity/pivots.py": "0d6a92750103a512a47251262a0c5bac8fcda5efbb39199ae98b10d12a0a16f6",
+    "experiments/ease-market-granularity/placebos.py": "f8dff761c4b5628446822a3d6648450bda7c4a9b9f608d81984097b5d888e5a7",
+    "experiments/ease-market-granularity/preflight.py": "5050edab4f8c73aa84ee36521af184e2d9219fd04f73ee7864e6999750fdc4fc",
+    "experiments/ease-market-granularity/propagation-design.md": "fc6b55c2e7309259b551fe70e62349a6a2e17a942f189a87a851082627509711",
+    "experiments/ease-market-granularity/readout.py": "401d0bd0507346631b58e497985107465b303a4920a2fa0c2cdacd119ebdedea",
+    "experiments/ease-market-granularity/recovery.py": "f847232621ecda5a67e663821860781646af74424f527624f9ef4b96d36721d3",
+    "experiments/ease-market-granularity/references.py": "1961785fe303619bb4a045829661637474827e6acc59b720596b6e1112883a72",
+    "experiments/ease-market-granularity/resolution-design.md": "ddde2afb790ebc6483978c2c31227468cb367050e313a9651b2f6816b8baa48d",
+    "experiments/ease-market-granularity/resolution.py": "31f119a53fcf966c460e0b9ec31c128994a2f3a57e48e32cab4c9940f46f867d",
+    "experiments/ease-market-granularity/resolution_fits.py": "d94646867a7e21260aec75b8def319111d429becf736d147a530e8e4879008cc",
+    "experiments/ease-market-granularity/response_checks.py": "2ac5b94a86dba8315a8682ef4352f812c637089452a7960cef87fad75c2049b3",
+    "experiments/ease-market-granularity/sealed.py": "0865898b01a739a5b73ce8eb0d381f85d6243aa2ad69aee8d7b4be41d5e04f83",
+    "experiments/ease-market-granularity/selection_audit.py": "881a2e47a84c5a67a14534aa828fc9f5769203a98ce939e8406c91f82e5ed2da",
+    "experiments/ease-market-granularity/serve.cpp": "11e167011d1fdfda9062b9c1fc427730f3f8e8426ce1a65ea68753fc4f90a3f2",
+    "experiments/ease-market-granularity/serving.py": "1e25600f70d077872a8f094708a5b225e29c69bccf1db3fff01d618613934cea",
+    "experiments/ease-market-granularity/stability.py": "b11db2747aabb22c9615e7b38b9a0d6b4f131b3c7a76189fbdd02e5538d2f25e",
+    "experiments/ease-market-granularity/stress.py": "ea3c29fcfdc832c548a161f0f8831e3b82647807b96991cfcc257a7e6f016f80",
+    "experiments/ease-market-granularity/supplement.py": "4e45582e41fcd3cf4502d79dfd5fa443ed58c955a8824aba9213e84480029057",
+    "experiments/ease-market-granularity/tables.py": "3677c7dcd9d69b520d399c082863a442f6595405b399a8f82a15832536a0b55c",
+    "experiments/ease-market-granularity/trade.cpp": "e533e24964a66f8bd4cb9ef409c8c54b84d404edd526e848621f7c704d1ee63a",
+    "experiments/ease-market-granularity/two_sides.cpp": "a11cc2286373359dfa43ccce090ced5d044d31e24d702ffc833add8e1e2ad85e",
+    "experiments/ease-market-granularity/two_sides.py": "35cb1dd4b6d5ae2992fad4887f57630583424958c3964a8c182cfff8fd7aaafb",
+    "experiments/ease-market-granularity/user_graph.py": "f7232a6ce0c22bafac704ff72acaa2bde70111083845956bba28940d1a155bc1",
+    "experiments/ease-market-granularity/walk_static.py": "3d322bc172c771006a67ab56d46ba848c006eb677135090a60bb4ff782cde57a",
+    "experiments/ease-market-granularity/world_effects.py": "7bf5a2c036deb4eccb037d38a9edeb0133f8fcc3f8322836c28eb7002aef7c5f",
+    "experiments/ease-market-granularity/worlds.py": "5d43d2fd09f51e9d4de44b5526c7c80ba0a4339bdaf8ee7c89c37776154d939d",
+    "experiments/ease-market-granularity/yelp_probe.py": "0f8b8987c2aab3fa7cd38fe40e639316eab6eee3f4fde5c2ae977719d4987586",
+    "pyproject.toml": "db855da78e6a3c0fa3c77afd96643ad51073c74de3279aeca065dfd023f6c8d1",
+    "uv.lock": "fbc425c3b20878cf3a87415e85d8bb7f6d1706337cb3c98e0dfe5e79531dab9f"
+  },
+  "records": {
+    "experiments/ease-market-granularity/results/resolution/support.csv": "60696a80fe787266c2965f1f59ae9ac4e079b5a1233f48c75a6e7504dc0f05c9",
+    "experiments/ease-market-granularity/results/stability/training.json": "357113c63596584740ca3a1b11e318d739b699a6530e7bfa365952442e5b9b80",
+    "experiments/ease-market-granularity/results/worlds/screen/00-pilot.json": "e6a764919a0d7b418b6e1df8b98a7d4a4df4938165ab32e8569b580cf6c77af6",
+    "experiments/ease-market-granularity/results/yelp/blocks/backoff.json": "b1b23a59343b7be3b9aa8529df3d0b1ea4697c53fd17deff3fa8a0f21de3b014",
+    "experiments/ease-market-granularity/results/yelp/blocks/exact.json": "081c6384a00effdd8f5821b72c421ec5104a9ba17e2fb58286abcac5592474a3",
+    "experiments/ease-market-granularity/results/yelp/blocks/octave.json": "3a7ff440f0a1296568c9190b01f9b0346013c2944eb5b7563c339acb1a17c2ce",
+    "experiments/ease-market-granularity/results/yelp/blocks/visits-64.json": "1e80bbd492a6865eb315375b2b3ce79d98d60f79641f149af2a13d315cd0fa4e",
+    "experiments/ease-market-granularity/results/yelp/chosen-ease.json": "2169db524bdefe293a0105fd496d0449be60d88647b2af3e0f0d90d58a7fdbe6",
+    "experiments/ease-market-granularity/results/yelp/chosen-graphs.json": "b49ba097f0b3aeaf5fcfc0fb91fcd57ea899890badc9dcce29754892ca3000df",
+    "experiments/ease-market-granularity/results/yelp/conditioned.json": "cb20bdd6503e181ef23e9233b6628f52ec66db39007f5574df34c570136b3679",
+    "experiments/ease-market-granularity/results/yelp/dense/chosen.json": "7ddcc9ebe08ce40144f0918206fe292fe427de432d6fdf0347b69b62569edc1b",
+    "experiments/ease-market-granularity/results/yelp/dense/ridge-1024.csv": "38a6383376e47984d3d39814015fb498984709623b5b00b1d4a0f6a5b40d2f94",
+    "experiments/ease-market-granularity/results/yelp/dense/ridge-1024.json": "a1ad2c797184c6eb404f924fb6a4b43720d84f030f3d4cf6199bb502315e2592",
+    "experiments/ease-market-granularity/results/yelp/dense/ridge-128.csv": "5d93b51f27991a15eb4e4a078e04af3d88940308b564cebc0c9638a085204b4b",
+    "experiments/ease-market-granularity/results/yelp/dense/ridge-128.json": "51d3f54c902ad6212ca32cc94fbbee27dc12077d671799d5425f85cce24ccf66",
+    "experiments/ease-market-granularity/results/yelp/dense/ridge-2048.csv": "68a4692788675034f2a5bbbbf9d7102bbbe31e4f52972b60a9a5e78eafe654f3",
+    "experiments/ease-market-granularity/results/yelp/dense/ridge-2048.json": "95c5d4c6dec756e77f7ff901d4e27094d65984523d7d018f8fefd493c4b61c27",
+    "experiments/ease-market-granularity/results/yelp/dense/ridge-256.csv": "b84872863f5d4af2dc0ee337df4bfd859c5981bf8a93652d66dc6aea80c456c7",
+    "experiments/ease-market-granularity/results/yelp/dense/ridge-256.json": "6ff57172fd25c356d02fcd4b3f72b86d7894808f55900e0704e323c798b8d7f4",
+    "experiments/ease-market-granularity/results/yelp/dense/ridge-512.csv": "013c495397d5ab0756ac31a1e1349f7b471c2a45b41235d1cb8dcee81c1d44ed",
+    "experiments/ease-market-granularity/results/yelp/dense/ridge-512.json": "6e5382de5e1f922aa69d029ae781092840a8757fc65bb876f9ff93d0b95c6366",
+    "experiments/ease-market-granularity/results/yelp/dense/ridge-64.csv": "30116236c48fdd3f70f67246962c8580018c1d0fd6c07510a451c6fd02d26959",
+    "experiments/ease-market-granularity/results/yelp/dense/ridge-64.json": "801f587bdfcbead2b90caf134126a35324a469f002c0c75b855d48ff5e455a65",
+    "experiments/ease-market-granularity/results/yelp/development.jsonl.gz": "5bba6751a74c83f9299912acc17b926acc58c55f1cb9930c766ea96b0887a2d5",
+    "experiments/ease-market-granularity/results/yelp/ease/ridge-1024.csv": "5bcc8dbf2d71b4d2cf083534b6d46cffd946d9fc44c009b54a8ff77190169d84",
+    "experiments/ease-market-granularity/results/yelp/ease/ridge-128.csv": "08ae890eaccce0a862da87a6ea325cfba12922a234c62b5e4497ba7c436d2386",
+    "experiments/ease-market-granularity/results/yelp/ease/ridge-2048.csv": "8ee7ddb2ecf2208f9d57170eaa8173a0cd91e1c4527bdeb428e551db7b53e982",
+    "experiments/ease-market-granularity/results/yelp/ease/ridge-256.csv": "50bfebec40997289ba230061428c0c61a7b35647d45b4a144af04d02aa3cb401",
+    "experiments/ease-market-granularity/results/yelp/ease/ridge-512.csv": "e9a03aaf665c5dab134b1c3e81954fafe3dfb7f7d3a8192c74a2e8a2684de6f4",
+    "experiments/ease-market-granularity/results/yelp/ease/ridge-64.csv": "0f6f29fc97a037852aabb898957b6448c0af8787c0e7c6013ba66d79964a3a9e",
+    "experiments/ease-market-granularity/results/yelp/incidence.csv": "e639756dd6881c3a60ca1a25a08d33406a4991be1798638add1f65e8802c5658",
+    "experiments/ease-market-granularity/results/yelp/incidence.json": "67e473fc73343e7c6aca2b859454abc83049fb4dfb56cc32142c47e67d954d35",
+    "experiments/ease-market-granularity/results/yelp/matched-pivots/chosen.json": "2dd70d848eae3b6b7334bb4a47e492650bc39391c4176a37adfa23fea44db27a",
+    "experiments/ease-market-granularity/results/yelp/matched-pivots/depth-0.json": "0e2b31eb74e19147bf299baf798f9755114776943eadd124e9d67f207540e260",
+    "experiments/ease-market-granularity/results/yelp/matched-pivots/depth-1024.json": "c2cb695e758e1cd46eecf78d6ee5807fecde73c946746a31cf2255671f674238",
+    "experiments/ease-market-granularity/results/yelp/matched-pivots/depth-128.json": "ba584fa6d59dda7612e7d2bfe220d0d6203d7c3ea732b3e95b691a777d1af587",
+    "experiments/ease-market-granularity/results/yelp/matched-pivots/depth-16.json": "95148faf73cf3ce105371a97bb232394ef842c8acab01a3727c457e5c6e189fc",
+    "experiments/ease-market-granularity/results/yelp/matched-pivots/depth-256.json": "f59b598e9b5d5be54b1054b5496c31b66f69eea13466bb35666788853e141ce1",
+    "experiments/ease-market-granularity/results/yelp/matched-pivots/depth-32.json": "2e8af46ab1f9b1679e7257945df9ba558e4c80d0f26ac30e99cba679ba3c4b29",
+    "experiments/ease-market-granularity/results/yelp/matched-pivots/depth-512.json": "d5b983256ed290059349e3eb7f599971252f6b729061321831244ac17a6d07cc",
+    "experiments/ease-market-granularity/results/yelp/matched-pivots/depth-64.json": "40bcc2cb19b6b9ea73ce7305b45e16c581ab051b5bad5a02418ae0d3643ea573",
+    "experiments/ease-market-granularity/results/yelp/matched-pivots/depth-8.json": "3953a99ee79affd7757187e0172d8468d33d49cf87ae90c488f15e790bdfec53",
+    "experiments/ease-market-granularity/results/yelp/matched-pivots.csv": "3185bfaccef98520b46583b1dd5651e6c8c1fcfde1ca6676174b31a8d3f037f7",
+    "experiments/ease-market-granularity/results/yelp/models.csv": "f02464eeeafb095a765191f9aefa6225a169c6ce97f9e6df3402e7fe0debda00",
+    "experiments/ease-market-granularity/results/yelp/propagation.csv": "90aea412f44da637e88e951d81291b663b0f3a27b87ff3280c3601077699b56c",
+    "experiments/ease-market-granularity/results/yelp/recovery.json": "18241316d2e7918a3c363c1d98032fc029f13f102d83963ba1a6350042e3b0d6",
+    "experiments/ease-market-granularity/results/yelp/score-audit.csv": "9d10f6e45d75701e940bf15d068ab0ff5bcd876b8027b97651635668a33bbfe1",
+    "experiments/ease-market-granularity/results/yelp/selection.csv": "f89a25aa6a20dab5ce7cd76975d5a503253263e07b8ff3a21fc3ff8a0536cb54",
+    "experiments/ease-market-granularity/results/yelp/stress/baseline.json": "c361fff64d0c951994d1a797a0be147d95499124f36430eec31dabfc01646731",
+    "experiments/ease-market-granularity/results/yelp/stress/broadcast.json": "817c874d7d4d7d06c127538fc557b017c668e611870d79bf54851cece090c45a",
+    "experiments/ease-market-granularity/results/yelp/stress/centered.json": "ebafa958e51ebd002df2258d780dcbf0777a671ad7f41a6270b8d12e9618fe36",
+    "experiments/ease-market-granularity/results/yelp/stress/degree.json": "34435c5765763015b395b3bc0066b958a77b62fae07e0f76da297bb4b7f58ec4",
+    "experiments/ease-market-granularity/results/yelp/stress/direct.json": "7fa3bb5535700825d178067b5cef33fd94eecff43adab4c9e703e2b27294b3e4",
+    "experiments/ease-market-granularity/results/yelp/stress/finite.json": "c74613e08cfced56b21f9c90154d06b0e294c91741dcc9d3f61841c989b1fa9d",
+    "experiments/ease-market-granularity/results/yelp/stress.csv": "2032947a002f3756b2d67982e268dcffbe85f6d0de64aa37e3e4f5f7a719c379",
+    "experiments/ease-market-granularity/results/yelp/two-sides.csv": "7dbe7c1c4189fbb13d917058b79f9cec323222a646c9cf62e3a4518126270ade",
+    "experiments/ease-market-granularity/results/yelp/user-graphs.json": "dd4a45c03fdddea0786740a81bf373ab4bafd76c7ae713a69426b586cd188cc4"
+  },
+  "grid_logs": "b231b34483fc6d03286583007a601104872e23d4c559c79345efff0065de2797",
+  "labels": [
+    "background",
+    "full",
+    "zero",
+    "support:mean",
+    "support:target",
+    "group:degree",
+    "group:degree:reuse",
+    "group:octave",
+    "group:octave:reuse",
+    "group:market",
+    "group:market:reuse",
+    "group:both",
+    "group:both:reuse",
+    "group:backoff",
+    "group:backoff:reuse",
+    "group:exact",
+    "group:exact:reuse",
+    "group:random",
+    "group:random:reuse",
+    "group:visits-64",
+    "group:visits-64:reuse",
+    "group:visits-256",
+    "group:visits-256:reuse",
+    "group:negative-256",
+    "group:negative-256:reuse",
+    "group:visits-64-plain",
+    "group:visits-64-plain:reuse",
+    "group:impute",
+    "group:impute:reuse",
+    "within:impute",
+    "within:both",
+    "within:visits-256",
+    "alt:backoff:strict",
+    "alt:backoff:strict_reuse",
+    "alt:backoff:nonzero_mean",
+    "alt:backoff:ordinary_gate",
+    "alt:backoff:cooc",
+    "alt:backoff:positive",
+    "alt:backoff:binary",
+    "alt:backoff:counts",
+    "alt:visits-64:strict",
+    "alt:visits-64:strict_reuse",
+    "alt:visits-64:nonzero_mean",
+    "alt:visits-64:ordinary_gate",
+    "alt:visits-64:cooc",
+    "alt:visits-64:positive",
+    "alt:visits-64:binary",
+    "alt:visits-64:counts",
+    "prune:rows:0.015625",
+    "prune:abs:0.015625",
+    "prune:weighted:0.015625",
+    "prune:wanda:0.015625",
+    "prune:rows:0.03125",
+    "prune:abs:0.03125",
+    "prune:weighted:0.03125",
+    "prune:wanda:0.03125",
+    "prune:rows:0.0625",
+    "prune:abs:0.0625",
+    "prune:weighted:0.0625",
+    "prune:wanda:0.0625",
+    "prune:rows:0.125",
+    "prune:abs:0.125",
+    "prune:weighted:0.125",
+    "prune:wanda:0.125",
+    "prune:rows:0.25",
+    "prune:abs:0.25",
+    "prune:weighted:0.25",
+    "prune:wanda:0.25",
+    "exceptions:visits-64:0.125:leave",
+    "exceptions:visits-64:0.125:residual",
+    "exceptions:visits-64:0.125:abs",
+    "exceptions:visits-64:0.125:leave:initial",
+    "exceptions:visits-64:0.25:leave",
+    "exceptions:visits-64:0.25:residual",
+    "exceptions:visits-64:0.25:abs",
+    "exceptions:visits-64:0.25:leave:initial",
+    "rank:8",
+    "rank_mask:8",
+    "rank:16",
+    "rank_mask:16",
+    "rank:32",
+    "rank_mask:32",
+    "rank:64",
+    "rank_mask:64",
+    "two:0",
+    "two:32",
+    "two:128",
+    "two:mask",
+    "alt:visits-64:positive_ratio",
+    "alt:visits-64:density_ratio",
+    "alt:visits-64:positive_plain",
+    "alt:visits-64:density_plain",
+    "alt:visits-64:strict_broadcast",
+    "alt:visits-256:nonzero_mean",
+    "alt:negative-256:nonzero_mean",
+    "alt:random:nonzero_mean",
+    "alt:market:nonzero_mean",
+    "alt:octave:nonzero_mean",
+    "matched:abs",
+    "matched:rows",
+    "matched:wanda",
+    "matched:weighted",
+    "matched:rank",
+    "matched:rank_mask",
+    "gate-free",
+    "gate-no_prior",
+    "gate-positive",
+    "gate-positive_density",
+    "ease_pure_best",
+    "ease_pure_128",
+    "ease_pure_all",
+    "ease_centered_best",
+    "ease_centered_128",
+    "ease_centered_all",
+    "ease_single",
+    "walk_pure_best",
+    "walk_pure_128",
+    "walk_pure_all",
+    "walk_centered_best",
+    "walk_centered_128",
+    "walk_centered_all",
+    "walk_single",
+    "expected_128",
+    "walk_static_pure",
+    "walk_static_centered",
+    "only_prior_128",
+    "static_pure",
+    "static_centered",
+    "soft_128",
+    "degree_best",
+    "curve_8",
+    "curve_16",
+    "curve_32",
+    "curve_64",
+    "curve_128",
+    "curve_256",
+    "curve_512",
+    "curve_1024",
+    "graph_walk",
+    "graph_compact_walk",
+    "graph_nnridge",
+    "own_signed",
+    "own_positive",
+    "own_absolute",
+    "own_tuned",
+    "P",
+    "signed_256",
+    "absolute_256",
+    "popular",
+    "svd",
+    "positive_group",
+    "P-int8",
+    "full-int8",
+    "background-int8",
+    "alt:visits-64:nonzero_mean-int8",
+    "group:visits-64:reuse-int8",
+    "group:backoff-int8",
+    "own_tuned-int8",
+    "graph_walk-int8",
+    "graph_compact_walk-int8",
+    "ease_centered_128-int8",
+    "ease_centered_best-int8",
+    "walk_centered_best-int8",
+    "matched:rows-int8"
+  ],
+  "nominees": "f2b2000eb8d67f7ec797aa04fe0f09e849b58a6e4bca18fb25fcf26c13f0cf5f",
+  "arms": {
+    "conditional": {
+      "full": 1.5,
+      "alt:visits-64:nonzero_mean": 1.25,
+      "group:visits-64": 3.0,
+      "group:visits-64:reuse": 1.5,
+      "group:backoff": 3.0,
+      "market_null": 1.5,
+      "group:exact": 1.5,
+      "group:both:reuse": 1.5,
+      "cell": 1.75,
+      "group:exact:reuse": 1.0,
+      "alt:visits-64:strict_broadcast": 1.5,
+      "zero": 0.0625
+    },
+    "restoration": {
+      "alt:visits-64:nonzero_mean": {
+        "winner": 0.75,
+        "positive": 0.75,
+        "negative": -0.0625,
+        "zero": 0.0,
+        "b": 1.25
+      },
+      "group:visits-64": {
+        "winner": 1.25,
+        "positive": 1.25,
+        "negative": -0.0625,
+        "zero": 0.0,
+        "b": 3.0
+      },
+      "group:visits-64:reuse": {
+        "winner": 2.0,
+        "positive": 2.0,
+        "negative": -0.0625,
+        "zero": 0.0,
+        "b": 1.5
+      },
+      "group:backoff": {
+        "winner": 1.5,
+        "positive": 1.5,
+        "negative": -0.0625,
+        "zero": 0.0,
+        "b": 3.0
+      },
+      "market_null": {
+        "winner": 1.5,
+        "positive": 1.5,
+        "negative": -0.0625,
+        "zero": 0.0,
+        "b": 1.5
+      },
+      "group:exact": {
+        "winner": 1.5,
+        "positive": 1.5,
+        "negative": -0.0625,
+        "zero": 0.0,
+        "b": 1.5
+      },
+      "group:both:reuse": {
+        "winner": 2.0,
+        "positive": 2.0,
+        "negative": -0.0625,
+        "zero": 0.0,
+        "b": 1.5
+      }
+    },
+    "pivot": {
+      "degree": [
+        {
+          "kind": "degree",
+          "mode": "degree",
+          "count": 128,
+          "lambda": 6.0,
+          "nu": 9.0,
+          "screen": 0.17057811570902798,
+          "validation": 0.1676783745795979,
+          "pooled": 0.1686449549560746
+        },
+        {
+          "winner": 1.0,
+          "positive": 1.0,
+          "negative": -0.125,
+          "base": 0.0,
+          "standard": 1.75
+        }
+      ],
+      "centered": [
+        {
+          "kind": "ease",
+          "mode": "hard",
+          "count": 128,
+          "lambda": 9.0,
+          "nu": 40.0,
+          "screen": 0.17268024319972422,
+          "validation": 0.17006741808040926,
+          "pooled": 0.17093835978684757
+        },
+        {
+          "winner": 1.5,
+          "positive": 1.5,
+          "negative": -0.0625,
+          "base": 0.0,
+          "standard": 1.75
+        }
+      ]
+    },
+    "algorithm": {
+      "gate-free": {
+        "kind": "gate",
+        "feature": "alt:visits-64:nonzero_mean",
+        "b": 1.75,
+        "correction": 1.0,
+        "no_prior": false
+      },
+      "gate-no_prior": {
+        "kind": "gate",
+        "feature": "alt:visits-64:nonzero_mean",
+        "b": 1.0,
+        "correction": 0.25,
+        "no_prior": true
+      },
+      "gate-positive": {
+        "kind": "gate",
+        "feature": "alt:visits-64:positive_plain",
+        "b": 6.0,
+        "correction": 0.0,
+        "no_prior": true
+      },
+      "gate-positive_density": {
+        "kind": "gate",
+        "feature": "alt:visits-64:density_plain",
+        "b": 8.0,
+        "correction": 0.5,
+        "no_prior": true
+      },
+      "ease_pure_best": {
+        "kind": "relay",
+        "rule": {
+          "kind": "ease",
+          "mode": "hard",
+          "count": 64,
+          "lambda": 3.5,
+          "nu": 0.0,
+          "screen": 0.16366064553401877,
+          "validation": 0.16228594066532837,
+          "pooled": 0.1627441756215585
+        }
+      },
+      "ease_pure_128": {
+        "kind": "relay",
+        "rule": {
+          "kind": "ease",
+          "mode": "hard",
+          "count": 128,
+          "lambda": 2.0,
+          "nu": 0.0,
+          "screen": 0.16315139595239248,
+          "validation": 0.1623909819708101,
+          "pooled": 0.16264445329800423
+        }
+      },
+      "ease_pure_all": {
+        "kind": "relay",
+        "rule": {
+          "kind": "ease",
+          "mode": "all",
+          "count": 0,
+          "lambda": 0.75,
+          "nu": 0.0,
+          "screen": 0.15978839149229757,
+          "validation": 0.15879126672685243,
+          "pooled": 0.15912364164866746
+        }
+      },
+      "ease_centered_best": {
+        "kind": "relay",
+        "rule": {
+          "kind": "ease",
+          "mode": "hard",
+          "count": 512,
+          "lambda": 8.0,
+          "nu": 24.0,
+          "screen": 0.17499566411386983,
+          "validation": 0.17217948005921246,
+          "pooled": 0.17311820807743158
+        }
+      },
+      "ease_centered_128": {
+        "kind": "relay",
+        "rule": {
+          "kind": "ease",
+          "mode": "hard",
+          "count": 128,
+          "lambda": 9.0,
+          "nu": 40.0,
+          "screen": 0.17268024319972422,
+          "validation": 0.17006741808040926,
+          "pooled": 0.17093835978684757
+        }
+      },
+      "ease_centered_all": {
+        "kind": "relay",
+        "rule": {
+          "kind": "ease",
+          "mode": "all",
+          "count": 0,
+          "lambda": 4.5,
+          "nu": 8.0,
+          "screen": 0.17222536006036088,
+          "validation": 0.16928771795551878,
+          "pooled": 0.17026693199046616
+        }
+      },
+      "ease_single": {
+        "kind": "relay",
+        "rule": {
+          "kind": "ease",
+          "mode": "single",
+          "count": 0,
+          "lambda": 0.0,
+          "nu": 0.25,
+          "screen": 0.15752999545980317,
+          "validation": 0.15566427002285263,
+          "pooled": 0.15628617850183615
+        }
+      },
+      "walk_pure_best": {
+        "kind": "relay",
+        "rule": {
+          "kind": "walk",
+          "mode": "hard",
+          "count": 256,
+          "lambda": -0.3125,
+          "nu": 0.0,
+          "screen": 0.16338838406975342,
+          "validation": 0.1607637685524212,
+          "pooled": 0.16163864039153195
+        }
+      },
+      "walk_pure_128": {
+        "kind": "relay",
+        "rule": {
+          "kind": "walk",
+          "mode": "hard",
+          "count": 128,
+          "lambda": -0.25,
+          "nu": 0.0,
+          "screen": 0.16317028163176506,
+          "validation": 0.16085346485407598,
+          "pooled": 0.16162573711330566
+        }
+      },
+      "walk_pure_all": {
+        "kind": "relay",
+        "rule": {
+          "kind": "walk",
+          "mode": "all",
+          "count": 0,
+          "lambda": -0.125,
+          "nu": 0.0,
+          "screen": 0.16331825352678925,
+          "validation": 0.1606551117516113,
+          "pooled": 0.1615428256766706
+        }
+      },
+      "walk_centered_best": {
+        "kind": "relay",
+        "rule": {
+          "kind": "walk",
+          "mode": "hard",
+          "count": 1024,
+          "lambda": 7.0,
+          "nu": 21.0,
+          "screen": 0.17168160264401094,
+          "validation": 0.16800221380763503,
+          "pooled": 0.16922867675309364
+        }
+      },
+      "walk_centered_128": {
+        "kind": "relay",
+        "rule": {
+          "kind": "walk",
+          "mode": "hard",
+          "count": 128,
+          "lambda": 5.25,
+          "nu": 31.5,
+          "screen": 0.16866605769144483,
+          "validation": 0.1648767166455108,
+          "pooled": 0.1661398303274888
+        }
+      },
+      "walk_centered_all": {
+        "kind": "relay",
+        "rule": {
+          "kind": "walk",
+          "mode": "all",
+          "count": 0,
+          "lambda": 4.0,
+          "nu": 8.0,
+          "screen": 0.17175992289586736,
+          "validation": 0.16930965221294939,
+          "pooled": 0.17012640910725538
+        }
+      },
+      "walk_single": {
+        "kind": "relay",
+        "rule": {
+          "kind": "walk",
+          "mode": "single",
+          "count": 0,
+          "lambda": 0.0,
+          "nu": 0.75,
+          "screen": 0.1656295118680851,
+          "validation": 0.16268988941619061,
+          "pooled": 0.1636697635668221
+        }
+      },
+      "expected_128": {
+        "kind": "relay",
+        "rule": {
+          "kind": "ease",
+          "mode": "hard",
+          "count": 128,
+          "lambda": 4.5,
+          "nu": 4.5,
+          "screen": 0.16659621523585383,
+          "validation": 0.16434720946542414,
+          "pooled": 0.16509687805556736
+        }
+      },
+      "walk_static_pure": {
+        "kind": "relay",
+        "rule": {
+          "kind": "walk",
+          "mode": "static",
+          "count": 16,
+          "lambda": -1.0,
+          "nu": 0.0,
+          "screen": 0.16339910585518225,
+          "validation": 0.16067907992632147,
+          "pooled": 0.16158575523594174
+        }
+      },
+      "walk_static_centered": {
+        "kind": "relay",
+        "rule": {
+          "kind": "walk",
+          "mode": "static",
+          "count": 128,
+          "lambda": 6.75,
+          "nu": 18.0,
+          "screen": 0.17119446960734624,
+          "validation": 0.16713384842469703,
+          "pooled": 0.16848738881891343
+        }
+      },
+      "only_prior_128": {
+        "kind": "relay",
+        "rule": {
+          "kind": "ease",
+          "mode": "hard",
+          "count": 128,
+          "lambda": 0.0,
+          "nu": 1.5,
+          "screen": 0.15763041659761498,
+          "validation": 0.15552575901080112,
+          "pooled": 0.1562273115397391
+        }
+      },
+      "static_pure": {
+        "kind": "relay",
+        "rule": {
+          "kind": "ease",
+          "mode": "static",
+          "count": 8,
+          "lambda": 4.5,
+          "nu": 0.0,
+          "screen": 0.16184019065657856,
+          "validation": 0.16056161362870208,
+          "pooled": 0.16098780597132759
+        }
+      },
+      "static_centered": {
+        "kind": "relay",
+        "rule": {
+          "kind": "ease",
+          "mode": "static",
+          "count": 128,
+          "lambda": 10.5,
+          "nu": 24.0,
+          "screen": 0.17388751551883908,
+          "validation": 0.17097464394061224,
+          "pooled": 0.17194560113335453
+        }
+      },
+      "soft_128": {
+        "kind": "relay",
+        "rule": {
+          "kind": "ease",
+          "mode": "soft",
+          "count": 128,
+          "lambda": 12.0,
+          "nu": 48.0,
+          "screen": 0.1689194551109628,
+          "validation": 0.16651696991525022,
+          "pooled": 0.16731779831382107
+        }
+      },
+      "degree_best": {
+        "kind": "relay",
+        "rule": {
+          "kind": "degree",
+          "mode": "degree",
+          "count": 128,
+          "lambda": 6.0,
+          "nu": 9.0,
+          "screen": 0.17057811570902798,
+          "validation": 0.1676783745795979,
+          "pooled": 0.1686449549560746
+        }
+      },
+      "curve_8": {
+        "kind": "relay",
+        "rule": {
+          "kind": "ease",
+          "mode": "hard",
+          "count": 8,
+          "lambda": 6.0,
+          "nu": 42.0,
+          "screen": 0.16278789717564923,
+          "validation": 0.1610012560339507,
+          "pooled": 0.16159680308118354
+        }
+      },
+      "curve_16": {
+        "kind": "relay",
+        "rule": {
+          "kind": "ease",
+          "mode": "hard",
+          "count": 16,
+          "lambda": 6.0,
+          "nu": 36.0,
+          "screen": 0.16452742034066908,
+          "validation": 0.16276129837199987,
+          "pooled": 0.1633500056948896
+        }
+      },
+      "curve_32": {
+        "kind": "relay",
+        "rule": {
+          "kind": "ease",
+          "mode": "hard",
+          "count": 32,
+          "lambda": 8.0,
+          "nu": 42.0,
+          "screen": 0.16809449672751392,
+          "validation": 0.16486322393170288,
+          "pooled": 0.1659403148636399
+        }
+      },
+      "curve_64": {
+        "kind": "relay",
+        "rule": {
+          "kind": "ease",
+          "mode": "hard",
+          "count": 64,
+          "lambda": 8.0,
+          "nu": 32.0,
+          "screen": 0.16999063948185472,
+          "validation": 0.16772496795513708,
+          "pooled": 0.1684801917973763
+        }
+      },
+      "curve_128": {
+        "kind": "relay",
+        "rule": {
+          "kind": "ease",
+          "mode": "hard",
+          "count": 128,
+          "lambda": 9.0,
+          "nu": 40.0,
+          "screen": 0.17268024319972422,
+          "validation": 0.17006741808040926,
+          "pooled": 0.17093835978684757
+        }
+      },
+      "curve_256": {
+        "kind": "relay",
+        "rule": {
+          "kind": "ease",
+          "mode": "hard",
+          "count": 256,
+          "lambda": 12.0,
+          "nu": 42.0,
+          "screen": 0.17446517581056645,
+          "validation": 0.1709928698404236,
+          "pooled": 0.17215030516380456
+        }
+      },
+      "curve_512": {
+        "kind": "relay",
+        "rule": {
+          "kind": "ease",
+          "mode": "hard",
+          "count": 512,
+          "lambda": 8.0,
+          "nu": 24.0,
+          "screen": 0.17499566411386983,
+          "validation": 0.17217948005921246,
+          "pooled": 0.17311820807743158
+        }
+      },
+      "curve_1024": {
+        "kind": "relay",
+        "rule": {
+          "kind": "ease",
+          "mode": "hard",
+          "count": 1024,
+          "lambda": 9.0,
+          "nu": 24.0,
+          "screen": 0.17459727790646307,
+          "validation": 0.17171340082743636,
+          "pooled": 0.17267469318711193
+        }
+      },
+      "graph_walk": {
+        "kind": "graph",
+        "family": "walk"
+      },
+      "graph_compact_walk": {
+        "kind": "graph",
+        "family": "compact_walk"
+      },
+      "graph_nnridge": {
+        "kind": "graph",
+        "family": "nnridge"
+      },
+      "own_signed": {
+        "kind": "affine",
+        "rule": {
+          "ridge": 1024,
+          "a": 0.0,
+          "b": -1.0,
+          "screen": 0.15792851439448968,
+          "validation": 0.15523510365003107,
+          "pooled": 0.15613290723151727
+        }
+      },
+      "own_positive": {
+        "kind": "affine",
+        "rule": {
+          "ridge": 512,
+          "a": 0.0,
+          "b": 0.0,
+          "screen": 0.15822328682496617,
+          "validation": 0.15629418843683002,
+          "pooled": 0.1569372212328754
+        }
+      },
+      "own_absolute": {
+        "kind": "affine",
+        "rule": {
+          "ridge": 128,
+          "a": 0.0,
+          "b": 1.0,
+          "screen": 0.16006929746604787,
+          "validation": 0.1583408197874283,
+          "pooled": 0.15891697901363483
+        }
+      },
+      "own_tuned": {
+        "kind": "affine",
+        "rule": {
+          "ridge": 256,
+          "a": -3.75,
+          "b": 1.75,
+          "screen": 0.16295949356981732,
+          "validation": 0.160471747142774,
+          "pooled": 0.16130099595178846
+        }
+      },
+      "P": {
+        "kind": "affine",
+        "rule": {
+          "ridge": 256,
+          "a": 0.0,
+          "b": 0.0
+        }
+      },
+      "signed_256": {
+        "kind": "affine",
+        "rule": {
+          "ridge": 256,
+          "a": 0.0,
+          "b": -1.0
+        }
+      },
+      "absolute_256": {
+        "kind": "affine",
+        "rule": {
+          "ridge": 256,
+          "a": 0.0,
+          "b": 1.0
+        }
+      },
+      "popular": {
+        "kind": "popularity"
+      },
+      "svd": {
+        "kind": "svd",
+        "rank": 128
+      },
+      "positive_group": {
+        "kind": "positive_group",
+        "rule": {
+          "kind": "group",
+          "mode": "group",
+          "count": 0,
+          "lambda": 8.0,
+          "nu": 8.0,
+          "screen": 0.1691312989276906,
+          "validation": 0.166934587924634,
+          "pooled": 0.16766682492565288
+        }
+      }
+    }
+  },
+  "validation_error": 5.5782064105058815e-06,
+  "contrasts": [
+    [
+      "Full vs background",
+      "ref_full",
+      "ref_background"
+    ],
+    [
+      "Full vs city and octave",
+      "ref_full",
+      "ref_group:backoff"
+    ],
+    [
+      "Full vs corrected clusters",
+      "ref_full",
+      "ref_group:visits-64:reuse"
+    ],
+    [
+      "Broadcast vs background",
+      "ref_alt:visits-64:nonzero_mean",
+      "ref_background"
+    ],
+    [
+      "Full vs broadcast",
+      "ref_full",
+      "ref_alt:visits-64:nonzero_mean"
+    ],
+    [
+      "Retention beyond 75%",
+      "broadcast_gain",
+      "three_quarters_full_gain"
+    ],
+    [
+      "Restore M at broadcast",
+      "restore_alt:visits-64:nonzero_mean_winner",
+      "ref_alt:visits-64:nonzero_mean"
+    ],
+    [
+      "Broadcast vs corrected at common b",
+      "ref_alt:visits-64:nonzero_mean",
+      "locked_correction"
+    ],
+    [
+      "Full vs Qplus at a common b",
+      "ref_full",
+      "common_group:exact:reuse"
+    ],
+    [
+      "Full vs Nplus16 at a common b",
+      "ref_full",
+      "common_nplus_extra"
+    ],
+    [
+      "Full vs Nplus16 after calibration",
+      "ref_full",
+      "ref_nplus_extra"
+    ],
+    [
+      "Qplus vs Q at a common b",
+      "common_group:exact:reuse",
+      "common_group:exact"
+    ],
+    [
+      "Pure vs P",
+      "ease_pure_best",
+      "P"
+    ],
+    [
+      "Pure vs all pivots",
+      "ease_pure_best",
+      "ease_pure_all"
+    ],
+    [
+      "Pure vs static",
+      "ease_pure_best",
+      "static_pure"
+    ],
+    [
+      "Pure vs direct",
+      "ease_pure_best",
+      "graph_walk"
+    ],
+    [
+      "Pure vs tuned EASE",
+      "ease_pure_best",
+      "own_tuned"
+    ],
+    [
+      "Pure vs pure walk",
+      "ease_pure_best",
+      "walk_pure_best"
+    ],
+    [
+      "Restore M after degree expansion",
+      "relay_degree_winner",
+      "relay_degree_base"
+    ],
+    [
+      "Degree expansion vs full",
+      "degree_best",
+      "full"
+    ],
+    [
+      "Centered vs pure at 128",
+      "ease_centered_128",
+      "ease_pure_128"
+    ],
+    [
+      "Centered vs one pass with prior",
+      "ease_centered_128",
+      "ease_single"
+    ],
+    [
+      "Centered vs all pivots",
+      "ease_centered_128",
+      "ease_centered_all"
+    ],
+    [
+      "Centered vs static",
+      "ease_centered_128",
+      "static_centered"
+    ],
+    [
+      "Centered vs centered walk",
+      "ease_centered_128",
+      "walk_centered_best"
+    ],
+    [
+      "Centered vs direct",
+      "ease_centered_128",
+      "graph_walk"
+    ],
+    [
+      "Centered vs tuned EASE",
+      "ease_centered_128",
+      "own_tuned"
+    ],
+    [
+      "Centered vs group smoothing",
+      "ease_centered_128",
+      "positive_group"
+    ],
+    [
+      "Centered vs soft",
+      "ease_centered_128",
+      "soft_128"
+    ],
+    [
+      "Restore M after centered expansion",
+      "relay_centered_winner",
+      "relay_centered_base"
+    ],
+    [
+      "Walk vs direct",
+      "walk_centered_best",
+      "graph_walk"
+    ],
+    [
+      "Walk vs one pass with prior",
+      "walk_centered_best",
+      "walk_single"
+    ],
+    [
+      "Walk vs pure",
+      "walk_centered_best",
+      "walk_pure_best"
+    ],
+    [
+      "Walk vs all pivots",
+      "walk_centered_best",
+      "walk_centered_all"
+    ],
+    [
+      "Walk vs static",
+      "walk_centered_best",
+      "walk_static_centered"
+    ],
+    [
+      "Walk vs tuned EASE",
+      "walk_centered_best",
+      "own_tuned"
+    ],
+    [
+      "Walk vs int8",
+      "walk_centered_best",
+      "walk_centered_best-int8"
+    ],
+    [
+      "Graph table vs incidence graph_walk",
+      "graph_walk",
+      "incidence_graph_walk"
+    ],
+    [
+      "Graph table vs incidence walk_centered_all",
+      "walk_centered_all",
+      "incidence_walk_centered_all"
+    ],
+    [
+      "Graph table vs incidence walk_centered_best",
+      "walk_centered_best",
+      "incidence_walk_centered_best"
+    ],
+    [
+      "Graph table vs incidence walk_static_centered",
+      "walk_static_centered",
+      "incidence_walk_static_centered"
+    ],
+    [
+      "Incidence walk vs incidence direct",
+      "incidence_walk_centered_best",
+      "incidence_graph_walk"
+    ],
+    [
+      "Incidence walk vs tuned EASE",
+      "incidence_walk_centered_best",
+      "own_tuned"
+    ],
+    [
+      "Incidence walk vs incidence all",
+      "incidence_walk_centered_best",
+      "incidence_walk_centered_all"
+    ],
+    [
+      "Incidence walk vs incidence static",
+      "incidence_walk_centered_best",
+      "incidence_walk_static_centered"
+    ],
+    [
+      "Incidence walk vs dense tuned EASE",
+      "incidence_walk_centered_best",
+      "unpruned_tuned"
+    ],
+    [
+      "Incidence walk vs tuned positive feedback",
+      "incidence_walk_centered_best",
+      "chosen_P_centered_best"
+    ],
+    [
+      "Incidence static vs incidence direct",
+      "incidence_walk_static_centered",
+      "incidence_graph_walk"
+    ],
+    [
+      "Incidence static vs tuned EASE",
+      "incidence_walk_static_centered",
+      "own_tuned"
+    ]
+  ],
+  "roles": [
+    "development"
+  ],
+  "suffix_seed": null,
+  "ks": [
+    20,
+    100,
+    500
+  ]
+}
