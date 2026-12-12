@@ -1,4 +1,4 @@
-"""Nonlinear ranking change along residual projections and the finite-ridge identity."""
+"""Nonlinear ranking changes along residual projections and the finite-ridge identity."""
 
 import numpy as np
 from attribution import marginal

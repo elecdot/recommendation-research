@@ -29,7 +29,7 @@
 | Q−A，具体候选 | .000956 | .000011 | .000619 | [.000071, .001167] |
 | M−Q，具体来源 | .002162 | .002688 | .002295 | [.001418, .003172] |
 
-[各路径与代码](results/development/paths.csv) · [分解定义](paths.py) · [已知与缺失来源](results/development/mapped.csv)。N 与 A 在同一分组空间，第一步和第二步不能解释为依次获得两个独立的地理信息层次。Q 的单例格仍然保留来源身份。
+[各路径与代码](results/development/paths.csv) · [分解定义](mechanism_paths.py) · [已知与缺失来源](results/development/mapped.csv)。N 与 A 在同一分组空间，第一步和第二步不能解释为依次获得两个独立的地理信息层次。Q 的单例格仍然保留来源身份。
 
 比较**同一物理系数**的真实 M 和 N 得到 +.003606，配对区间 [.002391, .004822]。模拟均值 +.002480，0/24 达到真实差距，单侧 95% 上界 11.73%。改用每个模拟自身的筛选规则，均差 +.001534，仍为 0/24。两半各四份 N 的结果也各为 0/24。M 相对 Q 的固定比较则有 3/24 达到真实差距，单侧上下界 3.50% 和 29.23%，跨过 20% 判据。换成 D₂ 且固定 D₂ 的物理系数后为 0/24。因此仅凭这一项不能稳定判断具体历史商户是否必要。[全部比较](results/worlds/recurrence.csv)
 
@@ -60,7 +60,7 @@ uv run --locked python "$study/world_effects.py" --workers 2
 uv run --locked python "$study/world_effects.py" --summarize
 uv run --locked python "$study/cross_worlds.py" --workers 2
 uv run --locked python "$study/cross_worlds.py" --summarize
-uv run --locked python "$study/paths.py"
+uv run --locked python "$study/mechanism_paths.py"
 OPENBLAS_NUM_THREADS=2 uv run --locked python "$study/thread_audit.py" 2
 uv run --locked python "$study/thread_audit.py" 3
 ```
