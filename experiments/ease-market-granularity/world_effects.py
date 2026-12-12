@@ -12,6 +12,7 @@ from common import (
     digest,
     fold_hash,
     load,
+    read,
     save_arrays,
     save_json,
     yelp_train,
@@ -19,6 +20,7 @@ from common import (
 from metrics import binomial, paired, rank
 from range_rank import components
 from ranking import Scorer
+from references import YELP_REF, classes, read_table
 from study import write_rows
 from tables import degree_reference, empirical_cell_mean, market_reference, source_mean
 from worlds import (
@@ -68,9 +70,10 @@ def scores(sc, fold, name, record, refs):
         bg = baseline(p, e, d, a, c, scale)
         old = baseline(p, e, d, *fixed[:2], fixed_scale)
         block = {
+            "legacy_off": rank(p + np.float32(a) * e + np.float32(c) * z, labels),
             "full": rank(
                 p + np.float32(full_a) * e + np.float32(full_c) * z + np.float32(b) * r, labels
-            )
+            ),
         }
         for tag, base, beta in (
             ("transfer", bg, b),
@@ -99,7 +102,7 @@ def scores(sc, fold, name, record, refs):
 
 
 def comparisons():
-    pairs = [("full_vs_degree", "full", "transfer_off"), ("tail_M-D", "tail_M", "tail_off")]
+    pairs = [("full_vs_degree", "full", "legacy_off"), ("tail_M-D", "tail_M", "tail_off")]
     for tag in ("transfer", "direct", "fixed"):
         for left, right in (
             ("M", "D"),
@@ -128,7 +131,14 @@ def run(world):
         OUT / "market-reference-fits.csv"
     )
     assert lock["training"] == digest(RESULT / "training.csv")
+    assert lock["training_length"] == checked_length("training")
+    assert lock["evaluation_length"] == checked_length("evaluation")
     sc = Scorer(*training(world))
+    if world == 0:
+        classes_used = classes(sc.freq, yelp_train()[1])[1]
+        for row in read(OUT / "market-reference-fits.csv"):
+            path = YELP_REF / f"{row['chain']}-{row['length']}.npz"
+            assert row["table_sha256"] == array_hash(read_table(path, classes_used))
     refs = reference_inputs(sc, yelp_train()[1])
     fold = cohort(world, "assessment")
     details = {
