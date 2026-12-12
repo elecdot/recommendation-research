@@ -1,0 +1,53 @@
+{
+  "split": {
+    "groups": {
+      "train": {
+        "n": 21329,
+        "users": "c62610c0abf3e69b529e75bd704707fc190d4eb6e10ad4e84038f3d8c82d6cd2"
+      },
+      "screen": {
+        "n": 512,
+        "users": "ea68e648dc077c6785a8a2c206ee906f3f6636bf70e0bffb5dde4c861d1f72b0"
+      },
+      "validation": {
+        "n": 512,
+        "users": "4902533c0a0c15891f57abdf63368e03c266b1d3cb00f615d360512c6d8ece09"
+      },
+      "test": {
+        "n": 3742,
+        "users": "e1c66174f80e7cf8e35da0d5f3e4a863a299fd24bdef3e2921cd354a38eb6024"
+      }
+    },
+    "catalog": "9bc211648bf6f490275c0249e477339861cce3cc0788475cc32454ddd5c9c8c5",
+    "dict_users": "0cb0dc085fc0be4443f436921663fe03ccd260ef79af19f35578ae4dd7d89233",
+    "coordinate_conflicts": 22,
+    "coordinates": "799e04c5fcf10c556b6cc2b2aeaee8c69b3d44f084433a2f8a928f9d9f620dfd",
+    "regions": 1997,
+    "market": "f4d46a5736d7a5ffdcd52ebe3907e585eb56df7c8d170c513a2bb8690736254d",
+    "checked_users": 45403
+  },
+  "code": "aadf69a4f800767f50ea6d3f572e04335f4bc7bec8eeaddc092df7609e89465b",
+  "source": "46d673d1cb5460d96b8c59ed3ee637f5ff6faef149d14943d202a2d3b27fe8a7",
+  "training": "33f7734151ae7552a349a7ca228b700db39593d7e10fe2eb3232cd70f1c8f764",
+  "warm": 21059,
+  "edges": 71323,
+  "development": {
+    "screen": {
+      "history": "35741f9dd3027afccce51f9b265a801e151a5c3f59503fae2e2d1a2f4caefc70",
+      "target": "41fe8aec92328c0d23247dcc028ac50b877c3111b76be8c6c14a301fd5452418",
+      "rows": 512,
+      "inputs": 1122,
+      "targets": 4578,
+      "seed": 258131
+    },
+    "validation": {
+      "history": "ad7eb412498a9f5805e32f909dc0e05c28fb18503c3b2e9df43b558c57e32c51",
+      "target": "0c1ded06df62247b814217787aaefe52ca13e504a8c4a45d1b56f09c2059b2d0",
+      "rows": 512,
+      "inputs": 1157,
+      "targets": 4688,
+      "seed": 258132
+    }
+  },
+  "plan": "b8db786cac1a2a6e7ff87f9034a9156cec438fc3ce216ad0aa6debf172b9b42d"
+}
