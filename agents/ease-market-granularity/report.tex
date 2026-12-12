@@ -1,0 +1,124 @@
+% !TeX program = xelatex
+\RequirePackage{fix-cm}
+\documentclass[11pt,a4paper]{article}
+\usepackage[paper=a4paper,left=20mm,right=20mm,top=22mm,bottom=21mm,headheight=16pt,headsep=5mm,footskip=11mm]{geometry}
+\usepackage{fontspec,xeCJK,amsmath,amssymb,booktabs,tabularx,array,xcolor,tikz,fancyhdr,enumitem}
+\usepackage[colorlinks=true,urlcolor=Teal,linkcolor=Teal,bookmarksopen=true]{hyperref}
+\definecolor{Ink}{HTML}{172F41}
+\definecolor{Teal}{HTML}{087668}
+\definecolor{Sky}{HTML}{36669A}
+\definecolor{Coral}{HTML}{B84B2A}
+\definecolor{Slate}{HTML}{53697B}
+\definecolor{Grid}{HTML}{D7E2E3}
+\definecolor{Tint}{HTML}{EEF6F3}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}[Scale=0.96]
+\setmonofont{DejaVu Sans Mono}[Scale=0.84]
+\setCJKmainfont{Noto Serif CJK SC}[BoldFont=Noto Serif CJK SC Bold]
+\setCJKsansfont{Noto Sans CJK SC}[BoldFont=Noto Sans CJK SC Bold]
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\hypersetup{pdftitle={EASE 的负权重需要保留到多细？},pdfauthor={推荐学习研究记录},pdfsubject={市场条件零模型，负权重分解与稀疏推荐}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\footnotesize\color{Teal}\textbf{推荐学习研究}\;\;\textcolor{Slate}{/}\;\; 协同结构与轻量推荐}
+\fancyhead[R]{\sffamily\footnotesize\color{Slate}EASE\quad 2026.12}
+\fancyfoot[L]{\sffamily\footnotesize\color{Slate}独立研究记录\qquad \texttt{ease-market-granularity}}
+\fancyfoot[R]{\sffamily\small\color{Teal}\bfseries\thepage}
+\renewcommand{\headrulewidth}{.35pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Grid}\leaders\hrule height\headrulewidth\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{4.5pt}
+\setlength{\abovedisplayskip}{5pt}\setlength{\belowdisplayskip}{5pt}
+\setlength{\tabcolsep}{4pt}\renewcommand{\arraystretch}{1.22}
+\setlength{\emergencystretch}{1em}
+\setlist{leftmargin=1.4em,nosep,itemsep=3pt}
+\newcommand{\body}{\fontsize{10.6pt}{16.8pt}\selectfont\color{Ink}}
+\newcommand{\tagline}[1]{{\sffamily\color{Teal}\bfseries\fontsize{10pt}{12pt}\selectfont #1\par}}
+\newcommand{\topic}[3]{\clearpage\pdfbookmark[1]{#2}{p#1}\tagline{#1\quad / \quad #3}\vspace{1.5mm}{\sffamily\bfseries\fontsize{19.7pt}{25pt}\selectfont #2\par}\vspace{1.5mm}}
+\newcommand{\sub}[1]{\par\vspace{1.7mm}{\sffamily\bfseries\color{Teal}\fontsize{12pt}{15pt}\selectfont #1\par}\nopagebreak}
+\newcommand{\lead}[1]{{\sffamily\bfseries\fontsize{11.6pt}{18pt}\selectfont #1\par}}
+\newcommand{\note}[1]{{\sffamily\color{Slate}\fontsize{9pt}{13.4pt}\selectfont #1\par}}
+\newcommand{\refnote}[1]{\par\vfill\hrule height .25pt\vspace{1mm}\note{#1}}
+\newcommand{\tile}[1]{\par\noindent\begingroup\setlength{\fboxsep}{3mm}\colorbox{Tint}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\sffamily\fontsize{10.3pt}{15.4pt}\selectfont\color{Ink}#1}}\endgroup\par}
+\newcommand{\chart}[1]{\par\noindent\hspace{1mm}\input{#1}\par}
+\newcommand{\tabfont}{\sffamily\fontsize{9.4pt}{13pt}\selectfont}
+\newcommand{\up}[1]{\textcolor{Teal}{\textbf{#1}}}
+\newcommand{\down}[1]{\textcolor{Coral}{\textbf{#1}}}
+\newcommand{\file}[1]{{\urlstyle{tt}\nolinkurl{#1}}}
+\newcommand{\metric}{NDCG@100}
+\newcommand{\m}{\,\text{MB}}
+\newcommand{\z}{\mathbf{1}}
+\newcommand{\evid}[1]{{\color{Slate}\sffamily #1}}
+\newcolumntype{L}{>{\raggedright\arraybackslash}X}
+\begin{document}
+\body
+\pdfbookmark[1]{结论与问题}{first}
+\tagline{研究结论\quad / \quad 负边幅度、位置与正边补分}
+\vspace{3mm}
+{\sffamily\bfseries\fontsize{23pt}{29pt}\selectfont EASE 的负权重需要保留到多细？\par}
+{\sffamily\fontsize{12pt}{18pt}\selectfont\color{Slate}在固定评分器、市场条件模拟和独立地点签到用户上分开检验\par}
+\vspace{3mm}
+\lead{一个丢掉具体负配对的模型，可能在丢失排序信息后，靠另一处补分反超完整模型。因而总分追平，只回答了能不能换模型。}
+在稀疏隐式反馈的 EASE 中，把某些负权重的幅度改作加分可以改善未见物品排序。我们把问题进一步分成三步。先保留负边的位置，只抹平相似来源之间的幅度差。再让同一总量覆盖其他非正位置。最后给已有正边也加上分组均值。三步共用用户、候选和系数，能直接查出总分如何变化。
+\chart{waterfall.tex}
+\note{\textbf{图 1}\quad Foursquare 随机遮盖，12,000 名独立用户。纵向变化单位为 \(10^{-3}\) \metric。每个长方形接续上一步的水平，末列为总差。分组广播的直接比较在测试前锁定，保留负边位置的中间对照是后续解释性分析。}
+\sub{同一套替换在不同情形下会反转}
+在图 1 中，前两步合计损失 0.001423，第三步增加 0.002163，最终高出 0.000740。另在新 Gowalla 用户上，第二步单独损失 0.043566，第三步只补回 0.001527。保持训练图、用户、目标与候选不变，仅将评分器可见的六件历史减至两件，也能改变胜负。
+\sub{对研究和部署的两个判断}
+\textbf{机制。} 负边的位置与幅度都可能影响排名。用正边已知的位置校正组均值，能在只保留市场边际的模拟中抹掉配对优势，却未能解释真实 Yelp 中的全部差距。高质量分组本身也携带训练信息。
+
+\textbf{选型。} 在给定 Foursquare 条件下，直接共现图比压缩后的 EASE 更值得优先比较。若能保留训练二部图，单跳只需 \(1.87\m\)。增加传播可换取小幅前百增益，延时也上升。没有找到跨平台成立的统一负边保留率。
+\tile{\textbf{适用范围}\quad 这是离线档案补全。需要预测的是用户记录中被遮住的地点。采集过程没有给出每次选择前看到的商家，结果无法区分曝光、可达性和偏好各自的作用。}
+\refnote{四套地点档案。六个新评估队列合计 59,757 份用户档案，各自作条件推断。Yelp 作为开发证据。正文中的代码路径以仓库 \file{experiments/ease-market-granularity/} 为起点。}
+
+\topic{01}{问题、比较对象和可识别的量}{定义}
+\lead{固定一套拟合，问负分支需要什么；放开评分器，再问哪套模型值得运行。两个问题使用不同的对照。}
+\sub{从符号到排序}
+设二值用户物品矩阵为 \(X\)，未裁剪的 EASE 表为 \(B_*\)，约定行是历史物品，列是候选。令 \(K=(X^\top X+\lambda I)^{-1}\)。在零对角约束下，\(B_{*ij}=-K_{ij}/K_{jj}\)（\(i\ne j\)）。本研究的主机制比较取 \(\lambda=256\)，按整个目录平方中的绝对值保留前 1\%，阈值并列全留。裁剪后写作 \(B_\tau=P-M\)，其中 \(P,M\ge0\) 且两者支撑互斥。
+
+对行历史 \(h\)，标准有符号评分为 \(hP-hM\)，绝对值评分为 \(hP+hM\)。以下的 \(b>0\) \textbf{奖励}超出参照的负幅度。分数降序，先屏蔽历史，完全相同的分数按冻结目录编号排序。它不表示用户厌恶某个地点。给每一来源行的非对角项整体加常数，也不会改变用户所有未见候选之间的次序。
+\sub{固定背景下的比较}
+令 \(E\) 为从经验 \(M\) 得到的来源热度档到具体候选的均值表，组内按训练度数加权并剔除候选自身。\(D\) 由只固定行列度数的重配图重新拟合、裁剪、按两端精确度数平均而得。用训练图上的幅度离散程度之比 \(\kappa\) 统一量纲。比较
+\[
+ \mathcal B(h)=hP+a\,hE+c\kappa hD,\qquad
+ s_L(h)=\mathcal B(h)+b\{hL-hD\}.
+\]
+完整分支 \(F=s_M\)。\(\mathcal B\) 已含经验负幅度的候选摘要，不能称作完全不用负权重。将 \(L\) 换为仅使用来源组的表，\textbf{正分支仍看到具体历史}。模型级比较另加入独立调参的整套评分器。
+\sub{已有证据留下的缺口}
+\href{https://arxiv.org/pdf/1905.03375}{Steck 的 EASE} 给出闭式解。\href{https://doi.org/10.1145/3640457.3688179}{Spišák 等的 AbsEASE} 已报告绝对值带来的收益，并给出间接共现解释。取绝对值保留了全部配对关系。我们进一步问，在总量、支撑或正分数给定时，哪些逐对信息仍有价值。
+
+在本仓旧实验中，扩大背景搜索把 Yelp 的增量从 0.004586 降至 0.003827。MovieLens 32M 的 4,208 件暖物品里，仅已保留正边就占有向非对角位的 5.075\%。固定它们，只改变负边密度，在固定背景直接选斜率时六档都选了零。另将各档完整模型的斜率移到度数背景，低档相对高档高 0.001613，原因是高档受损。早先 7,884 人已完成评估，本轮没有重新用他们筛选问题。
+\sub{两种常见误读}
+\textbf{把残差的整体效果全归给负边。} 固定背景下加入 \(b(hM-hD)\) 也会改变度数方向。Gowalla 新用户的系数为 16，单独加 \(bhM\) 提升 0.051735，再扣 \(bhD\) 损失 0.005050。相反顺序先损失 0.020613，再增加 0.067298。两条路径的净增益均为 0.046685。
+
+\textbf{把同样得分当作同样信息。} 对一个已调过参的替代品，重新加回配对、控制正边处理和测量组内排序能给出更严格的反证。本文同时报告固定斜率和各自校准的差值。
+\refnote{原式与搜索见 \file{protocol.md} 和 \file{model-plan.md}。旧搜索审计和电影密度实验由研究交接链接。先例见 \file{related-work.md}、\file{block-prior.md}、\file{propagation-prior.md}。}
+
+\topic{02}{哪些用户可以检验哪项结论？}{数据与推断}
+\lead{改变训练图、输入长度和地理信息时，分别保留同一批用户的配对差。不同队列的结果不合并成一个总体效应。}
+{\tabfont\begin{tabularx}{\linewidth}{@{}LrrrL@{}}\toprule
+来源及任务 & 评估档案 & 目录 & 训练用户 & 角色\\\midrule
+Yelp 历史档案 & 1,418 & 38,048 & 13,710 & 已见开发证据\\
+Foursquare 随机 & 12,000 & 38,048 & 13,710 & 粒度主检验\\
+Foursquare 时间顺序 & 12,000 & 38,048 & 同上 & 迁移检查\\
+Foursquare 独立后缀 & 16,789 & 38,048 & 同上 & 传播与部署\\
+Brightkite & 3,226 & 16,000 & 9,591 & 极短档案迁移\\
+Foursquare 长度干预 & 12,000 & 38,048 & 另取 13,710 & 固定目标干预\\
+Gowalla 剩余用户 & 3,742 & 38,048 & 21,329 & 新稀疏验证\\\bottomrule
+\end{tabularx}}
+\sub{样本选择和评分}
+Foursquare、Brightkite 和 Gowalla 各先随机留出约四分之一的可用用户确定地点词表，按词表用户访问人数排序，再固定随机列序。其余用户对每处只计一次。Foursquare 首次拟合与 Yelp 的 18 至 29 件行长直方图逐项相同，均有 325,096 次互动。Brightkite 和新 Gowalla 的训练行只有 2 至 6 件。Gowalla 先删除旧实验的所有 29,858 位用户，仍共享发布来源和部分地点。
+
+常规留出用户有至少 30 件地点，两个稀疏平台为至少 7 件。长度 \(d\) 的档案以 \(d-\mathrm{round}(0.8d)\) 件为输入，其余为二值目标。时间队列取最早的不同地点作输入，训练和词表仍共享整段观察期。它不能验证全局未来推荐。专门的长度干预另见第 7 页。
+
+主指标 \metric{} 在整个未见目录上计算。第 \(r\) 位折扣为 \(1/\log_2(r+1)\)，理想榜单按全部真实目标数截到 100，包括未在训练图出现的冷地点。输入全冷的用户仍计入。另报前 20、500 名与召回率。
+\sub{选择与反证}
+每套拟合先在独立开发用户上筛选，再只对入围设置用两批开发用户的加权均值裁决。首次 Foursquare 使用 1,024 人筛选与 2,048 人复核，两个稀疏平台各为 512 加 512。新的长度实验另有独立的 1,024 加 2,048 人。比较方向、名单和评分代码在构造相应测试掩码前封存。
+
+区间均以拟合、掩码、参照库与开发选择为条件。预定族用用户配对差及双侧 Bonferroni 95\% \(t\) 区间。主比较另做 5,000 次用户重抽样。预设实用优势要求点增益至少 0.002 且同时下界为正。保质替代要求损失同时上界低于 0.001，并另核实是否节约资源。
+\sub{地理标签的来源}
+Yelp 用城市和州，38,048 家商户中 27,311 家有映射。当地理标签缺失时，专设未定位组。Foursquare 取同一国家中距离最近的发布城市中心，Brightkite 和 Gowalla 取半度经纬格。市场是对可达范围的粗略代理。城市边界、行程距离及重叠商圈都可能造成偏差。
+\refnote{划分与选择见 \file{sources.md}、\file{external-design.md}、\file{confirmation.md}、\file{operating-assessment.md}、\file{fragment/design.md} 和 \file{transfer/design.md}。新用户在各自发布档案内不重叠，无法核对跨平台自然人。}
+
+\input{mechanisms.tex}
+\input{structure.tex}
+\input{operating.tex}
+\end{document}

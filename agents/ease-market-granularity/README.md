@@ -1,23 +1,39 @@
-# EASE 的负分需要知道用户去过哪家店吗？
+# EASE 的负权重需要保留到多细？
+
+2026-12-13 · 独立研究记录 · [16 页研究报告](report.pdf) · [离线开销与排名比较](explorer.html) · [实验与复现](../../experiments/ease-market-granularity/README.md) · [审阅与回应](review.md)
 
 ## 问题
 
-2026-12-12，elecdot 委托研究负权重的信息粒度，并判断哪些结构值得保留。扩搜后的 Yelp 开发增量为 +0.003827。电影在六档负边密度上直接校准残差都选了零。Yelp 筛选榜上，固定城市位置后重排同城商户仍有收益。在正分给定时，负分这一侧需要具体历史商户，还是每个市场、流行度层或协同分组的历史计数就够用？[搜索审计](../ease-background-range/README.md) · [电影实验](../ease-negative-support-density/README.md) · [榜单前测](../../experiments/ease-market-order/README.md)
+**粗化负表以后总分追平，能否说明具体负配对没有用？** 不能。在同一套打分器上，省掉负边位置或幅度的损失，可以被正边上的额外加分抵消。输入长度、分组来源和比较目标都会改变答案。
+
+[Steck 的 EASE](https://arxiv.org/pdf/1905.03375) 产生带符号的系数，[Spišák 等](https://doi.org/10.1145/3640457.3688179) 已研究取绝对值。本研究沿用其全矩阵绝对值前 1% 裁剪，区分每条负边的数值、出现位置、正表已经给出的约束和更粗的地理或共访信息。原有的 [Yelp 扩搜](../ease-background-range/README.md)、[MovieLens 负边密度](../ease-negative-support-density/README.md)和[同城重排前测](../../experiments/ease-market-order/README.md)均作为开发证据。
 
 ## 证据
 
-第一阶段按市场固定两端边际，在整个重组图上拟合和裁剪。历史 Yelp 的所有比较均用于开发。28 次拟合都保留了已知同市场 2,338,644、已知跨市场 1,581,212、至少一端未定位 3,573,370 次有向非对角共现。12 条链的平均参照投影从 64 到 128 次尝试每活跃行变化 5.32%，两个各四条独立参照库相差 9.31%。[预定口径](../../experiments/ease-market-granularity/protocol.md) · [逐图核对](../../experiments/ease-market-granularity/results/market-reference-fits.csv) · [有限链精度](../../experiments/ease-market-granularity/results/stability/training-128.csv)
+**先定义方向。** 写裁剪表为 $P-M$，其中 M 是非负的负系数幅度。标准 EASE 减去 $hM$。我们在固定背景上加 $b(hM-hD)$，正 b 奖励超出度数参照 D 的幅度。背景本身也包含候选的经验负幅度摘要。F 表示使用所有已保留负边。S 保留负边位置，按来源共访簇和热度档抹平幅度。C 进一步将组内总量摊给非正位置。G 向已知正边也广播同一均值。H 保留 F 并单独加上 G 与 C 的分数差。
 
-在原 1,418 位开发用户上，按全部替换路径取平均，榜单上已知市场内部重排贡献 +0.002456。24 次在相同训练度数内全局打乱已定位市场标签时，平均仍为 +0.002506。24 次按每位用户的前百进出状态和候选热度匹配机会后，平均为 +0.002571。由此，看到同市场内的收益不足以证明真实地理标签有特别的解释力。按负边的两端拆分，同市场为 +0.001484，跨市场 +0.000500，未定位来源到已知候选 +0.001121。两个分解针对的操作不同，各自在逐人层面加总到同一个原始增量。[榜位和配对路径](../../experiments/ease-market-granularity/results/development/attribution.csv) · [置换结果](../../experiments/ease-market-granularity/results/development/market-placebos.csv)
+下表是全目录 NDCG@100 的绝对变化，均在对应队列固定 F 的系数。每行前三步加总为 G−F，舍入前逐人闭合。S 和 H 在前几套数据上是事后诊断，在 Gowalla 新用户上测试前已登记。
 
-已有的图零模型、关系蒸馏、稀疏例外与邻域补分方法会限制算法的新颖性。新的比较把这些操作放在相同正表和相同用户上，进一步区分只看分组计数、利用正表隐含的零值和显式存储负边。按市场与精确热度分组时，排除候选自身后只剩一个来源的格子覆盖了筛选档案可用负幅度的 30.13%。[原始论文、先例和代数推导](../../experiments/ease-market-granularity/related-work.md) · [身份覆盖](../../experiments/ease-market-granularity/results/development/identity-exposure.csv)
+| 独立用户 | 抹平幅度 S−F | 摊开位置 C−S | 正边补分 G−C | 净变化 G−F |
+|---|---:|---:|---:|---:|
+| [Foursquare 随机 12,000](../../experiments/ease-market-granularity/results/assessment/fsq-test/support.csv) | −.000659 | −.000765 | +.002163 | **+.000740** |
+| [Foursquare 时间顺序 12,000](../../experiments/ease-market-granularity/results/assessment/fsq-chronology/support.csv) | −.000188 | −.000390 | +.001837 | **+.001259** |
+| [Brightkite 3,226](../../experiments/ease-market-granularity/results/assessment/bright-test/support.csv) | −.008930 | −.010423 | +.000463 | **−.018890** |
+| [Gowalla 剔除旧用户后 3,742](../../experiments/ease-market-granularity/transfer/results/results.csv) | −.002765 | −.043566 | +.001527 | **−.044805** |
 
-在 24 份市场与物品边际固定的模拟中，**24/24** 重现了 +0.003827 的历史增量，平均 +0.010744。换为市场条件均值作对手后，真实增量是 +0.003606，**0/24** 达到。只合并历史来源时，进一步复用正边位置使模拟中的差距消失，却在真实拟合和真实评价同时出现时留下 +0.002432。[选择、交叉替换、区间和数值复核](../../experiments/ease-market-granularity/matched-report.md) · [有限正则与不可辨识性](../../experiments/ease-market-granularity/finite-prior.md)
+1. **市场可以复现原始增益。** Yelp 真实开发增量为 +.003827。24/24 份保留用户各市场活动和物品热度的重排图达到它。再把已知正边位置纳入同市场、同热度均值对手，真实差距为 +.002432，另 48 份模拟中 0 份达到，校正后单侧上界为 8.18%。这是条件模型检查。[交叉替换](../../experiments/ease-market-granularity/matched-report.md) · [第二轮模拟](../../experiments/ease-market-granularity/resolution-report.md)
+2. **分清榜位和成员。** 真实 Yelp 的同城内部重排贡献 +.002456，但等度数置换后仍有相近贡献。Foursquare 随机组的 G−F 同时 95% 区间为 [+.000217, +.001263]。与此同时 G 的同市场同度数匹配 AUC 比 F 低 .003970，等物品召回率低 .007190。H 比 G 高 .001170。分析与测试前比较的范围见[主要区间](../../experiments/ease-market-granularity/results/assessment/fsq-test/conditional.csv)、[匹配比较](../../experiments/ease-market-granularity/results/assessment/fsq-test/within-auc.csv)及[补分对照](../../experiments/ease-market-granularity/results/assessment/fsq-test/reward.csv)。
+3. **同一用户的胜负也会反转。** 另 12,000 位 Foursquare 用户屏蔽同样的六件历史。在第二套不重合训练图上，两件输入时 G−F 为 +.001248，六件为 −.002210。把训练记录切短，使用先前独立图的簇和用碎片重新学簇也会得出相反结论。[长度干预](../../experiments/ease-market-granularity/fragment/results/test-primary.csv) · [标签来源](../../experiments/ease-market-granularity/fragment/results/labels.csv)
+4. **精确恢复和保住平均排名是两种要求。** 同一正表、负支撑和行列幅度多重集仍可产生不同的前百集合。若同时提供训练图和裁剪正表，非负回归能恢复三套实图超过 99% 的保留负边，计算与存储仍需另付。[构造、上界与实测](../../experiments/ease-market-granularity/finite-results.md)
 
 ## 判断
 
-若经过独立校准的分组规则保有完整模型的实用收益且省下额外的负边表，就有压缩价值。若一个只用正表的廉价对照达到同样效果，应以它为竞争者。稀有分组可能隐含具体身份，市场标签也无法记录每次曝光。
+**本研究的主要贡献是能分别检验各类信息的价值。** 现有结果不支持跨平台固定一个负边比例。按行保留四分之一负边在 Brightkite 很接近 F，却在新 Gowalla 用户中损失 .002575，22 项同时区间为 [.001744, .003405]。固定 EASE 时，优先核对按行剪枝、直接量化和正位置补分。[保留预算](../../experiments/ease-market-granularity/transfer/results/pruning.csv) · [最近的已有方法](../../experiments/ease-market-granularity/related-work.md)
+
+放开模型后，Foursquare 独立后缀 16,789 人的单跳共现图已经胜过调参 EASE。每行预取四个中间地点的静态传播比相同二部图存法的单跳高 .002020，37 项同时区间 [.001446, .002594]。代价从 1.87 MB、123 微秒增至 3.35 MB、421 微秒。这里是 i9-13900H 单线程、常驻模型、完整前百选择的中位时间。二部图保留可还原的训练邻接。最强联合对手和受限 K 值都会影响这一取舍。[配对结果](../../experiments/ease-market-granularity/results/assessment/fsq-suffix/propagation.csv) · [实测](../../experiments/ease-market-granularity/results/timing/fsq.csv)
+
+在 Gowalla 新用户上，闭式市场期望胜过共现图和 EASE，却输给区域热度与球面距离。只允许暖候选时仍输给距离规则。这限制了将市场零模型直接包装成新方法的价值。[闭式推导](../../experiments/ease-market-granularity/group-prior.md) · [实际部署](../../experiments/ease-market-granularity/transfer/results/deployed.csv)
 
 ## 下一步
 
-在另外 48 份模拟中固定系数复核正边校正，并在新地点数据上以独立档案挑战候选方法。Foursquare 从独立词表队列选了 38,048 个地点，训练用户、互动数与每个档案长度的人数都与 Yelp 匹配。另用 Brightkite 检查极短历史。[第二轮固定判据](../../experiments/ease-market-granularity/resolution-design.md) · [外部划分](../../experiments/ease-market-granularity/external-design.md) · [方法比较和实用门槛](../../experiments/ease-market-granularity/model-plan.md)
+本轮给出机制与费用结论，暂停继续在已开队列上搜索。若再投入，建议换一个决策问题，研究只依赖可用历史的正边校准能否在新用户上同时改善直接图与覆盖。Foursquare 长度干预仍封存 19,823 名用户。只有开发证据先超过等成本的正表、直接图与可用的地理对手，才值得为新规则启用它们。是否将本项纳入论文主线由 elecdot 决定。
