@@ -13,7 +13,7 @@ uv run --locked python "$study/reproduce.py" run check
 uv run --locked python "$study/reproduce.py" list
 ```
 
-第一条读取仓库内的 CSV、JSON 和选参归档，核对源文件哈希、1,004 份开发记录、分组误差等式、模拟重现次数、保护性区间、六块交互和稀疏验证。它不从原始签到重新生成榜单。第二条在小例上检验施加边际约束、两端组均值、存储格式、负表非负回归、并列评分、交叉排序和反例。第三条列出完整流程，第一列是阶段名，第二列为进程的默认线程数。有差别时另注 BLAS 线程数。真实 Yelp 筛选使用单线程 BLAS 和四线程 OpenMP。零表示仅在复现副本里封存选择。
+第一条读取仓库内的 CSV、JSON 和选参归档，核对源文件哈希、1,004 份开发记录、分组误差等式、模拟重现次数、保护性区间、六块交互和稀疏验证。它不从原始签到重新生成榜单。第二条在小例上检验施加边际约束、两端组均值、存储格式、负表非负回归、并列评分、交叉排序和反例。第三条列出完整流程，第一列是阶段名，第二列为进程的默认线程数。有差别时另注 BLAS 或 OpenMP 线程数。真实 Yelp 筛选使用单线程 BLAS 和四线程 OpenMP。零表示仅在复现副本里封存选择。
 
 ## 入口索引
 
@@ -74,6 +74,8 @@ uv run --locked python experiments/ease-market-granularity/reproduce.py run
 ### 单独核对数值可复现性
 
 `fresh_check.py` 在临时本地副本重建四份数据划分与两套真实 Yelp 筛选，最后把对照结果留在 [replay-check.json](replay-check.json)。不会把历史评估的用户重新列入独立验证。原 Yelp 的 4,338 个候选在 BLAS 单线程时全部逐项复现。双线程重算会让两套参照中分别 24 个、10 个分数轻微移动，最大为 $3.29\times10^{-7}$，最终选择不变。[第一套](results/numerical-screen-pilot-2.json) · [第二套](results/numerical-screen-margins-2.json)
+
+最早三份模拟的筛选同样需要单线程 BLAS。按两线程重建时，六张表共 26,028 个候选中有 [98 个分数](results/posthoc/replay-early-screens.csv)发生变动，最大为 0.00000949。两套选择和扩搜判据均未改变。用 `OPENBLAS_NUM_THREADS=1` 运行 [check_screen_subset.py](check_screen_subset.py)，传入保留双线程结果的副本根目录，可以逐项重算差异并核实两边的原始哈希。已复核的 98 个候选全部精确恢复。现行运行器将第 1–3 份模拟单独调度。
 
 还要固定用来得到谱向量的 BLAS 线程数。第一次空缓存复算中，双线程改变了 Brightkite 上 14 份分组或低秩部署文件，其中 3 个版本的验证成绩有变化，最大为 0.00026834。这轮检查发生在复现副本建立任何新测试结果之前。单线程下三个数据集的访问簇、负表簇、抽查的低秩包及 SVD 均逐项恢复。程序对开发拟合固定了这一设置。重测时 `spectral_check.py bright fsq yelp` 输出在 `results/posthoc/*-spectral-*.csv`。簇编号不一致的数量不等于不同组成员关系的数量。
 

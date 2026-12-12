@@ -114,7 +114,8 @@ def stages():
             (2, "stability.py --profiles"),
             (3, "worlds.py fit --workers 2"),
             (1, "worlds.py screen --range 0 0 --workers 1"),
-            (2, "worlds.py screen --range 1 24 --workers 3"),
+            (1, "worlds.py screen --range 1 3 --workers 3"),
+            (2, "worlds.py screen --range 4 24 --workers 3"),
             (1, "worlds.py lock"),
             (2, "local_search.py --workers 3"),
             (3, "world_effects.py --workers 2"),
@@ -331,7 +332,15 @@ def run(selected, execute):
     for label in selected or all_jobs:
         for threads, task in all_jobs[label]:
             blas = 1 if label.startswith("fit-") or task.startswith("branch_probe.py") else threads
-            print(label, threads, task, f"(BLAS {blas})" if blas != threads else "", flush=True)
+            omp = {
+                "thread_audit.py 2": 3,
+                "worlds.py screen --range 0 0 --workers 1": 4,
+                "worlds.py screen --range 1 3 --workers 3": 2,
+            }.get(task, threads)
+            overrides = [
+                f"({kind} {n})" for kind, n in (("BLAS", blas), ("OpenMP", omp)) if n != threads
+            ]
+            print(label, threads, task, *overrides, flush=True)
             if not threads:
                 if execute:
                     freeze(task)
@@ -346,10 +355,7 @@ def run(selected, execute):
             env = os.environ.copy()
             env.update(
                 OPENBLAS_NUM_THREADS=str(blas),
-                OMP_NUM_THREADS={
-                    "thread_audit.py 2": "3",
-                    "worlds.py screen --range 0 0 --workers 1": "4",
-                }.get(task, str(threads)),
+                OMP_NUM_THREADS=str(omp),
             )
             for key in ("EASE_ARTIFACT_DIR", "EASE_RESULTS_DIR"):
                 env.pop(key, None)
