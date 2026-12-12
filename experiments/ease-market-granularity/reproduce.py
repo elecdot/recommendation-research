@@ -281,6 +281,7 @@ def stages():
             (1, "transfer/static_check.py"),
             (2, "transfer/review_controls.py transfer bright yelp"),
             (3, "transfer/review_controls.py fsq"),
+            (1, "transfer/marker_mass.py"),
             (1, "verify_evidence.py"),
         ],
     )
@@ -329,7 +330,8 @@ def run(selected, execute):
         raise RuntimeError("Use init first. Published workspaces are read-only to this runner.")
     for label in selected or all_jobs:
         for threads, task in all_jobs[label]:
-            print(label, threads, task, flush=True)
+            blas = 1 if label.startswith("fit-") or task.startswith("branch_probe.py") else threads
+            print(label, threads, task, f"(BLAS {blas})" if blas != threads else "", flush=True)
             if not threads:
                 if execute:
                     freeze(task)
@@ -343,7 +345,7 @@ def run(selected, execute):
             args = [sys.executable, "-u", str(program), *argv[1:]]
             env = os.environ.copy()
             env.update(
-                OPENBLAS_NUM_THREADS=str(threads),
+                OPENBLAS_NUM_THREADS=str(blas),
                 OMP_NUM_THREADS={
                     "thread_audit.py 2": "3",
                     "worlds.py screen --range 0 0 --workers 1": "4",
