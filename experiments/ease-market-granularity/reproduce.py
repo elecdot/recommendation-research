@@ -113,7 +113,8 @@ def stages():
             (2, "stability.py"),
             (2, "stability.py --profiles"),
             (3, "worlds.py fit --workers 2"),
-            (2, "worlds.py screen --workers 3"),
+            (1, "worlds.py screen --range 0 0 --workers 1"),
+            (2, "worlds.py screen --range 1 24 --workers 3"),
             (1, "worlds.py lock"),
             (2, "local_search.py --workers 3"),
             (3, "world_effects.py --workers 2"),
@@ -343,7 +344,10 @@ def run(selected, execute):
             env = os.environ.copy()
             env.update(
                 OPENBLAS_NUM_THREADS=str(threads),
-                OMP_NUM_THREADS="3" if task == "thread_audit.py 2" else str(threads),
+                OMP_NUM_THREADS={
+                    "thread_audit.py 2": "3",
+                    "worlds.py screen --range 0 0 --workers 1": "4",
+                }.get(task, str(threads)),
             )
             for key in ("EASE_ARTIFACT_DIR", "EASE_RESULTS_DIR"):
                 env.pop(key, None)
