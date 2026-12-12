@@ -84,7 +84,8 @@ try{
   await evaluate("el('export').click()");
   await new Promise(done=>setTimeout(done,650));
   const lines=readFileSync(resolve(tmp,'ease-transfer.csv'),'utf8').trim().split(/\r?\n/);
-  assert.equal(lines.length,19);
+  assert.equal(lines.length,22);
+  assert.equal(await evaluate("el('earlier').click();shown.length===18 && !shown.some(r=>r.posthoc)"),true);
   assert.ok(lines[0].includes('NDCG@100'));
   assert.deepEqual(errors,[]);
   console.log('Verified 108 metric/axis/cohort combinations, budget filters, frontier, sorting, selection, CSV export and mobile width.');

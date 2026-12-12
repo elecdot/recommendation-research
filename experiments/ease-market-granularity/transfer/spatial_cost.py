@@ -274,7 +274,7 @@ def timing(b, bank):
                 "arm": k,
                 "payload": bank[k].payload(),
                 "scratch": int(scratch[k]),
-                "users": len(x),
+                "users": x.shape[0],
                 "rounds": len(s),
                 "mean_us": s.mean(),
                 "median_us": np.median(s),

@@ -9,12 +9,12 @@
 ```bash
 study=experiments/ease-market-granularity
 uv run --locked python "$study/verify_evidence.py"
-uv run --locked python "$study/verify_spatial.py" --quality-only
+uv run --locked python "$study/verify_spatial.py"
 uv run --locked python "$study/reproduce.py" run check
 uv run --locked python "$study/reproduce.py" list
 ```
 
-第一条读取仓库内的 CSV、JSON 和选参归档，核对源文件哈希、1,004 份开发记录、分组误差等式、模拟重现次数、保护性区间、六块交互和稀疏验证。它不从原始签到重新生成榜单。第二条复核已开队列上的地理与计数补充比较、开发选择和目标分解。第三条在小例上检验施加边际约束、两端组均值、存储格式、负表非负回归、并列评分、交叉排序和反例。第四条列出完整流程，第一列是阶段名，第二列为进程的默认线程数。有差别时另注 BLAS 或 OpenMP 线程数。真实 Yelp 筛选使用单线程 BLAS 和四线程 OpenMP。零表示仅在复现副本里封存选择。
+第一条读取仓库内的 CSV、JSON 和选参归档，核对源文件哈希、1,004 份开发记录、分组误差等式、模拟重现次数、保护性区间、六块交互和稀疏验证。它不从原始签到重新生成榜单。第二条复核已开队列上的地理与计数补充比较、开发选择、目标分解和实测字节。第三条在小例上检验施加边际约束、两端组均值、存储格式、负表非负回归、并列评分、交叉排序和反例。第四条列出完整流程，第一列是阶段名，第二列为进程的默认线程数。有差别时另注 BLAS 或 OpenMP 线程数。真实 Yelp 筛选使用单线程 BLAS 和四线程 OpenMP。零表示仅在复现副本里封存选择。
 
 ## 入口索引
 
@@ -79,15 +79,17 @@ uv run --locked python experiments/ease-market-granularity/reproduce.py run
 
 `fresh_check.py` 在临时本地副本重建四份数据划分与两套真实 Yelp 筛选，最后把对照结果留在 [replay-check.json](replay-check.json)。不会把历史评估的用户重新列入独立验证。原 Yelp 的 4,338 个候选在 BLAS 单线程时全部逐项复现。双线程重算会让两套参照中分别 24 个、10 个分数轻微移动，最大为 $3.29\times10^{-7}$，最终选择不变。[第一套](results/numerical-screen-pilot-2.json) · [第二套](results/numerical-screen-margins-2.json)
 
-最早三份模拟的筛选同样需要单线程 BLAS。按两线程重建时，六张表共 26,028 个候选中有 [98 个分数](results/posthoc/replay-early-screens.csv)发生变动，最大为 0.00000949。两套选择和扩搜判据均未改变。用 `OPENBLAS_NUM_THREADS=1` 运行 [check_screen_subset.py](check_screen_subset.py)，传入保留双线程结果的副本根目录，可以逐项重算差异并核实两边的原始哈希。已复核的 98 个候选全部精确恢复。现行运行器将第 1–3 份模拟单独调度。 随后在这些已拟合图上，使用 `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 uv run --locked python "$study/check_screen_subset.py" --all` 从头重算六张表的全部 26,028 项。结果与原数组分别逐字节相同。[完整对照](results/posthoc/replay-full-screens.csv)
+最早三份模拟的筛选同样需要单线程 BLAS。按两线程重建时，六张表共 26,028 个候选中有 [98 个分数](results/posthoc/replay-early-screens.csv)发生变动，最大为 0.00000949。两套选择和扩搜判据均未改变。用 `OPENBLAS_NUM_THREADS=1` 运行 [check_screen_subset.py](check_screen_subset.py)，传入保留双线程结果的副本根目录，可以逐项重算差异并核实两边的原始哈希。已复核的 98 个候选全部精确恢复。现行运行器将第 1–3 份模拟单独调度。随后在这些已拟合图上，使用 `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 uv run --locked python "$study/check_screen_subset.py" --all` 从头重算六张表的全部 26,028 项。结果与原数组分别逐字节相同。[完整对照](results/posthoc/replay-full-screens.csv)
 
 同城排序与标签置换的六张说明性表也应按单线程重建。三线程下，49 行标签置换记录中有 1 行的市场间和市场内贡献各变动 0.00000256，方向相反。等度数置换后选择斜率的增益最大变动为 0.000000028。在原拟合上运行 `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run --locked python "$study/check_geography.py"`，六张完整 CSV 与原件逐字节一致。[核对结果](results/posthoc/replay-geography-1-1.csv) · [置换分析](results/development/market-placebos.csv)
+
+另一次检查中，Yelp 的市场参照位置校正采用三线程可以精确重算 `conditioned.json`。双线程下两套入选斜率及其分数不变，120 个网格分数字段中 4 个有变化，最大的变化为 0.00000222。运行器对 Yelp 与另外两个平台分开调度 `external_masks.py tune`。
 
 还要固定用来得到谱向量的 BLAS 线程数。第一次空缓存复算中，双线程改变了 Brightkite 上 14 份分组或低秩部署文件，其中 3 个版本的验证成绩有变化，最大为 0.00026834。在 Foursquare 上双线程同样改变 14 个辅助文件，3 个验证值不同，最大差为 0.000001235。两批差异均在建立新测试结果前发现。单线程下三个数据集的访问簇、负表簇、抽查的低秩包及 SVD 均逐项恢复。运行器在开发拟合期固定了这一设置。按此设置重建后，两个平台的 161 和 165 份打包模型分别与原件完全相同。[谱分解复查](replay_spectral.py)与[全网格复查](repeat_calibration.py)只用于诊断已按旧线程配置运行的私有副本。重测时 `spectral_check.py bright fsq yelp` 输出在 `results/posthoc/*-spectral-*.csv`。簇编号不一致的数量不等于不同组成员关系的数量。
 
 ### 报告和本地交互表
 
-在根目录用 `uv run --locked python agents/ease-market-granularity/make_report.py` 与 `uv run --locked python agents/ease-market-granularity/explorer.py` 重建。前者另需 XeLaTeX、Noto CJK SC、TeX Gyre 字体和 Poppler。后者仅需 Python 标准库。交互表内嵌聚合数据，无外部脚本。可用 Node 执行 `agents/ease-market-granularity/check_explorer.mjs`，以本地 Chromium 可执行文件的路径为首个参数。该检查通过匿名管道驱动浏览器，屏蔽外部请求，覆盖 108 组指标、队列与横轴选项。
+在根目录用 `uv run --locked python agents/ease-market-granularity/make_report.py` 与 `uv run --locked python agents/ease-market-granularity/explorer.py` 重建。前者另需 XeLaTeX、Noto CJK SC、TeX Gyre 字体和 Poppler。后者仅需 Python 标准库。交互表内嵌六组队列共 233 个有实测开销的比较点，标出事后地理对照，无外部脚本。可用 Node 执行 `agents/ease-market-granularity/check_explorer.mjs`，以本地 Chromium 可执行文件的路径为首个参数。该检查通过匿名管道驱动浏览器，屏蔽外部请求，覆盖 108 组指标、队列与横轴选项。
 
 ### 已知数值差异与勘误
 

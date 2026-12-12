@@ -167,7 +167,8 @@ def stages():
         "extra",
         [
             (3, "external_masks.py collect --workers 2"),
-            (2, "external_masks.py tune"),
+            (3, "external_masks.py tune --names yelp"),
+            (2, "external_masks.py tune --names bright fsq"),
             (4, "dense.py bright fsq yelp"),
             (1, "certificate.py bright yelp fsq"),
             (2, "recovery.py sample bright fsq yelp"),

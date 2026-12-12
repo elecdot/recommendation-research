@@ -134,6 +134,17 @@ def tables(src):
         specs.extend(
             [
                 (f"results/{name}/selection.csv", "family feature anchor", "b pooled"),
+                (f"results/{name}/two-sides.csv", "groups_key method", "b pooled"),
+                (f"results/{name}/matched-pivots.csv", "ridge mode depth arm", "lambda nu pooled"),
+                (f"results/{name}/incidence.csv", "label", "size scratch_bytes incidence"),
+                (f"results/{name}/score-audit.csv", "label", "native packed"),
+                (f"results/{name}/stress.csv", "arm role", "pooled"),
+                (f"results/{name}/exclusion.csv", "", "positive negative excluded_both_tight"),
+                (
+                    f"results/{name}/coefficient-error.csv",
+                    "",
+                    "ordinary_sse broadcast_sse corrected_sse",
+                ),
                 (
                     f"results/{name}/identity.csv",
                     "groups reuse_positive",
@@ -276,6 +287,26 @@ def compare(replay, final):
     for tag in ("bright", "fsq", "yelp"):
         folder = Path("results") / tag
         row_file = folder / "models.csv"
+        file = folder / "recovery.json"
+        if present(file):
+            old, new = (load(p / file) for p in (src, dest))
+            for method in ("first", "fit"):
+                record(
+                    "build",
+                    str(file),
+                    method + " array and support metrics",
+                    1,
+                    int(old[method] == new[method]),
+                )
+        paths = [folder / "dense" / f"ridge-{r}.csv" for r in (64, 128, 256, 512, 1024, 2048)]
+        if all(present(q) for q in paths):
+            record(
+                "development",
+                str(folder / "dense"),
+                "dense candidate tables",
+                len(paths),
+                sum(sha(src / q) == sha(dest / q) for q in paths),
+            )
         if present(row_file):
             base, new = keyed(src / row_file, "label"), keyed(dest / row_file, "label")
             assert base.keys() == new.keys()
@@ -299,6 +330,26 @@ def compare(replay, final):
                         else None
                     )
                     record("sensitivity", str(row_file), "two_thread_" + kind, len(base), same, d)
+        for rel in ("conditioned.json", "dense/chosen.json"):
+            if not present(folder / rel):
+                continue
+            a, b = (load(p / folder / rel) for p in (src, dest))
+            if rel == "conditioned.json":
+                assert a["folds"] == b["folds"]
+                a, b = a["choices"], b["choices"]
+                _total, _eq, cnt, matched, peak = grid_changes(a, b)
+                record(
+                    "development", str(folder / rel), "recorded metric fields", cnt, matched, peak
+                )
+                a, b = ({k: q["winner"] for k, q in x.items()} for x in (a, b))
+            assert a.keys() == b.keys()
+            record(
+                "development",
+                str(folder / rel),
+                "selected rules and scores",
+                len(a),
+                sum(a[k] == b[k] for k in a),
+            )
         logs = folder / "development.jsonl.gz"
         first_pass = clone / ART.relative_to(ROOT) / "calibration-sensitivity" / tag
         if present(logs) or (first_pass / "ready").is_file():

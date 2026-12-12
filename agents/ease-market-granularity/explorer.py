@@ -48,7 +48,7 @@ DISPLAY = {
     "regional": "区域热度",
     "distance": "球面距离与热度",
     "mix_area": "单跳加市场期望",
-    "mix_distance": "单跳加距离与热度",
+    "mix_distance": "单跳加距离与热度 Z",
     "mix_regional": "单跳加区域热度",
     "ease_hard_centered": "正表动态传播",
     "walk_hard_centered": "共现图动态传播",
@@ -118,6 +118,53 @@ def item_label(k):
     ), fam
 
 
+def spatial(task, root):
+    """Additional operating points measured after opening the first rankings."""
+    if task not in ("transfer", "bright-test", "fsq-test", "fsq-chronology"):
+        return []
+    platform = task.split("-")[0]
+    rows = []
+    tail = OUT / "posthoc"
+    if task != "transfer":
+        values = read(root / "spatial-followup.csv")
+        costs = {r["label"]: r for r in read(tail / f"{platform}-spatial-cpu.csv")}
+        labels = {"distance": "距离与热度", "distance_mixture": "距离与单跳联合 Z"}
+        if task == "bright-test":
+            labels["transferred_distance"] = "沿用 Gowalla 距离参数"
+        for key, name in labels.items():
+            p = costs[key]
+            chosen = {int(r["k"]): r for r in values if r["model"] == key}
+            rows.append((key, name, chosen, p, p["median"], p["p95"]))
+    all_scores = read(root / "spatial-depth.csv")
+    prices = {r["arm"]: r for r in read(tail / f"{platform}-spatial-serving-cpu.csv")}
+    for k, name in (
+        ("M", "Z 加负幅度"),
+        ("binary", "Z 加负边计数"),
+        ("W4", "Z 加四入口二跳"),
+    ):
+        cost = prices[k]
+        values = {int(r["k"]): r for r in all_scores if r["arm"] == k}
+        rows.append(("Z+" + k, name, values, cost, cost["median_us"], cost["p95_us"]))
+    models = []
+    for key, label, values, p, median, p95 in rows:
+        cols = [float(values[k][m]) for m in ("ndcg", "recall") for k in (20, 100, 500)]
+        assert all(0 <= x <= 1 for x in cols)
+        models.append(
+            {
+                "key": key,
+                "name": label + " · 事后",
+                "group": "space",
+                "posthoc": True,
+                "mb": int(p["payload"]) / 1e6,
+                "temp": int(p["scratch"]) / 1e3,
+                "p50": float(median),
+                "p95": float(p95),
+                "score": cols,
+            }
+        )
+    return models
+
+
 def export():
     cases = []
     for task, label, n, note in CASES:
@@ -157,6 +204,8 @@ def export():
                     "score": cols,
                 }
             )
+        values.extend(spatial(task, root))
+        assert len(values) == len({row["key"] for row in values})
         cases.append({"key": task, "title": label, "people": n, "note": note, "models": values})
     return cases
 
