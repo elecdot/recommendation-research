@@ -101,8 +101,8 @@ def brightkite():
             records[k] = (int(user), venues[item], timestamp)
             k += 1
     assert k == 4491035
-    # One venue with inconsistent coordinates has only three users. It cannot enter
-    # the training-degree-restricted dictionary. Keep the first coordinates for indexing.
+    # Keep the first coordinates for indexing. The one inconsistent venue has
+    # one visitor in the fixed dictionary cohort and falls below its cutoff of two.
     dummy = np.full(len(coords), -1, np.int16)
     return records[:k], np.asarray(coords), dummy, dummy, np.empty((0, 3))
 
