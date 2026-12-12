@@ -1,0 +1,90 @@
+{
+  "walk_hard_centered": {
+    "kind": "walk",
+    "mode": "hard",
+    "count": 64,
+    "family": "centered",
+    "lambda": 6.0,
+    "nu": 6.0,
+    "screen": 0.232514729241585,
+    "validation": 0.24517221936589062,
+    "pooled": 0.2388434743037378
+  },
+  "walk_hard_pure": {
+    "kind": "walk",
+    "mode": "hard",
+    "count": 64,
+    "family": "pure",
+    "lambda": 6.0,
+    "nu": 0.0,
+    "screen": 0.23289895433444435,
+    "validation": 0.243349096298375,
+    "pooled": 0.2381240253164097
+  },
+  "walk_static_centered": {
+    "kind": "walk",
+    "mode": "static",
+    "count": 32,
+    "family": "centered",
+    "lambda": 5.25,
+    "nu": -0.125,
+    "screen": 0.23405604317527717,
+    "validation": 0.2432996540422457,
+    "pooled": 0.23867784860876146
+  },
+  "walk_static_pure": {
+    "kind": "walk",
+    "mode": "static",
+    "count": 64,
+    "family": "pure",
+    "lambda": 5.0,
+    "nu": 0.0,
+    "screen": 0.2326391911869619,
+    "validation": 0.24352478193216448,
+    "pooled": 0.2380819865595632
+  },
+  "walk_all_centered": {
+    "kind": "walk",
+    "mode": "all",
+    "count": 0,
+    "family": "centered",
+    "lambda": 7.0,
+    "nu": 4.0,
+    "screen": 0.23237252930681151,
+    "validation": 0.24403119453055172,
+    "pooled": 0.23820186191868162
+  },
+  "walk_all_pure": {
+    "kind": "walk",
+    "mode": "all",
+    "count": 0,
+    "family": "pure",
+    "lambda": 7.0,
+    "nu": 0.0,
+    "screen": 0.23239994208142528,
+    "validation": 0.2428817136878983,
+    "pooled": 0.2376408278846618
+  },
+  "walk_single_centered": {
+    "kind": "walk",
+    "mode": "single",
+    "count": 0,
+    "family": "centered",
+    "lambda": 0.0,
+    "nu": -1.125,
+    "screen": 0.1584021039044257,
+    "validation": 0.16755010980222895,
+    "pooled": 0.1629761068533273
+  },
+  "walk_single_pure": {
+    "kind": "walk",
+    "mode": "single",
+    "count": 0,
+    "family": "pure",
+    "lambda": 0.0,
+    "nu": 0.0,
+    "screen": 0.14717961453103007,
+    "validation": 0.16152438725748472,
+    "pooled": 0.15435200089425738
+  }
+}

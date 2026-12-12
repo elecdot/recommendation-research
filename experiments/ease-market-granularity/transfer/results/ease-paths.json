@@ -1,0 +1,90 @@
+{
+  "ease_hard_centered": {
+    "kind": "ease",
+    "mode": "hard",
+    "count": 64,
+    "family": "centered",
+    "lambda": 40.0,
+    "nu": 0.0625,
+    "screen": 0.23399036767449055,
+    "validation": 0.24539657914788626,
+    "pooled": 0.2396934734111884
+  },
+  "ease_hard_pure": {
+    "kind": "ease",
+    "mode": "hard",
+    "count": 64,
+    "family": "pure",
+    "lambda": 40.0,
+    "nu": 0.0,
+    "screen": 0.23394219554094892,
+    "validation": 0.24506123097520316,
+    "pooled": 0.23950171325807604
+  },
+  "ease_static_centered": {
+    "kind": "ease",
+    "mode": "static",
+    "count": 64,
+    "family": "centered",
+    "lambda": 24.0,
+    "nu": 0.125,
+    "screen": 0.2334597874673444,
+    "validation": 0.24527553689396925,
+    "pooled": 0.2393676621806568
+  },
+  "ease_static_pure": {
+    "kind": "ease",
+    "mode": "static",
+    "count": 32,
+    "family": "pure",
+    "lambda": 32.0,
+    "nu": 0.0,
+    "screen": 0.2333470560329503,
+    "validation": 0.2451618117091978,
+    "pooled": 0.23925443387107403
+  },
+  "ease_all_centered": {
+    "kind": "ease",
+    "mode": "all",
+    "count": 0,
+    "family": "centered",
+    "lambda": 24.0,
+    "nu": 0.0625,
+    "screen": 0.23334126925957727,
+    "validation": 0.24489815623792743,
+    "pooled": 0.23911971274875235
+  },
+  "ease_all_pure": {
+    "kind": "ease",
+    "mode": "all",
+    "count": 0,
+    "family": "pure",
+    "lambda": 24.0,
+    "nu": 0.0,
+    "screen": 0.23331874295744365,
+    "validation": 0.24451122836540778,
+    "pooled": 0.23891498566142572
+  },
+  "ease_single_centered": {
+    "kind": "ease",
+    "mode": "single",
+    "count": 0,
+    "family": "centered",
+    "lambda": 0.0,
+    "nu": 0.25,
+    "screen": 0.16206295224148623,
+    "validation": 0.18073171900322194,
+    "pooled": 0.1713973356223541
+  },
+  "ease_single_pure": {
+    "kind": "ease",
+    "mode": "single",
+    "count": 0,
+    "family": "pure",
+    "lambda": 0.0,
+    "nu": 0.0,
+    "screen": 0.16059710289547563,
+    "validation": 0.17885433318536914,
+    "pooled": 0.16972571804042239
+  }
+}

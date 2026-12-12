@@ -1,0 +1,271 @@
+{
+  "sources": {
+    "experiments/ease-market-granularity/area_screen.py": "610b68d81655a95d513ab3b248829dc8c4f7f01b396e333fef0f0ee097b0aad9",
+    "experiments/ease-market-granularity/joint_support.py": "405a95bd6fa0df55ba0daa08f2103457109840029cc904a768765f401858c179",
+    "experiments/ease-market-granularity/transfer/area.cpp": "62abc8edb998be0876e7ea6eacc743857ec73aca05e8057a1452f29373d21fdb",
+    "experiments/ease-market-granularity/transfer/assess.py": "eff66b16645181a1dc4c514b1cf48d4ed141b961574f1d978e3c831a70f346cc",
+    "experiments/ease-market-granularity/transfer/banks.py": "6c47ea75146bbbe29be33d924ba9e49e9bf66d0777bd3af8ef651fa88c0045f4",
+    "experiments/ease-market-granularity/transfer/controls.py": "b3ddea73b21070afb51fc26cda5f231c85f6b1285e23b3904c331c93d15d5c09",
+    "experiments/ease-market-granularity/transfer/design.md": "b8db786cac1a2a6e7ff87f9034a9156cec438fc3ce216ad0aa6debf172b9b42d",
+    "experiments/ease-market-granularity/transfer/geo.py": "40d97c1031ea23701e513998687e7903a6d51f5de2bc0a41dc801413b69b3ab1",
+    "experiments/ease-market-granularity/transfer/population.py": "c14f75109c8f059dd1954b24fdcfc704d48b1d5d4fbf6eb748e481661ffcd3b4",
+    "experiments/ease-market-granularity/transfer/pruning-plan.md": "bc1a62733445e2489b6553059d99ca33a7a6faecd711742a32cd1a688935e647",
+    "experiments/ease-market-granularity/transfer/results/background-grid.csv": "1e023d81e257ea7593c0480b5e0874c83d68a136be6cbb72227458004cd77e4c",
+    "experiments/ease-market-granularity/transfer/results/background.json": "4b6cdf5cf07841cd82f9e1e80411cd1c83d1e15a3d60f95308a2929f8e25a425",
+    "experiments/ease-market-granularity/transfer/results/chord-verified.json": "be2ff2c9607c3be98e6d5289e2618db9059c77835c92dde82b98c2873517690a",
+    "experiments/ease-market-granularity/transfer/results/conditional.json": "27de7c3cf97c3614dd39a906c94e5ae8a70d7d353fedfd0a595be6bf7f9ae987",
+    "experiments/ease-market-granularity/transfer/results/degree.csv": "b84ab6439e31897f206970e9ae9080d3340f2f336fd7c40947dab9ad8b9394c3",
+    "experiments/ease-market-granularity/transfer/results/direct-grid.csv": "b1d1264e3c2fbf66343857c6cbb30eb8c2dd87e8254c081828eb1077e6315c7b",
+    "experiments/ease-market-granularity/transfer/results/distance-cosine.json": "d03e492c4a9c9ff9dac63b8ac4a19a56a38c1f77ef6e19d881162d77e3c95dd0",
+    "experiments/ease-market-granularity/transfer/results/distance.json": "d03e492c4a9c9ff9dac63b8ac4a19a56a38c1f77ef6e19d881162d77e3c95dd0",
+    "experiments/ease-market-granularity/transfer/results/ease-paths.csv": "023769c35fa579b93ba2936f4c32ebc051624a131a286e06744c4b9a1703e0db",
+    "experiments/ease-market-granularity/transfer/results/ease-paths.json": "644e98a9d991bd748e5bf9a04c9eccff1f1291d9db5b293b9628f99b5a71f4a0",
+    "experiments/ease-market-granularity/transfer/results/ease.json": "acd33ee88a3a0448f11903c6b678f06af4021269fb7e7dbb9262c357c9006045",
+    "experiments/ease-market-granularity/transfer/results/eligibility.csv": "b88a190e0994955c2d8ad5919040863f1ab1259ec60b213cdf6bcfbaa2d037c0",
+    "experiments/ease-market-granularity/transfer/results/empirical-1024.json": "1779ed4f1cd441cc466a9f4c4d3ec390133cd5b187c1ef2037b0c4e15ff565b6",
+    "experiments/ease-market-granularity/transfer/results/empirical-128.json": "819d605e0ac99e378d724a9d35774870b109485c879830d8da536d43bd94edaf",
+    "experiments/ease-market-granularity/transfer/results/empirical-2048.json": "6b0cc3a540c4e01de25e255af777bf9434bb8d2916ca4b57e4e6e04c2d010977",
+    "experiments/ease-market-granularity/transfer/results/empirical-256.json": "9fdb3bd4717ebd00fbfd86a805827bd0a0881687f3355a77d1c6ed8886bbbb70",
+    "experiments/ease-market-granularity/transfer/results/empirical-512.json": "49daa4aba6298178f4c9b5d2bc6377b4fbff23e5cd06a7f598cd4ec3ad976b6d",
+    "experiments/ease-market-granularity/transfer/results/empirical-64.json": "7c3ee35e88a8903400db4201bc27bf5bb6f07cb713c2d0a8dbd8303d53ea0174",
+    "experiments/ease-market-granularity/transfer/results/geography-validation-cosine.json": "2f966c6490803f6bae886c5b94f9df712eae79b6467d1659adc72087fd5ad0ce",
+    "experiments/ease-market-granularity/transfer/results/geography-validation.json": "2f966c6490803f6bae886c5b94f9df712eae79b6467d1659adc72087fd5ad0ce",
+    "experiments/ease-market-granularity/transfer/results/mixture-area.json": "8678b093d39f3f3d7bbc80a02d39ade6839ba6fa5002905482fe34f1f846138c",
+    "experiments/ease-market-granularity/transfer/results/mixture-distance-cosine.json": "0d00c9d4331a00a6970bb5960ac9f82e40f431df4b1764ca9f2fc11a18d28fee",
+    "experiments/ease-market-granularity/transfer/results/mixture-distance.json": "97683abdaad53fe88e0b55496159fe1b822a9ae125f42a2d9ed1d703980d90ab",
+    "experiments/ease-market-granularity/transfer/results/mixture-regional.json": "0d937a0aa281cf3184f2606bafac3b9e40e25d0e56dd0b3b74f9ae23bddf7978",
+    "experiments/ease-market-granularity/transfer/results/origin.json": "46d673d1cb5460d96b8c59ed3ee637f5ff6faef149d14943d202a2d3b27fe8a7",
+    "experiments/ease-market-granularity/transfer/results/pivots/ease-all-0.json": "f03a022b24a81f7f16605040b6adff9a2a06b3253d822f3b2e99a45e287b905e",
+    "experiments/ease-market-granularity/transfer/results/pivots/ease-hard-1024.json": "93be0ff73b3ddc61ef199154c1fb99bccf61612e03e4b17475bc5270d0a9e3ce",
+    "experiments/ease-market-granularity/transfer/results/pivots/ease-hard-128.json": "a8eda42956d568889d8f6357bf1a0ca96954d8c7943e3ec12b630b6a9e4c5cfa",
+    "experiments/ease-market-granularity/transfer/results/pivots/ease-hard-16.json": "364d8e90df6d63b1bc3947a76825057aaaf5d2c1a766b94ded0c24d50d9ab525",
+    "experiments/ease-market-granularity/transfer/results/pivots/ease-hard-256.json": "0c55bebdebce2406cffeb5baaacdc9d9494c67eff24678387918e4a6cfbf50d4",
+    "experiments/ease-market-granularity/transfer/results/pivots/ease-hard-32.json": "5c6133395522c70860c4bd8f8aa9c5e56ba36211fb2f213f604aa21dc1f193c8",
+    "experiments/ease-market-granularity/transfer/results/pivots/ease-hard-512.json": "be15c8b139c740832b17cf21fec7c231a2f91d588dcd2150ff996763b39a2cad",
+    "experiments/ease-market-granularity/transfer/results/pivots/ease-hard-64.json": "89b09b7df857b220f120654027ac633008319376b1eaa35614c00692d149c1ed",
+    "experiments/ease-market-granularity/transfer/results/pivots/ease-hard-8.json": "fa659627218dda22cd5749c6b1cab2f2cd3b9434a7ecc8b6af406bbbe445e64b",
+    "experiments/ease-market-granularity/transfer/results/pivots/ease-single-0.json": "9389d67f7b61f2f0d6050b580f07cb568c6e590ea60ce620ccc51cf93d1e6bbb",
+    "experiments/ease-market-granularity/transfer/results/pivots/ease-static-128.json": "908943c98ae83a4e5980f3a9172aa5b566d49d69aa3b8cd618c5f3894810c97c",
+    "experiments/ease-market-granularity/transfer/results/pivots/ease-static-16.json": "51f661c71d4aed70267e77cf6a6b760bb757a2b4862bf22f97642866d371cbc6",
+    "experiments/ease-market-granularity/transfer/results/pivots/ease-static-32.json": "675fc0beca68138bf3e138d9bb783d1e75cf7b8a1e368faaf194fcfda8784299",
+    "experiments/ease-market-granularity/transfer/results/pivots/ease-static-4.json": "3b0ed3dd7675e944d5c9a8d337339304442a99991c8097af5613bcf66473da4c",
+    "experiments/ease-market-granularity/transfer/results/pivots/ease-static-64.json": "37846fccb9a043cc3ca4b115b408a82ffb8074ed1bae82277f977673e92f1af4",
+    "experiments/ease-market-granularity/transfer/results/pivots/ease-static-8.json": "880348db548c7deaa2b91a7a54aaaf87421498f98903d5e80aa3c3f6aca46d9c",
+    "experiments/ease-market-granularity/transfer/results/pivots/walk-all-0.json": "fa60e2da215f7bb66f20521c95b3cf5d141ac2dd9026bec32df2ebd6cf0ce74c",
+    "experiments/ease-market-granularity/transfer/results/pivots/walk-hard-1024.json": "d7fb1890b3c691aeb4f388765265bbeb1bf36e859860a8f98e09efdb3cff883d",
+    "experiments/ease-market-granularity/transfer/results/pivots/walk-hard-128.json": "6ed727321e9f4af185633149ee144993ba5c0cae7a6a76da950c83c4dea75cf6",
+    "experiments/ease-market-granularity/transfer/results/pivots/walk-hard-16.json": "dcf7bb82ee11a5d84d76cdd76256d0608ea6c76c3cbda2b7809121ff5fca692e",
+    "experiments/ease-market-granularity/transfer/results/pivots/walk-hard-256.json": "0d3a0a214589f64116ba00bcbee5aef7fbfd4702d492e8de3c48f0dfc5650376",
+    "experiments/ease-market-granularity/transfer/results/pivots/walk-hard-32.json": "76c886fb649cbf3a163baf335b78a9eaf00588a4c24f45b410cd376d02ed41d6",
+    "experiments/ease-market-granularity/transfer/results/pivots/walk-hard-512.json": "91efa0807cceb7112bfbcc70d291235423bf835768248004b6d4f12c12000b9d",
+    "experiments/ease-market-granularity/transfer/results/pivots/walk-hard-64.json": "65c801e8f27cfab5a0046413f3e3137c38056c6f3a3191063e5198cb2d778c84",
+    "experiments/ease-market-granularity/transfer/results/pivots/walk-hard-8.json": "98e2a367099620da5da6dabcae25f08906684f2f536c80c401109400aca4f49f",
+    "experiments/ease-market-granularity/transfer/results/pivots/walk-single-0.json": "bce98f5c6d4f03fd1c436c00b2fca26e46ef694b83aa4be1bf7438910a8b3136",
+    "experiments/ease-market-granularity/transfer/results/pivots/walk-static-128.json": "9033ed9ec291127c2780df12b5334c67f1d248ce0b316f83d9ca07952f93e886",
+    "experiments/ease-market-granularity/transfer/results/pivots/walk-static-16.json": "64d921e271ebf4e299fcb6ddb705e49f5508a907f4d293b5bfd2ac2de761631a",
+    "experiments/ease-market-granularity/transfer/results/pivots/walk-static-32.json": "60e6402ea939bb0971c24f064caf456090cd70cb02075e7e6ce6dc87ab976ab7",
+    "experiments/ease-market-granularity/transfer/results/pivots/walk-static-4.json": "64be79c16ccbf529a6619468a17499008ed2f48518d7d932d035cc182d62a27e",
+    "experiments/ease-market-granularity/transfer/results/pivots/walk-static-64.json": "71c8a17027aa55ab8bba27ac0d90f8b6b0a74d8e25fd4e3e50d539e1b4200361",
+    "experiments/ease-market-granularity/transfer/results/pivots/walk-static-8.json": "07c8caecfccc0bf96093a39c86f64970bbe34c9bb1a52bef4b7395c0138680d7",
+    "experiments/ease-market-granularity/transfer/results/prices.csv": "fdc0a90671c480c3c2aa7bd194e0cb274a42118839cb7b88934ae6f2a5bf0b48",
+    "experiments/ease-market-granularity/transfer/results/pruned/1024.csv": "ffc35a22781aa201a3d3c58b54f67f39da8022382080596652376d6f863339df",
+    "experiments/ease-market-granularity/transfer/results/pruned/128.csv": "505194709a3d0681bc2d5bb4968174be871f49dd3b5dc8d1e5e330001efe0823",
+    "experiments/ease-market-granularity/transfer/results/pruned/2048.csv": "1b527a7a001bebdb1a742d4b5f24197423d9ceaf54cdbc58c1874981c22fc363",
+    "experiments/ease-market-granularity/transfer/results/pruned/256.csv": "f98e1f672b5577deef3237c9a533d311b008b5b72a40e5b1ed01aa3040456b20",
+    "experiments/ease-market-granularity/transfer/results/pruned/512.csv": "7797e0661586ad93fc274cb78c925ba55a7e47022f850d0c0a5f086e1f853aea",
+    "experiments/ease-market-granularity/transfer/results/pruned/64.csv": "faf5d441a0f27f632bcaabefa5728662fdbc7319413556b4a09966ab71048a5f",
+    "experiments/ease-market-granularity/transfer/results/regional.json": "aa593338684f3db61b31bdcbbc894926cc5d42eb3a1df73cd7ec36f6f1ca8dfb",
+    "experiments/ease-market-granularity/transfer/results/split.json": "962ec9da20254efa6e63e24422d914dc191e831530c3af4b545d74dc6f7772d5",
+    "experiments/ease-market-granularity/transfer/results/validated.json": "95fa8d533c1cbb042e082748b14fc796146b8f7ee3c34249ccffd90ab51440ce",
+    "experiments/ease-market-granularity/transfer/results/walk-paths.csv": "d432bff7b3fc06c9acfcddaa83b6593cacc805c65a02662a84189ceda97ad400",
+    "experiments/ease-market-granularity/transfer/results/walk-paths.json": "0ca602e63a4f063c5e8e47c62ec91dd4990b7044f6371704ed6cc9d466a0b8ac",
+    "experiments/ease-market-granularity/transfer/results/walk.json": "8f6b726a2ba598aeaac336748265f4a70a4b8236b14251c60d904e97ffcd61b3",
+    "experiments/ease-market-granularity/transfer/runtime.py": "d120cf0d16040b44646e6880e794668c313f5ee96348ce75b9e834b528d6dabc",
+    "experiments/ease-market-granularity/transfer/selection.md": "6777994db0cd90c75c1dce4aade6106e3d273e2ccbdf8aa82b8fe94234416ccf",
+    "experiments/ease-market-granularity/transfer/split.py": "aadf69a4f800767f50ea6d3f572e04335f4bc7bec8eeaddc092df7609e89465b"
+  },
+  "models": {
+    "regional": "e6c9606542e740a91a266660bd0328af2b07b32ef5701b83504363a635e93846",
+    "distance": "088f818fef4c1874e8477431f665824722b38536cc2e5e690c6abc18980e548a",
+    "area": "97920acab91bbed1fe239e2564fcf104338d70df9258ab05f0c7467dd53ae75c",
+    "mix_regional": "d048062d047ea842107481cbe1a8bdbdb52b8eb1d15108cd6b76cc1d19d1a0c4",
+    "mix_distance": "8430726dd67566175d7eb372976914b2592858e2ef37d58a78f389e0e103bd77",
+    "mix_area": "b7581b28fddc998d9d56d09e528ea9327044e8a7eb6db437f4419a0957bda5da",
+    "direct": "b4f0381f698ea7390a9565c198c9318bbf0b0b7e300e4674fa3db8a4a13ed954",
+    "walk_hard_centered": "d718ff36b2cdd43213c95e8166b966ca2461854c276b0e84a1d992b80a3ec2e5",
+    "walk_static_centered": "72014b8db65872039f3361488eb0c8dd9c954fc34b7ab98ca66a38f755c77cd5",
+    "walk_all_centered": "0582ee50f808fd23b12c9fe03d0393c7f0f0f58db0157f9ccba891819a31b54c",
+    "ease_hard_centered": "68bbbab6f6ec45c3ad451b9a0f13b03f1201a2eaef62526e408a7ac5fb107883",
+    "own_tuned": "2951ba1034904a7d5238c410317805ccf1d150d13f6648f96781c599d7893fc5",
+    "F": "b96c66b1cb89d0c67791511e4688be9515ce1bba117e6e8b5ef1a1ab836fd642",
+    "G": "56fb1307f6cd67a45ea6d8088bf82346181cd88dfca08e33a32e092cc1d185c0",
+    "prune:rows:0.25": "1f8c88ae4896853d8b0b91f9798d2733182e8f26ab4a89732f42e09e6532d385",
+    "prune:rows:0.125": "816c4dbbbd55ca8e63eafc8906f7e55df72a7236364c84de7ee06c7515e1af2a",
+    "prune:abs:0.25": "4daa4ed99acb63c676409d3646a887379081d0d3534e5a75b6c47369540731cd",
+    "prune:abs:0.125": "41135ca08b4256429146a2f7d85948a8b9b76965e23712a17e980c45114b377e"
+  },
+  "original": "63153b0890c21ca2cae546e0144e6201fdfb5873f1b77c72a581d805d9e9d899",
+  "roster": [
+    "B",
+    "C",
+    "F",
+    "G",
+    "H",
+    "P",
+    "S",
+    "area",
+    "coarse",
+    "common_G",
+    "direct",
+    "distance",
+    "ease_all_centered",
+    "ease_all_pure",
+    "ease_hard_centered",
+    "ease_hard_pure",
+    "ease_single_centered",
+    "ease_single_pure",
+    "ease_static_centered",
+    "ease_static_pure",
+    "fine",
+    "geographic",
+    "global",
+    "mix_area",
+    "mix_distance",
+    "mix_regional",
+    "normalized",
+    "own_absolute",
+    "own_positive",
+    "own_signed",
+    "own_tuned",
+    "permuted",
+    "popularity",
+    "prune:abs:0.125",
+    "prune:abs:0.25",
+    "prune:rows:0.125",
+    "prune:rows:0.25",
+    "regional",
+    "same_only",
+    "walk_all_centered",
+    "walk_all_pure",
+    "walk_hard_centered",
+    "walk_hard_pure",
+    "walk_single_centered",
+    "walk_single_pure",
+    "walk_static_centered",
+    "walk_static_pure"
+  ],
+  "questions": [
+    [
+      "V vs W",
+      "area",
+      "direct"
+    ],
+    [
+      "V vs feedback",
+      "area",
+      "walk_hard_centered"
+    ],
+    [
+      "V vs tuned EASE",
+      "area",
+      "own_tuned"
+    ],
+    [
+      "V vs regional popularity",
+      "area",
+      "regional"
+    ],
+    [
+      "V vs geodesic",
+      "area",
+      "distance"
+    ],
+    [
+      "V vs within area only",
+      "area",
+      "same_only"
+    ],
+    [
+      "V addition vs W",
+      "mix_area",
+      "direct"
+    ],
+    [
+      "V addition vs feedback",
+      "mix_area",
+      "walk_hard_centered"
+    ],
+    [
+      "V addition vs regional combination",
+      "mix_area",
+      "mix_regional"
+    ],
+    [
+      "V addition vs geodesic combination",
+      "mix_area",
+      "mix_distance"
+    ],
+    [
+      "F vs B",
+      "F",
+      "B"
+    ],
+    [
+      "calibrated G vs F",
+      "G",
+      "F"
+    ],
+    [
+      "Flattening S vs M",
+      "S",
+      "F"
+    ],
+    [
+      "Redistribution C vs S",
+      "C",
+      "S"
+    ],
+    [
+      "Broadcast vs C at common b",
+      "common_G",
+      "C"
+    ],
+    [
+      "H vs M",
+      "H",
+      "F"
+    ],
+    [
+      "Full vs row quarter",
+      "F",
+      "prune:rows:0.25"
+    ],
+    [
+      "Full vs row eighth",
+      "F",
+      "prune:rows:0.125"
+    ],
+    [
+      "Full vs global quarter",
+      "F",
+      "prune:abs:0.25"
+    ],
+    [
+      "Full vs global eighth",
+      "F",
+      "prune:abs:0.125"
+    ],
+    [
+      "Rows vs global quarter",
+      "prune:rows:0.25",
+      "prune:abs:0.25"
+    ],
+    [
+      "Rows vs global eighth",
+      "prune:rows:0.125",
+      "prune:abs:0.125"
+    ]
+  ],
+  "binary": "89889a6f45da69e1e3fc4a1a21ea5253ec82f28c36c7f0bf33ff04af30b37f63",
+  "catalog": "3b8e5c5ea45b55a8543981e552037ba0f24adb5c2bb78b0ec75f78dc2a0836e2"
+}
