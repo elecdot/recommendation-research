@@ -1,0 +1,31 @@
+{
+  "total_including_dictionary": 26512,
+  "test_pool": 4250,
+  "distinct": 26512,
+  "checks": [
+    {
+      "role": "screen",
+      "rows": 512,
+      "history": 1758,
+      "targets": 7116,
+      "largest": 198,
+      "boundary_ties": 0
+    },
+    {
+      "role": "validation",
+      "rows": 512,
+      "history": 1880,
+      "targets": 7599,
+      "largest": 321,
+      "boundary_ties": 0
+    },
+    {
+      "role": "test",
+      "rows": 3226,
+      "history": 11423,
+      "targets": 45841,
+      "largest": 202,
+      "boundary_ties": 0
+    }
+  ]
+}

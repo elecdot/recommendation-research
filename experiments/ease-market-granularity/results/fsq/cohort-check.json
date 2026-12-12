@@ -1,0 +1,47 @@
+{
+  "total_including_dictionary": 124298,
+  "test_pool": 43861,
+  "distinct": 124298,
+  "checks": [
+    {
+      "role": "screen",
+      "rows": 1024,
+      "history": 9562,
+      "targets": 38337,
+      "largest": 209,
+      "boundary_ties": 0
+    },
+    {
+      "role": "validation",
+      "rows": 2048,
+      "history": 19601,
+      "targets": 78473,
+      "largest": 225,
+      "boundary_ties": 0
+    },
+    {
+      "role": "test",
+      "rows": 12000,
+      "history": 113534,
+      "targets": 454916,
+      "largest": 266,
+      "boundary_ties": 0
+    },
+    {
+      "role": "chronology",
+      "rows": 12000,
+      "history": 113145,
+      "targets": 452886,
+      "largest": 262,
+      "boundary_ties": 0
+    },
+    {
+      "role": "suffix",
+      "rows": 16789,
+      "history": 159031,
+      "targets": 637053,
+      "largest": 245,
+      "boundary_ties": 0
+    }
+  ]
+}

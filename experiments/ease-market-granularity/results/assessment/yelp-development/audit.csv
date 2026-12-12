@@ -1,0 +1,23 @@
+implementation,arm,rows,max_user_gap,mean_gap,different
+packed sort,background,128,0.0,0.0,0
+packed sort,full,128,0.0,0.0,0
+packed sort,group:backoff,128,0.0,0.0,0
+packed sort,group:visits-64:reuse,128,0.0,0.0,0
+packed sort,alt:visits-64:nonzero_mean,128,0.0,0.0,0
+packed sort,ease_centered_128,128,0.0,0.0,0
+packed sort,walk_centered_best,128,0.0,0.0,0
+packed sort,degree_best,128,0.0,0.0,0
+packed sort,graph_walk,128,0.0,0.0,0
+packed sort,own_tuned,128,0.0,0.0,0
+packed sort,P,128,0.0,0.0,0
+packed sort,incidence_graph_walk,128,0.0,0.0,0
+packed sort,incidence_walk_centered_all,128,0.0,0.0,0
+packed sort,incidence_walk_centered_best,128,0.0,0.0,0
+packed sort,incidence_walk_static_centered,128,0.0,0.0,0
+independent float64,background,128,5.7387465856040265e-06,0.0,0
+independent float64,full,128,0.0,0.0,0
+independent float64,alt:visits-64:nonzero_mean,128,0.0,0.0,0
+independent float64,group:visits-64:reuse,128,0.0,0.0,0
+independent float64,group:backoff,128,0.0,0.0,0
+independent float64,group:exact,128,2.092017641258659e-06,0.0,0
+independent float64,corrected_at_broadcast,128,0.0,0.0,0
