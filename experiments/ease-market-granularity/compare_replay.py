@@ -249,6 +249,13 @@ def compare(replay, final):
                     1,
                     int(a == b),
                 )
+    choices = "fragment/results/lock.json"
+    if present(choices):
+        files = sorted(load(src / choices)["choices"])
+        for attribute in ("rules", "outcomes", "avg"):
+            rows = [Path("fragment/results/choices") / f for f in files]
+            same = sum(load(src / f)[attribute] == load(dest / f)[attribute] for f in rows)
+            record("development", choices, attribute, len(rows), same)
     screen = "results/worlds/screen-lock.json"
     if present(screen):
         ref, new = load(src / screen), load(dest / screen)

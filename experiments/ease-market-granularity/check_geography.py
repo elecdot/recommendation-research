@@ -1,5 +1,6 @@
-"""Isolate thread sensitivity in descriptive Yelp label projections and rank attributions."""
+"""Isolate thread sensitivity in geographic projections, attribution and matched ranking."""
 
+import argparse
 import os
 import tempfile
 from pathlib import Path
@@ -7,7 +8,7 @@ from pathlib import Path
 import attribution
 import geography
 import placebos
-from common import OUT, digest, read, yelp_cohorts
+from common import CACHE, OUT, digest, read, yelp_cohorts
 from context import context
 from study import write_rows
 
@@ -70,5 +71,47 @@ def check():
     write_rows(OUT / "posthoc" / f"replay-geography-{threads}-{omp}.csv", rows)
 
 
+def recheck(task):
+    import external_masks
+    import utility
+
+    threads = int(os.environ["OPENBLAS_NUM_THREADS"])
+    assert int(os.environ["OMP_NUM_THREADS"]) == threads
+    rows = []
+    with tempfile.TemporaryDirectory(prefix="ease-tables-") as d:
+        root = Path(d)
+        if task == "conditioned":
+            external_masks.OUT = root
+            external_masks.tune("yelp")
+            files = [(root / "yelp/conditioned.json", OUT)]
+        else:
+            utility.OUT = utility.CACHE = root
+            utility.main("fsq", "test")
+            files = [(p, OUT) for p in sorted((root / "assessment/fsq-test").glob("*.csv"))]
+            assert len(files) == 5
+            files.append((root / "fsq/events/test/utility.npz", CACHE))
+        for p, dest in files:
+            path = p.relative_to(root)
+            expected = digest(dest / path)
+            actual = digest(p)
+            rows.append(
+                {
+                    "path": str(path),
+                    "threads": threads,
+                    "expected": expected,
+                    "actual": actual,
+                    "match": expected == actual,
+                }
+            )
+            print(task, path, expected == actual, flush=True)
+    write_rows(OUT / "posthoc" / f"replay-{task}-{threads}.csv", rows)
+
+
 if __name__ == "__main__":
-    check()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--recheck", choices=("conditioned", "utility"))
+    args = parser.parse_args()
+    if args.recheck:
+        recheck(args.recheck)
+    else:
+        check()

@@ -85,6 +85,8 @@ uv run --locked python experiments/ease-market-granularity/reproduce.py run
 
 另一次检查中，Yelp 的市场参照位置校正采用三线程可以精确重算 `conditioned.json`。双线程下两套入选斜率及其分数不变，120 个网格分数字段中 4 个有变化，最大的变化为 0.00000222。运行器对 Yelp 与另外两个平台分开调度 `external_masks.py tune`。
 
+[check_geography.py](check_geography.py) 还提供两种可复算的检查。设置 BLAS 和 OpenMP 均为 3，传入 `--recheck conditioned` 会检查[上述 Yelp 归档](results/posthoc/replay-conditioned-3.csv)。同样设置两者均为 2，传入 `--recheck utility` 会检查[随机 Foursquare 用户的五张表及逐人归档](results/posthoc/replay-utility-2.csv)。这一步使用三线程时 48 个匹配 AUC 差值中有 6 个不同，最大变化小于 $2.81\times10^{-9}$。
+
 还要固定用来得到谱向量的 BLAS 线程数。第一次空缓存复算中，双线程改变了 Brightkite 上 14 份分组或低秩部署文件，其中 3 个版本的验证成绩有变化，最大为 0.00026834。在 Foursquare 上双线程同样改变 14 个辅助文件，3 个验证值不同，最大差为 0.000001235。两批差异均在建立新测试结果前发现。单线程下三个数据集的访问簇、负表簇、抽查的低秩包及 SVD 均逐项恢复。运行器在开发拟合期固定了这一设置。按此设置重建后，两个平台的 161 和 165 份打包模型分别与原件完全相同。[谱分解复查](replay_spectral.py)与[全网格复查](repeat_calibration.py)只用于诊断已按旧线程配置运行的私有副本。重测时 `spectral_check.py bright fsq yelp` 输出在 `results/posthoc/*-spectral-*.csv`。簇编号不一致的数量不等于不同组成员关系的数量。
 
 ### 报告和本地交互表
