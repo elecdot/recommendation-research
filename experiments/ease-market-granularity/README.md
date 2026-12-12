@@ -81,6 +81,8 @@ uv run --locked python experiments/ease-market-granularity/reproduce.py run
 
 最早三份模拟的筛选同样需要单线程 BLAS。按两线程重建时，六张表共 26,028 个候选中有 [98 个分数](results/posthoc/replay-early-screens.csv)发生变动，最大为 0.00000949。两套选择和扩搜判据均未改变。用 `OPENBLAS_NUM_THREADS=1` 运行 [check_screen_subset.py](check_screen_subset.py)，传入保留双线程结果的副本根目录，可以逐项重算差异并核实两边的原始哈希。已复核的 98 个候选全部精确恢复。现行运行器将第 1–3 份模拟单独调度。 随后在这些已拟合图上，使用 `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=2 uv run --locked python "$study/check_screen_subset.py" --all` 从头重算六张表的全部 26,028 项。结果与原数组分别逐字节相同。[完整对照](results/posthoc/replay-full-screens.csv)
 
+同城排序与标签置换的六张说明性表也应按单线程重建。三线程下，49 行标签置换记录中有 1 行的市场间和市场内贡献各变动 0.00000256，方向相反。等度数置换后选择斜率的增益最大变动为 0.000000028。在原拟合上运行 `OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 uv run --locked python "$study/check_geography.py"`，六张完整 CSV 与原件逐字节一致。[核对结果](results/posthoc/replay-geography-1-1.csv) · [置换分析](results/development/market-placebos.csv)
+
 还要固定用来得到谱向量的 BLAS 线程数。第一次空缓存复算中，双线程改变了 Brightkite 上 14 份分组或低秩部署文件，其中 3 个版本的验证成绩有变化，最大为 0.00026834。在 Foursquare 上双线程同样改变 14 个辅助文件，3 个验证值不同，最大差为 0.000001235。两批差异均在建立新测试结果前发现。单线程下三个数据集的访问簇、负表簇、抽查的低秩包及 SVD 均逐项恢复。运行器在开发拟合期固定了这一设置。按此设置重建后，两个平台的 161 和 165 份打包模型分别与原件完全相同。[谱分解复查](replay_spectral.py)与[全网格复查](repeat_calibration.py)只用于诊断已按旧线程配置运行的私有副本。重测时 `spectral_check.py bright fsq yelp` 输出在 `results/posthoc/*-spectral-*.csv`。簇编号不一致的数量不等于不同组成员关系的数量。
 
 ### 报告和本地交互表

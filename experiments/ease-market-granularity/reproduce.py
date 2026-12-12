@@ -138,16 +138,13 @@ def stages():
     yield (
         "diagnostics",
         [
-            (3, s)
-            for s in (
-                "yelp_probe.py",
-                "branch_probe.py --range 0 59",
-                "attribution.py",
-                "placebos.py",
-                "geography.py",
-                "geography.py --labels",
-                "mechanism_paths.py",
-            )
+            (3, "yelp_probe.py"),
+            (3, "branch_probe.py --range 0 59"),
+            (1, "attribution.py"),
+            (1, "placebos.py"),
+            (1, "geography.py"),
+            (1, "geography.py --labels"),
+            (3, "mechanism_paths.py"),
         ],
     )
     for name in ("yelp", "bright", "fsq"):
