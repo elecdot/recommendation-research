@@ -86,10 +86,11 @@ def recheck(task):
             files = [(root / "yelp/conditioned.json", OUT)]
         else:
             utility.OUT = utility.CACHE = root
-            utility.main("fsq", "test")
-            files = [(p, OUT) for p in sorted((root / "assessment/fsq-test").glob("*.csv"))]
+            role = "chronology" if task == "chronology" else "test"
+            utility.main("fsq", role)
+            files = [(p, OUT) for p in sorted((root / f"assessment/fsq-{role}").glob("*.csv"))]
             assert len(files) == 5
-            files.append((root / "fsq/events/test/utility.npz", CACHE))
+            files.append((root / f"fsq/events/{role}/utility.npz", CACHE))
         for p, dest in files:
             path = p.relative_to(root)
             expected = digest(dest / path)
@@ -109,7 +110,7 @@ def recheck(task):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--recheck", choices=("conditioned", "utility"))
+    parser.add_argument("--recheck", choices=("conditioned", "utility", "chronology"))
     args = parser.parse_args()
     if args.recheck:
         recheck(args.recheck)

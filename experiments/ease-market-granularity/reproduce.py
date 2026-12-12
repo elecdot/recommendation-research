@@ -226,7 +226,7 @@ def stages():
                 (1, "yelp", "development"),
                 (1, "bright", "test"),
                 (2 if s == "utility.py" else 3, "fsq", "test"),
-                (2, "fsq", "chronology"),
+                (1 if s == "utility.py" else 2, "fsq", "chronology"),
             )
             for p in [label + (" --role " if s == "utility.py" else " ") + role]
         ]

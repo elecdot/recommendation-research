@@ -1,6 +1,6 @@
 # EASE 负权重的分辨率实验
 
-[研究交接](../../agents/ease-market-granularity/README.md) · [报告](../../agents/ease-market-granularity/report.pdf) · [模型与开销交互表](../../agents/ease-market-granularity/explorer.html)
+[研究交接](../../agents/ease-market-granularity/README.md) · [报告](../../agents/ease-market-granularity/report.pdf) · [模型与开销交互表](../../agents/ease-market-granularity/explorer.html) · [本轮复现做到哪里](replication.md)
 
 本目录保存原始协议、评分程序、估计量和汇总结果。下文的命令从仓库根目录运行。用项目的 Python 3.12 虚拟环境、NumPy、SciPy，另需支持 C++17 和 OpenMP 的编译器。参考机为 i9-13900H、Linux/WSL2、15 GiB 可见内存。[锁定依赖](../../uv.lock) · [实测软件与机器](results/timing/machine.json)
 
@@ -62,6 +62,8 @@ curl --fail --location --retry 3 --output artifacts/ease-market-granularity/sour
 
 ## 全流程复现
 
+以下为完整流程的运行说明。本轮第二遍计算在 `sparse-test` 结束，未再运行 `spatial`、`spatial-pricing` 和最终整表导出。原始地理补充实验已完成，结论仍按事后分析处理。
+
 ```bash
 study=experiments/ease-market-granularity
 uv run --locked python "$study/reproduce.py" init /tmp/ease-local-replication
@@ -85,7 +87,7 @@ uv run --locked python experiments/ease-market-granularity/reproduce.py run
 
 另一次检查中，Yelp 的市场参照位置校正采用三线程可以精确重算 `conditioned.json`。双线程下两套入选斜率及其分数不变，120 个网格分数字段中 4 个有变化，最大的变化为 0.00000222。运行器对 Yelp 与另外两个平台分开调度 `external_masks.py tune`。
 
-[check_geography.py](check_geography.py) 还提供两种可复算的检查。设置 BLAS 和 OpenMP 均为 3，传入 `--recheck conditioned` 会检查[上述 Yelp 归档](results/posthoc/replay-conditioned-3.csv)。同样设置两者均为 2，传入 `--recheck utility` 会检查[随机 Foursquare 用户的五张表及逐人归档](results/posthoc/replay-utility-2.csv)。这一步使用三线程时 48 个匹配 AUC 差值中有 6 个不同，最大变化小于 $2.81\times10^{-9}$。
+[check_geography.py](check_geography.py) 还提供三种可复算的检查。设置 BLAS 和 OpenMP 均为 3，传入 `--recheck conditioned` 会检查[上述 Yelp 归档](results/posthoc/replay-conditioned-3.csv)。同样设置两者均为 2，传入 `--recheck utility` 会检查[随机 Foursquare 用户的五张表及逐人归档](results/posthoc/replay-utility-2.csv)。这一步使用三线程时 48 个匹配 AUC 差值中有 6 个不同，最大变化小于 $2.81\times10^{-9}$。设置两者为 1 并传入 `--recheck chronology` 可核对[时间组的五张表和逐人归档](results/posthoc/replay-chronology-1.csv)。[三线程](results/posthoc/replay-chronology-3.csv)时，匹配 AUC 与相应逐人归档有差异。两组的 NDCG 和按物品召回均不受此项差异影响。
 
 还要固定用来得到谱向量的 BLAS 线程数。第一次空缓存复算中，双线程改变了 Brightkite 上 14 份分组或低秩部署文件，其中 3 个版本的验证成绩有变化，最大为 0.00026834。在 Foursquare 上双线程同样改变 14 个辅助文件，3 个验证值不同，最大差为 0.000001235。两批差异均在建立新测试结果前发现。单线程下三个数据集的访问簇、负表簇、抽查的低秩包及 SVD 均逐项恢复。运行器在开发拟合期固定了这一设置。按此设置重建后，两个平台的 161 和 165 份打包模型分别与原件完全相同。[谱分解复查](replay_spectral.py)与[全网格复查](repeat_calibration.py)只用于诊断已按旧线程配置运行的私有副本。重测时 `spectral_check.py bright fsq yelp` 输出在 `results/posthoc/*-spectral-*.csv`。簇编号不一致的数量不等于不同组成员关系的数量。
 
