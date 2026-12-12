@@ -1,0 +1,48 @@
+{
+  "platform": "bright",
+  "dictionary_users": 12671,
+  "dictionary_sha256": "da3ac4629aba659d911fec23905267154aaa9aab2d0090a23b2e5278a00e9bc9",
+  "catalog_items": 16000,
+  "catalog_sha256": "522657880a584fb260d97bccbd52edfa5f6f23b802b205c982ddb834cf98c72d",
+  "training_sha256": "3437c214244d801148f5bb1b7126a4bbec669669dee4a3efc2a2fb182970d60a",
+  "train_edges": 30330,
+  "groups": {
+    "train": {
+      "n": 9591,
+      "positions_sha256": "ba6ba4e920cb8a7a93c21acdb9d459ee632dbafc1da289347e39a1c51540dfe5"
+    },
+    "screen": {
+      "n": 512,
+      "positions_sha256": "a1024788efb8def4bbb3f3b889ef7605064814a58a64657e5a390991f548a552",
+      "matrices": {
+        "inputs": "b63f086e2fadcc0fcedeca6a3748a6c7c87c3470e14e36f15f5d28a4e56576f1",
+        "targets": "461e70c91d77ec938439a7f2480ced2ba6dfd8e30c613ac81848a30fbd26a137"
+      },
+      "history": 1758,
+      "targets": 7116,
+      "cold_history": 349,
+      "cold_targets": 1425
+    },
+    "validation": {
+      "n": 512,
+      "positions_sha256": "ddc3dd0cb6d09d941bd55574df93245fd494a76673b1167bdbdefa745aa3cacb",
+      "matrices": {
+        "inputs": "68b41659e3251711384e3a4e31070f59ad9655c56b120d04aa2bf8c87d021ee9",
+        "targets": "38bc621164fa0f6099d6b40ce1f9a67554d349ecae72aee0822fe74f71880829"
+      },
+      "history": 1880,
+      "targets": 7599,
+      "cold_history": 371,
+      "cold_targets": 1677
+    },
+    "test": {
+      "n": 3226,
+      "positions_sha256": "d208a4f06f2a62f8953e5d61aa1130e8521da2af708b448055b8628739bfd67b"
+    }
+  },
+  "catalog_file_sha256": "01a5ac67aac3e9b51582139c8866e964e080eafc895bee15dc6b11947d29a66d",
+  "market_sha256": "908417ceefc616b27bbd4a2dad636caa8fc87f6cf52e2361fece4816866c2ca5",
+  "markets": 1771,
+  "warm_items": 7515,
+  "preparation_sha256": "77819e252aefb6d3a7dd84d0333434f615066e968b8b6f374571c07ee4c5edeb"
+}

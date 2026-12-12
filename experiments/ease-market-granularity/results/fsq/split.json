@@ -1,0 +1,56 @@
+{
+  "platform": "fsq",
+  "dictionary_users": 66727,
+  "dictionary_sha256": "95b77794f3113919e31e1447f304e4683e9d430eb1262648aee12371b94f88d7",
+  "catalog_items": 38048,
+  "catalog_sha256": "efafa5c550d97c50373c4817dd1669e8dc44641ef195b8ec754eb36dd29e773e",
+  "training_sha256": "b8ff07c030753297235fbeae3c3f48fa4097240a5055935540949b7aac64145e",
+  "train_edges": 325096,
+  "groups": {
+    "train": {
+      "n": 13710,
+      "positions_sha256": "7f4283b7776935844cf9c4bdd61862ec3c49a8b733fe24bece5e21eb35eeb1fa"
+    },
+    "screen": {
+      "n": 1024,
+      "positions_sha256": "1d8e2aa463e6042ce268c32c854699d21b782085941510b9649d4a5f22f5b213",
+      "matrices": {
+        "inputs": "9f66cc5e0c62adfdcda97eaa8633a25c088535ff02c2962f6cf5b5a4d013e752",
+        "targets": "34c71140232f3b419c09adfe76ff0868720476eb690b7e1ffa22b135a284a720"
+      },
+      "history": 9562,
+      "targets": 38337,
+      "cold_history": 99,
+      "cold_targets": 348
+    },
+    "validation": {
+      "n": 2048,
+      "positions_sha256": "28802b5aa95e6168b87f96b9d65ce2f6d33a56abda04eeffd419c1cde0c1e9db",
+      "matrices": {
+        "inputs": "5729010e19ca7dfd835566989e44c97f267d7d90b43eb93d9ba1bbc3752b0095",
+        "targets": "5d4f3f43ed187c730d3cde55baf84758f49fb6e6caf4ee81f8275f3a7ba44a4e"
+      },
+      "history": 19601,
+      "targets": 78473,
+      "cold_history": 189,
+      "cold_targets": 824
+    },
+    "test": {
+      "n": 12000,
+      "positions_sha256": "81bedc52871448b39fc7dc5400f1326abb83b76fbe23e77954f7777895b11c12"
+    },
+    "chronology": {
+      "n": 12000,
+      "positions_sha256": "44c93c2a1d0653f19e5a3b344861ea411aad150eb14247cb8ba424be319d2578"
+    },
+    "unused": {
+      "n": 16789,
+      "positions_sha256": "54ff86233bbbd0b751a260fc8c38dc95515d2d499f3389eb7a22524e9128a948"
+    }
+  },
+  "catalog_file_sha256": "580296004cd1f0f686aab78058366deb8ae51fd4288661af3024fa0cf7c3097a",
+  "market_sha256": "6c057cd9c2c0e08d61a4e9b96191c67deb0b0367be49ed05f812e5202016b622",
+  "markets": 404,
+  "warm_items": 36364,
+  "preparation_sha256": "77819e252aefb6d3a7dd84d0333434f615066e968b8b6f374571c07ee4c5edeb"
+}
