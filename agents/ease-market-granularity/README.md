@@ -12,10 +12,12 @@
 
 已有的图零模型、关系蒸馏、稀疏例外与邻域补分方法会限制算法的新颖性。新的比较把这些操作放在相同正表和相同用户上，进一步区分只看分组计数、利用正表隐含的零值和显式存储负边。按市场与精确热度分组时，排除候选自身后只剩一个来源的格子覆盖了筛选档案可用负幅度的 30.13%。[原始论文、先例和代数推导](../../experiments/ease-market-granularity/related-work.md) · [身份覆盖](../../experiments/ease-market-granularity/results/development/identity-exposure.csv)
 
+在 24 份市场与物品边际固定的模拟中，**24/24** 重现了 +0.003827 的历史增量，平均 +0.010744。换为市场条件均值作对手后，真实增量是 +0.003606，**0/24** 达到。只合并历史来源时，进一步复用正边位置使模拟中的差距消失，却在真实拟合和真实评价同时出现时留下 +0.002432。[选择、交叉替换、区间和数值复核](../../experiments/ease-market-granularity/matched-report.md) · [有限正则与不可辨识性](../../experiments/ease-market-granularity/finite-prior.md)
+
 ## 判断
 
 若经过独立校准的分组规则保有完整模型的实用收益且省下额外的负边表，就有压缩价值。若一个只用正表的廉价对照达到同样效果，应以它为竞争者。稀有分组可能隐含具体身份，市场标签也无法记录每次曝光。
 
 ## 下一步
 
-按固定参照库与相同筛选程序完成 24 个市场条件模拟，在新地点数据上以独立档案挑战候选方法。Foursquare 从独立词表队列选了 38,048 个地点，训练用户、互动数与每个档案长度的人数都与 Yelp 匹配。另用 Brightkite 检查极短历史。[外部划分](../../experiments/ease-market-granularity/external-design.md) · [方法比较和实用门槛](../../experiments/ease-market-granularity/model-plan.md)
+在另外 48 份模拟中固定系数复核正边校正，并在新地点数据上以独立档案挑战候选方法。Foursquare 从独立词表队列选了 38,048 个地点，训练用户、互动数与每个档案长度的人数都与 Yelp 匹配。另用 Brightkite 检查极短历史。[第二轮固定判据](../../experiments/ease-market-granularity/resolution-design.md) · [外部划分](../../experiments/ease-market-granularity/external-design.md) · [方法比较和实用门槛](../../experiments/ease-market-granularity/model-plan.md)
