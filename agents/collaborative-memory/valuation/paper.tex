@@ -15,27 +15,29 @@
 \newcommand{\E}{\mathbb E}
 \newcommand{\TV}{\operatorname{TV}}
 \setlength{\emergencystretch}{1.5em}
-\title{\bfseries Learning the Price of Forgotten Information\\[2mm]\large What aggregate histories reveal about future decisions}
+\title{\bfseries Can a Recommendation Also Audit Itself?\\[2mm]\large Learning when to pay for an extra bit after raw profiles are discarded}
 \author{Collaborative memory investigation \quad$\cdot$\quad Research draft}
 \date{19 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-A platform keeps all item pairs and discards individual profiles.
-Can it learn from many past markets whether retaining additional information
-would be worth its cost? We exhibit two distinct obstructions.
-First, when markets differ through an interaction of order at least five,
-a polynomial number of large tables need not suffice to estimate
-even the average value of a single extra rule. For a binary family we
-derive the minimax rate at all sizes and exact limits between and at
-successive transitions. Saving one bit per market, the decision actually
-made with full profiles, allows a polynomial number of markets to suffice.
-We characterize the statistical price of requiring that bit to preserve
-the decision. We derive the regret of a learner that chooses which records to acquire. Seeing the free table before choosing can change its rate, even with the same free action available under both protocols. Second, for a market with several contexts, archives
-can identify the unconstrained value and still fail to identify the
-return to any individual budget slot. We derive the number of linked
-tables needed for exact identification and delimit the implications of
-that threshold for approximate valuation.
+A platform deciding whether to commission a richer rule sees historical
+pair counts but no record of subsequent rewards. Can the single bit
+that deploys a rule also teach the platform what it was worth?
+We analyze a family of binary markets varying through one interaction
+of order $k\ge5$. With counts alone, uniformly estimating the average
+value of the ideal direction requires superpolynomially many markets
+as the number of users per market grows. We give the minimax rate and
+sharp limits at successive moment transitions. For even sample sizes,
+saving the majority bit learned in each market permits an unbiased
+audit of that trained rule's gain on new people. We quantify the
+tradeoff between deployment fidelity and valuation error. When the
+platform learns by choosing what to commission, we derive matching
+regret bounds over adaptive encoders. Even with the same free choice
+available, seeing today's pair table before committing to a purchase
+can change the rate. These guarantees require the specified row model.
+A fourth-order perturbation with identical population pair statistics
+can bias the audit.
 \end{abstract}
 \input{intro}
 \input{scalar}
@@ -48,8 +50,6 @@ that threshold for approximate valuation.
 \input{sequential}
 \input{contracts}
 \input{timing}
-\input{snapshots}
-\input{scope}
 \input{checks}
 \input{references}
 \end{document}

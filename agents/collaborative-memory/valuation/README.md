@@ -1,6 +1,6 @@
 # 在旧记录已删除后，怎样学会给新记录定价？
 
-2026-12-19 · [协同记忆研究](../README.md) · [英文论文 PDF](paper.pdf) · [LaTeX](paper.tex) · [相关工作核对](precedents.md)
+2026-12-19 · [协同记忆研究](../README.md) · [单比特与时序 PDF](paper.pdf) · [共享预算 PDF](budget.pdf) · [LaTeX](paper.tex) · [相关工作核对](precedents.md)
 
 ## 问题
 
@@ -24,7 +24,11 @@
 | [如何计费](contracts.tex) | 若按到达市场数发放额度，跳过可结转，交替跳过与双位审核便可在保全多数决时达到 $\sqrt B$ 阶。允许局部直接执行原始多数决或留下代表性回报也改变原问题。 |
 | [在 $2^p$ 种情境中只改 $h$ 个](snapshots.tex) | 单独实验假设每市场最多 $L$ 张相互关联的独立批次表，且已知所有批量组合下表的精确联合分布。无上限的最优纠正总价值一张表就能识别。任一指定 $1\le h<2^p$ 的受限价值，以及任一边际位的价值，若要对任意混合律精确识别，都要求能识别整个混合律。临界张数渐近等于 $2^p/(1+p+k+\binom{p+k}2)$。 |
 
-最后一行的量词很强。即使额外提供固定有限条独立原始记录，精确界仍成立。若混合律限于可数支撑，或只需近似总价值，结论会变。两种给出同档案的先验，其总价值差至多为 $Ca\min\{1/L,1/(1+p)\}$，而一项边际差可能与该项完整量程同阶。[精度、例外与审计方案](scope.tex)
+最后一行的量词很强，另见[共享预算独立稿](budget.tex)。即使额外提供固定有限条独立原始记录，精确界仍成立。若混合律限于可数支撑，或只需近似总价值，结论会变。两种给出同档案的先验，其总价值差至多为 $Ca/((1+p)L)$，而一项边际差可能与该项完整量程同阶。[精度、例外与审计方案](scope.tex)
+
+### 哪些用法会错
+
+[最后一轮独立审阅](../decision-referee.md)给出了两个精确反例，[独立程序](../decision_referee.py)逐项验证。第一，两个世界甚至可以给出同样的四人原始样本分布，训练出来的多数决同值，知道真实方向的理想收益却不同。第二，五题四人时，给均匀行分布加入四项乘积相关 $x_1x_2x_3x_4/2$ 的相对扰动。总体所有两两概率保持不变，真实部署增益为零，下方十五个最短划分平均的审核却报出 $9/320$ 的正收益。该公式对纯高阶模型的正确性不能由单项和两两率证实。两个反例已加入[正文](checks.tex)。
 
 ### 怎样用一位给自己做审核
 
@@ -55,8 +59,9 @@ uv run --locked python experiment.py --out "$out/finite.csv"
 uv run --locked python experiment.py --scaled --reps 512 --out "$out/scaled.csv"
 uv run --locked python timing.py --out "$out/timing.csv"
 uv run --locked python check_timing.py
+uv run --locked python ../decision_referee.py
 for f in timing finite scaled; do cmp "$out/$f.csv" "$f.csv"; done
-latexmk -pdf -halt-on-error -outdir="$out" paper.tex
+latexmk -pdf -halt-on-error -outdir="$out" paper.tex budget.tex
 ~~~
 
 [第一套程序](audit_price.py)用不同实现检查无偏性、225 个划分对、六档价格问题与九组模素数秩。[第二套程序](check_timing.py)枚举有序样本、检查余数和近似审计，直接按多项分布抽计数复核时序，不依赖位打包生成器。没有把有限秩例子当作普遍定理的证明。

@@ -1,0 +1,88 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,booktabs,microtype,graphicx}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{154563}
+\definecolor{teal}{HTML}{006C66}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=teal,citecolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\operatorname{TV}}
+\setlength{\emergencystretch}{1.5em}
+\title{\bfseries What Is One More Exception Worth?\\[2mm]\large Exact and approximate identification from linked aggregate tables}
+\author{Collaborative memory investigation \quad$\cdot$\quad Research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A platform can improve a default decision for a limited number of
+contexts in each population. After raw profiles are discarded, can
+aggregate counts still identify the expected gain from one additional
+exception? We give the analyst the full joint law of a fixed number
+of linked single and pair tables for every choice of batch sizes.
+One table suffices for the value of unlimited improvements.
+For a binary response model, identifying any one specified nontrivial
+capacity value or any specified marginal slot over arbitrary mixing
+laws requires enough linked tables to identify the entire mixing law.
+We characterize this threshold and its asymptotic dependence on
+context length. A fixed number of extra raw observations need not
+restore identification. Nevertheless, the absolute ambiguity in
+normalized total utility can be small, and we bound its size.
+\end{abstract}
+\input{snapshots}
+\input{scope}
+\section{Scope and related work}
+\paragraph{Partial sums and projections.}
+The question of identifying an exchangeable sequence from the
+one-dimensional laws of all partial sums goes back to Aldous.
+Evans and Zhou \cite{ez} give a positive result for countable nonnegative
+mixtures. Lin \cite[\S2.3]{lin} constructs a four-valued counterexample
+via generating functions and a sharp projection criterion
+\cite{cw}. Differential operators based on missing polynomial directions
+also appear in projection-based price recovery \cite{lim}. We use these
+tools with multiple linked tables. The extra step is to show that
+\emph{every} missing polynomial relation can change a specified slot
+value, even with a bounded number of additional raw records. To count
+the required linked tables we apply the invariant-cone rank bound of
+Blomenhofer and Casarotti \cite{bc}. Our cone is related to marginal
+exponential families \cite{mort}. Up to signs in the choice arguments,
+it sums over hidden choices in a fully connected binary pair model.
+
+\paragraph{Finite verification and limits.}
+Using $k=5$, the companion program \texttt{audit\_price.py}
+evaluates Jacobians over a prime field at explicitly seeded
+arguments. It obtains full ranks $2^p$ for $p=1,\ldots,9$
+at respectively $1,1,1,1,1,1,2,3,5$ linked tables, meeting the
+parameter-count lower bound for these sizes. A nonzero minor modulo
+the prime witnesses a nonzero polynomial minor over the reals.
+The asymptotic statement uses the proof above.
+
+This experiment grants exact laws at all sizes. Recovering values
+from finite samples, estimating how many separate releases are
+worth their storage cost and optimizing access to raw records are
+distinct statistical design problems. Releasing cumulative snapshots
+as a way to simulate independent batches requires a common law and
+a known order, without deletions, changing populations or extra noise.
+No claim is made that $p$-bit exceptions minimize total memory.
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{thebibliography}{99}
+\small
+\setlength{\itemsep}{1.5pt}
+\bibitem{cw} J. A. Cuesta-Albertos, R. Fraiman and T. Ransford. \href{https://personales.unican.es/cuestaj/CramerWold.pdf}{A sharp form of the Cram\'er--Wold theorem}.
+\bibitem{bc} A. T. Blomenhofer and A. Casarotti. \href{https://arxiv.org/abs/2312.12335}{Nondefectivity of invariant secant varieties}.
+\bibitem{ez} S. N. Evans and X. Zhou. \href{https://statistics.berkeley.edu/sites/default/files/tech-reports/544.pdf}{Identifiability of exchangeable sequences with identically distributed partial sums}.
+\bibitem{odlyzko} A. M. Odlyzko. \href{https://www-users.cse.umn.edu/~odlyzko/doc/arch/random.vectors.pdf}{On subspaces spanned by random selections of $\pm1$ vectors}.
+
+\bibitem{lin} J. Lin. A negative answer to a problem of Aldous on
+determination of exchangeable sequences. \arxiv{1507.00678}.
+\bibitem{lim} T. Lim and Y. Zhang. Random basket quotes. Minimax
+distributional recovery and price estimation. \arxiv{2611.41688}.
+\bibitem{mort} G. Mont\'ufar and J. Morton. Dimension of marginals
+of Kronecker product models. \arxiv{1511.03570}.
+\end{thebibliography}
+\end{document}

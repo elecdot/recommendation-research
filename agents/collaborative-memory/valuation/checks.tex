@@ -152,6 +152,27 @@ for four rational parameters and the local polynomial audit on a
 301-point parameter grid. At six noise levels an independent finite
 linear program for the second-moment Gaussian experiment agrees with
 the continuous price formula within $10^{-6}$ on the tested grids.
-A separate modular Jacobian calculation tests the direction count for
-$p=1,\ldots,9$ with five answers. These are finite checks. The
-analytic arguments establish the general limits.
+These are finite checks. The analytic arguments establish the general limits.
+
+\paragraph{Two ways the audit could be misinterpreted.}
+The unbiased target is $V_n$, the performance of the rule trained
+on $n$ people. Take $n=4$ and mix the magnitudes $1/4,3/4$ with
+weights $15/16,1/16$ in one population and $0,1/2$ with weights
+$10/16,6/16$ in the other. Signs are fair. Both laws have second
+and fourth moments $3/32$ and $3/128$. Even the entire four-person
+sample therefore has identical law. The trained values are both
+$33/512$ whereas the ideal values are $9/64$ and $3/32$.
+
+The second failure concerns departures from \eqref{eq:law}.
+With five answers and four rows, give each profile probability
+\[
+              2^{-5}(1+x_1x_2x_3x_4/2).
+\]
+The population singles and pairs agree with those at $\theta=0$.
+The true gain of majority is zero since the fifth answer is independent
+and fair. Yet the corrected audit for the partition $(12)(34)(5)$
+has expectation $9/64$. Enumeration gives this bias in three of
+the 15 partitions and zero in the rest, hence mean bias $9/320$.
+This check concerns matching \emph{population} marginals. It does
+not assert equality of empirical table laws. The audit requires a
+substantive model assumption about unreported interactions.

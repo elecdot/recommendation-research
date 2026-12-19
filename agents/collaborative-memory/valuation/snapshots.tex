@@ -1,15 +1,24 @@
 \section{A shared budget can destroy identification}\label{sec:snapshots}
 
-Large amounts of data can overcome poor conditioning for the single
-coefficient above. A constrained menu gives a different obstruction.
-Even learning each context's value distribution exactly can leave the
-value of \emph{jointly} rationing a resource unidentified.
+Imagine a recommender that can replace its default suggestion with
+a better one in a limited number of situations. Each exception has
+the same cost. A catalog of possible improvements is rebuilt for
+each market and the provider wants to decide how many slots to fund
+before seeing that market. Even learning each context's value
+distribution exactly can leave the value of \emph{jointly} rationing
+this resource unidentified.
 
 \paragraph{Model.}
 Let $W\in\{0,1\}^p$ be an observed context, uniform on $M=2^p$ values.
 A market has a vector $\vartheta\in[-a,a]^M$ drawn from an arbitrary
-law $\pi$ on the cube. Conditional on $W=w$, the $k$ choices have law
-\eqref{eq:law} with parameter $\vartheta_w$. Each row contains the
+law $\pi$ on the cube. Take $p\ge1$, $0<a<1$ and $k\ge5$. In a given
+market draw independent rows, each with uniform context. Conditional
+on $W=w$, the $k$ choices $x\in\{-1,1\}^k$ have law
+\begin{equation}\label{eq:law}
+ P_{\vartheta_w}(x)=2^{-k}\left(1+\vartheta_w\prod_{i=1}^k x_i\right).
+\end{equation}
+A new user reveals the context and the first $k-1$ signs. Success is
+predicting the last sign. Each training row contains the
 $p$ context bits and $k$ choice bits. All market laws are strictly
 positive, the context frequencies are identical, and every population
 moment of order below $k$ is the same across markets.
@@ -244,11 +253,21 @@ menu at $h=M$ with access to all size laws.
 The same separation persists for large new markets if the analyst
 first sees a single new pooled pair table. Revealing the raw records
 would make the $h$-slot rule attainable in the limit. Without them,
-the new table is asymptotically uninformative about $\vartheta$:
-its feature means and covariances are common for $k\ge5$, and the
-finite-dimensional full-lattice local limit argument in
-Lemma~\ref{lem:local} gives uniform total variation convergence to a
-common discretized Gaussian on this compact parameter set. Thus even
+the new table is asymptotically uninformative about $\vartheta$.
+Indeed its row feature means and covariances are common for $k\ge5$.
+In binary coordinates the zero, singleton and two-item outcomes have
+probability uniformly bounded below. Their differences span the full
+integer lattice. For the row characteristic functions $\phi,\phi_0$
+of any parameter and the zero parameter, both moduli are uniformly
+below one away from zero on the Fourier cube and bounded by
+$e^{-c\|t\|^2}$ near zero. Locally $|\phi(t)-\phi_0(t)|\le C\|t\|^3$.
+For dimension $D=d+\binom d2$ and batch size $n$, integrating the
+difference of the $n$th powers gives a pointwise mass difference at most
+$C n\int_{\mathbb R^D}\|t\|^3 e^{-c(n-1)\|t\|^2}dt+O(e^{-c'n})
+=O(n^{-(D+1)/2})$. A ball of radius $R\sqrt n$ about the common
+mean contains $O_R(n^{D/2})$ integer points, and each law puts at
+most $O(R^{-2})$ mass outside. This proves uniform convergence in
+total variation to the reference table law for fixed $p,k$. Thus even
 allowing the purchase decision to depend on that table changes either
 prior's payoff by $o(1)$. Here the comparison with no purchase uses
 the stipulated default. A system free to apply arbitrary corrections

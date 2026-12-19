@@ -32,9 +32,8 @@ contract to isolate what aggregation itself can do. In particular,
 aggregate counts are not a privacy guarantee.
 
 \paragraph{Questions and contributions.}
-We vary three quantities independently, namely the size $n$ of a homogeneous
-market, the number $B$ of independent markets, and in a separate
-identification problem the number $L$ of linked tables from one market.
+We vary both the size $n$ of each market's training sample and the
+number $B$ of independent markets whose archives are available.
 The unknown law across markets, the ability to request a richer decision,
 and the absence of archived evaluations of that decision are essential.
 \begin{itemize}
@@ -57,14 +56,6 @@ the current decision and teach the platform whether to commission the
 next one. We give matching regret bounds. At fixed $k\ge5$ a free
 table presented \emph{before} this choice can improve the rate, even
 though its expected advantage for selecting a sign vanishes.
-\item \textbf{Coupled choices.} When an improvement can be used in at
-most $h$ of $2^p$ contexts, the expected value of \emph{one specified}
-nontrivial budget identifies a sharp boundary of the experiment.
-For unrestricted mixing laws it is identifiable precisely when the
-entire mixing law is, even though the value without a cap is identifiable
-from one table per market with access to every size law.
-The exact threshold can be exponentially large in $p$. The ambiguity
-in normalized payoff need not be large. We bound that ambiguity as well.
 \end{itemize}
 
 \begin{table}[!htbp]
@@ -154,7 +145,11 @@ factors \cite[Corollaries 5.1--5.2]{kc}. Stochastic feedback graphs
 \cite{edge} can also interpolate between weak and strong observability.
 In costly bandits the observations themselves can be purchased
 \cite{tucker,schur,gong}. In our model the learner designs the message
-from the local rows. The same message must support the current action.
+from the local rows. The same message must support the current action. Related
+experimentation tradeoffs with observed rewards appear in \cite{slw}.
+Our leave-one-out statistic is the one-bin formula of
+\cite[eq.~(37)]{braga} in signed units. We ask whether it can be
+estimated after the rows producing that formula are gone.
 The lower bound limits the extra information any such mechanism can
 extract at a given cost in lost hits. In Section~\ref{sec:timing}
 the table also acts as a context. We derive a margin bound
@@ -165,19 +160,3 @@ when a surrogate arrives after the action and spending reveals the
 primary outcome. Our table precedes the final recommendation,
 affects its free value, and can change whether a direction is purchased.
 The subsequent outcome is never observed.
-
-\paragraph{Partial sums and projections.}
-The question of identifying an exchangeable sequence from the
-one-dimensional laws of all partial sums goes back to Aldous.
-Evans and Zhou \cite{ez} give a positive result for countable nonnegative
-mixtures. Lin \cite[\S2.3]{lin} constructs a four-valued counterexample
-via generating functions and a sharp projection criterion
-\cite{cw}. Differential operators based on missing polynomial directions
-also appear in projection-based price recovery \cite{lim}. We use these
-tools with multiple linked tables. The extra step is to show that
-\emph{every} missing polynomial relation can change a specified slot
-value, even with a bounded number of additional raw records. To count
-the required linked tables we apply the invariant-cone rank bound of
-Blomenhofer and Casarotti \cite{bc}. Our cone is related to marginal
-exponential families \cite{mort}. Up to signs in the choice arguments,
-it sums over hidden choices in a fully connected binary pair model.
