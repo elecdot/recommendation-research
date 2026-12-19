@@ -1,0 +1,221 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=22mm,top=23mm,bottom=22mm,headheight=16pt,headsep=7mm,footskip=10mm]{geometry}
+\usepackage{lmodern}
+\usepackage{fontspec,xeCJK}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setCJKmainfont{Noto Serif CJK SC}[BoldFont={Noto Serif CJK SC Bold}]
+\setCJKsansfont{Noto Sans CJK SC}[BoldFont={Noto Sans CJK SC Bold}]
+\usepackage{amsmath,amssymb,tabularx,booktabs,fancyhdr,xcolor,pgfplots,tcolorbox}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{132F46}
+\definecolor{heather}{HTML}{456070}
+\definecolor{accent}{HTML}{006D65}
+\definecolor{ochre}{HTML}{9A450C}
+\definecolor{tint}{HTML}{EDF6F5}
+\definecolor{rule}{HTML}{B5CACA}
+\usepackage[unicode,colorlinks=true,linkcolor=accent,urlcolor=accent,filecolor=accent,
+ pdftitle={协同推荐究竟可以忘掉什么？},pdfauthor={协同信息研究}]{hyperref}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{heather}协同推荐\enspace / \enspace 研究简报}
+\fancyhead[R]{\sffamily\small\color{heather}2026 年 12 月 19 日}
+\fancyfoot[L]{\sffamily\footnotesize\color{heather}独立研究稿\quad 统计决策与推荐系统}
+\fancyfoot[R]{\sffamily\small\color{accent}\textbf{\thepage}\enspace/\enspace 4}
+\renewcommand{\headrule}{\color{rule}\hrule height .5pt}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{6pt}
+\setlength{\emergencystretch}{1.2em}
+\renewcommand{\arraystretch}{1.36}
+\newcommand{\topic}[2]{{\color{accent}\sffamily\bfseries\small #1\par}
+ \vspace{1mm}{\color{ink}\sffamily\bfseries\fontsize{22}{28}\selectfont #2\par}\vspace{1.5mm}}
+\newcommand{\subtopic}[1]{\par\vspace{2mm}{\sffamily\bfseries\color{ink}\fontsize{13}{17}\selectfont #1\par}\nopagebreak}
+\newcommand{\source}[1]{\par{\sffamily\color{heather}\fontsize{9.2}{13.8}\selectfont #1\par}}
+\newcommand{\term}[1]{{\sffamily\bfseries\color{accent}#1}}
+\newenvironment{answer}{\begin{tcolorbox}[colback=tint,colframe=tint,boxrule=0pt,arc=1.5mm,
+ left=3mm,right=3mm,top=1.6mm,bottom=1.6mm,before skip=2mm,after skip=1mm]
+ \color{ink}\sffamily}{\end{tcolorbox}}
+\newcommand{\barref}[1]{\vfill\noindent{\color{rule}\rule{\linewidth}{0.5pt}}\source{#1}}
+\begin{document}
+\color{ink}
+\fontsize{10.9}{17.4}\selectfont
+\topic{01\quad 决策之前}{协同推荐究竟可以忘掉什么？}
+
+\begin{answer}
+如果只想重做今天的选择，存下动作可能就够了。如果未来还要知道当时有没有选错，先检查哪些证据一旦删去，连错误的方向都辨认不了。
+\end{answer}
+
+\subtopic{能说出哪几种请求值得改选吗？}
+
+设一位新用户回答了两个二选一问题，答案为 $x,y\in\{-1,+1\}$。目标答案 $Z$ 还没有揭晓。旧规则预测 $-xy$，新规则预测 $xy$。每次改选付出相当于 0.05 次命中的代价。系统只有过去不同市场的单项与两两计数。
+
+以下是一次\textbf{合成演示}。在新用户答题之前，系统已能给出四个输入下的预期净收益范围。每一行按该类请求出现 1,000 次计，已经扣费。
+
+\begin{center}
+\sffamily\small
+\begin{tabular*}{.97\linewidth}{@{\extracolsep{\fill}}cccrl@{}}
+\toprule
+已知回答 & 原预测 & 新预测 & 每千次净增命中区间 & 判断\\
+\midrule
+$(-,-)$ & $-$ & $+$ & $[236.0,\ 943.3]$ & \term{改选}\\
+$(-,+)$ & $+$ & $-$ & $[-490.2,\ 104.1]$ & {\color{ochre}未决}\\
+$(+,-)$ & $+$ & $-$ & $[-490.5,\ 102.9]$ & {\color{ochre}未决}\\
+$(+,+)$ & $-$ & $+$ & $[235.3,\ 942.7]$ & \term{改选}\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\source{模拟中有 4,096 个独立市场，每个 811 人。四格同时置信水平至少 95\%。上下端向外取整。能判定的是各类请求的期望收益。无法预言某个新用户的实际回答。}
+
+\subtopic{四个判断共同缺的是哪一个数？}
+
+实际命中差为 $XYZ$。令 $T=\mathbb E[XYZ]$，按新市场、新用户的分布取期望。在出现概率为正的输入上，改选的条件净收益为
+\[
+ \frac{T+x\mathbb E[YZ]+y\mathbb E[XZ]+xy\mathbb E[Z]}
+ {1+x\mathbb E[X]+y\mathbb E[Y]+xy\mathbb E[XY]}-0.05 .
+\]
+若只知道总体单项和两两概率，除 $T$ 外的量都能直接算出。哪怕 $T$ 仍有一段可能范围，也能先处理收益全为正或全为负的输入。其余输入要么维持默认选择，要么再评估额外证据值多少钱。
+
+\subtopic{如果可以自己设计最初的日志}
+
+当用途已知且能读用户行时，先试直接累计 $XYZ$。上例保留六个总数和两个新计数需要 158 位。若当时就能多统计一次乘积，七个总数只需 154 位。后面的研究解决的是旧档案已经失去同一用户各项回答之间关联的情形。
+
+\barref{对应材料\quad \href{heterogeneity/tails.pdf}{两个计数的论文，第 6 节}\quad
+\href{heterogeneity/tail-demo.json}{五组演示结果中的 partial}\quad
+\href{heterogeneity/tail_demo.py}{运行程序}}
+
+\newpage
+\topic{02\quad 花钱之前}{有些审核，事前无法知道值不值}
+
+每个市场先从同一个未知总体独立抽到自己的偏好规律，再按它独立抽取 $n$ 位用户。每个市场只交出六个整数和，市场等权。我们关心同一套规则在下一个独立市场中的表现。
+
+\begin{answer}
+可能存在两种需要相反推荐的人群，它们生成的\textbf{整张旧计数表的概率分布完全相同}。即使无限次观察同一规模的市场，也分不出这两个解释。只构造两份碰巧有相同计数的历史，还不足以说明这一点。
+\end{answer}
+
+\subtopic{市场间的差异，有多大就能掩盖方向？}
+
+设六个可见符号均值在市场间的方差之和不超过 $h^2$，让 $nh^2$ 趋于 $\tau$，每个市场的人数与市场个数同时增加。取 $w=\min(1,\tau/6)$。只在两个方向中统一选一个、允许随机决策且改选无费用时，有两条精确的极限界。
+
+\begin{center}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lr@{}}
+\toprule
+任务 & 最小最坏期望损失\\
+\midrule
+估计两种方向的命中差 $T$，按绝对误差计 & $w$\\
+选一个方向，相对知道平均用户分布的最佳规则 & $w/2$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+这回答一类人群的最坏情况。面对具体档案，完整的计数分布还可能排除某些解释。一个可执行的改进是，只在新证据足以判明方向时覆盖已有决定。若证书错判概率不超过 $\alpha$，覆盖给原规则增加的最坏期望损失就不超过 $\alpha$ 次命中。
+
+\subtopic{在四种输入上分别行动，值得再收一批证据吗？}
+
+平台可以在新请求出现前，向另一批独立市场各随机抽一人，\textbf{每个新市场只留一位} $XYZ$。令 $\kappa$ 为整批审核分摊到每次请求的代价。当四种输入的净改选收益都恰为零时，审核不可能改善选择。平台可以限制在这种人群上购买审核的概率。
+
+以 $\tau=3$、改选费 $0.10$、审核费 $0.04$ 为例，当旧市场数、人数、新市场数都增大时，相对知道真实平均分布且同样支付改选费的逐格最优规则，极限结果如下。
+
+\begin{center}\sffamily\small
+\begin{tabular*}{.94\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+无差异人群上的购买概率上限 & 0 & 50\% & 100\%\\
+\midrule
+含审核费的最小最坏期望遗憾 & 0.250 & 0.145 & 0.040\\
+\bottomrule
+\end{tabular*}
+\end{center}
+
+要把最坏损失降到最后一列，系统就必须允许有些无差异人群几乎总被审核。这里的约束只针对四格净改选收益同时为零的人群，不是对所有亏损交易的错误批准率保证。最难的人群可以随规模变化。
+
+\barref{对应材料\quad \href{heterogeneity/paper.pdf}{异质市场主稿，第 6 至 10 节}\quad
+\href{assurance/README.md}{购买规则与压力测试}\quad \href{mission-science.md}{独立总审阅}}
+
+\newpage
+\topic{03\quad 再压缩之前}{两个次数何时能胜过一整套统计量？}
+
+每来一张表，先计算 $D_-=(\sum X-\sum YZ)/2$ 和 $D_+=(\sum X+\sum YZ)/2$ ，分别累计绝对值达到门槛的市场数。这两个次数能否保住日后查错的能力？
+
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[
+ width=.98\linewidth,height=5.5cm,axis lines=left,axis line style={heather},
+ xmin=-100,xmax=100,ymin=0,ymax=.035,scaled y ticks=false,clip=false,
+ xtick={-90,-46,0,46,90},ytick={0,.01,.02,.03},yticklabels={0,1,2,3},
+ tick label style={font=\sffamily\small},tick align=outside,
+ ylabel={单个取值的概率（\%）},xlabel={一个市场中的计数差 $D_-$},
+ label style={font=\sffamily\small},legend columns=2,
+ legend style={draw=none,at={(.5,1.02)},anchor=south,font=\sffamily\small,
+ /tikz/every even column/.append style={column sep=14pt}}]
+\fill[accent!8] (axis cs:-100,0) rectangle (axis cs:-45.5,.035);
+\fill[accent!8] (axis cs:45.5,0) rectangle (axis cs:100,.035);
+\draw[heather,dashed] (axis cs:-45.5,0)--(axis cs:-45.5,.035);
+\draw[heather,dashed] (axis cs:45.5,0)--(axis cs:45.5,.035);
+\addplot[ink,very thick,no marks] table[x=difference,y=positive,col sep=comma]{heterogeneity/tail-plot.csv};
+\addlegendentry{新规则更好，$T=+0.9$}
+\addplot[accent,dashed,very thick,no marks] table[x=difference,y=negative,col sep=comma]{heterogeneity/tail-plot.csv};
+\addlegendentry{旧规则更好，$T=-0.9$}
+\node[font=\sffamily\small,text=accent] at (axis cs:-72,.025) {计入次数};
+\node[font=\sffamily\small,text=accent] at (axis cs:72,.025) {计入次数};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\source{有限合成例。每个市场 811 人，两种人群的 $D_-$ 均值都是零，方差都是 $0.95n$。计数差落在两侧阴影内及更远处的概率分别为 0.237\% 和 10.116\%。图外概率小于 0.03\%。}
+
+\subtopic{比图中的例子更强的结论}
+
+先任意指定有限阶数 $m$。即使精确保存所有市场表的各项幂与交叉乘积到 $m$ 阶的总和，也有两族人群让这样的档案几乎无法区分。在市场数和人数同时增大时，强制选一个方向的最小最坏错率趋于一半。这两个越阈计数却能以趋近一的概率确认正确方向。不同 $m$ 可以用不同的人群。图片只展示了前两阶相同的一个有限例子。
+
+\begin{answer}
+也有反向例子。即使逐个市场保留是否越阈，两种需要相反选择的人群仍能完全同律，但普通二阶交叉积就能辨认它们。让每市场人数和市场数共同增大。在论文规定的两类人群并集上，合用两类信息可以使零改选费下的最坏期望遗憾趋零。
+\end{answer}
+
+\subtopic{忘掉一个关联会怎样？}
+
+再看一个独立构造。1,024 个市场各有 32 人，正、反市场按 $3:1$ 抽取。每个市场内，在满足指定乘积符号的四种回答中均匀抽样。用门槛 10，对所有平均收益非正的混合，控制零价误批概率不超过 5\%。只给两个总数时，任何程序正确确认正收益的概率都低于 5.2\%。多记一位「是否有同一个市场的两个差值都非零」，正确确认概率可以超过 99.49\%。
+
+若能事前重设门槛，取 1 就能解决此例。原计数与带标志的计数均可打包到 21 位。
+
+\barref{对应材料\quad \href{heterogeneity/tails.pdf}{两个计数的论文，定理 1、5 与命题 7}\quad
+\href{heterogeneity/flag-review.md}{对手与概率核算}\quad \href{heterogeneity/tails-prior.md}{相关先例}}
+
+\newpage
+\topic{04\quad 决定采用之前}{实际数据给出了什么限制？}
+
+\subtopic{一份清单可以胜过另外两份，仍然不值得买}
+
+SUSHI 的每份排名都能给出 45 道食物二选一题的答案。两两表记录同一人如何同时回答两题。先用 2,000 人训练，500 人校准，按预计收益从 3,150 组里挑出 315 组，准备多留三项计数。再用独立的 500 人决定是否付费。两条购买规则都拒买。最后才打开另外 2,000 人的回答，检验假如采用清单会怎样。
+
+\begin{center}
+\sffamily\small
+\begin{tabular*}{.98\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+投影校准清单与各对照的比较 & 每千次净增命中 & 同时区间\\
+\midrule
+与原两两表模型比较，扣费前 & $-0.03175$ & $[-0.08662,\ +0.02313]$\\
+与按变化频率选的清单比较 & $+0.07915$ & $[+0.00349,\ +0.15482]$\\
+与按训练收益选的清单比较 & $+0.06317$ & $[+0.00639,\ +0.11996]$\\
+\bottomrule
+\end{tabular*}
+\end{center}
+\source{给定已拟合的规则和独立受访者假设，按人配对，六项比较经 Bonferroni 校正，近似 95\% 同时区间。这里摘出三项。18,900,000 次计分共享 2,000 份排名。}
+
+清单相对原模型改对 28,618 次，改错 29,218 次。区间上端低于收费线每千次 0.1 次。让两条对照以相近频率改变选择后，优势分别缩小约 96\% 和 86\%。这是事后诊断。一次正确拒买不足以证明系统能发现有利购买。
+
+\subtopic{确认旧决定，也不必然改善新决定}
+
+Jester 的开发检查把 16,384 人划成小组，另用 8,569 人评价。比较 120 组三题。五种区间方法、两种误差要求、六种组长和每种 16 次分组，共 960 行结果，没有一次改变两两最大熵模型的条件选择。即使按评估文件的完整答案事后选最优规则，在这些输入上也只剩每千次 0.971 次的改进空间。
+
+\subtopic{更应保留什么，取决于要兑现的承诺}
+
+\begin{answer}
+\textbf{固定动作}\quad 在共享训练表和相同基线时，SUSHI 投影清单的动作增量只需 1,125 位。存清单身份和计数需 4,937 位。前者不恢复原计数。\par
+\textbf{以后核价}\quad 保留能比较替代策略的统计量，按人计算不确定性。\par
+\textbf{持续学习}\quad 需要检查下一批记录能否揭露旧错误，并把补证与直接更新按同等成本比较。
+\end{answer}
+
+建议优先送审异质市场决策与两个计数的理论结果。所有审阅目前均由独立 AI 代理完成。没有外部同行评议或线上试验。现有数据未证明普遍优于直接更新，也不能识别个人层面的因果损害。
+
+\barref{对应材料\quad \href{orders/paper.pdf}{排名实验与复核}\quad
+\href{heterogeneity/tails.md}{Jester 开发检查}\quad \href{report.md}{完整中文报告}\quad
+\href{README.md}{证据索引和复现方法}}
+\end{document}
