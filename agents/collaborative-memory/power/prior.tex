@@ -1,0 +1,135 @@
+\section{Relation to existing work and limits}\label{sec:prior}
+
+\paragraph{Paired decisions.}
+Both the net total and the number of disagreements are classical
+ingredients of tests for paired proportions. In particular the
+denominator of the Wald-type statistic reviewed by
+Tango \cite[Eq.~37]{tango} contains $\sqrt{H-S^2/n}$.
+Finite-sample concentration with Gaussian efficiency and unknown
+variance has also been studied directly \cite{am}.
+Our question asks which precision must remain \emph{after}
+the public archive has already settled the point estimate.
+The price and the identity of the gain may both arrive later.
+A family of tests with a particular level and minimum power can
+be far cheaper to preserve than the numerical values of a given
+test statistic \cite{archive}.
+
+\paragraph{Quantization and inference.}
+Coding an approximate sufficient statistic to reconstruct a model
+has a half-dimension law in $\log n$ under appropriate regularity
+conditions \cite{ht}. Full-sample compression with a safety
+constraint for estimating a Gaussian mean is treated in
+\cite[Theorem 3.1]{wu}. Distributed Gaussian mean estimation
+with unknown variance has distinct communication costs for
+adaptation under different protocols \cite{cw}. Nonparametric
+inference under quantization includes power guarantees for
+compressed regression data \cite{li}.
+The present model supplies a free integer sum to the decoder.
+The lower bound shows that a family of one-bit answers at fixed
+local power forces precision about jointly variable scales, even
+if the decoder exploits the sampling fluctuations in this sum.
+The dimension depends on which gains can require this precision
+together.
+
+Quadratic loss in cell width is familiar from high-resolution
+quantization for detection \cite{gupta,villard} and minimax
+grouping of priors \cite{varshney}. The latter quantizes an input
+to a likelihood-ratio decision. Here the nuisance scale to which
+the converse reduces the problem is itself unknown. The sharp
+constant combines the calibrated testing curvature
+$h z^2\varphi(z-h)/2$ with the scalar squared error constant
+$1/12$. Our converse allows arbitrary coding cells and arbitrary
+response functions. It also allows coding decisions with no
+explicit reconstruction of scale. The constructions use standard
+mean-preserving random quantization \cite{dual} and subtractive
+dithering \cite{dither}. The price-integral rearrangement is
+closely related to a reduction from probability estimation to
+cost-sensitive classification \cite{langford}.
+
+\paragraph{For each price and for all prices.}
+There are separations between fixed-query and simultaneous
+guarantees for quadratic-form sketches \cite{sketch}.
+The coherence operation for nested tests has antecedents in
+multiple testing \cite{coherence}. Reuse across disjoint intervals
+appears in scalar quantization \cite{boufounos}. Random rounding followed
+by sending a residue has been used with side information
+\cite{mayekar}. Quantized parameter side information can also
+be disambiguated using a sample \cite{side}.
+In our experiment a queried price does not give a deterministic
+bound on the distance to a scale. A union of separated purchase
+intervals can intentionally leave many interpretations of a
+message. The difference between the two bounds in
+\eqref{eq:sep} explains when this saves memory and why nesting
+prevents it. Both lower bounds concern a single scalar gain
+and unrestricted full-sample encoding.
+
+\paragraph{Boundaries.}
+Integer-valued public features are important. A public sum of
+values $0,1,\sqrt 2$ at known sample size reveals the entire
+three-cell histogram by irrationality even though the square
+adds a real linear direction. In the opposite direction, if
+the archive fails to settle the empirical mean of a gain, the
+analysis would also have to account for learning its location.
+We have held the observed feature map and gain menu fixed
+as the sample grows. Arbitrary changes in the data source, poorly
+supported actions and dependent evaluation users require separate
+assumptions. Neither the empirical benchmark nor the statistical
+power bound guarantees individual benefit. No result here licenses
+a data-dependent search among many gains with the same false-buy
+budget.
+
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{sketch} A. Andoni et al.
+\href{https://arxiv.org/abs/1511.06099}{On Sketching Quadratic Forms}.
+\bibitem{am} M. Austern and L. Mackey.
+\href{https://arxiv.org/abs/2208.09922}{Efficient Concentration with Gaussian Approximation}.
+\bibitem{dither} R. Ben Basat, M. Mitzenmacher and S. Vargaftik.
+\href{https://arxiv.org/abs/2010.02331}{How to Send a Real Number Using a Single Bit
+(and Some Shared Randomness)}, Section 5.
+\bibitem{boufounos} P. T. Boufounos.
+\href{https://arxiv.org/abs/1009.3145}{Universal Rate-Efficient Scalar Quantization}.
+\bibitem{cw} T. T. Cai and H. Wei.
+\href{https://hongji-wei.github.io/Paper/Distributed-Gaussian-Mean-UnknownVar.pdf}{Distributed Adaptive Gaussian Mean Estimation with Unknown Variance}.
+\bibitem{archive} Collaborative memory investigation.
+\emph{Can a recommender audit its decision to forget?}
+Research draft, 2026. Source, frozen decision digests and checks in the accompanying
+\texttt{orders/} directory.
+\bibitem{gupta} R. Gupta and A. O. Hero.
+\href{https://web.eecs.umich.edu/~hero/Preprints/gupta_ittransfinal01.pdf}{High Rate Vector Quantization for Detection}.
+\bibitem{ht} M. Hayashi and V. Y. F. Tan.
+\href{https://arxiv.org/abs/1612.02542}{Minimum Rates of Approximate Sufficient Statistics}.
+\bibitem{sushi} T. Kamishima.
+\href{https://www.kamishima.net/archive/2003-p-kdd.pdf}{Nantonac Collaborative Filtering}.
+KDD, 2003. \href{https://www.kamishima.net/sushi/}{SUSHI preference data}.
+\bibitem{langford} J. Langford and B. Zadrozny.
+\href{https://www.gatsby.ucl.ac.uk/aistats/fullpapers/216.pdf}{Estimating Class Membership Probabilities using Classifier Learners}.
+AISTATS, 2005.
+\bibitem{li} K. Li, R. Liu, G. Xu and Z. Shang.
+\href{https://jmlr.org/papers/volume25/20-075/20-075.pdf}{Nonparametric Inference under B-bits Quantization}.
+JMLR, 2024.
+\bibitem{mayekar} P. Mayekar, A. T. Suresh and H. Tyagi.
+\href{https://proceedings.mlr.press/v130/mayekar21a/mayekar21a.pdf}{Wyner-Ziv Estimators},
+Section 3.1. AISTATS, 2021.
+\bibitem{dual} G. Pag\`es and B. Wilbertz.
+\href{https://arxiv.org/abs/1010.4642}{Intrinsic Stationarity for Vector Quantization}.
+\bibitem{coherence} J. P. Romano, A. Shaikh and M. Wolf.
+\href{https://home.uchicago.edu/amshaikh/webfiles/consonance.pdf}{Consonance and the Closure Method in Multiple Testing}.
+International Journal of Biostatistics, 2011.
+\bibitem{berry} I. Shevtsova.
+\href{https://arxiv.org/abs/1111.6554}{On the Absolute Constants in the Berry--Esseen Type Inequalities for Identically Distributed Summands}.
+\bibitem{tango} T. Tango.
+\href{https://www.eiti.uottawa.ca/~nat/Courses/csi5388/Tango.paired.pdf}{Equivalence Test and Confidence Interval for the Difference in Proportions for the Paired-Sample Design}.
+Statistics in Medicine, 1998.
+\bibitem{varshney} K. R. Varshney and L. R. Varshney.
+\href{https://krvarshney.github.io/pubs/VarshneyV_tit2014.pdf}{Optimal Grouping for Group Minimax Hypothesis Testing}.
+IEEE Transactions on Information Theory, 2014.
+\bibitem{villard} J. Villard and P. Bianchi.
+\href{https://arxiv.org/abs/1004.5529}{High-Rate Vector Quantization for the Neyman--Pearson Detection of Correlated Processes}.
+\bibitem{side} M. Wetterwald, O. Shayevitz and M. Wigger.
+\href{https://arxiv.org/abs/2610.11960}{Estimation with Quantized Parameter Side-Information}.
+Preprint, 2026.
+\bibitem{wu} Z. Wu, Z. Wang and M. Deng.
+\href{https://arxiv.org/abs/2610.39540}{The Cost of Working Memory in Streaming Mean Estimation}.
+Preprint, 2026.
+\end{thebibliography}

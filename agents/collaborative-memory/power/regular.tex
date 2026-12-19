@@ -1,0 +1,327 @@
+\section{Which second moments matter?}\label{sec:regular}
+
+Let $\D_n(M)$ be the infimum, over schemes of size at most $M$
+satisfying \eqref{eq:level}, of the smallest $\eps\ge0$ satisfying
+\eqref{eq:power}. In this section the floor $s>0$ is fixed.
+
+\begin{theorem}[Extra information for testing]\label{th:regular}
+If $r=0$, then $\D_n(1)\le C/\sqrt n$. For $r>0$ suppose $r$ queries
+whose squares are linearly independent modulo $\alg$ have positive
+means and standard deviations strictly above $s$ at a common
+full-support law. Then
+\begin{equation}
+ c_1 M^{-2/r}-C/\sqrt n\ \le\ \D_n(M)\
+ \le\ C_1 M^{-2/r}+C/\sqrt n .
+ \label{eq:rd}
+\end{equation}
+The upper bounds do not require the common law assumption. They
+use monotone decisions and private randomization alone. The lower
+bound also applies to nonmonotone rules with public randomness.
+In particular, for $C_2/\sqrt n\le\eps\le c_2$ the minimum number
+of extra bits is $\frac r2\log_2(1/\eps)+O(1)$.
+\end{theorem}
+
+The result concerns a fixed experiment. Neither the constants nor the
+range of sample sizes are uniform in alphabet size or $r$. If the
+common law condition holds for fewer directions, the same argument
+uses that smaller dimension in the lower bound. A menu restricted to
+queries whose mean cannot reach the fee can require less information.
+
+\subsection{Achievability}
+
+Pick $r$ squared gains $w_j$ completing the span of $\alg$.
+For every query there is a representation
+\[
+ g_a^2=v_a+\lambda_a^\top w,\qquad v_a\in\alg,\quad
+ w=(w_1,\ldots,w_r).
+\]
+All coefficients and $v_a$ are uniformly bounded by using a
+fixed basis on the finite row alphabet. The archive gives
+$\bar v_a$ and $\bar g_a$. We encode the empirical vector $\bar w$
+on a rectangular grid in a fixed bounded box. Use
+$L=\lfloor M^{1/r}\rfloor$ points per coordinate and spacing
+$\Delta\le C M^{-1/r}$. Assume $L\ge 2$ and use the trivial rule
+which never buys for smaller $M$, increasing the constant in
+\eqref{eq:rd}. Round each coordinate independently to adjacent
+grid points, choosing probabilities that preserve its conditional
+mean. Denote the rounded vector by $Q(\bar w)$. Its index is $J$.
+For $r=0$ discard this vector and put $\Delta=0$.
+
+Choose a positive twice continuously differentiable function
+$f$ with bounded derivatives on the relevant compact range,
+satisfying $f(v)\ge\sqrt v$ for $v\ge0$ there and
+$f(v)=\sqrt v$ for $v\ge s^2$. For example, smoothly interpolate
+between the constant $s$ and $\sqrt v$ on $[s^2/4,s^2]$ by a
+convex combination which is constant near either endpoint in its
+weights. Use the provisional rule
+\begin{equation}
+ W=\sqrt n(\bar g_a-c)>z f(\bar v_a+
+                    \lambda_a^\top Q(\bar w)-\bar g_a^2).
+ \label{eq:rule}
+\end{equation}
+This smooth extension keeps the threshold positive even on
+degenerate samples.
+
+We detail a rounding argument because deterministic worst-case
+rounding of the variance would suggest a different exponent.
+For now assume $\sigma=\sigma_a\ge s_0$ for a small fixed $s_0>0$.
+Compare the threshold in \eqref{eq:rule} to the independent one
+\[
+ T=z f(\sigma^2+\lambda_a^\top[Q(pw)-pw]).
+\]
+Use the same independent rounding uniforms. A coordinate can be
+rounded as a shifted floor, so conditional on the sample
+\[
+ \Pr\{Q(\bar w)\ne Q(pw)\mid X_1,\ldots,X_n\}
+ \le \min(1,C\|\bar w-pw\|/\Delta).
+\]
+When $r=0$ the mismatch event is empty. A comparison based only
+on this probability would lose uniformity as the grid gets finer.
+
+Split the sample into two halves of sizes differing by at most
+one, with $n\ge2$. Write $R_j$ for the sum of the absolute
+errors of the half-sample averages of $g_a,v_a,w$ around their
+population means. Then $\E R_j\le C/\sqrt n$.
+For either half, conditional on it and on the independent uniforms,
+the other half is independent. The scalar Berry--Esseen inequality
+\cite{berry} gives an upper bound $C(\ell+n^{-1/2})$ on the
+probability that $W$ falls in any such conditionally fixed interval
+of length $\ell$. On agreement of the rounded vectors, a change
+of decision requires $|W-T|\le C R_j$ for some $j$. Discard the
+agreement restriction when applying the interval bound. The
+probability is $O(n^{-1/2})$. On mismatch, a change of decision
+requires $|W-zf(\sigma^2)|\le C(\Delta+R_j)$ for the half with
+larger $R_j$. Conditional on the full sample, the mismatch
+probability is at most $\min(1,C R_j/\Delta)$ there. Apply
+the interval bound after summing over the two possible larger
+halves and dropping the ordering restriction. The result is at most
+\[
+ C\sum_{j=1}^2\E\left[\min(1,C R_j/\Delta)
+       (\Delta+R_j+n^{-1/2})\right]=O(n^{-1/2}).
+\]
+This argument permits the variance estimate and the sample gain to
+use exactly the same rows.
+
+For $W>T$ apply Berry--Esseen conditional on $T$. Under the null
+the probability is at most
+$\E[1-\Phi(T/\sigma)]+O(n^{-1/2})$. At the alternatives it is
+$\E[\Phi(h-T/\sigma)]+O(n^{-1/2})$.
+The argument added to $\sigma^2$ inside $f$ has mean zero and
+absolute value at most $C\Delta$. Taylor's formula with bounded
+second derivative gives upper size $\alpha+C(\Delta^2+n^{-1/2})$
+and lower power $\beta-C(\Delta^2+n^{-1/2})$.
+When $\sigma<s_0$, choose $s_0<s$ so small that Chebyshev's
+inequality at the positive minimum threshold already bounds size
+by $\alpha$. Finally retain any provisional buy with probability
+$\alpha/(\alpha+\eta)$ for an upper bound
+$\eta=C(\Delta^2+n^{-1/2})$ on excess size. The constants can be
+chosen using only the design bounds and the normal approximation
+inequality. This thinning gives finite-sample level control and changes the power
+bound only by a constant factor in its error. Use one common
+thinning coin over prices for a nested rule.
+
+\subsection{A testing inequality with a reusable message}
+
+A useful single-query inequality covers both converses. Let $Y=g_a(X)$
+be bounded, nonconstant, with mean $\mu$ and standard deviation
+$\sigma>0$ under a reference law $p$. Suppose that the archive
+already determines $\sum_iY_i$. Put
+$Z=\sqrt n(\bar Y-\mu)/\sigma$. For bounded $t$ set
+$c=\mu+t\sigma/\sqrt n$. The constants below are uniform in $p$
+and bounded $t$, assuming $\sigma\sqrt n$ sufficiently large.
+
+\begin{lemma}[Local price comparison]\label{lem:loss}
+Provided $c\ge0$ and the tilted alternative below has standard
+deviation at least the specified floor, any valid scheme with
+deficit at most $\eps$ satisfies, for every fixed $K<\infty$,
+\begin{equation}
+ \E_p\left[\ind_{\{|Z|\le K\}} |Z-t-z|\,
+     \left|\ind_{\{Z>t+z\}}-d(a,c)\right|\right]
+ \le C_K\left(\eps+\frac1{\sigma\sqrt n}\right).
+ \label{eq:local}
+\end{equation}
+Here $d$ is the conditional purchase probability given the retained
+record and public coins. The expectation includes the actual
+encoder, run under $p$ before the query.
+\end{lemma}
+
+\begin{proof}
+Use the exponential tilt $p_\lambda(x)=
+p(x)\exp\{\lambda(Y(x)-\mu)-\psi(\lambda)\}$. For
+$|\lambda|=O((\sigma\sqrt n)^{-1})$, boundedness gives
+$\psi''(\lambda)=\sigma^2(1+O(|\lambda|))$. Indeed the variance
+is the minimum expected squared distance to a constant and the
+density ratios are $1+O(|\lambda|)$. Also
+$|\psi'''|\le C\psi''$ by the bound on $Y$.
+Choose $\lambda_0,\lambda_1$ so that the tilted means are $c$
+and $c+h\sigma_{\lambda_1}/\sqrt n$, respectively. Such nearby
+solutions exist by continuity and monotonicity since the derivative
+of $\mu_\lambda-h\sigma_\lambda/\sqrt n$ is
+$\sigma_\lambda^2(1+O(1/(\sigma\sqrt n)))$ on this interval.
+Expansion gives
+\[
+ \lambda_j\sigma\sqrt n=t+jh+O(1/(\sigma\sqrt n)),\quad j=0,1.
+\]
+Write $P_j=p_{\lambda_j}^{\otimes n}$, $L=dP_1/dP_0$, and
+$L_*$ for the formula for $L$ evaluated at $Z=t+z$.
+Then $\log L$ is affine in $Z$, with slope $h+O(1/(\sigma\sqrt n))$.
+On a bounded $Z$ interval both $L$ and $dP_0/dp^{\otimes n}$
+are bounded above and away from zero by Taylor expansion of
+$n\psi$. Thus $|L-L_*|\ge c_K |Z-t-z|$ there.
+
+For $D=\ind_{\{Z>t+z\}}$, Berry--Esseen gives
+$P_0D=\alpha+O(1/(\sigma\sqrt n))$ and
+$P_1D=\beta+O(1/(\sigma\sqrt n))$, since the third absolute
+central moment is at most a constant times the variance.
+Using the same data channel under both laws we have exactly
+\[
+ \E_0 |L-L_*|\,|D-d|
+   =\E_1(D-d)-L_*\E_0(D-d)
+   \le \eps+O(1/(\sigma\sqrt n)).
+\]
+This is the loss identity in the likelihood-ratio comparison.
+Restrict to $|Z|\le K$ and change to $p^{\otimes n}$. The
+conditional channel for a given sample is unchanged.
+\end{proof}
+
+\subsection{The dimension in the converse}
+
+Select the $r$ queries in Theorem~\ref{th:regular}. At the interior
+law choose signed row directions annihilating $\alg$ and mapping
+onto the $r$ coordinates of the selected squared gains. Such
+directions exist by the definition of the quotient rank.
+Small changes along them keep all public means fixed and vary
+the $r$ variances independently. Reparameterize by the vector
+$\theta=(\sigma_1,\ldots,\sigma_r)$ of standard deviations
+on a closed positive-volume box $B$ inside this neighborhood.
+The laws $p_\theta$ have a common lower bound on all atom
+probabilities. The means $\mu_j$ stay positive and the standard
+deviations stay strictly above $s$, so the tilts in
+Lemma~\ref{lem:loss} are eligible for large $n$.
+
+Use a lattice basis for the group generated by differences
+$\phi(x)-\phi(x_0)$. After removing the offset the public record
+is equivalently an integer sum of dimension $k$ with row differences
+generating $\Z^k$. Let $b$ denote its common row mean. There
+are at least $c n^{k/2}$ integer sums $u$ within distance
+$\sqrt n$ of $nb$ and each has probability at least
+$c n^{-k/2}$ uniformly on $B$ for all large $n$. To see this,
+apply Fourier inversion on $[-\pi,\pi]^k$. Outside any small
+neighborhood of zero the modulus of the row characteristic function
+is uniformly below one by generation of the difference lattice,
+positivity and compactness. Inside the neighborhood the centered
+function has quadratic term $-\xi^\top\Sigma_\theta\xi/2$ with
+uniformly positive definite covariance and uniform cubic remainder.
+Scaling by $\sqrt n$ and using Gaussian domination gives uniform
+convergence of the scaled masses to the corresponding normal
+densities at $(u-nb)/\sqrt n$. These densities have a positive
+minimum on the specified compact set. The statement for $k=0$
+is immediate.
+
+On this central set $w_j(u)=\sqrt n(\bar g_j-\mu_j)$ is
+bounded because the means are public. Use prices
+$c=\mu_j+t'/\sqrt n$ with $t'\in[-T,T]$. Choose $T$ large
+enough that $\tau_j=w_j(u)-z\theta_j$ always belongs to that
+interval. Lemma~\ref{lem:loss}, with $t=t'/\theta_j$ and a
+sufficiently large $K$, bounds the mean integral of
+\[
+ |\tau_j-t'|\,\big|\ind_{\{t'<\tau_j\}}-d_j(t')\big|
+\]
+on the central set by $C(\eps+n^{-1/2})$. Here and below
+the different prices use the same distribution of the retained
+message.
+
+For any measurable $d_j\in[0,1]$ define
+$\widehat\tau_j=\int_{-T}^T d_j(t')\,dt'-T$. The integral
+of the displayed loss is at least
+$(\widehat\tau_j-\tau_j)^2/2$. Indeed it equals the integral
+of $(\tau_j-t')(\ind_{\{t'<\tau_j\}}-d_j(t'))$.
+At fixed integral of $d_j$, placing its mass at the left end
+minimizes the loss. This is the threshold rearrangement used by
+Langford and Zadrozny in cost-sensitive classification
+\cite[Theorem 2]{langford}. For each $u$ and public seed, every message
+therefore represents one point
+$\widehat\theta_j=(w_j(u)-\widehat\tau_j)/z$ in $\R^r$.
+After summing over queries we may give the encoder the advantage
+of selecting the nearest of these $M$ points at each $\theta$.
+Averaged uniformly on $B$ the squared distance to the nearest point
+is at least $c M^{-2/r}$. Balls of sufficiently small radius
+$c' M^{-1/r}$ cover at most half its volume. This holds for
+each $u$ and seed separately. The uniform lattice lower bound
+lets us sum over all central $u$ and integrate over the seed.
+It follows that $\eps+C/\sqrt n\ge c M^{-2/r}$.
+Increasing $C$ for the finitely many smaller $n$ completes the proof.
+
+\subsection{The exact dimension for finite menus}
+The global rank can overstate the cost when profitable queries
+exclude each other. Define
+\[
+ \mathcal A(p)=\{a:\ \mu_a>0,\ \sigma_a>s\},\qquad
+ r_*=\max_p\big\{\dim\Span(\alg,\{g_a^2:a\in\mathcal A(p)\})
+                    -\dim\alg\big\}.
+\]
+
+\begin{corollary}[Jointly active gains]\label{cor:active}
+For every fixed finite menu, \eqref{eq:rd} holds with $r_*$
+in place of $r$ when $r_*>0$, without a joint feasibility
+assumption. If $r_*=0$, the public record alone achieves
+$\D_n(1)\le C/\sqrt n$.
+\end{corollary}
+\begin{proof}
+For the lower bound take any $r_*$ independent directions
+attaining the maximum. The strict inequalities persist after a
+sufficiently small contamination by a full-support law. Use the
+converse of Theorem~\ref{th:regular} on these queries.
+
+For the upper bound consider the empirical law $P_n$.
+At each query encode the coordinate
+\[
+ t_a=\begin{cases}
+ \max(s^2,P_n g_a^2-\bar g_a^2),&\bar g_a>0,\\
+ s^2,&\bar g_a\le0 .
+ \end{cases}
+\]
+Round independently and without bias to adjacent values on
+a common grid starting at $s^2$ with spacing $\Delta\le1$.
+For fixed $S$ and fixed active set $\mathcal A(P_n)$ the
+unrounded vector lies in a bounded part of an affine subspace
+of dimension at most $r_*$. Indeed inactive coordinates are
+fixed and the squared sample means and all linear combinations
+in $\alg$ are known. The empirical law itself witnesses
+simultaneous activity. Taking the union over the finitely many
+possible sets, at most $C\Delta^{-r_*}$ grid vectors can
+occur. To see the bound cover each bounded part by
+$O(\Delta^{-r_*})$ balls of radius $\Delta$, each meeting
+only a bounded number of adjacent grid boxes. Both parties
+can enumerate reachable vectors in advance given $S$.
+This is an existence statement about storage, with no bound
+on the time for enumeration.
+
+For each fixed query apply the threshold
+$W>z\sqrt{Q(t_a)}$. Since $\bar g_a\le0$ makes a purchase
+impossible, its rejection probability is identical to using
+the rounded empirical variance clipped below at $s^2$
+regardless of the sign of $\bar g_a$.
+The clipped estimate differs from $\max(s^2,\sigma_a^2)$ by
+at most a constant times the half-sample errors used earlier.
+The same mismatch and interval argument thus gives error
+$O(n^{-1/2})$ relative to independent rounding of the population
+quantity. The square root has bounded derivatives on the grid
+range. Taylor expansion and thinning as before give
+$O(\Delta^2+n^{-1/2})$ deficit and finite-sample level control.
+For sufficiently large $M$ take $\Delta$ proportional to
+$M^{-1/r_*}$, using a larger constant for the smaller message
+budgets. If $r_*=0$, each active square lies in $\alg$.
+For fixed $S$ any coordinate capable of being active has
+public empirical variance and all others use $s^2$.
+No rounding or message is needed.
+\end{proof}
+
+For example, let $X,Y$ be ternary and retain both sums. Take
+$g_1=X-1/4,\ g_2=-X+Y/4-1/4$ and $s=1/4$.
+Their two squares are independent modulo the public span.
+Each can be active at an interior law (assign $X$ mean
+$1/2$ or $-1/2$ with most mass at its extremes and take
+independent symmetric $Y$). But $g_1+g_2\le-1/4$ everywhere.
+The effective dimension is one. A single coordinate suffices
+because the sample sums show which gain could lead to purchase.

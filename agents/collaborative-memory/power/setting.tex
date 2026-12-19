@@ -1,0 +1,131 @@
+\section{What is the archive for?}
+
+Suppose a service compares two ways of responding to a request. In one
+case it uses counts of pairs of past answers. In the other it also
+uses a selected set of three-answer counts. Each evaluation user
+contributes a net gain $Y$, for example $+1$ for an extra hit, $-1$
+for a lost hit, and zero otherwise. A stored sum settles their
+sample mean difference at any price. The same sum can record a narrow
+win on a few disagreements or a small imbalance across many wins and
+losses. A buyer who wants evidence that the expected gain exceeds a
+fee must distinguish these possibilities.
+
+For a known decision the archive could record one bit, the result
+of the full-data test. We place the compression step \emph{before}
+the question and fee are specified. Even a single test with a
+one-dimensional observation now poses a statistical communication
+problem. A second distinction is whether all prices must give a coherent
+purchase rule. We show that this can change the asymptotic number of
+bits, particularly when the proposed change rarely alters a decision.
+Figure~\ref{fig:bands} illustrates the reason.
+
+\input{bands}
+
+For a concrete finite example, consider 256 users, four possible fees,
+and 15 equally weighted alternatives. Under a five percent upper
+bound on buying at a loss for every ternary null law, no rule that
+only has the net total can exceed $31.03\%$ mean power in this
+design. One additional bit suffices for $53.00\%$. By contrast,
+spending the bit on a particular coarse variance grid gives just
+$15.21\%$. Proposition~\ref{prop:onebit} and
+Table~\ref{tab:finite} give the construction, certificate and
+scope of this example.
+
+\paragraph{Experiment.}
+Take $n$ independent draws from a common unknown law $p$ on a fixed
+finite set $\mathcal X$. The public archive is
+$S=\sum_i\phi(X_i)$ for fixed $\phi\colon\mathcal X\to\Z^d$.
+It also records $n$. Write $\alg=\Span_{\R}(1,\phi_1,\ldots,\phi_d)$.
+For each query $a$ let $g_a\in\alg$ be a fixed real gain. Assume the
+gains are uniformly bounded. They can depend on an independent
+training file, which we hold fixed. Thus the archive gives
+$\bar g_a=n^{-1}\sum_i g_a(X_i)$ exactly. Write
+$\mu_a=p g_a$ and $\sigma_a^2=p g_a^2-\mu_a^2$.
+
+Before learning $(a,c)$, an encoder observing the entire sample can
+send $J\in\{1,\ldots,M\}$. The decision to buy then uses only
+$(S,J,a,c)$, $n$, the agreed design and randomness. Independent
+public randomness and arbitrary private randomization are allowed.
+The encoder and decoder are chosen without knowing $p$. We charge
+$\lceil\log_2 M\rceil$ additional retained bits. This excludes the
+old archive, temporary working space, computation, and the data
+collection needed to score gains. An action-dependent response may
+prevent observing both gains on the same user. Our model requires
+a valid paired score and does not identify effects of exposure.
+
+\paragraph{Error and power.}
+Fix $0<\alpha<1/2$, $h>0$, $z=\Phi^{-1}(1-\alpha)$, and
+$\beta=\Phi(h-z)$, with $\Phi$ the standard normal CDF.
+At each query and nonnegative fee, require
+\begin{equation}
+ \sup_{p:\,\mu_a\le c}\Pr_p(\mathrm{buy}\mid a,c)\ \le\ \alpha .
+ \label{eq:level}
+\end{equation}
+This is finite-sample size, including laws of zero variance.
+Our power requirement at standard deviation floor $s>0$ is
+\begin{equation}
+ \Pr_p(\mathrm{buy}\mid a,c)\ \ge\ \beta-\eps
+ \qquad
+ (\sigma_a\ge s,\quad \mu_a-c=h\sigma_a/\sqrt n).
+ \label{eq:power}
+\end{equation}
+Both quantifiers are over fixed external queries. We write a
+conditional probability simply to display the query arguments.
+These conditions give no guarantee for adaptive selection among many
+gains. A price is an expected gain per person. It need not correspond
+to a measured monetary cost. The gap in \eqref{eq:power} is a
+fixed number of standard errors. It keeps the problem informative
+as $n$ grows. The usual one-sided normal power $\beta$ is attainable
+with the full data to the accuracy studied below. The lower bounds
+derive it directly from simple likelihood-ratio comparisons inside
+the unrestricted model. They allow arbitrary tests, including
+procedures that use conditional fluctuations of all public counts.
+
+A rule is \emph{monotone} if at each retained state and realization of
+public randomness its probability of buying is nonincreasing in price.
+An independent uniform coin can then implement a nested set of purchase
+decisions. We also study a rule that reports decisions as a function
+of price with all its coins drawn once. For one gain, the stronger size
+condition
+\begin{equation}
+ \Pr_p\{\exists c\ge0,\ c\ge\mu_a:\ \mathrm{buy}(a,c)\}\le\alpha
+ \label{eq:sim}
+\end{equation}
+allows arbitrary inspection of this function before choosing a price.
+We use measurable rules and measurable suprema. The minimum message
+counts under monotonicity plus \eqref{eq:level} and under
+\eqref{eq:sim} agree. A nested rule controls the union by the decision
+at $\max(0,\mu_a)$. Conversely, buy at price $c$ if the reported
+function buys at some $c'\ge c$. This monotone enlargement retains
+the error bound and can only improve power. No additional sample
+information enters this operation. If only the record and public
+seed $R$ are revealed before the price is chosen, one can use
+the explicit criterion
+\[
+  \mathbb E_p\sup_{c\ge\max(0,\mu_a)}d(S,J,R,a,c)\le\alpha
+\]
+for the conditional buy probabilities before drawing private
+decision coins. Use that same probability envelope over fees at
+least $c$, again obtaining a monotone rule without requiring a
+measurable maximizer.
+This is the nested counterpart of the coherence construction
+in \cite[Theorem 2.2]{coherence}.
+
+\paragraph{Two questions about memory.}
+Throughout the paper $\log$ is natural unless its base is shown.
+Constants in bounds may depend on the fixed experiment, $\alpha$ and
+$h$. For a fixed variance floor define
+\[
+ r=\dim\Span(\alg,\{g_a^2\}_a)-\dim\alg .
+\]
+Theorem~\ref{th:regular} gives an exponent in this dimension.
+Corollary~\ref{cor:active} identifies the exact dimension for
+finite menus, accounting for joint attainability.
+Theorem~\ref{th:resolution} shows how widely spaced prices
+can reduce the requirement to one bit in a paired comparison.
+Theorem~\ref{th:rare} treats an experiment with $r=1$ in which
+the fixed-floor constants matter. It gives a separate law uniform
+as the frequency of a change tends to zero. Both experiments give
+the encoder a complete evaluation sample before the price is learned.
+Keeping the sample or computing a test after observing the price
+would change the budget.

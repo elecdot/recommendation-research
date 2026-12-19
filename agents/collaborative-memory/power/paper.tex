@@ -1,0 +1,68 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,graphicx,xcolor}
+\definecolor{ink}{HTML}{164765}
+\definecolor{teal}{HTML}{006C66}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=teal,citecolor=teal]{hyperref}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\sd}{\operatorname{sd}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\law}{\mathcal P}
+\newcommand{\alg}{\mathcal V}
+\newcommand{\D}{\mathcal D}
+\newcommand{\N}{\mathcal N}
+\newcommand{\q}{\mathfrak q}
+\newcommand{\se}{\mathrm{se}}
+\setlength{\emergencystretch}{1.3em}
+\title{\bfseries The Memory Cost of a Decision at a Future Price\\[2mm]
+\large How much evidence to retain when every sample mean is already known}
+\author{Collaborative memory investigation \quad$\cdot$\quad Research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A recommender knows the exact net hit count of each proposed change on
+an old sample. After deletion of the rows it must decide which changes are
+worth their price for new people. A public sum of integer features already determines
+each empirical mean. It may send one more message before learning which
+gain and price will be queried. We require uniform control of buying at a
+loss and power within $\eps$ of the efficient local benchmark.
+For a finite alphabet, a finite menu and a fixed positive variance floor,
+the minimum additional fixed length is
+$(r_*/2)\log_2(1/\eps)+O(1)$ bits for $C/\sqrt n\le\eps\le c$.
+Here $r_*$ is the greatest dimension added by squared gains to the public
+row span among gains jointly active at a common population law.
+The converse allows arbitrary encoders and randomized tests.
+For a single ternary gain with
+standard deviation as small as $s$, take sufficiently small
+$s,\eps$ with $\eps\ge C/(s\sqrt n)$. The number of messages needed
+for a purchase rule monotone in price is of order
+$\log(1/s)/\sqrt\eps$. For a test at each externally fixed price it
+is of order $\min\{\log(1/s),\log(1/\eps)\}/\sqrt\eps$.
+We give a construction and a converse for this separation. A
+nonmonotone rule can reuse a message at widely separated scales.
+For this single gain, allowing the fee to be chosen after inspecting
+the archive while controlling false purchases restores the larger
+requirement.
+\end{abstract}
+\input{setting}
+\input{regular}
+\input{prices}
+\input{rare}
+\input{sharp}
+\input{applications}
+\input{prior}
+\end{document}

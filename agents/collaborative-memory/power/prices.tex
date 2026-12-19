@@ -1,0 +1,79 @@
+\section{How fine is the price menu?}\label{sec:prices}
+
+Both parties know the empirical gain before learning the price.
+Consider a fixed variance floor $s>0$ and a finite gain menu.
+Allow prices $0,\Delta_n,2\Delta_n,\ldots$ for $\Delta_n>0$
+and write $d_n=\sqrt n\,\Delta_n$.
+
+\begin{theorem}[Price resolution]\label{th:resolution}
+Under the assumptions of Corollary~\ref{cor:active}, throughout
+$C_0/\sqrt n\le\eps\le c_0$ the minimum message count is
+\[
+       \asymp \big(1+\min\{1/d_n,1/\sqrt\eps\}\big)^{r_*}.
+\]
+The upper bound uses price-monotone purchases for each queried
+gain. The lower bound permits arbitrary decisions.
+\end{theorem}
+\begin{proof}
+Use the code at resolution proportional to $\sqrt\eps$, or
+evaluate the rule of Corollary~\ref{cor:active} with no rounding.
+Its provisional decisions take $O((1+1/d_n)^{r_*})$ messages.
+Indeed each $t_a$ lies between $s^2$ and some fixed $B$.
+Only prices satisfying
+$zs<\sqrt n(\bar g_a-c)\le z\sqrt B$ can require information
+beyond $S$. There are $O(1+1/d_n)$ of these in a fixed menu.
+For each possible active set they test affine half-spaces on
+a flat of dimension at most $r_*$, since comparison with
+$z\sqrt{t_a}$ can be squared here.
+The number of regions including faces of an arrangement of
+$k$ hyperplanes in dimension $r_*$ is $O((1+k)^{r_*})$.
+For full-dimensional regions this follows by induction, adding
+at most the number of regions induced on the new hyperplane.
+For a face of codimension $i$ choose $i$ independent supporting
+planes in at most $\binom{k}{i}$ ways and apply the full-dimensional
+bound on their intersection. Discard tests constant on the flat.
+Sum over the finitely many active sets and apply the same thinning
+at the receiver.
+
+For the converse take the $r_*$ directions and box of the
+continuous-price converse. For $d_n>1$ the lower bound one suffices.
+Otherwise on the bounded $t'$ interval of that argument choose
+the nearest available price to $\mu_j+t'/\sqrt n$.
+Its scaled offset $Q(t')$ satisfies $|Q(t')-t'|\le d_n/2$ for
+large $n$ by strict positivity of the means. Extend each decision
+function by $d_j(Q(t'))$. With $\tau$ the oracle cutoff,
+\begin{align*}
+ &|\tau-t'|\,|\ind_{\{t'<\tau\}}-d_j(Q(t'))|\\
+ &\quad\le 2|\tau-Q(t')|\,|\ind_{\{Q(t')<\tau\}}-d_j(Q(t'))|
+       +d_n\ind_{\{|\tau-t'|\le d_n\}} .
+\end{align*}
+Outside the band the two target decisions agree and
+the distance changes by at most a factor two.
+Apply Lemma~\ref{lem:loss} at the available prices to the
+first term. The second integrates to at most $2d_n^2$
+for each public sum. The rearrangement and volume argument gives
+$c M^{-2/r_*}\le C(\eps+n^{-1/2}+d_n^2)$ for $r_*>0$.
+At rank zero one message suffices.
+\end{proof}
+
+\begin{corollary}[One bit suffices and is necessary]\label{cor:one}
+For ternary gains with public sum and fixed $0<s<1$, suppose
+a fee menu includes zero and its minimum spacing exceeds
+$z(1-s)/\sqrt n$. For $C_0/\sqrt n\le\eps\le c_0$ precisely
+one extra bit is necessary and sufficient, with suitable constants.
+\end{corollary}
+\begin{proof}
+The clipped empirical standard deviation lies in $[s,1]$.
+At most one fee can be unresolved given the sample mean.
+The encoder sends its decision and the receiver uses one
+thinning coin for all prices.
+Conversely consider just fee zero and two symmetric ternary laws
+with mean zero and standard deviations $s<\sigma_1<\sigma_2<1$.
+Use Lemma~\ref{lem:loss} at $t=0$. On any nontrivial closed
+subinterval inside $(z\sigma_1,z\sigma_2)$ for
+$S/\sqrt n$, the two oracle actions disagree with weights
+bounded below. Each of order $\sqrt n$ possible totals
+there has mass at least $c/\sqrt n$ under each law by lattice
+inversion. With only the public sum every randomized rule
+incurs a positive constant in at least one comparison.
+\end{proof}

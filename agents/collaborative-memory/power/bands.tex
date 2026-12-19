@@ -1,0 +1,34 @@
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[x=1.07cm,y=0.65cm,font=\small]
+\foreach \y/\txt in {3.4/{Small scale $a$},2.1/{Large scale $16a$},0.8/{One shared label}} {
+  \node[anchor=east] at (-1.15,\y) {\txt};
+  \draw[black!40,line width=0.55pt] (-1,\y)--(7.3,\y);
+}
+\foreach \x in {0,2,4,6} {
+  \draw[black!28,dashed] (\x,0.2)--(\x,3.95);
+}
+\foreach \x/\val in {0/1,2/4,4/16,6/64} {
+  \node at (\x,-.08) {$\val$};
+}
+\foreach \x/\y in {0/3.4,4/2.1} {
+  \draw[ink,line width=3pt] (\x,\y)--(7.2,\y);
+  \fill[ink] (7.1,\y+.22)--(7.1,\y-.22)--(7.42,\y)--cycle;
+  \draw[ink,fill=white,line width=1pt] (\x,\y) circle [radius=2pt];
+}
+\foreach \x in {0,4} {
+ \draw[teal,line width=3pt] (\x,.8)--(\x+2,.8);
+ \draw[teal,fill=white,line width=1pt] (\x,.8) circle [radius=2pt];
+ \fill[teal] (\x+2,.8) circle [radius=2pt];
+}
+\node[above] at (3.2,3.93) {\footnotesize Price falls as the excess grows $\longrightarrow$};
+\node at (3.1,-.92) {Positive excess $\sqrt n(\bar Y-c)/(za)$ on a log scale};
+\end{tikzpicture}
+\caption{Thick segments indicate a purchase. The top two decisions
+report different cutoffs. The code in \eqref{eq:bands} can instead
+use one label at two very different scales. Its answer has a gap.
+A buyer free to scan all prices for a favorable decision could seek
+out the small-scale band even when the true scale is large. The
+ratios here illustrate the geometry, without statistical calibration.}
+\label{fig:bands}
+\end{figure}

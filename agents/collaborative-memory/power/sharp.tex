@@ -1,0 +1,226 @@
+\section{Sharp power loss for a single net count}\label{sec:sharp}
+
+For the ternary experiment one can identify the leading constant.
+This also quantifies how the lower bound uses the entire family of
+possible prices. Denote the standard normal density by $\varphi$.
+Let $\D^{\rm ext}_n(M)$ and $\D^{\rm nest}_n(M)$ be the best deficits
+at size $\alpha$ for the two classes in Section~\ref{sec:rare}.
+
+\begin{theorem}[High precision at fixed scale range]\label{th:sharp}
+Fix $0<s<1$ and let $L=\log(1/s)$. For either class, allowing common
+randomness,
+\begin{align*}
+ \lim_{M\to\infty} M^2\liminf_{n\to\infty}\D_n(M)
+ &=\lim_{M\to\infty} M^2\limsup_{n\to\infty}\D_n(M)\\
+ &=\frac{h z^2\varphi(z-h)}{24}\,L^2 .
+\end{align*}
+\end{theorem}
+
+This is an iterated limit. No uniformity over shrinking $s$ is claimed
+for the constant. The order of quantifiers matters for the separation
+in Theorem~\ref{th:rare}.
+
+\subsection{A shifted log grid}
+
+Use equally spaced points from $\log s$ to $0$ inclusive, with
+$\Delta=L/(M-1)$ and $M\ge2$. Add an independent public
+$D$ uniform on $[-\Delta/2,\Delta/2]$ to
+$\widehat x=\log\max(s,\sqrt{\hat v})$. Send the nearest grid index,
+breaking ties in range, and subtract $D$ at the receiver.
+The reconstructed value is $\widehat x+V$ with $V$ uniform on
+$[-\Delta/2,\Delta/2]$ independent of the data. The quantization
+error is a sawtooth of period $\Delta$ observed at a uniform phase,
+and the two endpoints suffice even for shifted inputs.
+This is subtractive dithering \cite{dither}.
+
+Choose $b=b_\Delta>0$ by
+\[
+  \E[1-\Phi(b e^V)]=\alpha .
+\]
+The solution exists and is unique by strict monotonicity.
+Buy provisionally if $U>b\exp(\widehat x+V)$.
+At fixed $M$ the size is at most $\alpha+o(1)$ uniformly in
+all null laws. Indeed for standard deviations bounded below,
+$\widehat x$ converges uniformly in probability to
+$x=\log\max(s,\sigma)$. The normal approximation bounds the
+probability near the independent threshold $b\exp(x+V)$.
+The clipped scale gives size at most $\alpha$ in the normal
+limit. For all smaller standard deviations use Chebyshev's
+inequality at the positive minimum threshold, choosing the lower
+cutoff sufficiently small. Uniform thinning by a factor
+$1-o(1)$ enforces the size bound. One can take the factor
+$\min(1,\alpha/\sup\Pr(\text{provisional buy}))$ using the
+supremum over the design's null laws and fees. It involves
+no unknown parameter. At the specified alternatives the limiting
+power, uniformly, is $\E[1-\Phi(b e^V-h)]$.
+
+The equation for $b$ gives $b=z+O(\Delta^2)$ by Taylor expansion
+and a derivative bounded away from zero. Set
+$B=b e^V-z$, so $\E B^2=z^2\Delta^2/12+O(\Delta^3)$.
+Exact size in the normal experiment gives
+$\E B=(z/2)\E B^2+O(\Delta^3)$.
+The power deficit is then
+\[
+ \varphi(z-h)\left(\E B-\frac{z-h}2\E B^2\right)+O(\Delta^3)
+ =\frac{h z^2\varphi(z-h)}{24}\Delta^2+O(\Delta^3).
+\]
+This proves the upper bound, including for nested purchases.
+
+\subsection{Averaging the fee without losing the data channel}
+
+Fix $\log s<a<b<0$. The letter $b$ now denotes the right
+endpoint of a log-scale interval. Take $x$ uniform on $[a,b]$
+and start with the law $p_{x,0}$ assigning $e^{2x}/2$ to
+each of $+1,-1$. Exponentially tilt by $Y$ to get $p_{x,c}$
+with mean $c$. Use a uniformly distributed price
+$c\in[\eta,2\eta]$, with $\eta$ small, independent of $x$.
+Let $\sigma_x(c)$ be the standard deviation there. Uniformly
+on the indicated compact set, $\sigma_x(c)=e^x+O(\eta)>s$.
+The comparison law $p^+_{x,c}$ is a further tilt with mean
+$c+h\sd_{p^+_{x,c}}(Y)/\sqrt n$. It is admissible for large $n$.
+Conditional on $S=k$ the complete sample has the same law
+along this entire tilt family, for each fixed $x$. In particular
+the message distribution given $k,x$ and the public seed has
+no dependence on $c$ or on which hypothesis generated the data.
+This sufficiency is used only inside the lower-bound construction.
+
+Write $P,P^+$ for the corresponding $n$-sample laws and set
+$\lambda=\exp(hz-h^2/2)$. The size and power inequalities imply
+\begin{equation}
+ \eps \ge \beta-\lambda\alpha-\E_{P^+}d+\lambda\E_P d .
+ \label{eq:reg}
+\end{equation}
+Here $d$ is evaluated at the specified fee. Define
+$v=\sqrt n(k/n-c)$. At $v$ in a fixed bounded interval,
+uniform lattice inversion on these strictly positive ternary laws,
+as in Section~\ref{sec:regular}, gives
+\[
+ \sqrt n\,\{P^+(S=k)-\lambda P(S=k)\}
+ = F_x(v)+O(\eta)+o_n(1),\quad
+ F_x(v)=e^{-x}\{\varphi(v e^{-x}-h)-\lambda\varphi(v e^{-x})\}.
+\]
+For fixed $\eta$ the same expression with $\sigma_x(c)$ in place
+of $e^x$ has only $o_n(1)$ error. The integral of its positive part
+is exactly $\beta-\lambda\alpha$, independently of scale. The
+sum over all $k$ of the positive part of $P^+-\lambda P$ is
+therefore $\beta-\lambda\alpha+o_n(1)$ uniformly. This follows
+by first restricting $v$ to a compact set, applying uniform Riemann
+summation and then using Chebyshev on both tails.
+
+Thus \eqref{eq:reg} bounds from above the nonnegative risk of
+disagreeing with the likelihood-ratio test, up to $o_n(1)$.
+Restrict this risk to $v\in[z e^a,z e^b]$.
+For any decision probability $d\in[0,1]$, the pointwise loss
+$w_+-w d$ is Lipschitz in $w$. Consequently the replacement
+by $F_x(v)$ costs only $O(\eta)+o_n(1)$ in total on this interval,
+uniformly even for decision functions depending on $n$.
+
+Now average \eqref{eq:reg} over $c$ and $x$. Keep the $k$ for
+which the entire specified $v$ interval fits inside the price
+range. Their number is $n\eta-O(\sqrt n)$ up to integer rounding.
+For each such $k$, use $dc=-dv/\sqrt n$ in the integral.
+The lattice mass factor $1/\sqrt n$ and the price density
+$1/\eta$ together with the Jacobian give each $k$ weight
+$1/(n\eta)$. Conditional on any such $k$ and seed, each message
+represents a function $f_j(v)$, the buy probability at price
+$k/n-v/\sqrt n$. For a given $x$ its mixing weights cannot
+depend on $v$. Minimize over messages after integrating over
+$v$, allowing the encoder to know $x$. This proves, first as
+$n\to\infty$ and then as $\eta\downarrow0$,
+\begin{equation}
+ \liminf_n\D^{\rm ext}_n(M)\ \ge\
+ \inf_{f_1,\ldots,f_M}\frac1{b-a}
+ \int_a^b \min_{j\le M}
+ \int_{z e^a}^{z e^b}|F_x(v)|\,
+       |f_j(v)-\ind_{\{v>ze^x\}}|\,dv\,dx .
+ \label{eq:integrated}
+\end{equation}
+The infimum permits arbitrary measurable $[0,1]$-valued functions.
+
+\subsection{Recovering the constant}
+
+Substitute $v=z e^\xi$ in the inner integral. The resulting weight
+is
+\[
+ k(\xi-x)=z e^{\xi-x}
+ \left|\varphi(ze^{\xi-x}-h)-\lambda\varphi(ze^{\xi-x})\right|.
+\]
+It vanishes only at zero and has expansion
+$k(u)=K|u|+O(u^2)$ with $K=h z^2\varphi(z-h)>0$.
+For any $0<K'<K$ and some $\rho>0$,
+$k(u)\ge K'\min(|u|,\rho)$ on $|u|\le b-a$.
+A message defines the point
+$x_j=b-\int_a^b f_j(ze^\xi)\,d\xi$.
+With this total purchase mass, the step function starting at
+$x_j$ minimizes the loss for the truncated weight. Indeed the
+coefficient of $f_j$ in the loss is nonincreasing in $\xi$.
+The inner integral is at least
+$(K'/2)\min\{|x-x_j|^2,\rho^2\}$.
+For $M$ large, integrate the tail of the squared distance
+to the nearest of $M$ points up to radius $(b-a)/(2M)\le\rho$.
+This gives at least
+\[
+ \int_0^{(b-a)/(2M)}2u
+   \left(1-\frac{2Mu}{b-a}\right)\,du
+       =\frac{(b-a)^2}{12 M^2}.
+\]
+Apply \eqref{eq:integrated}, then let $K'\uparrow K$,
+$a\downarrow\log s$ and $b\uparrow0$.
+This proves the lower bound with the same constant.
+
+\subsection{Joint limits and shared randomness}
+
+\begin{corollary}
+With public randomness the same leading constant holds along
+$M\to\infty$, $M^2/\sqrt n\to0$ for fixed $s$.
+For the iterated limits in Theorem~\ref{th:sharp} private
+randomness alone suffices.
+\end{corollary}
+
+\begin{proof}
+For the joint assertion the independent dither error stays bounded
+and $b_\Delta$ stays in a compact positive interval. Replacing the
+estimated clipped log scale in the decision by the true clipped
+one costs $O(n^{-1/2})$ by the two-half interval argument in
+Section~\ref{sec:regular} conditional on the independent additive
+error. The clip followed by the logarithm is Lipschitz as a
+function of the variance for fixed $s$. The normal approximation
+and thinning are also uniform at this order.
+
+For the lower bound take $\eta=n^{-1/4}/M$ and fix $[a,b]$
+as before. On bounded $v$ the local lattice approximation has
+error $O(n^{-1/2})$ in the scaled mass before replacing
+$\sigma_x(c)$ by $e^x$. To see the rate, on the small frequency
+neighborhood in Fourier inversion the centered log characteristic
+function has a uniform cubic remainder. At the rescaled frequency
+$t$, the difference of its $n$-fold exponential and the Gaussian
+term is bounded by $C n^{-1/2}|t|^3 e^{-c_0t^2}$ by interpolation
+of the exponents, choosing the original neighborhood sufficiently
+small. The complement is exponentially small. This applies to both
+laws on the compact interior family. Their scales differ by
+$O(n^{-1/2})$. For the sum of positive parts we only need a lower
+bound. Evaluating it on $v>z\sigma_x(c)$ gives at least
+$\beta-\lambda\alpha-O(n^{-1/2})$ by Berry--Esseen.
+In \eqref{eq:integrated} retain the fraction of central $k$ as a
+\emph{multiplier} $1-O(1/(\eta\sqrt n))=1-o(1)$.
+The additive errors are $O(\eta+n^{-1/2})=o(M^{-2})$.
+The same distance argument proves the joint assertion.
+
+For fixed $M$ one can instead use the public total to generate
+$D_n=\Delta(\{S/n^{1/4}\}-1/2)$ where braces denote fractional
+part. For $\sigma$ bounded below and bounded
+$\sqrt n(\mu-c)$, take any subsequence on which both parameters
+converge. On a bounded interval of $U$, imposing a phase interval
+cuts it into $O(n^{1/4})$ intervals. Berry--Esseen replaces their
+combined probability by the corresponding normal integral with
+error $O(n^{-1/4})$. The phase cycles every $n^{-1/4}$ in $U$,
+so this integral converges to the product of the limiting normal
+probability and the fraction of the phase interval.
+Tightness handles tails. The empirical log scale converges in
+probability to its clipped limit. In the product limit rounding
+ties and test boundaries have zero probability. This yields the
+same asymptotic power and size bounds uniformly by subsequences.
+Null shifts tending to minus infinity and small variances again
+use the positive minimum threshold. Thin using a private coin.
+No joint-rate assertion is needed for this last construction.
+\end{proof}

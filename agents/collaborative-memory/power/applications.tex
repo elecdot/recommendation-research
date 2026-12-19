@@ -1,0 +1,329 @@
+\section{What can a buyer keep?}\label{sec:app}
+
+We give an exact finite-sample example, a check on the high-resolution
+constant, and a rank calculation for rules trained on survey responses.
+The three checks answer different questions.
+
+\subsection{A finite budget that separates all public-sum rules}
+
+Use $n=256$ independent ternary gains and $\alpha=0.05$.
+The sender knows the possible prices $j/256$ for
+$j\in\{0,1,4,12\}$. It has yet to learn the requested $j$.
+Parameterize the law by expected number of changes $q=256\,\Pr(Y\ne0)$
+and expected net count $m=256\,\mathbb EY$, so
+$\Pr(Y=\pm1)=(q\pm m)/512$. Consider the $15$ feasible
+combinations
+\[
+     q\in\{16,64,144,256\},\qquad m=j+2\sqrt q\le q
+\]
+with equal weights. This is a declared \emph{design criterion}
+for an example. It was used to design the code. The size constraint
+is over \emph{all} ternary laws for each of the four prices.
+The displayed alternatives have varying standardized margins.
+We sum exact probabilities under the specified laws without
+sampling users.
+
+\begin{proposition}\label{prop:onebit}
+On this criterion every rule based on the public sum alone
+and satisfying \eqref{eq:level} has mean power below $0.31027921$.
+A monotone rule with one extra bit has mean power above $0.53004632$
+and satisfies \eqref{eq:sim} on the fee menu.
+\end{proposition}
+
+\paragraph{Upper certificate with no message.}
+Let $P_{q,m}(k)$ be the probability of $S=k$ and
+$A_j(k)$ the sum of these probabilities over alternatives with
+fee index $j$. They are coefficients at degree $256+k$ in
+\[
+   \left(\frac{q-m+(512-2q)x+(q+m)x^2}{512}\right)^{256}
+\]
+or sums of such coefficients. For fee $j$, let $u_j,v_j$ be the
+nonnegative weights in Table~\ref{tab:dual}. Public randomness
+can be integrated out, giving an arbitrary buy probability
+$d_j(k)\in[0,1]$. Apply the size inequalities at the two nulls
+$(255,j),(256,j)$ with these weights. The contribution of fee $j$
+to the sum of powers is bounded by
+\[
+ B_j=\alpha(u_j+v_j)+
+   \sum_k\big[A_j(k)-u_j P_{255,j}(k)-v_j P_{256,j}(k)\big]_+.
+\]
+All other nulls can only strengthen this upper bound.
+A linear program proposed the weights. Substitution by rational
+arithmetic gives $\sum_j B_j/15<0.31027921$.
+The high power against some very small disagreement rates
+that a count-only rule might achieve would have to respect
+both near-complete-disagreement nulls and both parities of $S$.
+\begin{table}[t]
+\centering\small
+\begin{tabular}{rrrr}
+\toprule
+$j$ & $10^9 u_j$ & $10^9 v_j$ & $B_j$ (rounded)\\
+\midrule
+0 & 9969431729 & 2030549024 & 1.162950\\
+1 & 9689839738 & 2778476334 & 1.163439\\
+4 & 9977122095 & 2030993502 & 1.163219\\
+12 & 10000893904 & 2036749652 & 1.164580\\
+\bottomrule
+\end{tabular}
+\caption{A certificate valid even for arbitrary nonmonotone
+answers based on $n,S$ with no supplementary message.}
+\label{tab:dual}
+\end{table}
+
+\paragraph{One bit.}
+Let $H=\sum Y_i^2$, form
+$R=\max(32,\lceil\sqrt{256H-S^2}\rceil)$
+and define
+\[
+   a_j(S,H)=\left[S-j+\tfrac12-\frac{33R}{320}\right]_0^1 ,
+\]
+where brackets clip to the unit interval. This is a smoothed
+test based on an integer approximation of the sample scale.
+A reference rule uses one independent uniform variable for
+all four prices and buys if it falls below $\rho a_j(S,H)$.
+We first prove that $\rho=0.962034799$ suffices for size.
+Both this implementation and the code below use the same
+coin for repeated queries.
+
+At fixed $H$, $a_j$ is nondecreasing in $S$. On the positive
+side $R$ is nonincreasing, and on the nonpositive side
+the purchase probability vanishes. Conditional on $H$, the
+win count is binomial with success probability $(q+m)/(2q)$
+for $q>0$. Thus for fixed $q$ the maximum null probability
+occurs at $m=\min(q,j)$, including the degenerate case by
+continuity. The remaining two line segments of laws are
+mixtures of the endpoint pairs
+\[
+ (0,0),(j,j)\qquad\text{and}\qquad(j,j),(256,j)
+\]
+in $(q,m)$ coordinates. If $t$ is the weight on the second
+law, each raw purchase probability is a Bernstein polynomial
+$\sum_{i=0}^{256}\binom{256}{i}t^i(1-t)^{256-i}b_i$.
+Here $b_i$ is the expected $a_j$ under $i$ independent rows
+from the second law and $256-i$ from the first.
+Use a binomial of parameter $j/256$ for the number of positive
+rows from $(j,j)$, and a binomial of parameter $(256+j)/512$
+for the number of positive rows from $(256,j)$, the others
+in this last group being negative. This specifies every
+coefficient by integer ratios.
+
+The polynomial is at most its largest coefficient. Bisect
+each segment four times at its midpoint, using successive
+adjacent averages for the two new Bernstein coefficient
+arrays. This is exact by conditioning on how many of the rows
+come from the midpoint mixture and expanding its independent
+fair choices. The largest coefficient over all prices and
+segments is less than $0.051973171874$. Multiplying by
+$\rho$ gives size below $0.05$. This certificate covers all
+real null parameters, including $q<j$. It does not require
+monotonicity along a path that changes $H$ and $S$ together.
+
+When $S\le0$ store zero. Otherwise use the following public
+map $j^*(S)$. Write the highest permitted fee index followed
+by its run length, starting at $S=1$ and ending at $256$.
+\begin{align*}
+ &(0,7),(1,3),(4,4),(1,2),(4,5),(1,2),(4,4),(1,1),(4,1),\\
+ &(1,1),(4,2),(12,1),(4,1),(12,1),(4,1),(12,1),(4,1),(12,218).
+\end{align*}
+Set the bit with probability $\rho a_{j^*(S)}(S,H)$.
+After seeing $j$, buy precisely if the bit is set and
+$j\le j^*(S)$. At every sample and for a shared coin this
+can only remove purchases of the calibrated reference rule.
+The answers are nested, proving the stronger size condition.
+To extend size protection to all prices, round each fee up to the
+next menu price and decline above the largest price. Only the four
+specified fees enter the power criterion.
+The table was chosen by enumerating the four possible
+endpoints at each positive $S$ and maximizing total power for
+the given design, with ties to the lower endpoint. The rule
+uses no knowledge of which alternative generated a realized
+sample. For a direct check of power, the joint mass of
+$H=u,S=2w-u$ is
+\[
+ \binom{256}{u}\binom{u}{w}
+ \frac{(q+m)^w(q-m)^{u-w}(512-2q)^{256-u}}{512^{256}}.
+\]
+Summing against the bit's acceptance probability gives mean
+$0.53004632645$ to the displayed precision. This proves
+Proposition~\ref{prop:onebit}. It is implemented using the
+Python standard library in \texttt{onebit.py}.
+
+\paragraph{Why the contents matter.}
+Table~\ref{tab:finite} compares two strategies.
+One allocates $M$ geometric grid points to $R\in[32,256]$
+(round positions to integers, with $\{256\}$ at $M=1$).
+It rounds to the two neighboring levels with the linear
+interpolation probability itself rounded to a multiple of
+$1/4096$. At $M=225$ use every integer. The formulas for
+$a_j$ and the two-segment calibration apply to the averaged
+buy probabilities. Monotonicity in $S$ conditional on $H$ is
+also checked by enumeration.
+Each scheme uses a common retention probability equal to one
+or $0.05$ divided by its largest certified upper bound,
+whichever is smaller.
+
+The other strategy rounds down the reference rule's accepted
+prefix of prices to one of $M$ allowed prefixes, always
+including the empty one. At each $S$ select the remaining
+$M-1$ endpoints to maximize the design power after this
+rounding. For example the $M=2$ case uses the schedule above.
+The table uses the exact rational retention probability
+for the reference rule, $0.96203479984\ldots$, slightly higher
+than the short decimal used in the executable example.
+An empty prefix alone would give zero power, so the first
+row uses the count-only rule as the available fallback.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{rrrrr}
+\toprule
+$M$ & Scale mean & Scale min & Prefix mean & Prefix min\\
+\midrule
+1 & .294750 & .000009 & .294750 & .000009\\
+2 & .152147 & .138797 & .530046 & .183809\\
+3 & -- & -- & .612553 & .554596\\
+4 & .418953 & .408553 & .621830 & .609875\\
+5 & -- & -- & .621831 & .609875\\
+8 & .579021 & .566794 & -- & --\\
+16 & .612606 & .599485 & -- & --\\
+32 & .612694 & .599096 & -- & --\\
+225 & .621831 & .609875 & -- & --\\
+\bottomrule
+\end{tabular}
+\caption{Power over 15 fixed design alternatives. Each row controls
+size over all ternary laws at each of four prices. Minimum is the
+smallest power in that finite set. Dashes are untested or redundant
+settings. The two designs were not optimized over all possible codes.}
+\label{tab:finite}
+\end{table}
+
+The two-level scale rule does worse than ignoring the extra bit.
+At $(q,m,j)=(32,0,0)$ its uncalibrated purchase probability
+exceeds $0.20618$. Even exact calibration by a common multiplier
+would leave its mean power below $0.154$. This is a failure of
+that code. The optimal achievable power cannot decrease with
+more available memory. The 15 alternatives and four prices
+were selected for illustration. Other price sets, alternative
+weights or the scale of a change may call for different codes.
+
+\subsection{A check on the limiting calculation}
+
+Take $s=1/80,\alpha=0.05,h=2$ in the normal experiment of
+Theorem~\ref{th:sharp}. Integrate over the dither using
+Gauss--Legendre quadrature and solve for the size-adjusted
+threshold. The reference power is $0.6387600$. At $M=2,8,32,128$
+the powers are $0.2845153,0.6055534,0.6370718,0.6386595$.
+At $M=1024$ the scaled deficit is $1.62478$, a ratio of
+$1.00196$ to the predicted limit. The exact finite example
+above uses a different scale grid and discrete alternatives.
+These integration results only check the limiting construction.
+An independent evaluation used a high-precision series for the
+normal CDF.
+
+\subsection{An instance with millions of rankings}
+
+Consider the SUSHI survey \cite{sushi} and the five frozen
+correction lists of the companion study \cite{archive}.
+On one person's full ranking of ten foods a task shows the
+preference between each of two disjoint pairs and predicts
+preference on a third disjoint pair. The lists each change a
+baseline's answer on some inputs. The gain for a person is the
+net number of additional hits over all $9\,450$ uniform
+matching-target questions, divided by $9\,450$.
+We take a generous public archive containing all joint
+counts on up to three comparison signs and all position
+histograms. Every mean gain is then public. We do not assume
+that the rankings were collected for free.
+
+For the five individual gains the dimension $r$ is $5$.
+Allowing any mixture with fixed nonnegative weights summing
+to one increases $r$ to $15$. A mixture here is evaluated by its
+conditional expected score on each row. For a finite menu
+including all five rules and the ten equal two-rule mixtures
+the same value holds. These statements concern the particular
+trained maps. To check the lower bounds, place four switches
+on disjoint adjacent position pairs of a ranking and independently
+swap or keep each pair. The signed sum with weight $(-1)^{\#\mathrm{swaps}}$
+annihilates every public feature because only the four within-pair
+comparisons can change, and a triple misses one switch.
+The same holds for each position indicator. On $1\,024$ such
+four-switch collections the matrices of signed sums of the
+five squares and of the fifteen pair products (including squares)
+have ranks $5$ and $15$ modulo $1009$. This proves the
+lower bounds over the rationals and reals. Squares of mixtures
+span all pair products by polarization, proving the upper bounds.
+
+The gains can be active together. An independent enumeration
+gives two synthetic orders on which the five unnormalized gains
+are
+\[
+   (13,23,23,15,16)\qquad\text{and}\qquad(-12,-16,-19,-11,-11)
+\]
+in the order frequency, training, raw calibration, projected
+calibration and public ordering. Giving each order probability
+one half yields positive means and standard deviations at least
+$12.5/9450$ for every mixture. For any smaller positive floor
+a sufficiently small uniform contamination gives full support.
+Hence the rank increase is also a change in the number of
+bits required for local power. The population used here
+certifies possibility. It is not an estimate of the preference
+distribution of the survey, and this calculation does not imply
+a benefit from any of the five lists in that population of
+respondents.
+
+\paragraph{One question per person changes the answer.}
+Suppose the audit instead draws a single question per person.
+If the release contains counts of each question and its two
+observed answers as well as the hit totals of all policies,
+the rank increment is zero. For a binary target, the square of
+a hit difference is exactly the indicator that the action
+changes. The product for two alternatives against a common
+baseline is the indicator that \emph{both} change, as every
+changed action takes the other value. These indicators depend
+only on the question and the revealed input. The same argument
+covers mixtures. It applies without giving the target answer
+histograms on each question.
+
+With $N=9\,450$ and a uniform subset of $k$ questions per person,
+write $D_a$ for the per-question difference and $G_a$ for its
+sampled average. Bars denote averages across all questions
+on the same person. Separating equal and unequal indices gives
+\[
+ \E[G_a G_b\mid\text{ranking}]
+   =\frac{N-k}{k(N-1)}\overline{D_aD_b}
+    +\frac{N(k-1)}{k(N-1)}\bar D_a\bar D_b .
+\]
+A linear identity recovering the person-level products from
+sums of question-level answer histograms would survive taking
+this conditional expectation. The first term and the expected
+public features belong to the space of three-comparison
+features. For $k\ge2$ the second coefficient is positive,
+so the rank certificates above still give dimensions $5,15$.
+This is a feature identity argument. If the sampling mechanism
+is part of the model, arbitrary tilts of the observed-row law
+may violate the mechanism. We do not transfer the unrestricted
+power lower bound to that constrained model.
+
+The distinction has numerical consequences. Treating the
+$2\,000$ evaluation rankings of \cite{archive} as a fixed
+empirical population, the projected list has $57\,836$ action
+changes and net gain $-600$. With $\mu=-600/(2000N)$ the
+one-question variance is $57\,836/(2000N)-\mu^2$.
+The all-question variance is $154\,648/(2000N^2)-\mu^2$ by
+the sum of squared person totals. The first is about $3\,538$
+times the second. Moreover, the list can change a decision on
+at most $164$ question identities. Under uniform questions
+the $256$-person ternary model for this list would have
+$q\le256\cdot164/N<4.443$. Every alternative in our finite
+design has $q\ge16$. Its power figures cannot be applied to
+that list.
+
+\paragraph{Reproduction.}
+The companion scripts \texttt{finite.py}, \texttt{limits.py},
+\texttt{test\_code.py}, \texttt{normal.py} and \texttt{menu.py}
+generate the checks above. Independent calculations in
+\texttt{verify\_finite.py} include direct trinomial summation,
+a different polynomial expansion, rational dual checks,
+and separate witnesses for the ranks. The survey-derived maps
+can be regenerated from the original research archive using
+the split and deterministic policy digests in \cite{archive}.

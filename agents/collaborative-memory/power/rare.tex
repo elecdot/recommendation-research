@@ -1,0 +1,273 @@
+\section{Rare changes and unannounced prices}\label{sec:rare}
+
+Consider one proposed change. Each user gives $Y\in\{-1,0,1\}$
+and the public record contains only $n$ and the net total
+$S=\sum_iY_i$. Thus $r=1$.
+Recording the number of disagreements $\sum_iY_i^2$ would give
+the entire histogram. How much of this precision is needed to
+retain power? Let $M_{\rm nest}$ be the smallest message count for
+a monotone rule satisfying \eqref{eq:level} and \eqref{eq:power},
+and let $M_{\rm ext}$ be the corresponding minimum for an
+externally specified price, allowing any decision function.
+Both messages precede the price.
+
+\begin{theorem}[The cost of a coherent price rule]\label{th:rare}
+For sufficiently small fixed $s_*,\eps_*>0$ and sufficiently
+large $C_0$ depending only on $\alpha,h$, uniformly over
+\[
+ 0<s\le s_*,\qquad C_0/(s\sqrt n)\le\eps\le\eps_*,
+\]
+we have
+\begin{align}
+ M_{\rm nest} &\asymp \frac{\log(1/s)}{\sqrt\eps},
+ \label{eq:nested}\\
+ M_{\rm ext} &\asymp \frac{\min\{\log(1/s),\log(1/\eps)\}}{\sqrt\eps}.
+ \label{eq:external}
+\end{align}
+The first rate also holds for \eqref{eq:sim}. The upper bounds
+need no public coins. The converses permit them.
+\end{theorem}
+
+At fixed small $\eps$ and $s=n^{-1/4}$, a price-monotone
+rule requires $\log_2\log n+O(1)$ additional bits.
+The external-price task takes a bounded number. The latter
+performance is for the specified local power benchmark.
+A rule achieving it can stop buying at a lower price and can
+lose power far above the tested margin. We would not use that
+rule as a purchasing policy. Its role is to show what the
+monotonicity and error requirements cost.
+
+\subsection{Two codes for scale}
+
+Let $\hat v=\overline{Y^2}-\bar Y^2$. Use a uniform grid on
+$[\log(s/2),0]$ of spacing $\delta$ comparable to
+$d\sqrt\eps$ for a small constant $d$. Round
+$\hat\ell=\log\max(s/2,\sqrt{\hat v})$ randomly to its adjacent
+grid values, preserving the conditional mean. Write $Q$ for the
+result and $U=\sqrt n(\bar Y-c)$. A monotone provisional rule buys
+when $U>z e^Q$. It stores the index of $Q$.
+
+Here are uniform error bounds for this rule. For
+$\sigma<\rho s$ with sufficiently small fixed $\rho>0$,
+$U>zs/2$ under the null has probability below $\alpha$
+by Chebyshev. For $\sigma\ge\rho s$ compare with the independent
+rounding of $\ell=\log\max(s/2,\sigma)$ using the same uniform.
+For either half of the data set write
+\[
+ R_j=\frac{|\overline{Y^2}_j-pY^2|+2|\bar Y_j-\mu|}{\sigma^2}.
+\]
+Because $\Var(Y^2)\le4\Var(Y)$ by comparison of two independent
+copies, $\E R_j\le C/(\sigma\sqrt n)$. Off an event of probability
+$O(1/(\sigma\sqrt n))$ the two $R_j$ are smaller than $1/4$.
+There $|\hat\ell-\ell|\le C\max_j R_j$.
+A rounding mismatch has conditional probability at most
+$\min(1,C\max_j R_j/\delta)$. If it changes the decision,
+$U/\sigma$ is within $C(\delta+R_j)$ of $z e^\ell/\sigma$
+for the larger half error. Conditional on that half before
+imposing the ordering of errors, the other half gives an
+interval probability at most $C(\delta+R_j+1/(\sigma\sqrt n))$
+by Berry--Esseen. Multiplying by the mismatch bound and averaging
+as in Section~\ref{sec:regular} costs only $O(1/(\sigma\sqrt n))$.
+There is no change on agreement.
+
+For the independent comparison the normal rejection probability
+is a smooth function of the rounded log scale. Its second
+derivative is bounded uniformly since $e^\ell/\sigma$ lies
+in $[1,1/(2\rho)]$ and $\delta$ is small. The rounding error
+in expectation is $O(\delta^2)$. The unrounded clipped scale
+is conservative under the null and exact at $\sigma\ge s$.
+This proves provisional excess size and power deficit
+$O(\delta^2+1/(s\sqrt n))$. Thinning as before guarantees finite-sample
+level control. Taking $d$ small and $C_0$ large gives \eqref{eq:nested}
+as an upper bound.
+
+\paragraph{Reusing an index.}
+Instead of sending the full grid index, send its residue modulo $m$,
+where $m$ is chosen below. The decoder considers every grid value
+$q$ with this residue. Buy if at least one satisfies
+\begin{equation}
+              z e^q<U\le K e^q .
+ \label{eq:bands}
+\end{equation}
+Use $K=D/\sqrt\eps$ for a sufficiently large constant $D$, and
+take $m$ minimal with $K e^{-m\delta}\le d'\eps$, for a
+sufficiently small constant $d'>0$. The number of messages
+is at most the smaller of $m$ and the original grid size.
+
+This provisional rule still requires $U>zs/2$.
+For $\sigma\ge\rho s$, on the same good estimation event as above,
+$c_1\sigma\le e^Q\le C_1\sigma$. A purchase in excess of the
+original provisional rule must come from a smaller alias and
+requires $0<U/\sigma\le C_1 d'\eps$. The probability at any
+fixed price is at most $C d'\eps+C/(\sigma\sqrt n)$ by the
+interval bound, including the exceptional event.
+Under \eqref{eq:power} a lost purchase requires $U/\sigma>c_1K$
+on the good event. The latter variable has mean $h$ and variance
+one. Chebyshev gives loss at most $C\eps/D^2$.
+Thus after choosing $D,d',d,C_0$ and thinning as before, the
+two requirements hold. The number of grid steps in one period is
+$O(\log(1/\eps)/\sqrt\eps)$, proving the external upper bound.
+These arguments apply for any fixed compact interval of positive
+$h$ using constants uniform on that interval.
+
+\subsection{Lower bounds with unknown location and scale}
+
+Simply holding $\mu$ fixed in the converse could reveal the scale
+from $|S-n\mu|$. Instead average $\mu$ uniformly over
+$I=[s/8,s/4]$. Independently vary $\sigma$ on a subinterval
+of $[\sqrt s,1/4]$ to be chosen below. Use the laws
+\[
+ p_{\mu,\sigma}(\pm1)=\frac{\sigma^2+\mu^2\pm\mu}{2},\qquad
+ p_{\mu,\sigma}(0)=1-\sigma^2-\mu^2 .
+\]
+These are interior probability vectors. Their mean and variance
+are $\mu,\sigma^2$. The standard deviations exceed the required
+floor by a uniform factor, even after the local tilts in
+Lemma~\ref{lem:loss}. Prices $\mu+t\sigma/\sqrt n$ for bounded
+$t$ used below are positive by taking $C_0$ large.
+
+For integers $k$ with $|k-n\mu|\le\sigma\sqrt n$,
+\begin{equation}
+              \Pr_{\mu,\sigma}(S=k)\ \ge\ \frac{c}{\sigma\sqrt n}.
+ \label{eq:little}
+\end{equation}
+Indeed the disagreement count $H$ has binomial parameters
+$n,q=\sigma^2+\mu^2$, with $q$ comparable to $\sigma^2$.
+Sum over $j$ with $|j-nq|\le\sigma\sqrt n$ and the parity of $k$.
+There are at least $c\sigma\sqrt n$ such integers.
+The mass of each $j$ is at least $c/(\sigma\sqrt n)$ by
+Stirling's bounds. Conditional on $H=j$, $(S+j)/2$ is binomial
+with parameters $j,(1+\mu/q)/2$, the latter bounded away
+from zero and one. The desired $(k+j)/2$ is within a constant
+times $\sqrt j$ of its mean, hence its mass also exceeds
+$c/(\sigma\sqrt n)$. For both uses of Stirling, if the mean
+and mean number of failures diverge or exceed a large constant
+and the count is within a bounded number of standard deviations,
+the mass is bounded below by a constant times the reciprocal
+standard deviation. This follows by bounding the binomial
+relative entropy term by the squared displacement divided by
+$nq(1-q)$ in the exponent. This proves \eqref{eq:little}.
+
+For given $k$, seed and message, use $f(u)\in[0,1]$ for the
+decoder's buy probability at price $k/n-u/\sqrt n$.
+Use $A=z+2$ and define the error functional
+\[
+ L_\sigma(f)=\int_0^{A\sigma}
+     \frac{|u-z\sigma|}{\sigma^2}
+     \left|f(u)-\ind_{\{u>z\sigma\}}\right|\,du.
+\]
+On $|Z|\le1$, integrating \eqref{eq:local} over
+$t\in[-A-1,A+1]$ covers this interval by $u=\sigma(Z-t)$.
+The absolute weight in the lemma contributes $|u-z\sigma|/\sigma$
+and $|dt|=du/\sigma$. In particular the outcome of the encoding
+step stays fixed while the price argument varies.
+Let $\nu$ be any distribution of $\sigma$ in the stated interval.
+Average the resulting inequality over $\mu,\sigma$.
+Keep just the integers $k$ for which $k/n$ lies in the middle
+half of $I$ and just $|\mu-k/n|\le\sigma/\sqrt n$.
+The latter interval lies in $I$ and the permitted prices are
+nonnegative. By \eqref{eq:little} the integrated mass at
+each such $k$ is at least $c/(ns)$ uniformly over $\sigma$.
+There are at least $cns$ such integers.
+Give the encoder the best message for each $k$,
+seed and $\sigma$, even if it cannot identify $\sigma$.
+For some fixed $k$ and seed this gives a collection of $M$
+functions satisfying
+\begin{equation}
+ \int\min_{j\le M}L_\sigma(f_j)\,d\nu(\sigma)
+    \ \le\ C(\eps+1/(s\sqrt n))\le C'\eps .
+ \label{eq:packing}
+\end{equation}
+The functions are nondecreasing in $u$ when the price rule is
+monotone. Arbitrary encoder randomization cannot improve on the
+minimum used here.
+
+\paragraph{Separation of scales.}
+For $0<a<b$ and any one function,
+\begin{equation}
+ L_a(f)+L_b(f)\ \ge\
+ c\min\{(\log(b/a))^2,a/b\}.
+ \label{eq:sep}
+\end{equation}
+For nondecreasing $f$ one can replace $a/b$ by $1$.
+To prove the first assertion choose
+$0<\kappa<\min(1,1/(1+z))$. If $b/a\le 1+\kappa$,
+integrate on the middle half of $[za,zb]$.
+The targets disagree, the interval length is proportional
+to $b-a$, and each weight is at least $c(b-a)/a^2$.
+For $b/a\ge 1+\kappa$ use the interval
+$[za(1+\kappa/4),za(1+\kappa/2)]$.
+Its length is proportional to $a$, and the two weights are
+at least $c/a$ and $c/b$. This proves \eqref{eq:sep}.
+For the monotone improvement, either $f$ is below $1/2$
+throughout this last interval, giving constant loss at $a$,
+or it is at least $1/2$ thereafter. In the latter case it
+loses a constant at $b$ on a subinterval ending strictly
+below $zb$ of length proportional to $b$, since
+$(1+\kappa/2)/(1+\kappa)<1$.
+
+Take $\nu$ uniform in log scale on $[\sqrt s,1/4]$ for nested
+decisions. For unrestricted decisions use a subinterval with log
+length the smaller of the full length and
+$\frac12\log(1/\eps)$. In the latter case $a/b\ge\sqrt\eps$
+throughout. By \eqref{eq:packing} the sets
+$L_\sigma(f_j)\le 2C'\eps$ together cover at least half the
+chosen log length. By \eqref{eq:sep} each has log diameter
+at most $C''\sqrt\eps$ when $\eps_*$ is sufficiently small.
+The full log length is comparable to $\log(1/s)$.
+This gives both lower bounds and completes the proof.
+
+\subsection{Requiring power for every larger gain}
+
+The band rule in \eqref{eq:bands} can fail at a much larger
+gain. The next variant gives an external-price separation even
+if all gains above the specified margin must have power at
+least $\beta-\eps$. Here public randomness is allowed.
+
+\begin{corollary}
+Both message orders in Theorem~\ref{th:rare} remain valid if
+$\mu-c=h\sigma/\sqrt n$ in \eqref{eq:power} is replaced by
+$\mu-c\ge h\sigma/\sqrt n$, with the same fixed target $\beta$.
+\end{corollary}
+
+\begin{proof}
+The lower bounds are unchanged. The nested rule already suffices
+since power for a given law increases as the fee falls.
+Use the full nested index if it is shorter. Otherwise take
+the same log grid and divide it into consecutive blocks of
+$m=\lceil C\log(1/\eps)/\delta\rceil$ cells, padding the last
+block with unused indices. For each block draw a uniform
+independent public cyclic shift of its indices, independently
+of the data and stochastic rounding. Send the parity of the
+block and the shifted within-block index of $Q$.
+This needs $2m$ messages. All candidate log scales $q$
+decoding to the given message are separated by at least
+$m\delta$. In particular at most one belongs to the true block.
+
+Buy provisionally if $U>zs/2$ and no candidate satisfies
+\[
+                d'\eps e^q<U\le z e^q .
+\]
+This can exceed the nested provisional action only when
+$0<U\le d'\eps e^Q$. The same fixed-price size bound follows.
+Let $h'=\sqrt n(\mu-c)/\sigma\ge h$.
+For $h'$ in a fixed compact interval $[h,H]$, an action
+lost relative to the nested test on the good estimation event
+must have $U>K e^Q$, where $K=D/\sqrt\eps$ as before.
+Indeed a smaller candidate cannot block, and for a larger
+candidate choose $C$ so that $d'\eps e^{m\delta}\ge K$.
+This proves the preceding power bound uniformly up to $H$.
+
+For larger $h'$, the true threshold is passed except with
+probability at most $O(1/(s\sqrt n))+(H-zC_1)^{-2}$
+when $H>zC_1$. Condition on the data, rounding and true
+block shift. For fixed $U>0$, the total number of grid
+positions that could block the purchase in other blocks
+is at most $1+\log(z/(d'\eps))/\delta$.
+Each such position is either impossible or agrees with the
+sent index with probability $1/m$. By the union bound its
+total cost is as small a constant as desired by increasing
+$C$. Choose $H,C$ so that the two constant error terms
+sum to less than $(1-\beta)/2$. This leaves room for
+thinning and the exceptional event. The power floor here is $\beta-\eps$. Approximating the increasing envelope $\Phi(h'-z)$ at all $h'$ would require a different argument.
+\end{proof}
