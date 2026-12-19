@@ -12,6 +12,8 @@ The [opening example](../example.md) fixes the realized counts, and [Bu et al., 
 
 ## Judgment
 
+**Later sample, 2026-12-19.** [A new eight-question test](transfer-results.md) shows why the comparison matters. In the larger later file current pair counts predicted a reversal between two frozen policies. Updating those counts and refitting improved far more than choosing between the old rules. An updated popularity rule recovered much of that gain. The smaller later file has only 78 eligible profiles and reverses the refitting result.
+
 **2026-12-19 panel result.** The [fixed Jester comparison](panel-results.md) reverses across two rating cohorts, from +0.594 to −0.681 extra positives per 1,000 choices. Updating just the lower moments reproduces the sign reversal in a post hoc analysis. Unbalanced groups improve the unregularized triple estimate relative to balanced groups, yet at 1,024 groups both lose to the pairwise maximum-entropy rule. Preserve the distinction between recoverable information and the decision value of a particular estimator.
 
 Study a fixed, finite set of binary choices with positive cell probabilities. Suppose an ancillary item records group membership, independent of preferences. The table contains pooled pairs and group-wise single counts. A conjecture to test is that for a hidden interaction of order k, pooling all N users supplies information of order N raised to 2 minus the ceiling of k/2. A group of size b independently supplies order b raised to 2 minus k through its single counts. The hard part is to rule out a learner extracting much more from the dependent combination. Sparse, growing catalogs may behave differently. No general efficiency claim follows.
