@@ -1,0 +1,425 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{lmodern,booktabs}
+\usepackage{amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage{xcolor}
+\definecolor{ink}{HTML}{154563}
+\definecolor{teal}{HTML}{006C66}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=teal,citecolor=teal]{hyperref}
+\setlength{\emergencystretch}{1.5em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\F}{\mathbb F}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\sgn}{\operatorname{sign}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\off}{\operatorname{off}}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\eps}{\varepsilon}
+\title{\bfseries Memory for Learning from One Person's Feedback\\[2mm]\large When pair tables help and why a larger table can help less}
+\author{Collaborative memory study \quad$\cdot$\quad Research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A model compresses a population of binary response profiles before seeing a new person.
+After observing $t$ uniformly sampled responses from this person it must predict one more.
+Write $r=2^t/\eps^2$ for regret tolerance $\eps$ and let $m$ be the number of questions.
+We derive matching bounds of order $mr$ bits when only the response means are available
+to the decoder, and $r^2\log(1+\min\{t,m/r\})$ \emph{additional} bits when all pairwise
+probabilities are also available. These rates hold for sufficiently large $t$, $m\ge C t$
+and $2^{-c t}\le\eps\le\eps_0$ with constants specified by quantifiers below.
+Even estimating the conditional cost of a fair coin's decision, a quantity invariant
+under reversing the best action, requires the same order of memory. Within a
+single public table, however, there are families on which either task is free and
+the other costs exponentially many bits in $t$. The upper bound
+preserves all shorter histories in average total variation. With unknown population
+law, order $r$ complete training profiles are necessary and suffice jointly with the
+memory bound. For $m\ge tr$, keep this training size fixed and give the
+decoder an extra table of empirical pairs from independent people.
+The supplementary message cost can first fall below that for exact
+population pairs and then rise back to that order as the auxiliary
+sample grows. This statement excludes the cost of the public table
+itself. The upper bound combines spectral
+truncation of moments with a randomized representation of a projected binary vector.
+For the converse, many populations agree exactly on every pair. Predictive agreement
+forces large sets of their profiles to coincide to high precision.
+\end{abstract}
+
+\section{Problem and result}
+
+Imagine $m$ pairs of alternatives. A profile $X\in\{-1,+1\}^m$ specifies one choice
+from each pair. The encoder knows the full law $P$ of $X$. It stores a message of
+$b$ bits, then a new $X\sim P$ is drawn independently. A uniformly random ordered
+list $(S,j)$ of $t+1$ distinct coordinates, independent of $X$, specifies the
+$t$ observed choices $Y=X_S$ and the target $X_j$. The decoder receives the message,
+$S,j,Y$ and public information. It can randomize, with shared coins permitted.
+The population itself may be an empirical distribution, in which case a fresh
+draw samples that distribution with replacement.
+
+We compare two public information regimes. The first gives just $a=\E X$.
+The second also gives $G=\E XX^\top$. In the binary setting $(a,G)$ is equivalent
+to all univariate and pairwise probabilities. If a profile is encoded as a basket
+holding exactly one of the two alternatives for each coordinate, these are exactly
+the normalized item co-occurrences including the diagonal.
+At $t=0$ either regime gives the optimal decision and its conditional advantage over
+any known alternative. At $t=1$ the second regime still suffices exactly.
+
+Let $\mu=\E_P[X_j\mid X_S=Y,S,j]$. A prediction with conditional mean
+$f\in[-1,1]$ earns hit probability $(1+f\mu)/2$. We study three separate tasks.
+\begin{enumerate}
+\item Choose $f$ with expected regret $\E[(|\mu|-f\mu)/2]\le\eps$.
+\item Report the conditional regret $g_+=(|\mu|-\mu)/2$ of always choosing $+1$,
+to expected absolute error at most $\eps$.
+\item Report the conditional regret $g_0=|\mu|/2$ of a fair coin, to expected
+absolute error at most $\eps$.
+\end{enumerate}
+All expectations include the random query, its actual feedback and any algorithmic
+randomness. Each guarantee must hold for every $P$. In tasks 2 and 3 the decoder
+need never recommend anything. Both concern what can be learned \emph{before} observing
+the target. A single population-wide average computed before compression can instead
+be quantized in $O(\log(1/\eps))$ bits.
+
+\begin{theorem}\label{thm:main}
+Fix $c>0$. There exist $C_c,t_c$ and an absolute $\eps_0>0$ such that for
+$t\ge t_c$, $m\ge C_c t$ and $2^{-ct}\le\eps\le\eps_0$, with $r=2^t/\eps^2$,
+each task individually and all three jointly have the following minimax bit costs.
+\[
+\begin{array}{ll}
+ a\text{ public} & \Theta_c(mr),\\[2pt]
+ (a,G)\text{ public} & \Theta_c\!\left(r^2\log(1+\min\{t,m/r\})\right).
+\end{array}
+\]
+The lower bounds hold even with $a_i=1/4$ for every coordinate, so always choosing
+$+1$ is the unique optimum before feedback. In the second regime each lower bound
+can be witnessed inside a single fixed $(a,G)$ family. Deterministic encoders and
+decoders achieve the upper bounds, simultaneously for all history lengths $s\le t$.
+\end{theorem}
+
+The bit cost excludes the public statistics themselves. A prediction system
+may already store pairwise statistics for another purpose.
+The crossover at $m$ of order $r$ matters to the decision to store extra information.
+Below that crossover, retaining $O(r)$ full profiles already has optimal order.
+Once $m\ge tr$, the required \emph{extra} information saturates at order
+$r^2\log t$.
+If all population-dependent bits count, the $mr$ rate applies by the same lower
+bound and an upper bound that needs no public table. We place no limits on decoder
+computation or on universal codebooks specified independently of the private law
+given the public information.
+
+\begin{theorem}\label{thm:samples}
+Under the conditions of Theorem~\ref{thm:main}, suppose the encoder sees $N_{\rm tr}$
+independent full profiles from the unknown population $P$ and has the same
+public information as the decoder. Error is now also averaged over training.
+For each task, $N_{\rm tr}=\Omega_c(r)$ is necessary even with unlimited bits.
+With $N_{\rm tr}=O(r)$ one can achieve the bit upper bounds of
+Theorem~\ref{thm:main} simultaneously for all tasks.
+Both statements still hold if the public statistics are empirical moments of
+those same training profiles. The additional-bit \emph{lower} bound in
+Theorem~\ref{thm:main} concerns public population moments.
+\end{theorem}
+
+\begin{corollary}\label{cor:empirical}
+Under the conditions of Theorem~\ref{thm:main} with $m\ge tr$, fix the same
+$N_{\rm tr}=\lceil A r\rceil$ independent full training profiles in two
+experiments, with $A$ a sufficiently large absolute constant. The message
+encoder sees these profiles in both experiments. A public table is available
+to both parties at no charge.
+\begin{enumerate}
+\item If the table gives exact population means and pairs, the minimax
+supplementary message length is $\Theta_c(r^2\log t)$ bits.
+\item If it gives empirical means and pairs computed on the very same
+training profiles, $O(r^2)$ supplementary bits suffice.
+\end{enumerate}
+This comparison applies to each task and to all three together.
+\end{corollary}
+
+The receiver in this construction can recover the training sample
+using a basis of its columns (Section~\ref{sec:boundaries}).
+However, alignment of rows is unnecessary for the memory saving itself.
+Keep $N_e=\lceil Ar\rceil$ private training profiles fixed in number,
+give only the receiver a \emph{separate} exact table on $N$ independent
+profiles, and allow shared randomness. For $m\ge tr$, each task has
+the following supplementary cost, for fixed $\delta>0$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Size $N$ of the single auxiliary release & Additional bits\\
+\midrule
+At most a sufficiently small multiple of $r$ & $\Theta_c(mr)$\\
+Exactly $N_e$ & $O_A(r^2)$\\
+At least $C r^2t^\delta$ & $\Theta_{c,\delta}(r^2\log t)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The middle upper bound is strictly smaller in order than either end.
+Theorems~\ref{thm:large} and~\ref{thm:three} give the full quantifiers.
+The upper bound uses list decoding with the table as side information.
+The large-sample converse controls the entropy of a growing-dimensional
+vector of overlapping counts. A separate comparison in
+Theorem~\ref{thm:simulate} shows that at any two sample sizes differing
+by a fixed factor, each table can be nearly impossible to simulate
+from the other, even in a family agreeing on all four-way probabilities.
+The simulation example uses a different distribution of queries.
+
+For fixed tolerated error the restriction $m\ge C_ct$ can be removed.
+When almost every coordinate is observed, even a full empirical distribution
+can be represented more economically by storing a multiset.
+
+\begin{theorem}\label{thm:edge}
+Fix $0<\eps\le\eps_0$. For all sufficiently large $t$ and every $m>t$
+the rates in Theorem~\ref{thm:main} are, respectively,
+\[
+ \Theta_\eps((m-t)2^t),\qquad
+ \Theta_\eps\!\left(4^t\log(1+\min\{t,(m-t)/2^t\})\right).
+\]
+The training sample count in Theorem~\ref{thm:samples} is
+$\Theta_\eps(2^t)$ throughout this range.
+\end{theorem}
+
+The distinction between public tables in Theorem~\ref{thm:samples} is important.
+Fluctuations of empirical pair counts can reveal information beyond population
+pairs. The exact public table in Theorem~\ref{thm:main} rules out this
+additional channel. Section~\ref{sec:boundaries} also considers populations with finitely many types.
+
+Both sides tolerate deviations from an idealized encoding setup. The upper
+bound needs only a public upper bound on the second moment matrix in
+positive semidefinite order with bounded diagonal. For the lower bounds
+the new person's profile can have full support, no atom larger than
+$\exp(-\Omega(m/t))$ and second moment matrix bounded below by $I/8$.
+See Section~\ref{sec:robust}. Thus exact repetition of a training profile
+can have negligible probability.
+
+\paragraph{The public table can also certify low value.}
+Let $\lambda_i$ denote the nonincreasing eigenvalues of $G/m$. For any fixed $S$,
+the matrix $\E[\E(X\mid X_S)\E(X\mid X_S)^\top]/m$ has rank at most $2^t$ and is
+bounded above by $G/m$ in positive semidefinite order. Its trace is at most
+$\sum_{i\le 2^t}\lambda_i$. Averaging over $j$ outside $S$ gives
+\begin{equation}\label{eq:certificate}
+ \tfrac12\E|\mu|\le
+ \tfrac12\left(\frac m{m-t}\sum_{i\le 2^t}\lambda_i\right)^{1/2}.
+\end{equation}
+For $G=I$ this rules out a substantial advantage over guessing when $2^t\ll m$.
+One may use the centered covariance in the same proof to bound the value of feedback
+over the best initial decision, using
+$\E(|\mu|-|a_j|)\le\E|\mu-a_j|$. The worst-case bit cost in the theorem
+does not apply separately to every public table.
+
+\begin{proposition}\label{prop:identity}
+For all sufficiently large $t$ and every $m>t$,
+\[
+ \sup_{\substack{P:\ \E X=0\\ \E XX^\top=I}}
+ \tfrac12\E|\mu|=\Theta\!\left(\min\{1,\sqrt{2^t/m}\}\right).
+\]
+Among fair pairwise independent responses a predictor using only the public
+table has minimax regret equal to this supremum.
+\end{proposition}
+
+Thus the absence of pairwise dependence certifies small value for short
+histories. After roughly $\log_2 m$ observations the same table permits both
+zero value and constant value.
+
+\paragraph{Does knowing the right action tell us its value?}
+The equal minimax orders over all laws hide a distinction between these tasks.
+For the next statement a family is specified to the decoder in advance. The
+guarantee is at history length $t$.
+
+\begin{theorem}\label{thm:separate}
+For any sufficiently small fixed tolerance $\eps>0$, all sufficiently large
+$t$ and every $m>t$, there are two families with exactly the same public
+$(a,G)$, with every $a_i\ge1/2$. Their minimax additional bit costs are
+\[
+\begin{array}{lcc}
+ &\text{Choose the action}&\text{Report regret of a coin}\\
+ \text{Family A}&0&\Theta_\eps(2^t)\\
+ \text{Family B}&\Theta_\eps(2^t)&0.
+\end{array}
+\]
+For $m=t+1$, the zero-bit tasks can be solved exactly, every conditional
+optimum is unique, and the hard tasks attain the worst-case order in
+Theorem~\ref{thm:edge}. In this case reporting the regret of the initial
+action also costs $\Theta_\eps(2^t)$ bits in both families.
+\end{theorem}
+
+Thus a system may preserve the entire decision rule while losing almost
+all ability to quantify its advantage. The reverse separation depends on the
+comparison. In fact, whenever an estimate of $g_+$ has expected absolute
+error $e$, choosing $-1$ when the estimate exceeds $\tau$ and $+1$ otherwise
+incurs regret at most $e+\tau+e/\tau$. Missed negative margins contribute
+at most $e+\tau$, and on positive margins a wrong choice needs estimation
+error above $\tau$. This argument has no counterpart for $g_0$.
+
+\paragraph{Relation to earlier work.}
+A Bayesian model can value a user's answers before eliciting them \cite{querycf}.
+Karzand and Bresler \cite{sequential} analyze sequential recommendations with
+binary responses and latent user and item types. Here the feedback is passive
+and we charge for the information needed later. Bresler and Karzand
+\cite[Sec.~3.2]{sstv} bound posterior error through total variation of
+small marginal tables. They take a maximum over the sets, and their
+sample results concern tree-structured Ising models. We average over
+random sets and allow arbitrary binary populations.
+The one-way communication viewpoint and the need to memorize examples for
+next-symbol prediction have substantial precedents \cite[Fig.~2 and Sec.~3]{brown}.
+In their next-symbol example the decoder sees a subpopulation identifier.
+Our decoder must exploit the mixture through random coordinates, even when several
+profiles agree with the feedback. Memory for updating a state within a known process
+is a different resource studied, for example, in \cite{recursive}.
+The marginal tables appearing in our proof also arise in reconstruction from
+perturbed tables \cite{krsu} and space lower bounds for itemset frequencies
+\cite[Thms.~12, 16--17 and Lemma~20]{itemsets}. The latter includes an average-case
+reconstruction step for a query distribution at constant order. Our lower bound is
+for a sign decision at growing order, with the feedback weighted by its own
+probability. The converse preserves an entire public table. The upper bound also
+provides a metric entropy result for approximating random marginal tables in
+average total variation.
+
+Predicting a model's own loss has been connected to multicalibration
+\cite{loss}. Task-dependent differences between a Bayes decision and
+a probability forecast have also been analyzed through sufficient
+representations \cite[Sec.~4.1]{sufficiency}. The separation in
+Theorem~\ref{thm:separate} concerns the cost of predicting a \emph{difference}
+in conditional risks after a query unknown at compression. Both families
+leave the public pairwise probabilities unchanged. In binary problems
+$1/2-g_0$ is exactly the conditional Bayes error.
+
+The distinction between public statistics and a free empirical sample
+also has antecedents. Robust classification given fixed pair marginals
+\cite{renyi} can ask for the smallest worst error. We subtract each
+law's own Bayes error before taking the supremum. For related
+information budgets on excess risk see \cite{rd}. Empirical statistical
+queries can convey information that population answers do not
+\cite[Appendix A.2]{sq}. We fix the very same single and pair queries
+at every size, give exact integer counts, and charge for the remaining
+message. A conditional collision calculation for random sign matrices
+appears explicitly in \cite[Theorem~1]{cdma}, and sequentially
+conditioning Gram columns on previous full columns has a continuous
+counterpart in \cite[eqs.~(3)--(4)]{wishart}. Both ideas enter the
+coarse bound in Section~\ref{sec:large}. The sharper bound needs
+a covariance correction and an entropy error smaller than the number
+of counts. Finally, controlling high moments through covariance has
+precedents in \cite{bsv,jss} for a vector and a grouped conditional
+mean. Our construction approximates an arbitrary law on a prescribed
+second-moment fiber and budgets the representation of each profile.
+
+\input{upper}
+\input{lower}
+\input{extensions}
+\input{large}
+\input{entropy-precision}
+\input{sides}
+\input{simulation}
+\input{separation}
+\input{checks}
+
+\begin{thebibliography}{99}
+\small\setlength{\itemsep}{1.5pt}
+\bibitem{querycf}
+C. Boutilier, R. S. Zemel and B. Marlin.
+\href{https://arxiv.org/abs/1212.2442}{Active collaborative filtering}.
+UAI, 2003.
+\bibitem{sequential}
+M. Karzand and G. Bresler.
+\href{https://arxiv.org/abs/2504.19476}{Optimal sequential recommendations:
+Exploiting user and item structure}. Preprint, 2025.
+\bibitem{sstv}
+G. Bresler and M. Karzand.
+\href{https://arxiv.org/abs/1604.06749}{Learning a tree-structured Ising
+model in order to make predictions}. Annals of Statistics, 2020.
+\bibitem{brown}
+G. Brown, M. Bun, V. Feldman, A. Smith and K. Talwar.
+\href{https://arxiv.org/abs/2012.06421}{When is memorization of irrelevant
+training data necessary for high-accuracy learning?} STOC, 2021.
+\bibitem{recursive}
+P. Feng and C. Meng.
+\href{https://arxiv.org/abs/2611.13760}{Recursive memory for prediction and generation}.
+Preprint, 2026.
+\bibitem{krsu}
+S. Kasiviswanathan, M. Rudelson, A. Smith and J. Ullman.
+\href{https://public.websites.umich.edu/rudelson/papers/krsu-privacy.pdf}{The price of
+privately releasing contingency tables and the spectra of random matrices with
+correlated rows}. Author manuscript.
+\bibitem{itemsets}
+E. Liberty, M. Mitzenmacher, J. Thaler and J. Ullman.
+\href{https://arxiv.org/abs/1407.3740}{Space lower bounds for itemset frequency sketches}.
+PODS, 2016.
+\bibitem{loss}
+A. Gollakota, P. Gopalan, A. Karan, C. Peale and U. Wieder.
+\href{https://arxiv.org/abs/2502.20375}{When does a predictor know its own loss?}
+FORC, 2025.
+\bibitem{sufficiency}
+V. Sevetlidis.
+\href{https://arxiv.org/abs/2606.04045}{Bayes-sufficient representations in
+supervised learning}. Preprint, 2026.
+\bibitem{charikar}
+M. S. Charikar.
+\href{https://www.cs.princeton.edu/courses/archive/spr04/cos598B/bib/CharikarEstim.pdf}{Similarity
+estimation techniques from rounding algorithms}. STOC, 2002.
+\bibitem{bvh}
+A. S. Bandeira and R. van Handel.
+\href{https://arxiv.org/abs/1408.6185}{Sharp nonasymptotic bounds on the norm of
+random matrices with independent entries}. Annals of Probability, 2016.
+\bibitem{odlyzko}
+A. M. Odlyzko.
+\href{https://www-users.cse.umn.edu/~odlyzko/doc/arch/random.vectors.pdf}{On subspaces
+spanned by random selections of $\pm1$ vectors}. Journal of Combinatorial Theory,
+Series A, 1988.
+\bibitem{kt}
+R. Kueng and J. A. Tropp.
+\href{https://tropp.caltech.edu/papers/KT21-Binary-Component-I.pdf}{Binary component
+decomposition part I: The positive-semidefinite case}. SIAM Journal on Mathematics
+of Data Science, 2021.
+\bibitem{dll} W. de Launey and D. A. Levin.
+\href{https://arxiv.org/abs/1003.4003}{A Fourier-analytic approach to counting partial Hadamard matrices}.
+Cryptography and Communications, 2010.
+\bibitem{davis} D. Davis.
+\href{https://arxiv.org/abs/2603.30013}{Counting partial Hadamard matrices
+in the cubic regime}. Preprint, 2026.
+\bibitem{kor} E. Kushilevitz, R. Ostrovsky and Y. Rabani.
+\href{https://doi.org/10.1137/S0097539798347177}{Efficient search for
+approximate nearest neighbor in high dimensional spaces}.
+SIAM Journal on Computing, 2000.
+\bibitem{blackthorn} B. Blackthorn.
+\href{https://hexagonmath.org/2612.00850v1}{An upper bound of
+$\exp(O(n^2/\log n))$ on the number of Hadamard matrices}.
+Hexagon 2612.00850v1, 2026. Used only for a conditional refinement.
+\bibitem{abi} N. Alon, L. Babai and A. Itai.
+\href{https://doi.org/10.1016/0196-6774(86)90019-2}{A fast and simple randomized
+parallel algorithm for the maximal independent set problem}.
+Journal of Algorithms, 1986.
+\bibitem{bm} S. G. Bobkov and A. Marsiglietti.
+\href{https://arxiv.org/abs/1903.03666}{Entropic CLT for smoothed convolutions
+and associated entropy bounds}.
+\bibitem{renyi} M. Razaviyayn, F. Farnia and D. Tse.
+\href{https://arxiv.org/abs/1511.01764}{Discrete R\'enyi classifiers}.
+\bibitem{rd} H. Hafez-Kolahi, B. Moniri, S. Kasaei and M. S. Baghshah.
+\href{https://arxiv.org/abs/2105.04180}{Rate-distortion analysis of
+minimum excess risk in Bayesian learning}.
+\bibitem{sq} E. Abbe, P. Kamath, E. Malach, C. Sandon and N. Srebro.
+\href{https://arxiv.org/abs/2108.04190}{On the power of differentiable
+learning versus PAC and SQ learning}.
+\bibitem{cdma} K. Alishahi, F. Marvasti, V. Aref and P. Pad.
+\href{https://arxiv.org/abs/0806.1659}{Bounds on the sum capacity of
+synchronous binary CDMA channels}.
+\bibitem{wishart} S. Bubeck and S. Ganguly.
+\href{https://arxiv.org/abs/1509.03258}{Entropic CLT and phase transition
+in high-dimensional Wishart matrices}.
+\bibitem{bsv} M. Boedihardjo, T. Strohmer and R. Vershynin.
+\href{https://arxiv.org/abs/2107.05824}{Covariance's loss is privacy's
+gain. Computationally efficient, private and accurate synthetic data}.
+\bibitem{jss} V. Jain, A. Sah and M. Sawhney.
+\href{https://arxiv.org/abs/2205.01773}{Optimal minimization of the
+covariance loss}.
+\bibitem{rioul} O. Rioul.
+\href{https://perso.telecom-paristech.fr/rioul/publis/202205rioul.pdf}{Gaussian
+bounds for discrete entropies}. 2022.
+\end{thebibliography}
+\end{document}

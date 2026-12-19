@@ -1,0 +1,120 @@
+\section{Why the amount of free data matters}\label{sec:sides}
+
+The basis construction above sends selected columns of the same
+training rows that generated the counts. We isolate the value of the table itself by fixing the
+encoder's data and drawing an independent sample for the table.
+This also permits a test with the table hidden from the encoder.
+
+\begin{theorem}[Three sizes of a free table]\label{thm:three}
+Use the parameter range of Theorem~\ref{thm:large} and $m\ge tr$.
+The encoder has $N_e=\lceil Ar\rceil$ private i.i.d.\ profiles, with
+$A$ a sufficiently large fixed constant. Independently draw $N$
+i.i.d.\ profiles from $P$ and give their exact table of means and
+pairs to the decoder for free. The encoder need not see this table.
+Use a new independent profile at test time. For each task, and
+jointly, with shared randomness allowed, the following bounds hold
+for the minimax \emph{supplementary} message length $b$.
+For sufficiently small $\alpha_c>0$, fixed $\delta>0$ and large $C$,
+\begin{equation}\label{eq:three}
+\begin{array}{ll}
+ N\le\alpha_c r & b=\Theta_c(mr),\\
+ N=N_e & b=\Omega_{c,A}(r^2/\log r),\quad b=O_A(r^2),\\
+ N\ge C r^2 t^\delta & b=\Theta_{c,\delta}(r^2\log t).
+\end{array}
+\end{equation}
+All bounds continue to hold when the encoder sees the table too.
+\end{theorem}
+
+Thus a single larger release can require strictly more help. A full
+sample could be subsampled. An aggregate need not preserve this option.
+The comparison is among three sample sizes, with no access to previous
+tables. We do not claim monotonicity between them. The table can have
+many more bits than any of the supplementary messages.
+
+\begin{proof}
+For the first lower bound an encoder knowing $P$ in the means-only
+experiment can simulate both samples and send the $N$ table-generating
+rows in $mN$ bits followed by the proposed message. By
+Theorem~\ref{thm:main}, $mN+b\ge c'_c mr$. Choose
+$\alpha_c<c'_c/2$. Sending the private sample suffices by the
+multinomial error estimate. For the other lower bounds apply
+Theorem~\ref{thm:large}. Even an encoder knowing $P$ with unrestricted
+access to the entire sample making the table cannot violate those
+bounds. It can generate the independent private sample itself.
+
+\emph{A short list.}
+Write $\widehat P,\widetilde P$ for the private and table-sample
+empirical laws respectively. At $N=N_e$ form the list of empirical
+laws of every sign matrix realizing the table. It contains
+$\widetilde P$. Its length $L$ is at most $2^{N^2}$ by the basis
+code in Section~\ref{sec:boundaries}. For large $N$ use instead the
+$\Delta_t$-cover of radius $\eps/500$ of laws with those moments
+from Section~\ref{sec:upper}, of log size $O_c(r^2\log t)$.
+Here the tolerance in the cover construction is scaled by a fixed
+constant. Any constants in the upper-bound sample scale and dimension
+threshold can be adjusted accordingly. This list has a member within
+$\eps/500$ of $\widetilde P$ in $\Delta_t$. Both lists are defined
+independently of all shared coins below.
+
+For $s\le t$, $\Delta_s\le\Delta_t$ by taking a uniformly random
+restriction and using contraction of total variation. We use only the
+last distance. When both parties know the table, send the index of a
+nearest list member to $\widehat P$. The triangle inequality bounds
+its distance from $P$ by
+$2\Delta_t(\widehat P,P)+\Delta_t(\widetilde P,P)+\eps/500$.
+The expected error is small enough for all tasks by choosing $A$ large.
+This argument works for any coupling of the training samples with
+the indicated marginal laws.
+
+\emph{Giving the table to the decoder alone.}
+For each $(t+1)$-subset, encode the probability vector of the
+answers with a common denominator $D$ by rounding down each
+probability to a multiple of $1/D$ and writing that integer in unary,
+with $D$ places for each outcome. Take $D\ge 10^4 2^{t+1}/\eps$.
+Let $L_0=\binom m{t+1}$. The Hamming distance between two arrays
+divided by $D L_0$ agrees with $\Delta_t$ within $\eps/5000$.
+Use the public random parity test of \cite[\S2]{kor}.
+Include each place independently in the parity with probability
+$(1-\exp[-1/(D L_0\eps)])/2$. For normalized Hamming distance $x$
+the parity disagreement probability equals
+\[
+                       (1-e^{-x/\eps})/2.
+\]
+Thus the tests distinguish $\Delta_t\le\eps/40$ from
+$\Delta_t\ge\eps/8$ with a constant gap.
+
+For each empirical law the expected distance to the population is at
+most $\sqrt{2^{t+1}/\min(N,N_e)}$ and a single replacement changes
+the distance by at most two divided by that sample size.
+By bounded differences and a large enough $A$, both distances are
+at most $\eps/100$ except with probability
+$O(\exp[-c_0 2^t])=o(\eps)$. On this event a list member is within
+$\eps/40$ of $\widehat P$. The encoder sends only the parities of
+the latter. Conditional on the samples, Hoeffding's inequality and a
+union bound over $L$ candidates give simultaneous discrimination,
+with error probability at most $\eps/4$, using
+$O(\log L+\log(1/\eps))$ bits (use a common length upper bound).
+The member with fewest disagreements is then within $\eps/8$
+of the private empirical law. The conditional-mean bound of
+Section~\ref{sec:upper} gives error at most
+$2(\eps/8+\eps/100)$ on success at each length $s\le t$,
+and at most one on failure. This proves the upper bounds.
+This last protocol counts neither random bits nor computation.
+\end{proof}
+
+\paragraph{A conditional refinement at the middle size.}
+A stronger counting result would close the gap there.
+Blackthorn \cite[Theorem 3.1]{blackthorn} states that for $l\le N$
+and fixed integer $H$ with diagonal at most $N$, there are at most
+$\exp(O(N^2/\log(3N)))$ labelled $l$-by-$N$ integer matrices $Z$
+with $ZZ^\top=H$. Apply it to the transposed basis submatrix with
+$l=\operatorname{rank}(H_{\rm full})$ and the corresponding Gram
+minor. The remaining columns are determined by the normal equations.
+The basis reduction to taller matrices also appears in that source.
+Assuming this counting theorem, the list proof gives the matching
+$\Theta_{c,A}(r\min\{m,r/\log r\})$ for $N=N_e$ throughout the
+dimension range of Theorem~\ref{thm:large}, by also allowing
+the elementary $mN$ code. For this statement take $A$ larger than the
+constant in \eqref{eq:large-coarse}. The cited version is a recent
+AI-generated manuscript reporting a formal verification, which we
+have not independently replayed. No other bound here needs it.

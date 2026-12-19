@@ -1,0 +1,350 @@
+\section{A converse with an identical public table}\label{sec:lower}
+
+The argument has three parts. First, two databases inducing similar useful
+predictions must have many nearly identical rows. Second, a correction to the
+population makes the pairwise information identical while leaving this prediction
+signal almost intact. Third, public reference populations turn even a report of
+the unsigned advantage over a coin into a useful prediction.
+
+\subsection{A random collection of profiles}
+
+Fix $c$ as in Theorem~\ref{thm:main}. For now take integers $n,d$ with
+\[
+ 2^{t-1}\le n\le 2^{(1+2c)t},\qquad d\ge C_c t.
+\]
+When the pair table is public take $d\le nt/K_0$, with a sufficiently large
+constant $K_0$ fixed below. Take
+$p=\min(1/2,n/d)$ in that regime and $p=1/2$ with no restriction on $d$ when
+only the means are public. Write $a_*=1-2p$. Draw a public $n$-by-$d$ matrix
+$A$ with independent uniform signs. Obtain $V$ by flipping each entry of $A$
+independently with probability $p$. Unconditionally $V$ also has independent
+uniform signs. Let $Q_V$ choose one of its rows uniformly, then independently
+multiply the whole row by a fair sign.
+
+For any law $P$ define functions of $(S,j,y)$ by
+\[
+ d_P=2^t\Pr_P(X_S=y),\qquad
+ z_P=2^t\E_P[X_j\ind\{X_S=y\}].
+\]
+Use $\int$ for the average over uniform ordered distinct coordinates in $[d]$
+and an independent uniform $y\in\{-1,+1\}^t$. Thus $\mu=z_P/d_P$ on nonempty
+cells, and the actual expected regret of a rule $f$ is
+$\tfrac12\int (|z_P|-f z_P)$. Write $z_V=z_{Q_V}$,
+$N=2^{t-1}$ and $\sigma=\sqrt{N/n}\le1$. For fixed $S,j,y$, $z_V$ is
+$N/n$ times a sum of $n$ independent variables that equal $+1$ or $-1$
+with probability $1/(2N)$ each and vanish otherwise. Hence
+\begin{equation}\label{eq:mom}
+ \E\int z_V^2=\sigma^2,\qquad
+ \E\int z_V^4\le 3\sigma^4+\sigma^6,\qquad
+ \E\int |z_V|\ge\sigma/2.
+\end{equation}
+The last bound follows by interpolation between moments one, two and four.
+
+For $B\subseteq[t]$ the Walsh coefficient of $z_V$ in $y$ is zero for
+even $|B|$ and otherwise equals
+$n^{-1}\sum_{a=1}^n V_{aj}\prod_{i\in B}V_{aS_i}$.
+Let $z_V^\mathrm{hi}$ retain the terms with $k=|B|+1\ge t/4$.
+Each nonzero-type coefficient has expected square $1/n$ under random $V$,
+so the expected squared norm of the discarded part is $o(\sigma^2)$ by the
+binomial tail bound.
+
+We restrict to good matrices. For a small constant $\rho_*>0$, require
+\begin{enumerate}
+\item the absolute normalized inner product of any two distinct rows of $V$
+is at most $\rho_*^2/2$,
+\item the number of flips in each row relative to $A$ lies in
+$[pd/2,(1-p/2)d]$,
+\item $\norm{z_V-z_V^\mathrm{hi}}_2=o(\sigma)$ and $\norm{z_V}_2\le8\sigma$.
+\end{enumerate}
+In the third requirement the little-oh threshold can be taken to be $\sigma$
+times the fourth root of the discarded fraction of Walsh coefficients.
+The first two requirements hold with probability $1-o(1)$ by elementary
+concentration, since $\log n=O_c(t)$ and $pd=\min(d/2,n)$ in the pair regime.
+The first bound in requirement 3 holds with probability $1-o(1)$ and the second
+fails with probability at most $1/64$. We will add two more high probability
+conditions when constructing the pair table.
+
+After these restrictions, \eqref{eq:mom} and Cauchy--Schwarz give
+$\E[\ind_{\rm good}\norm{z_V}_1]\ge\sigma/3$ for large $t$.
+Fix an $A$ for which this still holds conditionally. Since
+$\norm{z_V}_1\le8\sigma$ on good matrices, their conditional probability is
+at least $1/24$. From now on use the distribution of $V$ given this $A$ and
+goodness. In particular $\E\norm{z_V}_1\ge\sigma/3$.
+
+\subsection{Useful prediction forces row agreement}
+
+\begin{lemma}\label{lem:match}
+For a fixed $\kappa>0$, choose $\rho_*$ small enough, then $K_0,C_c,t_c$
+large enough, depending only on $\kappa,c$. If a message of $b$ bits allows
+a function $|f|\le1$ of the message, the public information and the query
+$(S,j,y)$ satisfying
+\[
+ \E\int f z_V\ge\kappa\sigma,
+\]
+then $b=\Omega_{c,\kappa}(ndp\log(1/p))$. Public information here can
+include $A$ and arbitrary constants independent of the private choice
+of $V$, as well as shared random coins.
+\end{lemma}
+
+\begin{proof}
+Let $M$ include the message and any shared coins. Average out remaining
+decoder randomness. By Cauchy--Schwarz and the discarded-norm bound,
+\[
+ \E\norm{\E[z_V^\mathrm{hi}\mid M]}_2^2\ge\kappa^2\sigma^2/4.
+\]
+Let $V'$ be conditionally independent with the same posterior given $M$.
+The left side equals $\E\ip{z_V^\mathrm{hi}}{z_{V'}^\mathrm{hi}}$.
+
+For two sign rows $u,v$ let $\rho=u^\top v/d$ and let $H_k(\rho)$ be the
+mean of a product of $k$ distinct uniformly sampled entries of $u\odot v$.
+Expanding the Walsh inner product gives the identity
+\begin{equation}\label{eq:kernel}
+ \ip{z_V^\mathrm{hi}}{z_{V'}^\mathrm{hi}}
+ =\frac1{n^2}\sum_{a,b=1}^n
+ \sum_{\substack{k\ge t/4,\ k\ {\rm even}\\ k\le t+1}}
+ \binom{t}{k-1} H_k(V_a^\top V'_b/d).
+\end{equation}
+The coefficients in the inner sum add to at most $N$. These normalized
+Krawtchouk polynomials obey
+\[
+ H_0=1,\quad H_1=\rho,\quad
+ (d-k)H_{k+1}=d\rho H_k-k H_{k-1}.
+\]
+Indeed, multiplying a $k$-fold product by the sum of all entries either
+adjoins a fresh one or cancels a repeated one. Thus $|H_k|\le q^k$ up to
+$k=t+1$ if $q\le1$ and
+$q-|\rho|\ge(t/d)(q+q^{-1})$.
+
+For $|\rho|\le\rho_*$ take $q=2\rho_*$, choosing $\rho_*$
+so $(2\rho_*)^{t/4}=o(1/n)$ uniformly over the allowed range of $n$.
+The recurrence bound holds for large enough $C_c$.
+For $|\rho|\le1-p/4$, take $q=1-p/8$. The bound holds since $pd$
+is at least a large constant times $t$. This gives $|H_k|\le e^{-pt/32}$
+for $k\ge t/4$.
+
+For a fixed row $v$ of $V'$ there are at most $2/\rho_*^2$ rows of $V$
+with $|\rho|>\rho_*$. Indeed the Gram matrix of $l$ such normalized rows
+has largest eigenvalue at most $1+(l-1)\rho_*^2/2$, while the sum of squared
+inner products with $v/\sqrt d$ is at least $l\rho_*^2$.
+Call a row of $V'$ matched if its Hamming distance to a row of $V$ or its
+negative is at most $pd/8$. Writing $J$ for the number matched,
+\eqref{eq:kernel} implies
+\[
+ \frac{\ip{z_V^\mathrm{hi}}{z_{V'}^\mathrm{hi}}}{\sigma^2}
+ \le o(1)+\frac{2}{\rho_*^2}\left(e^{-pt/32}+\frac Jn\right).
+\]
+Here $pt\ge\min(t/2,K_0)$ under the dimension cap, and $pt=t/2$
+in the means-only case. Choose $K_0$ and then $t_c$ sufficiently large.
+The posterior pair must satisfy $J\ge c_2 n$ with probability at least $c_2$
+for some fixed $c_2>0$.
+
+For independent prior draws the same event has probability at most
+$\exp(-\Omega(ndp\log(1/p)))$. To see this, fix $V$. Before conditioning
+the second matrix on goodness, condition just on the flip counts of its rows.
+If the counts satisfy requirement 2 then each row is independently uniform on
+a Hamming sphere of size at least
+$2^{d H_2(p/2)}/(d+1)$, where $H_2$ is binary entropy. The union of all
+candidate balls has size at most $2n\,2^{d H_2(p/8)}$.
+The entropy difference is $\Omega(p\log(1/p))$ uniformly for $0<p\le1/2$,
+by continuity and its limit ratio at zero. The factors $2n(d+1)$ are absorbed
+by taking $C_c$ large, using $d\le nt/K_0$ when $p<1/2$. A union bound over
+subsets of rows costs at most $2^n$. Conditioning on goodness costs at most
+a factor of $24$. This proves the prior bound.
+
+Finally $V,M,V'$ form a Markov chain. Their two-draw joint distribution has
+divergence $I(V;V')$ from its product of marginals. Applying data processing
+to the matched-row event gives $I(V;V')=\Omega(ndp\log(1/p))$ by binary
+relative entropy. Since $I(V;V')\le I(V;M)\le b$, the claim follows.
+\end{proof}
+
+\subsection{Making every pair agree}
+
+Only this step needs the cap $d\le nt/K_0$. Write
+$D=V-a_* A$. Impose the additional good events
+\begin{equation}\label{eq:extra}
+ \norm{D}_{\op}\le C_3\sqrt n,\qquad
+ \max_{i\ne j}\max\{|(A^\top A)_{ij}|, |(V^\top V)_{ij}|\}
+ \le C_4\sqrt{n\log n}.
+\end{equation}
+These hold with probability $1-o(1)$ under the original joint draw.
+The second follows by a union bound. For the first, the entries of $D$
+are unconditionally independent, symmetric, bounded by 2 and of variance
+$4p(1-p)$. Apply \cite[Cor.~3.12]{bvh} to the symmetric dilation with
+off-diagonal blocks $D,D^\top$. Its maximum row sum of variances is
+at most $4p\max(n,d)\le4n$. The dimension is at most $n(1+t)$.
+This proves \eqref{eq:extra} with absolute constants.
+
+Let $\off$ set the diagonal to zero and put
+\[
+ F=\off((2a_*^2 A^\top A-V^\top V)/n).
+\]
+The identity
+\[
+ 2a_*^2 A^\top A-V^\top V=(a_*A-D)^\top(a_*A-D)-2D^\top D
+\]
+gives $F\succeq-(2C_3^2+1)I$, since the removed diagonal is
+$(2a_*^2-1)I$ after scaling. Fix a sufficiently small absolute rational
+$\alpha>0$ and put $\theta=\pi\alpha/(2(1-\alpha))$.
+The matrix
+\[
+ B=I+\sin(\theta F)
+\]
+with sine applied entrywise is positive definite. Indeed $I+\theta F\succeq
+(3/4)I$ for this choice of $\alpha$, and the remainder has operator norm
+at most $O(d(\log n/n)^{3/2})=o(1)$ by \eqref{eq:extra}.
+
+Let $W_V$ be the law of the coordinate signs of a centered Gaussian with
+covariance $B$. Two unit-variance Gaussian coordinates of correlation $u$
+have sign correlation $2\arcsin(u)/\pi$, as follows by the angle between
+their directions in a two-dimensional standard normal. Thus for
+\[
+ P_V=\alpha Q_V+(1-\alpha) W_V
+\]
+the mean vanishes and the public second moment is exactly
+\begin{equation}\label{eq:common}
+ G_*=I+2\alpha a_*^2\off(A^\top A/n).
+\end{equation}
+In particular all pairs are independent when $p=1/2$.
+
+On any $t+1$ coordinates, the Gaussian covariance differs from identity
+in Frobenius norm by $O(t\sqrt{\log n/n})=o(\sigma)$. The Gaussian divergence
+formula, using $x-1-\ln x=O((x-1)^2)$ near one, and Pinsker's inequality imply
+the same order of total variation from independent fair signs after taking signs.
+Consequently
+\begin{equation}\label{eq:small}
+ \int|z_{P_V}-\alpha z_V|=o(\sigma).
+\end{equation}
+For the means-only case take instead $P_V=\alpha Q_V+(1-\alpha)U$
+with $U$ uniform on the full cube. Then \eqref{eq:small} holds with zero error
+for every $d$. No second moment needs to be public.
+
+\subsection{From prediction and conditional loss reports to row agreement}
+
+We give a common family with unique initial actions. Fix nonzero vectors
+$u_i\in\F_2^t$ for $i\le d$. For each distinct value $u$ fix a sign $\xi_u$.
+Define three reference laws.
+\begin{enumerate}
+\item[$U_0$] Give each distinct $u$ an independent fair sign shared by
+all coordinates with that value.
+\item[$U_1$] Draw $b\in\F_2^t$ uniformly and set $X_i=(-1)^{b\cdot u_i}$.
+\item[$U_2$] Draw $b$ similarly and set $X_i=\xi_{u_i}(-1)^{b\cdot u_i}$.
+\end{enumerate}
+All have zero means and second moments $\ind\{u_i=u_j\}$. Consider
+\begin{equation}\label{eq:mix}
+ P_{V,h}=\tfrac12 P_V+\tfrac14\delta_{(+1)^d}+\tfrac14 U_h,
+ \qquad h\in\{0,1,2\}.
+\end{equation}
+The initial means equal $1/4$, and in the pair regime the same public
+table applies to every $V,h$.
+
+Let $E$ be the query event that $y\ne(+1)^t$, the vectors for $S$ form
+a basis, $u_j$ is distinct from all of them, and the deterministic
+conditional answers of $U_1,U_2$ are opposite.
+For independent uniform nonzero $u_i$ and independent fair offsets $\xi_u$,
+every fixed query with $y\ne(+1)^t$ meets the remaining requirements
+with probability bounded below by an absolute constant. The basis
+probability is at least $\prod_{i=1}^t(1-2^{-i})$, bounded away from zero
+since the log series converges. The target is new with probability
+$1-t/(2^t-1)$, and its offset is then a fresh fair sign.
+The excluded all-positive feedback contributes at most
+$8\sigma 2^{-t/2}$ to $\int |z_V|$. By averaging we can therefore fix
+the vectors and offsets with
+\begin{equation}\label{eq:mass}
+ \E\int_E |z_V|\ge c_5\sigma
+\end{equation}
+for an absolute $c_5>0$.
+
+On $E$ all three reference feedback densities equal one. Label the $U_1,U_2$
+answers by their signs at the current query. The three full densities and
+signed numerators on this event are
+\[
+ D_*=\tfrac12 d_{P_V}+\tfrac14,\qquad
+ z=\tfrac12 z_{P_V},\quad z+\tfrac14,\quad z-\tfrac14
+\]
+respectively, with $z$ belonging to $h=0$.
+Write $\lambda=\alpha/2$. By \eqref{eq:small},
+$\int|z-\lambda z_V|=o(\sigma)$.
+We show that each task, with expected error at most $e\le c_6\sigma$ for a
+small absolute $c_6>0$, implies the hypothesis of Lemma~\ref{lem:match}.
+Set the constructed rule $f=0$ off $E$ in each case.
+
+\paragraph{Prediction.}
+Use the predictor for $h=0$ on $E$. The nonnegativity of cell regret gives
+$\int_E (|z|-fz)\le2e$ in expectation. Replacing $z$ by $\lambda z_V$
+costs $o(\sigma)$, so \eqref{eq:mass} gives the required correlation.
+
+\paragraph{Regret of the initial action.}
+On $E$ under $h=0$ this regret is $g=(-z)_+/D_*$. Choose $f=-1$
+if the estimate exceeds $\tau\sigma$ and $+1$ otherwise. On cells where
+$z<0$ and $f=+1$, the expected integral of $|z|$ is at most $e+\tau\sigma$
+since $\int_E D_*\le1$. Where $z>0$ and $f=-1$, the expected uniform
+cell mass is at most $4e/(\tau\sigma)$ since $D_*\ge1/4$. By
+Cauchy--Schwarz the expected integral of $|z|$ there is at most
+$8\lambda\sigma\sqrt{4e/(\tau\sigma)}+o(\sigma)$.
+First choose $\tau>0$ small relative to $\lambda c_5$, then $c_6$ small
+relative to $\tau,\lambda,c_5$. The total incorrectly oriented mass is
+then at most $\lambda c_5\sigma/4$ for large $t$.
+
+\paragraph{Regret of a coin.}
+Use two messages, for $h=1$ and $h=2$. The decoder can order the estimates
+by which reference answers $+1$ at this query. For true regrets,
+\[
+ D_*(g_{0,+}-g_{0,-})
+ =\tfrac12(|z+1/4|-|z-1/4|)
+ =\sgn(z)\min(|z|,1/4).
+\]
+Take $f$ to be the sign of the estimated difference. On wrongly oriented
+cells the expected integral of $\min(|z|,1/4)$ is at most $2e$.
+The omitted integral of $(|z|-1/4)_+$ is at most
+$4\lambda^2\int z_V^2+o(\sigma)\le256\lambda^2\sigma^2+o(\sigma)$
+by the Lipschitz property of the positive part. Choose $\alpha$ small enough
+in the initial construction that this last quantity is less than
+$\lambda c_5\sigma/8$ for large $t$. Again $c_6$ can be chosen so the
+incorrectly oriented mass is at most $\lambda c_5\sigma/4$.
+
+In each case $\E\int f z_V\ge\kappa\sigma$ for a common absolute
+$\kappa>0$. The two-message reduction costs at most a factor two.
+All constants can be chosen in the following order. The signal fraction $c_5$
+uses only \eqref{eq:mom} and the reference event and is absolute.
+Choose $\alpha$ using $c_5$ and the absolute matrix norm bound, then $\tau,c_6$
+and $\kappa$. Now choose the constants in Lemma~\ref{lem:match}.
+
+\subsection{Dimensions, error and finite populations}
+
+Set $n=\lfloor c_7\,2^{t-1}/\eps^2\rfloor$ for a sufficiently small absolute
+$c_7>0$ and take $\eps_0$ small enough that $n\ge2^{t-1}$.
+Then $n=\Theta(r)$, $n\le2^{(1+2c)t}$, and $2\eps\le c_6\sigma$.
+For means alone use $d=m$ and $p=1/2$ in Lemma~\ref{lem:match}.
+This gives $\Omega(mr)$.
+
+For public pairs write $D_{\max}=\lfloor nt/K_0\rfloor$.
+When $m\le D_{\max}$ use $d=m$.
+Otherwise take $l=\lceil m/D_{\max}\rceil$,
+$d=\lfloor m/l\rfloor\ge D_{\max}/2-1$, and repeat each coordinate $l$
+times, filling the fewer than $l$ remaining positions with copies of the
+first coordinate. With probability $1-O(t^2/d)$ a random query avoids
+the extra positions and has distinct underlying coordinates.
+Conditional on this event its underlying query is uniform.
+The posterior given the copies is the same as the underlying one.
+A decoder at dimension $m$ therefore yields a randomized decoder at dimension
+$d$ by attaching uniform copy labels, with error at most $2\eps$ since costs
+are nonnegative. All public moments are still common.
+For $p=\min(1/2,n/d)$ the bound $ndp\log(1/p)$ is of order
+$n^2\log(1+d/n)$, which with the chosen cap and $n=\Theta(r)$ proves the
+second lower bound.
+
+The hard families can be made empirical with identical counts. The common
+means and second moments above are rational, as $p$ and $\alpha$ are rational.
+Inside the simplex these equality constraints define a rational polytope.
+Approximate each law arbitrarily closely by rational convex combinations of
+its rational vertices. For fixed $t,m$ there are finitely many hard laws,
+so take a common denominator. For any bounded predictor, expected regret changes
+by at most the joint $\ell_1$ perturbation, using its signed numerator formula.
+For a clipped report the conditional absolute error averaged over feedback
+is a sum of terms of the form
+$|d_P\widehat g-(|z_P|-f_0z_P)/2|$ integrated against the uniform cells,
+with $f_0=0$ or $1$. It changes by at most twice the joint $\ell_1$
+perturbation. Choose errors small enough to absorb in the slack in $c_7$.
+This proves the finite-family statement without bounding the common denominator.
+It gives no claim about how much can be inferred from a noisy pair table
+of an independent finite sample.

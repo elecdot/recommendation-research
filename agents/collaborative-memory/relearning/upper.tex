@@ -1,0 +1,295 @@
+\section{An upper bound via average marginal approximation}\label{sec:upper}
+
+For $s=0,\ldots,t$, let $\Delta_s(P,Q)$ be the average $\ell_1$ distance of the
+laws on $s+1$ random distinct coordinates. We allow signed arrays for the second
+argument during the proof. Use the distance
+$\Delta(P,Q)=\sum_{s=0}^t\Delta_s(P,Q)$.
+If $Q$ is a probability law and $\nu$ its conditional mean, extended arbitrarily
+in $[-1,1]$ on its null cells, then
+\[
+ \E_P|\mu-\nu|\le 2\Delta_s(P,Q).
+\]
+Indeed at a fixed cell the difference of the signed numerators is bounded by
+the sum of the two joint mass errors, as is the difference of the denominators.
+Choosing $\sgn\nu$ incurs regret at most $|\mu-\nu|$. Both losses to report are
+$1$-Lipschitz. Thus it suffices to cover the class in $\Delta$ to radius $\eps/2$.
+
+Let $R=\lceil C_0 2^t/\eps^2\rceil$ for a large absolute constant $C_0$.
+Taking an empirical law of $R$ profiles gives
+$\E\Delta_s\le\sqrt{2^{s+1}/R}$ by the multinomial variances and Cauchy--Schwarz.
+The sum is $O(\sqrt{2^t/R})$. A suitable multiset therefore exists and $mR$
+bits suffice. This proves the first upper bound and covers $m\le R$ in the second.
+
+Suppose henceforth that $m>R$ and $G$ is public.
+All logarithms in information costs are base two. Define
+\[
+ L=\log(1+\min\{t,m/R\}).
+\]
+We construct a fixed-length description using $O(R^2L)$ bits and public
+randomness. A packing argument then gives a deterministic code.
+
+\subsection{Spectral truncation with a different cutoff for each profile}
+
+Write $u=X/\sqrt m$, $C=\E uu^\top=G/m$, and
+$T_k=\E u^{\otimes k}$ for $1\le k\le t+1$. All tensor norms are Euclidean.
+Work in a public eigenbasis of $C$, on its range, with eigenvalues $\lambda_i>0$.
+A profile belongs to that range almost surely. Let $B_k$ project onto the tensor
+coordinates $(i_1,\ldots,i_k)$ satisfying
+\[
+ b_{i_1}+\cdots+b_{i_k}\le 2k,\qquad
+ b_i=\left\lceil\frac{1}{R\lambda_i}\right\rceil .
+\]
+The functions $u_i/\sqrt{\lambda_i}$ are orthonormal under the population law.
+For any vector of square-integrable functions $F(u)$, Bessel's inequality gives
+\begin{equation}\label{eq:bessel}
+ \sum_i\lambda_i^{-1}\norm{\E u_i F(u)}^2\le \E\norm{F(u)}^2.
+\end{equation}
+Every discarded coordinate has total inverse eigenvalue greater than $kR$.
+Using $F=u^{\otimes(k-1)}$ in each tensor position yields
+$\norm{(I-B_k)T_k}^2\le 1/R$.
+
+For $\ell=0,\ldots,H=\lceil\log_2(t+1)\rceil$ put $\delta_\ell=2^{-\ell}$.
+Let $P_\ell$ be the spectral projection onto $\lambda_i\ge\delta_\ell/R$.
+For each $u$ stop at the first level satisfying
+\[
+ e_\ell(u)=\sum_i u_i^2\min\{\lambda_i^{-1},R/\delta_\ell\}\ge 8R,
+\]
+or at $H$ if no such level exists. Write $\ell(u)$ for the stopping level,
+$\delta=\delta_{\ell(u)}$, $P_*=P_{\ell(u)}$, $v=P_*u$ and $q=1-\norm v^2$.
+Since $e_0\le R$ and each step at most doubles the sum, we have
+\begin{equation}\label{eq:cost}
+ \norm{C^{-1/2}v}^2\le 16R,\qquad q\le 16\delta.
+\end{equation}
+Here and below inverse powers act on the range.
+
+\begin{lemma}\label{lem:truncate}
+For each $1\le k\le t+1$,
+$\norm{T_k-B_k \E v^{\otimes k}}^2\le C_1/R$ for an absolute constant $C_1$.
+\end{lemma}
+
+\begin{proof}
+For the event $A_\ell=\{\ell(u)=\ell\}$ let $p_\ell=\Pr(A_\ell)$. The contribution
+to $B_k\E(u^{\otimes k}-v^{\otimes k})$ from $A_\ell$ vanishes unless at least
+one index has $\lambda_i<\delta_\ell/R$. Sum the squared coefficients over each
+possible position of this index, allowing overcounting. Apply \eqref{eq:bessel}
+to that index. The other $k-1$ indices must have total inverse eigenvalue at most
+$2kR$. The squared norm contributed by level $\ell$ is at most
+\[
+ \frac{k\delta_\ell}{R}
+ \E\left[\ind_{A_\ell}
+ \Pr\left(\sum_{h=2}^k \lambda_{I_h}^{-1}\le 2kR\ \middle|\ u\right)\right],
+\]
+where the $I_h$ are independent with $\Pr(I_h=i\mid u)=u_i^2$.
+For $k\ge2$ and $\ell<H$, truncate each summand at $R/\delta_\ell$.
+On $A_\ell$ the truncated sum has mean at least $8(k-1)R\ge4kR$.
+Scaling into $[0,1]$ and applying a multiplicative Chernoff bound gives
+$\exp(-c_1 k\delta_\ell)$ as an upper bound for the displayed probability.
+For $k=1$ or $\ell=H$, $k\delta_\ell\le1$ and a constant factor suffices.
+The triangle inequality and Cauchy--Schwarz now bound the squared norm over all
+levels by
+\[
+ \frac{O(1)}R\left(\sum_{\ell=0}^H
+ \sqrt{p_\ell k\delta_\ell \exp(-c_1 k\delta_\ell)}\right)^2
+ \le\frac{O(1)}R\sum_{\ell=0}^H k\delta_\ell\exp(-c_1 k\delta_\ell)
+ =O(1/R).
+\]
+The last dyadic sum is uniformly bounded by geometric decay for terms below
+one and exponential decay for terms above one. Add the discarded $I-B_k$ part.
+\end{proof}
+
+\subsection{Describing all tensor powers of one projection}
+
+One could store a vector of dimension of order $R/\delta$ for each profile.
+At the finest scale this would cost a factor of order $t$ before quantization.
+We use the binary structure and the public geometry to reduce it to a logarithm.
+The following variance bound permits reuse of the same random coordinates in
+all tensor positions.
+
+\begin{lemma}\label{lem:U}
+Let $Z_1,\ldots,Z_K$ be independent copies of a random vector with mean $v$
+and covariance $\Sigma$. For $k<K$ let $U_k$ be the average of
+$Z_{i_1}\otimes\cdots\otimes Z_{i_k}$ over all ordered distinct $k$-tuples.
+Then $\E U_k=v^{\otimes k}$ and
+\[
+ \E\norm{U_k}^2\le
+ \left(\norm v^2+\frac{\tr\Sigma+k\norm{\Sigma}_{\op}}{K-k}\right)^k.
+\]
+\end{lemma}
+
+\begin{proof}
+Put $Y_i=Z_i-v$ and let $\Sym$ average over the $k!$ permutations of tensor
+positions. Expand $U_k$ in the centered variables. Terms indexed by different
+sets of centered variables are orthogonal in expectation since an unmatched
+variable has mean zero. For each set of size $h$ the coefficient of the symmetric
+tensor is $\binom{k}{h}/\binom{K}{h}$. Thus the $h$th contribution to the
+second moment is
+\[
+ \frac{\binom{k}{h}^2}{\binom{K}{h}}\,
+ \E\norm{\Sym(Y_1\otimes\cdots\otimes Y_h\otimes v^{\otimes(k-h)})}^2.
+\]
+Since $\Sym$ is an orthogonal projection, the last expectation averages the
+inner product of this unsymmetrized tensor with each of its permutations.
+A cycle containing $a$ centered labels and $b$ copies of $v$ contributes
+$\tr(\Sigma^a)$ if $b=0$, and at most
+$\norm v^{2b}\norm{\Sigma}_{\op}^a$ if $b>0$. This follows by contracting each
+centered label against its second moment matrix, with a factor $vv^\top$ for
+each deterministic label. A cycle with only centered labels costs at most
+$\tr\Sigma\,\norm{\Sigma}_{\op}^{a-1}$.
+To sum these bounds, start from the $(k-h)!$ permutations of the deterministic
+labels and insert each centered label in turn. Creating a singleton costs
+$\tr\Sigma$. Inserting after one of at most $k$ previous labels costs
+$\norm{\Sigma}_{\op}$. Dividing the resulting bound by $k!$ gives
+\[
+ \frac{(k-h)!}{k!}\norm v^{2(k-h)}
+ (\tr\Sigma+k\norm{\Sigma}_{\op})^h.
+\]
+Multiplying by the coefficient above leaves
+$\binom{k}{h}/(K)_h$, where $(K)_h=K(K-1)\cdots(K-h+1)$.
+Use $(K)_h\ge(K-k)^h$ and sum. The formula for the mean follows by independence.
+\end{proof}
+
+\begin{lemma}\label{lem:encode}
+For each profile there is a random description $D$ from which the decoder
+computes $U_k$ for every $k\le t+1$ with
+\[
+ \E[U_k\mid X]=v^{\otimes k},\qquad
+ \E[\norm{U_k}^2\mid X]\le C_2.
+\]
+Using public randomness, the decoder can recover these estimates from
+$O(RL)$ bits except on a failure event of probability $O(R^{-3})$. The
+moment guarantees are for the ideal estimates before imposing the bit limit.
+\end{lemma}
+
+\begin{proof}
+Set $h=\max(q,1/(t+1))$. Round $\max(h,R/m)$ up to the next power
+of two $\eta\le 1$. Include the level $\ell$ and this power in the description.
+Both indices require only $O(\log(t+1))$ bits. For the original coordinate
+vectors $e_i$ in $\R^m$, define
+\[
+ \phi_i=\sqrt m\, C^{1/2}e_i,\qquad w=C^{-1/2}v.
+\]
+We have $\norm{\phi_i}=1$, $\norm w^2\le16R$, and
+$\ip{w}{\phi_i}=\sqrt m\,v_i$ in the original basis. Consequently
+$X_i\ip{w}{\phi_i}<1/2$ on at most $4mq$ coordinates.
+
+First communicate a binary vector $\widehat X$ with at most $10m\eta$
+mistakes. Draw $J=\lceil A' R\log(2/\eta)\rceil$ independent public
+standard Gaussian vectors $g_j$. Send the $J$ signs of $\ip{g_j}{w}$.
+The decoder uses the majority sign of the products
+$\sgn\ip{g_j}{w}\,\sgn\ip{g_j}{\phi_i}$ to predict $X_i$.
+Break all ties positively. At a coordinate of margin at least $1/2$,
+each vote times $X_i$ has mean
+\[
+ \frac2\pi\arcsin\left(\frac{X_i\ip{w}{\phi_i}}{\norm w}\right)
+ \ge\frac{1}{4\pi\sqrt R}
+\]
+by the random hyperplane formula \cite{charikar}, which follows by measuring
+angles in the plane spanned by the two vectors. If $w=0$ there are no
+such coordinates. For large absolute $A'$, Hoeffding's inequality bounds
+the majority error on each such coordinate by $\eta$. Hence the expected
+fraction wrong is at most $4q+\eta$, so the desired guarantee holds with
+probability at least $1/2$. Use the first successful independent trial and
+send its index. Capping the search at $\lceil 3\log R\rceil$ trials
+costs failure probability at most $R^{-3}$. Since $\log(2/\eta)=O(L)$,
+the selected trial costs $O(RL)$ bits.
+
+If $h\le R/m$, give the set of all discrepancies and recover $X$ exactly.
+This set has at most $20R$ elements and costs
+$O(R\log(1+m/R))=O(RL)$ bits since $m/R\le t+1$ in this case.
+Set $U_k=v^{\otimes k}$. Include a bit for this branch.
+
+Otherwise draw $K=\lceil A R/\delta\rceil$ independent public uniform
+coordinates $I_1,\ldots,I_K$ with replacement using fresh coins. To
+communicate $X_{I_b}$ it suffices to send the set of positions at which
+$\widehat X_{I_b}$ is wrong. Conditional on $X,\widehat X$, its cardinality
+is binomial with mean at most $10K\eta$. A cap of $20K\eta$ costs failure
+probability $\exp(-\Omega(K\eta))=O(R^{-3})$ by Chernoff, since
+$K\eta\ge AR/(t+1)$. The capped set can be indexed in
+$O(K\eta\log(2/\eta))=O(RL)$ bits by counting subsets.
+Here $\eta\le2h=O(\delta)$ by \eqref{eq:cost} and the last dyadic level.
+For $\eta$ bounded below one may simply use the trivial $K$ bits.
+In the ideal construction without the trial or set caps, condition on
+$X,\widehat X$ and form independent
+vectors
+\[
+ Z_b=P_*\widehat X/\sqrt m+
+ \sqrt m\,(X_{I_b}-\widehat X_{I_b})P_*e_{I_b}.
+\]
+They have mean $v$ and covariance $\Sigma\preceq4P_*$. Also
+\[
+ \tr\Sigma\le4\sum_{i:X_i\ne\widehat X_i}\norm{P_*e_i}^2
+ \le 40 R\eta/\delta.
+\]
+The last step uses $P_*\preceq(R/\delta)C$ and $C_{ii}=1/m$.
+Use the averages of Lemma~\ref{lem:U}. For $A$ a large absolute constant,
+the expression in parentheses there is at most
+$1-q+h/2+O(k/R)$. Its $k$th power is bounded uniformly since
+$k\le t+1$, $h\le q+1/(t+1)$ and $(t+1)^2=O(R)$.
+This proves both requirements.
+\end{proof}
+
+\subsection{A finite code}
+
+Draw $R$ independent profiles and use Lemma~\ref{lem:encode} independently
+for each one. Estimate $T_k$ by applying $B_k$ to the average of the $U_k$.
+By Lemma~\ref{lem:truncate} and the variance bound,
+$\E\norm{\widehat T_k-T_k}^2=O(1/R)$.
+For a random list of $k$ coordinates drawn with replacement, the mean squared
+error of the product moment is exactly the squared tensor error, since the
+moment equals $m^{k/2}$ times its entry in the original basis. Conditioning on
+distinct coordinates costs a constant factor, since $m>R$ and
+$t(t+1)/(2m)\le 1/2$ for the chosen $C_0$.
+On $s+1$ distinct coordinates the density relative to the uniform cube has
+Walsh coefficients equal to the product moments of all subsets. Use the
+estimates of these moments and constant coefficient one to form signed
+arrays $\widehat Q$. Parseval's identity and Cauchy--Schwarz give
+\[
+ \E\Delta_s(P,\widehat Q)\le O\left(\sqrt{2^{s+1}/R}\right),
+ \qquad \E\Delta(P,\widehat Q)\le\eps/8
+\]
+by increasing $C_0$. Couple the fixed-length code to this ideal one and
+send a failure symbol if any cap is exceeded. The probability of this is
+$O(R^{-2})$. Returning uniform probabilities then contributes at most
+$O((t+1)/R^2)$ to the error. Absorb this by increasing $C_0$ so the total
+expected distance is still at most $\eps/8$. For direct prediction, replace
+each estimated joint mass by its positive part. This cannot increase its
+absolute error. Take the conditional mean from the resulting pair of
+nonnegative masses, using zero if both vanish. The same two-mass bound
+as at the start of Section~\ref{sec:upper} applies.
+
+For any finite $\eps/2$-separated family in $\Delta$ at a fixed public
+table, each member is within distance strictly less than $\eps/4$ of its
+decoded array with probability at least $1/2$. Fixing decoder randomness,
+each array can be that close to at most one member. A $b$-bit code
+can thus cover at most $2^b$ members for any fixed random seed. Averaging
+over the independent randomness bounds the family size by $2^{b+1}$.
+A maximal separated family then provides a deterministic $\eps/2$-cover
+of that size. This last code sends only an index.
+
+\subsection{Computing the randomized decoder}
+
+The randomized code does not require constructing the full tensors.
+For a query list $(j_1,\ldots,j_{s+1})$ use the public orthonormal
+eigenvectors $e'_i$ and the integer costs $b_i$ to form polynomials
+\[
+ H_{a,h}(x)=\sum_{i:\ b_i\le 2(t+1)}
+     (e'_i)_{j_h}\ip{e'_i}{Z_a}x^{b_i}.
+\]
+For a subset $T\subseteq[s+1]$, let $F_a(T)$ sum the products
+$\prod_{h\in T} H_{\psi(h),h}$ over injections $\psi:T\to[a]$.
+Cap every integer degree at $2(t+1)+1$ when constructing the recursion
+and truncate every polynomial above degree $2(t+1)$. Starting with
+$F_0(T)=\ind\{T=\varnothing\}$, update by
+\[
+ F_a(T)=F_{a-1}(T)+\sum_{h\in T} H_{a,h}F_{a-1}(T\setminus\{h\}).
+\]
+The recurrence groups injections by whether they use $a$. For $k=|T|$,
+sum the coefficients through degree $2k$ of $F_K(T)$ and divide by
+$(K)_k$. This is precisely the entry of $B_k U_k$ on the requested original
+coordinates. In the exact-discrepancy branch one may simply set every
+$Z_a=v$. Multiply by $m^{k/2}$, average over profiles, and use the Walsh
+expansion for the two joint masses. There are at most $2^{t+1}$ subsets
+and $K=O(Rt)$. Given the public spectral decomposition, shared random
+draws and the $R$ full profiles, the encoder and per-query decoder use
+polynomially many real arithmetic operations in $m,R$. This statement
+does not bound numerical precision, random seed storage or device latency.

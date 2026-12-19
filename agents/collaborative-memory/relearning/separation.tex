@@ -1,0 +1,154 @@
+\section{The action and its advantage can require different information}
+\label{sec:separate}
+
+We prove Theorem~\ref{thm:separate}. Both constructions use a public collection
+of profiles. Some have weight $1$, and a private bit selects one of two
+weights $w$. The two families have the same midpoint $\bar w=5/4$.
+\[
+ \begin{array}{c|cc|cc}
+ &w_{\rm low}&w_{\rm high}&
+ \text{coin regret at low weight}&\text{coin regret at high weight}\\\hline
+ A &9/8&11/8&1/34&3/38\\
+ B &1/2&2&1/6&1/6
+ \end{array}
+\]
+The last two columns apply when the feedback leaves one possible profile
+of weight $1$ and one of weight $w$, with opposite target signs. The
+conditional coin regret is $|w-1|/(2(w+1))$. In family A either weight
+wins, whereas in family B the winner switches. Define
+$\beta_A=1/8$ and $\beta_B=3/4$, so $w=\bar w\pm\beta_F$ for family $F$.
+
+\subsection{Exact separation with one unobserved coordinate}
+
+Let $m=t+1$ and write $z=(x_1,\ldots,x_t)$. Give every even-parity vertex
+$\prod_i x_i=+1$ weight $1$. For an odd vertex use the weight
+\[
+ w(z)=\bar w+\beta_F z_1z_2z_3\,\theta_{(z_4,\ldots,z_{t-2})}.
+\]
+The private signs $\theta_b$ are unrestricted except that addresses with at
+most one negative coordinate are assigned $+1$. The remaining
+$B=2^{t-5}-(t-4)$ signs are free. Normalize by $2^t(1+\bar w)$ and mix
+this law with a point mass at the all-positive vertex, taking the latter
+with probability $3/4$.
+
+The signed perturbation on the odd vertices is orthogonal to every monomial
+of degree at most two. Without $x_m$ at least one of $z_1,z_2,z_3$ remains
+uncancelled. With $x_m=-\prod_{i\le t}z_i$, at least one of $z_{t-1},z_t$
+remains uncancelled. Thus all laws in both families have $a_i=3/4$,
+$G_{ii}=1$ and $G_{ij}=3/4$ for $i\ne j$.
+
+On all-positive feedback the spike wins and both possible weights are
+public because the odd vertex has just one negative coordinate.
+Every other feedback cell contains one vertex of each parity and the
+table above applies exactly. All cells have unique optima. This proves
+the zero-bit statements.
+
+For the lower bounds choose the free signs independently and uniformly.
+A query can be indexed by its hidden coordinate $j$ and the odd vertex of
+its cell. Each such cell with a free address has mass at least
+$1/(6\cdot 2^t)$ conditional on $j$. Each address occurs at exactly $32$
+odd vertices. A wrong direction in B costs $1/3$ in conditional regret.
+A coin-regret estimate in A can recover the bit by nearest-value decoding,
+with an error requiring at least half the displayed gap in absolute loss.
+For $g_+$ in family A restrict to odd vertices whose target sign is negative,
+where $g_+=2g_0$. For family B the two values of $g_+$ are $0$ and $1/3$,
+in an order determined by the odd target sign. At least a constant fraction
+of free addresses have a constant fraction of negative target coordinates
+averaged over their vertices and $j$. Indeed over all odd vertices and
+uniform $j$ the fraction is $1/2$, and the fixed addresses have vanishing
+weight. In each case the mean bit error over a constant fraction of the
+free signs is $O(\eps)$. Binary Fano and independence therefore require
+$\Omega(B)$ bits. Transmitting all $B$ signs suffices.
+
+\subsection{Arbitrarily many coordinates}
+
+Fix small constants $0<b<a<1$ to be chosen in terms of $\eps$. Use
+$K=\lfloor a2^t\rfloor$ public rows of weight $1$ and
+$B=\lfloor b2^t/8\rfloor$ blocks of eight rows each, with one private bit
+$\theta_l$ per block. The profiles themselves are public. In block $l$
+index the rows by $z\in\{-1,+1\}^3$, with weight
+\[
+ w(l,z)=\bar w+\beta_F\theta_l z_1z_2z_3.
+\]
+For each coordinate, the block's values are a sign times one of
+$1,z_1,z_2,z_3$. The product of at most two coordinates is orthogonal to
+$z_1z_2z_3$. Total weight $W=K+10B$, means and second moments are therefore
+constant across both families. As before mix the normalized law with a
+$3/4$ point mass on the all-positive profile, ensuring all means are at
+least $1/2$.
+
+Call a row in one of the blocks a variable-weight row. For each such row
+and every query $(S,j)$, take $y$ to be that row's observed signs.
+Use two disjoint events.
+\begin{itemize}
+\item A clean cell has $y\ne(+1)^t$, no other variable-weight row with
+these observations, and exactly one weight-one row with these observations
+and opposite target sign, with no other weight-one row matching.
+\item A bad cell has $y=(+1)^t$, another variable-weight row matching,
+or at least two weight-one rows matching the observations.
+\end{itemize}
+Let $C_{\rm cl},C_{\rm bad}$ be their frequencies over a uniform
+variable-weight row and a uniform ordered query.
+
+There is a public collection of rows for which
+\begin{equation}\label{eq:sparse}
+ C_{\rm cl}\ge a/8,\qquad C_{\rm bad}=O(a^2+b)
+\end{equation}
+for small $a,b$ and sufficiently large $t$. Draw the weight-one rows
+independently with uniform signs. Draw each block independently with
+independent columns, choosing the column sign uniformly and the member
+of $\{1,z_1,z_2,z_3\}$ uniformly. Each row separately is uniform.
+Two distinct rows of one block agree in a column with probability at most
+$3/4$. Hence by union bounds
+\[
+ \E C_{\rm bad}\le 2^{-t}+7(3/4)^t+b+\binom K2 2^{-2t}.
+\]
+For a given variable-weight row, the probability of exactly one matching
+weight-one row with opposite target is
+$K 2^{-t-1}(1-2^{-t})^{K-1}$. It is independent of the variable-weight
+rows given the query in the sense that this conditional probability is
+constant. Therefore $\E C_{\rm cl}\ge a/4$.
+For the second moment take two independent row-query pairs. They share
+a block with probability $1/B$. Otherwise, conditional on the weight-one
+rows and queries, the two selected rows are independent uniform profiles.
+Each has probability at most $K2^{-t}\le a$ of any weight-one match.
+Thus $\E C_{\rm cl}^2\le a^2+1/B$. By Cauchy--Schwarz the probability
+that $C_{\rm cl}\ge a/8$ is bounded below by an absolute constant.
+Markov's inequality for $C_{\rm bad}$ then gives \eqref{eq:sparse}.
+Fix such a collection.
+
+Outside bad cells, family A's optimal direction is independent of the bit,
+and family B's coin regret is independent of it. Indeed cells with no
+variable weight are fully known, cells with only one supported target sign
+are automatic, and all other nonbad cells are clean.
+In bad cells use the optimal decision or coin regret computed with all
+variable weights set to their midpoint. The same joint-mass argument as
+in Section~\ref{sec:upper}, restricted to these cells, bounds either cost
+by a constant times the total mass perturbation there, which is at most
+\[
+ O\left(\frac{8B}{W} C_{\rm bad}\right)
+ =O\left(\frac b a (a^2+b)\right).
+\]
+This holds also on cells containing the spike, which is unchanged.
+These rules use no private bits.
+
+In the two hard tasks, decode $\theta_l$ from the answer on each clean cell
+exactly as before. A bit mistake costs a constant conditional error there,
+and the cell has probability at least $1/(4W)$ for the given query.
+Every clean cell has exactly one variable-weight row, so there is no
+double counting. Under independent fair bits, let $e_l$ be the minimum
+error of recovering bit $l$ from the message and shared coins. If $c_l$
+is the clean fraction in that block, the bound on task error implies
+\[
+ \frac1B\sum_{l=1}^B c_l e_l\le C_8 \eps W/(8B)=O(\eps a/b).
+\]
+The query, its selected row and whether its cell is clean are public in
+this recovery experiment, independently of the private bits.
+
+Take $b=A_0\eps$ with $A_0$ sufficiently large and $a=\sqrt b$.
+Then the easy error is $O(b^{3/2})\le\eps$ for sufficiently small fixed
+$\eps$, and the last display is at most $a/32$. Since the mean of $c_l$
+is at least $a/8$ and $0\le c_l\le1$, the mean of $1/2-e_l$ is at least
+$a/32$. By binary Fano and independence, the information in the message
+is $\Omega(B a^2)=\Omega_\eps(2^t)$. Storing the $B$ bits attains this
+order and completes the proof.

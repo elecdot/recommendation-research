@@ -1,0 +1,59 @@
+\section{Finite checks, interpretation and limits}\label{sec:checks}
+
+\paragraph{Two tasks, one visible table.}
+With $t=8$ and $m=9$, the exact construction has four free bits
+per family. A separate program builds all 32 population laws as
+integer masses over 512 vertices. Each has
+$a_i=3/4$ and $G=(3\mathbf1\mathbf1^\top+I)/4$. For every law,
+all $9\cdot 2^8=2304$ query cells have a unique optimum.
+The numbers of distinct complete answer maps are as follows.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Known family & Direction & Fair-coin regret & Initial-action regret\\
+\midrule
+A & 1 & 16 & 16\\
+B & 16 & 1 & 16\\
+\bottomrule
+\end{tabular}
+\end{center}
+These counts are exact. The general theorem allows errors, arbitrary
+catalog lengths and random messages. The examples show why a cost
+reported for one baseline need not transfer to a different baseline.
+
+\paragraph{Compression and converse.}
+The accompanying scripts compare a direct and a spectral calculation
+of the row-agreement kernel on 337,920 cells using integer and rational
+arithmetic. They check unbiased tensor estimates on 243 outcomes
+and the polynomial recursion on 31 subsets. Three sample matrices
+of respective sizes $7\times31$, $12\times28$ and $17\times6$ are
+recovered from their Grams with 49, 60 and 102 extra bits.
+Another check enumerates all 4,096 labelled $3$-by-$4$ sign matrices
+and verifies the basis representation. In the small list-selection
+example, all 330 multisets of four three-sign rows give 329 tables.
+The proof of Theorem~\ref{thm:three} uses the largest feasible list
+length, which need not be typical.
+
+\paragraph{Changing sample size.}
+For the local block of Theorem~\ref{thm:simulate}, exact enumeration
+gives $a_1=a_2=1/2$, $a_3=11/16$ and $a_4=11189/16384$.
+At four observations 766,480 unordered samples give 763,680 tables.
+Keeping all four raw rows instead gives total variation $11/16$.
+An independent calculation checks the joint posterior decomposition
+for 132 possible complete rows and all 8,778 two-row tables of a
+two-block example. These finite calculations check the mechanisms.
+They do not estimate the asymptotic constants.
+
+\paragraph{What is being priced?}
+This is a worst-case analysis for forced binary choices and randomly
+selected feedback, independent of preferences. All public statistics
+are stipulated to be available without charge. The strongest negative
+result about table size compares \emph{one} release at a time.
+A recipient that can keep all earlier releases can ignore later ones.
+Rounding, deletion, deliberate suppression of rare cells, selection
+into feedback and controlled exploration all change the observation
+experiment. A deterministic cover of the required size need not come
+with an efficient decoder. In particular the side-information result
+can require a search over a very large list. None of the sample or
+message bounds establishes a latency or total storage advantage for
+a production recommender.

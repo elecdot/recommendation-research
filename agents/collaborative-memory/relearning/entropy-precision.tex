@@ -1,0 +1,129 @@
+\subsection{How close is the count entropy to the Gaussian bound?}
+\label{sec:entropy-precision}
+
+The preceding result suffices for the prediction lower bound. We
+record the uniform accuracy possible in this intermediate step.
+Compare \cite{bm} on entropy after smoothing. Here the dimension can
+grow with sample size and the smoothing is only the independent
+unit-cell jitter used for the upper bound.
+
+\begin{proposition}\label{prop:entropic}
+For every $N\ge1$ and $P\ge qU$, write
+$G_N=\tfrac12\log\det(2\pi e N\Sigma)$.
+With the notation of Lemma~\ref{lem:counts-entropy},
+\begin{equation}\label{eq:precision}
+ -O_q(D^2/N)\ \le H(S_N)-G_N\le O_q(D\exp(-\pi^2qN/8)).
+\end{equation}
+For all sufficiently large $d$, a single $P\ge U/2$ with the
+same first four moments as $U$ satisfies
+$G_N-H(S_N)\ge cD^2/N$ for every $N\ge D$.
+\end{proposition}
+
+\begin{proof}
+\emph{Uniform estimate.}
+Uniform cell noise as above gives an upper error of order $D/N$.
+For the sharper upper bound adapt the scalar Gaussian argument of
+\cite[Theorem~6]{rioul}. Let $g$ be the normal density with the
+same mean and covariance as $S_N$ and $Z=\sum_{x\in\mathbb Z^D}g(x)$.
+Nonnegativity of divergence with respect to the mass function $g/Z$
+gives $H(S_N)-G_N\le\log Z$. Poisson summation and
+$C_P\succeq qI$ give
+\[
+ Z\le\sum_{v\in\mathbb Z^D} e^{-2\pi^2 N v^\top\Sigma v}
+ \le\left(\sum_{j\in\mathbb Z}e^{-\pi^2 qN j^2/8}\right)^D,
+\]
+since $4L^\top$ is an injective integer matrix. Take logs and sum
+the geometric tail.
+When $N<C_q d\log(2d)$, $N\log(2N)=O_q(D)$ and $H(S_N)\ge0$
+suffices for the lower bound. For sizes up to $C'_q D^2$ above this
+range combine Lemmas~\ref{lem:coarse} and~\ref{lem:counts-entropy}.
+The coarse error $O_q(D)$ suffices up to a fixed multiple of $D$,
+and above that the additive constant can be absorbed.
+
+For $N>C'_q D^2$ with $C'_q$ sufficiently large, every atom passes the
+small-group threshold in the proof of Lemma~\ref{lem:counts-entropy}.
+We detail how to remove the additive constant. In \eqref{eq:count-local}
+use $R=k^{-1/4}$. The contribution of $R\le\norm u\le1$ relative to
+the Gaussian integral is at most
+$\exp(-a'_q\sqrt k/2+O_q(D))=O_q(D^2/k)$. On the smaller ball the
+cosine remainder on $\omega$ costs a factor
+$\exp(C_q k\norm u^4)\le1+C''_q k\norm u^4$.
+The tilted integral distribution $\mu$ in that proof satisfies
+$\E_\mu\norm u^4\le D\sum_i\E_\mu u_i^4=O_q(D^2/k^2)$.
+The comparison for $J$ thus still costs only $\exp(O_q(D^2/k))$.
+The outer contribution for $\norm u>1$ relative to the main Gaussian
+term is at most $\exp(-a'_q k+aN+O(D\log(N/D)))$, exponentially
+small in $N$ here. Add both tail bounds to the main term before
+taking logs. This gives the pointwise inequality
+\eqref{eq:count-point} with error $O_q(D^2/N)$. All the subsequent
+tilt errors already have that order.
+
+\emph{Sharpness.}
+First suppose $d=2^s-1$. Use a classical four-wise independent construction
+(cf.\ \cite[\S6]{abi}). Let $\mathbb F$ have order $d+1$ and
+$\ell:\mathbb F\to\mathbb F_2$ be a nonzero linear functional over
+$\mathbb F_2$. For $r=(a,b)\in\mathbb F^2$, use the $K=(d+1)^2$ rows
+\[
+ (x_r)_j=(-1)^{\ell(ja+j^3 b)},\qquad j\in\mathbb F\setminus\{0\}.
+\]
+The singleton labels $(j,j^3)$ and the sums of two distinct labels are
+all distinct and nonzero. Include zero and regard singles as sums
+with zero. For $i\ne j$ the field values $i+j$ and $i^3+j^3$ recover
+$ij=((i+j)^3+i^3+j^3)/(i+j)$, hence the pair. Nonzero labels give
+fair signs. Mix a uniform row of this construction and $U$ equally
+to obtain $P$. Then $\E_P\psi=0$, $C_P=I$, and all products of one
+through four distinct signs have zero mean.
+
+Let $A$ have rows $\psi(x_r)^\top/\sqrt K$, so $A^\top A=I$.
+Use independent noise $B$ uniform on the unit box centered at zero,
+and an independent standard normal $G$ in $\R^K$. Define
+\[
+ Z=L^{-1}(S_N-N\E T+B)/\sqrt N,\qquad
+ W=AZ+(I-AA^\top)G .
+\]
+An orthogonal transform identifies $W$ with $Z$ and a standard
+Gaussian complement. Writing $\gamma_j$ for standard normal law in
+dimension $j$, entropy under a linear map and the chain rule give
+\[
+ G_N-H(S_N)+\frac{\norm{L^{-1}}_{\mathrm F}^2}{24N}
+ =D_{\rm KL}(Z\|\gamma_D)=D_{\rm KL}(W\|\gamma_K)
+ \ge\sum_r D_{\rm KL}(W_r\|\gamma_1).
+\]
+For any $r$, the contribution of one row before normalization is
+\[
+ \xi=\frac{\ip{\psi(x_r)}{\psi(X)}}{\sqrt K}
+     =\frac{(1+x_r^\top X)^2-(d+1)}{2\sqrt K}
+     \in[-1/2,D/\sqrt K].
+\]
+It has mean zero and second moment $D/K$. With probability at least
+$1/(2K)$ the row equals $x_r$. Thus
+$\E\xi^3\ge D^3/(2K^{5/2})-1/8=\Omega(\sqrt D)$.
+Also $\E|\xi|^j=O(D^{(j-2)/2})$ for $j=3,5$.
+
+Take small fixed $t>0$ and $z=\E e^{it\xi/\sqrt N}$.
+Its real part is between $1-t^2/(2N)$ and one. Its imaginary part is
+$-t^3\E\xi^3/(6N^{3/2})+O(t^5D^{3/2}/N^{5/2})$.
+For $N\ge D$ the error is less than half the leading magnitude by
+choice of $t$. Hence $|z|^N$ is bounded below and
+$N|\arg z|\asymp t^3\sqrt{D/N}$ is at most $\pi/4$. The independent
+noise added to coordinate $r$ is symmetric with variance at most
+$1+\norm{L^{-1}}_{\mathrm F}^2/(12N)\le3$, so its characteristic
+function at $t$ is bounded below by a positive constant. This gives
+$|\E\sin(t W_r)|\gtrsim\sqrt{D/N}$, whereas the Gaussian expectation
+is zero. Pinsker's inequality implies
+$D_{\rm KL}(W_r\|\gamma_1)\gtrsim D/N$. Sum over the $K$ coordinates
+and subtract at most $D/N$ for the jitter.
+
+For an arbitrary large $d$ take the largest $d'=2^s-1\le d$
+and append $d-d'$ independent fair coordinates. Uniform domination
+and all four moments are preserved. The standardized $Z$ projects
+to exactly the smaller vector on its first $d'$ coordinates and
+their pairs, because each row of $L^{-1}$ for a pair uses only that
+pair and its two singleton counts, up to centering. By data processing
+the KL lower bound is at least $c(D')^2/N$ with
+$D'=d'+\binom{d'}2\asymp D$. Subtract $O(D/N)$ for all jitter terms
+to obtain the claim.
+\end{proof}
+
+This sharpness result is about approximation of entropy. It does not
+locate the smallest table size giving the population prediction rate.

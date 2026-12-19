@@ -1,0 +1,157 @@
+\section{Can either table simulate the other?}\label{sec:simulation}
+
+The previous comparison holds the private sample and the task fixed.
+We now compare the two statistical experiments themselves. With full
+rows one could subsample. With a single aggregate, the two directions
+of simulation can fail together by the largest possible amount. This
+statement concerns \emph{one} release per experiment and a simulator
+that has no other message from the encoder.
+
+\begin{theorem}[Two incomparable sample sizes]\label{thm:simulate}
+Let $Q_{\theta,N}$ be the law of all empirical singles and pairs of
+$N$ profiles from a binary law $P_\theta$ on $m$ coordinates.
+Fix $\eta>0$. For any $m,N_0\to\infty$ and $N_1\ge(1+\eta)N_0$
+there are finite families with a common prior $\pi$, allowed to depend
+on the sizes and dimension, for which all coordinates have mean $1/4$,
+all moments through order four agree across the family, and
+\[
+ \inf_K \E_{\theta\sim\pi}\operatorname{TV}
+    (KQ_{\theta,N_{1-g}},Q_{\theta,N_g})\ \longrightarrow\ 1,
+ \qquad g=0,1.
+\]
+Each $K$ is a randomized map from one table to the other allowed to
+know the family, prior, sizes and common population moments. The same
+family and prior work for both directions. Total variation is in $[0,1]$.
+\end{theorem}
+
+\begin{proof}
+\emph{One block.}
+For a fixed hidden sign $\xi$, a local row consists of an independent
+fair sign $Z$ and five signs with law
+\[
+ P_\xi^{\rm loc}(x)=2^{-5}\left(1+\tfrac12\xi\prod_{i=1}^5 x_i\right).
+\]
+Write $a_l$ for the total variation between the two laws of all
+single and pair counts after $l$ such rows. Then $a_0=0$, $a_1=1/2$
+and $a_l\to0$. For the last claim, use the $D=21$ binary indicator
+counts including products of two indicators. One-row means and
+covariances agree across alternatives. The zero row, each singleton
+and each two-item row all have positive probability and their feature
+differences generate the full integer lattice. The covariance is
+nonsingular and the two characteristic functions $F_\pm$ are strictly
+below one in modulus away from zero in the Fourier cube. Locally
+$|F_\pm(u)|\le e^{-c\norm u^2}$ and
+$|F_+(u)-F_-(u)|=O(\norm u^3)$. Factoring the difference of $l$th
+powers and using Fourier inversion bounds every atom difference by
+\[
+ O\left(l\int_{\R^D}\norm u^3 e^{-c(l-1)\norm u^2}\,du\right)
+       +O(e^{-c'l})=O(l^{-(D+1)/2}).
+\]
+There are $O_R(l^{D/2})$ atoms within distance $R\sqrt l$ of the common
+mean and $O(R^{-2})$ mass outside it. Take $l$ and then $R$ to infinity.
+
+Set $A(\lambda)=\E_{l\sim\mathrm{Pois}(\lambda)}a_l$.
+It is continuous and positive on $(0,\infty)$ with limit zero at
+both ends. Let $\lambda_-,\lambda_+$ be its smallest and largest
+global maximizers, and $A_*$ its maximum. In particular
+\[
+ \gamma=A_*-\sup_{\lambda\in[0,\lambda_-/(1+\eta)]
+       \,\cup\,[(1+\eta)\lambda_+,\infty)}A(\lambda)>0 .
+\]
+
+\emph{Many blocks in one table.}
+Use two groups of $M=\lfloor\min(m,N_0)/(64(1+\lambda_+))\rfloor$
+blocks each, seven coordinates per block, with remaining coordinates
+called fillers. The private parameter consists of $2M$ independent
+fair signs $\xi_{gj}$, one per block. Put
+$p_0=\lambda_+/N_0$, $p_1=\lambda_-/N_1$ and
+$p_*=\max(p_0,p_1)/2$.
+For each new row independently start at all positive, and use the
+following mutually exclusive events.
+\begin{itemize}
+ \item For each block $j$ in group $g$, with probability $p_g$
+ activate that block alone as $(Z,-Z,X_1,\ldots,X_5)$ under
+ its local law. With probability $p_*-p_g/2$ set that block alone
+ entirely negative.
+ \item With probability $p_*$ set all fillers negative. With probability
+ $3/8-p_*$ set the entire row negative.
+ \item Leave the row unchanged with the remaining probability.
+\end{itemize}
+Each block uses total probability at most $\lambda_+/N_0$, so these
+are valid probabilities for large $N_0$. Each coordinate is negative with marginal probability $3/8$. A private sign can affect a product moment
+only through all five of its block's $X$ coordinates.
+
+For flags $F_1,F_2$ of one block, its number of activations is
+$L=(N-\sum F_1 F_2)/2$. In inactive rows all its coordinates agree,
+with common sum $H=(\sum F_1+\sum F_2)/2$ on those rows. The table
+gives the local singles $(\sum F_1-\sum F_2)/2$, $\sum X_i-H$, and
+the local pairs $\sum F_1X_i-(N-L)$ and $\sum X_i X_j-(N-L)$.
+Conversely the event counts and local tables suffice to reconstruct
+the full table. For different blocks, or a block and a filler,
+$xy=x+y-1$ except on the global negative event, where one adds four.
+Conditional on activation counts the remaining event counts have a
+law independent of the private signs and local tables. Local tables
+are conditionally independent across blocks under the product prior.
+Thus the posterior signs given the entire table are independent, each
+depending only on its own activation count and local table.
+
+\emph{Separating the experiments.}
+Fix a group $g$ and let $b_j$ be the posterior mean of $\xi_{gj}$.
+Conditional on $L_j=l$, $\E |b_j|=a_l$ by the two likelihood formula
+for a fair prior. By conditional independence and boundedness,
+\[
+ M^{-1}\sum_j|b_j|=M^{-1}\sum_j a_{L_j}+o_{\Pr}(1).
+\]
+For $Np_g\to\lambda<\infty$ one count tends in law to
+$\mathrm{Pois}(\lambda)$, and two distinct counts converge to
+independent copies by the generating function
+$(1+p_g(s-1)+p_g(t-1))^N$. Hence the average on the right tends
+to $A(\lambda)$ in probability by exchangeability and its variance.
+For $Np_g\to\infty$ it tends to zero by its expectation.
+The genuine size $N_g$ gives limit $A_*$. The other size gives
+at most $A_*-\gamma+o_{\Pr}(1)$ by taking subsequences of the ratio
+$N_1/N_0$ in $[1+\eta,\infty]$.
+
+For any guesses $\widehat\xi_j$ made from the source table and
+independent random coins, the score $M^{-1}\sum_j\xi_{gj}\widehat\xi_j$
+conditional on these observations has mean at most $M^{-1}\sum_j|b_j|$
+and variance at most $1/M$. Use as guesses the posterior signs
+appropriate to size $N_g$, with arbitrary defaults off its support.
+On a genuine table of that size they attain
+the mean bound and exceed score $A_*-\gamma/2$ with probability
+tending to one. On a simulated table the probability tends to zero
+uniformly over maps. This event depends on the output and the private
+parameter. Their joint total variation equals the prior average of
+the conditional total variations. The argument works with either group.
+\end{proof}
+
+\paragraph{A request that prefers one size.}
+Suppose a request comes from an active block of a specified group.
+Select a block uniformly in that group and reveal its identity and the
+first four local responses. Their distribution is independent of the
+private signs. The conditional mean of the fifth response is
+$b_j\prod_{i=1}^4X_i/2$, so the Bayes hit rate is
+$1/2+\E |b_j|/4$. Each direction therefore has a request type with
+limiting advantage at least $\gamma/4$ for its preferred size.
+When $m/N_0$ is bounded below and $N_1/N_0$ bounded above, the group
+activation probabilities $Mp_g$ stay bounded below. These requests
+condition on activation. The theorem does not give such a separation
+for the uniformly sampled coordinates in Theorem~\ref{thm:main}.
+
+\paragraph{A condition that prevents the separation.}
+The example uses rare activations. It has no dimension-independent
+uniform component. In fact, if all $P_\theta\ge qU$ for a fixed
+$q>0$ and their first four moments agree, the simulator can ignore
+the source. Draw from $N(N\E T,N\Sigma)$ with common moments,
+round to the nearest integer vector and map any infeasible answer
+to a fixed feasible one. To see why, add independent uniform
+unit-box noise to the true count vector. Its KL divergence from this
+Gaussian is
+\[
+ G_N-H(S_N)+\tr(\Sigma^{-1})/(24N)=O_q(D^2/N)
+\]
+by Proposition~\ref{prop:entropic}, here in dimension $d=m$.
+Rounding recovers the original counts almost surely. Pinsker and
+data processing give total variation at most $C_q D/\sqrt N$,
+vanishing for target size $N\gg m^4$. This bound concerns the
+release law. The population law itself can still be unknown.

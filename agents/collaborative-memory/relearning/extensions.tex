@@ -1,0 +1,369 @@
+\section{How much training data is needed?}\label{sec:samples}
+
+We prove Theorem~\ref{thm:samples}. For the upper bound, the empirical law $P_n$
+of $n$ training profiles satisfies
+$\E\Delta(P,P_n)=O(\sqrt{2^t/n})$ as in Section~\ref{sec:upper}.
+For exact public statistics choose the nearest member to $P_n$ of a
+$\Delta$-cover for the public family. The true law belongs to this family
+even if $P_n$ does not, so its distance to the selected law is at most
+twice $\Delta(P,P_n)$ plus the cover radius. For empirical public statistics
+the empirical law itself lies in the covered family, hence one copy of the
+sampling error suffices. Increase the constants in the training sample size and
+cover resolution to obtain the desired error jointly in $s\le t$.
+Alternatively use the randomized code of Section~\ref{sec:upper} directly.
+With exact moments, the training profiles supply its independent draws.
+With empirical moments, draw with replacement from the training set,
+conditionally on that set. In this case the code approximates the empirical
+law and the sampling error above must still be included.
+
+For the lower bound, use the same prior over good $V$ as in
+Section~\ref{sec:lower}. In the proof of Lemma~\ref{lem:match} the
+information lower bound applies to any random observation $M$ generated
+from $V$, regardless of bit length. We show that one independent training
+profile from any of the three laws in \eqref{eq:mix} provides at most
+$O(dp\log(1/p))$ bits of information about $V$. The estimate holds for any
+prior supported on the good matrices with this $A$.
+
+We can reveal which mixture component generated the profile for free.
+The fixed components convey no information. In $Q_V$ reveal the row index
+and the sign too. The chosen row differs from its public counterpart in
+expected $pd$ positions under the original draw. To make the bound
+\emph{uniform} over priors on good matrices, we may add the further
+goodness condition that no row has more than $2pd$ flips. This condition
+holds with probability $1-o(1)$ before fixing $A$ by a union bound and
+the same choice of constants as before. The ball of radius $2pd$ around
+a public row has log cardinality $O(dp\log(1/p))$, using the trivial
+$d$ bound for $p\ge1/4$. When $p=1/2$ this bound also applies immediately
+to every other component.
+
+It remains to handle a sample from $W_V$ when $d>2n$. Write the Gaussian
+covariance before taking signs as
+\[
+ B=B_0-\theta V^\top V/n+E_V,\qquad
+ B_0=(1-\theta(2a_*^2-1))I+2\theta a_*^2 A^\top A/n.
+\]
+The public $B_0$ has minimum eigenvalue at least $1-\theta$.
+The sine remainder has $\norm{E_V}_{\mathrm F}
+=O(d(\log n/n)^{3/2})=o(1)$.
+By $V=a_* A+D$ and \eqref{eq:extra},
+\[
+ V^\top V\preceq\tfrac32 a_*^2 A^\top A+3D^\top D.
+\]
+For the small absolute choice of $\theta$, this implies
+$0\preceq\theta V^\top V/n\preceq(3/4) B_0$.
+Therefore all eigenvalues of $B_0^{-1/2}BB_0^{-1/2}$ lie in $[1/8,2]$
+for large $t$, and this matrix differs from identity by a bounded operator
+of rank at most $n$ plus a matrix of vanishing Frobenius norm.
+The Gaussian divergence to the fixed reference of covariance $B_0$ is
+$O(n)$, since $x-1-\ln x=O((x-1)^2)$ on this interval.
+Taking signs can only decrease divergence. Here $n=dp$, which proves
+the claimed information bound.
+
+Training observations are conditionally independent given $V$.
+Thus $N_{\rm tr}$ observations, or the two independent sets of $N_{\rm tr}$
+observations used in the coin-regret reduction, give at most
+$O(N_{\rm tr}dp\log(1/p))$ bits. Compare with
+$\Omega(ndp\log(1/p))$ from Lemma~\ref{lem:match}.
+Repetition of coordinates is deterministic and preserves the argument.
+Empirical tables of these samples are functions of the samples. Even giving
+the learner both the whole samples and the fixed public population table
+does not evade this lower bound. This proves Theorem~\ref{thm:samples}.
+
+\section{A sharp certificate for one public table}\label{sec:threshold}
+
+For Proposition~\ref{prop:identity} the upper bound follows from
+\eqref{eq:certificate} when $m\ge2^t$, and is trivial below it.
+Take $d=m$, $n=\max(m,2^{t-1})$, and independent fair entries in $V$.
+Use the same correction as in \eqref{eq:common} with $p=1/2$ and $a_*=0$.
+In this and the small-dimension argument below, omit the restriction on
+$A^\top A$ in \eqref{eq:extra}, since $a_*=0$. The remaining conditions
+hold with probability $1-o(1)$ since $m\le n$ here. No separated rows or alignment lower bound is needed.
+The corrected $P_V$ has mean zero and $G_*=I$.
+
+The uniform bound using the maximum off-diagonal entry in
+\eqref{eq:small} can be sharpened in average when $m$ grows arbitrarily fast.
+For a random list $J$ of $t+1$ coordinates, each off-diagonal entry of
+$V_J^\top V_J/n$ has second moment $1/n$ before conditioning.
+By $|\sin x|\le |x|$,
+\[
+ \E_{V,J}\left[\ind_{\eqref{eq:extra}}\,
+ \norm{B_{J,J}-I}_{\mathrm F}^2\right]=O(t^2/n).
+\]
+Here $B_{J,J}$ is the restriction of the correcting covariance.
+Its eigenvalues exceed $1/2$ on the event by the same remainder bound.
+Gaussian divergence and Pinsker therefore give average contribution of
+$W_V$ to $\int|z_{W_V}|$ on this event at most $O(t/\sqrt n)=o(\sigma)$.
+On the other hand \eqref{eq:mom} and Cauchy--Schwarz imply that
+$\E[\ind_{\eqref{eq:extra}}\int|z_V|]\ge\sigma/2-o(\sigma)$.
+Some corrected law thus attains advantage of order
+$\sigma=\sqrt{2^{t-1}/n}$ as claimed.
+
+Finally, coordinatewise multiplication by any fixed sign vector preserves
+the given means, table and Bayes advantage. Average over independent fair
+signs on all coordinates. Any rule based on just the public table and the
+query has mean hit probability $1/2$ under this average, since the target
+sign remains independent of the observed signs. The worst-case regret is
+therefore at least the supremum advantage. A fair coin attains equality.
+
+\section{When the feedback includes almost every coordinate}\label{sec:edge}
+
+We prove Theorem~\ref{thm:edge}. Fix $\eps$ and apply the first two theorems
+with $c=1$ for $m\ge C_1' t$ with $C_1'$ sufficiently large. In that range $m-t$
+and $m$ are comparable. It remains to treat $t<m<C_1't$.
+
+For the upper bound encode the multiset of $R$ profiles from
+Section~\ref{sec:upper}. Its bit cost is at most
+\[
+ \left\lceil\log\binom{2^m+R-1}{R}\right\rceil
+ \le 1+R\log(e(1+2^m/R))=O_\eps((m-t)2^t).
+\]
+The same code works with $R$ independent training profiles. In this range
+both claimed expressions have order $(m-t)2^t$.
+
+For the converse take $d=m$ and $n=2^{t-1}$, so $\sigma=1$. Start with
+independent fair entries in $V$, and condition just on \eqref{eq:extra}
+with $a_*=0$, and $\norm{z_V}_2\le8$. By \eqref{eq:mom} the event fails with probability at most
+$1/64+o(1)$. The excluded expected first moment is at most $1/8+o(1)$
+by Cauchy--Schwarz. Thus the event has probability at least $1/2$
+and $\E\norm{z_V}_1\ge1/3$ after conditioning.
+No row separation is needed. Use the same pair correction and reference
+populations as in Section~\ref{sec:lower}. They give a rule $f$ and
+a transcript $M$ with $\E\int fz_V\ge\kappa$ for small fixed $\eps$.
+The entropy deficit $nd-H(V)$ is at most one bit.
+
+For a row $V_a$ put $D_a=d-H(V_a\mid M)$. Under an independent random
+permutation of the coordinates, the average conditional entropy of the next
+bit given $M$ and the revealed bits is nonincreasing in the prefix length.
+Indeed, drop the final conditioning bit and exchange its position with the
+next one. Summing the entropy deficits of the last $d-t$ bits by the chain
+rule yields
+\[
+ 1-H(V_{aj}\mid M,S,j,V_{aS})\le D_a/(d-t).
+\]
+The absolute contribution of row $a$ to the expected correlation, before the
+factor $1/n$, is bounded by
+$\E|\E[V_{aj}\mid M,S,j,V_{aS}]|$. Giving the independent sign used in
+$Q_V$ to the predictor permits this bound even for the symmetrized query.
+By Pinsker and Cauchy--Schwarz the contribution is at most
+$\sqrt{2\ln(2)D_a/(d-t)}$. Also
+$\sum_a D_a\le nd-H(V\mid M)\le1+I(V;M)$. Thus
+\[
+ \kappa\le \sqrt{2\ln(2)\,(1+I(V;M))/(n(d-t))}.
+\]
+The transcript of one or two messages has information at most $2b$, proving
+the bit bound.
+
+For training samples we can strengthen this argument. Reveal the mixture
+indices, signs and row indices used for all $Q_V$ draws, as well as the
+rows at those indices. Write $J$ for the set of such rows, so
+$|J|\le 2N_{\rm tr}$ even in the two-message argument. The random set
+is independent of $V$. Conditional on $J$, the total entropy deficit of
+the unrevealed rows given the revealed ones is at most one bit, since
+$H(V)\ge nd-1$ and the revealed rows contain at most $|J|d$ bits.
+The only other informative profiles are signs from the Gaussian correction.
+For each good $V$ their divergence from uniform signs is
+$O(d^2\log n/n)=o(1)$ by \eqref{eq:extra} and the Gaussian calculation in
+Section~\ref{sec:lower}. Each therefore adds $o(1)$ to the entropy deficit
+even conditional on previous observations. Apply the preceding entropy
+argument to the unrevealed rows alone, conditionally on $J$, using all
+observations as the transcript. Each revealed row contributes at most
+$1/n$ to the correlation. This gives
+\[
+ \kappa\le 2N_{\rm tr}/n+
+ \sqrt{\frac{2\ln(2)\,(1+o(1)N_{\rm tr})}{n(d-t)}} .
+\]
+It follows that $N_{\rm tr}=\Omega(n)$, completing the proof.
+
+\section{Robustness to limited precision and noisy profiles}\label{sec:robust}
+
+\paragraph{Only a spectral upper bound is needed.}
+Suppose the pair regime supplies any symmetric matrix $\overline G\succeq G$
+with $\max_i\overline G_{ii}\le A$ for a fixed constant $A$. Use
+$C=\overline G/m$ in Section~\ref{sec:upper}. The normalized coordinate
+functions now have Gram matrix $C^{-1/2}\E[uu^\top]C^{-1/2}\preceq I$,
+so \eqref{eq:bessel} still holds, by the operator norm of the map sending
+coefficients to their linear combination. All profiles still lie in the
+range of $C$. The feature norms are at most $\sqrt A$ and the diagonal
+bound on $P_*$ increases by a factor $A$. Increase both the number of
+random hyperplanes and the number of sampled coordinates in
+Lemma~\ref{lem:encode} by a factor $A$. The same proof applies
+with constants depending on $A$.
+For example, round each entry of $G$ symmetrically to precision $1/m$.
+Adding $I$ to the rounded matrix gives such an envelope by the maximum
+absolute row sum bound on rounding error. This uses a finite public table.
+An uninformative envelope can of course fail the bounded-diagonal condition.
+
+\paragraph{Independent noise on every coordinate.}
+The lower bounds in Theorems~\ref{thm:main}--\ref{thm:edge} can be obtained
+with full-support laws and no large atoms. We record the changes to the
+construction. Let $T$ flip each bit independently with probability
+$\eta=\zeta/t$, for a sufficiently small absolute $\zeta>0$,
+and put $v_*=1-2\eta$, $\pi=1/(4v_*)$. Apply $T$ \emph{after} any
+repetition of coordinates. Replace \eqref{eq:mix} by
+\[
+ T\left(\tfrac14 P_V+\tfrac14 U_h+
+     \pi\delta_{(+1)^m}+(1/2-\pi)U\right),
+\]
+where $U$ is uniform on the full cube, and $P_V,U_h$ include the repetitions
+when needed. All means still equal $1/4$, and all second moments remain
+common in the pair regime since off-diagonal entries are multiplied by
+$v_*^2$. The uniform component alone implies $G\succeq I/8$. Each atom
+has probability between $2^{-m}/8$ and $(1-\eta)^m$. In particular the
+probability of matching any of $O(r)$ independent training profiles is
+$o(1)$ for $m/t^2\to\infty$ in the stated error range.
+
+As before, condition on distinct underlying coordinates in the repetition
+step. In the reference event $E$, now require at least $t/4$ negative
+observed signs. The excluded uniform fraction is exponentially small and
+\eqref{eq:mass} holds with a possibly smaller absolute $c_5$, by the same
+Cauchy--Schwarz argument. On this event the numerator of the noisy spike
+is at most $2^t(\zeta/t)^{t/4}=o(\sigma)$ in absolute value. All reference
+feedback densities remain one. In $U_1,U_2$ the deterministic answer had
+the form of a signed product of $k$ of the observed signs, with the same
+$k$ in both. Independent flips leave the signs of the two answers opposite
+and multiply their magnitudes by $v_*^{k+1}\ge1/2$. Thus the two reference
+shifts are now $\pm v_*^{k+1}/4$ and the common denominator remains bounded
+below by $1/4$ on $E$.
+
+The signed numerator of any law transforms by averaging over flips of the
+observed signs and multiplying by $v_*$ for the target. This contracts
+$\ell_1$ error. For $Q_V$ the Walsh coefficient of order $k-1$ is multiplied
+by $v_*^k$, so Parseval gives
+\[
+ \norm{z_{TQ_V}-z_V}_1
+ \le \norm{z_{TQ_V}-z_V}_2
+ \le 2(t+1)\eta\norm{z_V}_2\le32\zeta\sigma.
+\]
+Consequently the common part of the signed numerator on $E$ differs from
+$\lambda z_V$, now with $\lambda=\alpha/4$, in integral absolute value
+by at most $32\zeta\lambda\sigma+o(\sigma)$. In the prediction and loss
+reductions each replacement of the numerator costs at most this amount
+for an absolute value or positive part, and twice this amount for regret
+in signed units. The clipping threshold for the coin comparison is at
+least $1/8$, so the saturation bound is at most
+$512\lambda^2\sigma^2+32\zeta\lambda\sigma+o(\sigma)$.
+Choose $\zeta$ and $\alpha$ small relative to $c_5$, and decrease $c_6$
+if necessary. This preserves a fixed positive $\kappa$ in the correlation
+argument. The training-sample upper bounds on information remain valid
+by data processing, as the extra random components and flips carry no
+private information conditional on the original draws. In the argument
+of Section~\ref{sec:edge}, reveal the rows before their independent flips.
+
+\section{Two boundaries on the conclusions}\label{sec:boundaries}
+
+\subsection{What if an empirical table is already available?}
+
+\begin{proof}[Proof of Corollary~\ref{cor:empirical}]
+With public population moments, Theorem~\ref{thm:samples} provides the
+upper bound. Theorem~\ref{thm:main} gives the lower bound even for a
+randomized encoder that knows the whole population, since that encoder
+can generate the required independent training profiles. This argument
+still applies to any fixed rounding of the population moments.
+
+In the empirical experiment write $X$ for the $N_{\rm tr}$-by-$m$ matrix
+of training signs. The receiver knows $H=X^\top X$ from the public table.
+Choose a maximal independent set $J$ of columns of $H$ by a deterministic
+public rule. The corresponding columns of $X$ form a basis of the column
+space of $X$, because $H$ and $X$ have the same kernel. The encoder sends
+these columns in a common row order, using $N_{\rm tr}|J|\le N_{\rm tr}^2$
+bits. The decoder recovers the entire matrix by
+\[
+ X=X_{:,J}\,(H_{J,J})^{-1}H_{J,:}.
+\]
+Indeed the coefficients of each column in that basis solve the displayed
+normal equations. The empirical law from this reconstruction has expected
+distance $O(\sqrt{2^t/N_{\rm tr}})$ from $P$ in the metric of
+Section~\ref{sec:upper}. Choosing $A$ large gives the result.
+\end{proof}
+
+An empirical table can use integer counts from $0$ to $N_{\rm tr}$ per
+cell. Rounding population probabilities to this very grid still leaves
+the first experiment's lower bound in force. The upper bound in the second
+experiment relies on the exact empirical counts. More generally its cost
+is $N_{\rm tr}\operatorname{rank}(H)$, which can grow when the training
+sample is larger. No claim of monotonicity in the public sample size is
+needed here.
+
+Suppose the encoder sees $N_{\rm tr}$ independent profiles and the decoder
+receives their empirical pair counts including singles, free of charge.
+Let $N_{\rm tr}\le r^q$ for a fixed $q>0$. In the range of
+Theorem~\ref{thm:main}, for $\eps\le\eps_0/2$, any of the three tasks
+still requires at least
+\begin{equation}\label{eq:empirical}
+ \Omega_{c,q}\left(r \min\left\{m,\frac{r}{\log(1+N_{\rm tr})}\right\}\right)
+\end{equation}
+additional bits. This lower bound holds even if population pairs are also
+available. The bound may be vacuous at sample sizes insufficient for
+the target risk. For $N_{\rm tr}$ at least a sufficiently large constant
+times $r$ it matches the upper bound when
+$m=O(r/\log(1+N_{\rm tr}))$. Theorem~\ref{thm:large} strengthens this bound, and closes
+the gap for sufficiently large samples.
+
+Indeed, start in dimension $d\le m$ with a known law at the encoder.
+Generate the training sample, send its $O(d^2)$ cell counts using at most
+$\lceil\log(1+N_{\rm tr})\rceil$ bits each, then send the alleged
+supplementary message. In the pair regime Theorem~\ref{thm:main} forces
+$\Omega_c(dr)$ total bits for $d\le r$ and error $2\eps$.
+Use $d=m$ up to the cap
+$\lfloor\gamma r/\log(1+N_{\rm tr})\rfloor$ for small enough constant $\gamma$.
+Above this cap repeat coordinates as in Section~\ref{sec:lower}, with
+$d$ between half the cap minus one and the cap. Counts involving copies
+are determined by the counts sent. Since the cap grows faster than $t^2$,
+the query simulation costs at most the same factor of two in error.
+The count message consumes at most half the lower bound by choice of
+$\gamma$. This proves \eqref{eq:empirical}.
+
+\subsection{What if there are only finitely many types?}
+
+Suppose $P$ has at most $K\ge3$ support points. In the range of
+Theorem~\ref{thm:main}, when only means are public the prediction task has
+bit cost
+\[
+ \Theta_c(m\min\{K,r\}).
+\]
+For the upper bound one can send $K$ profiles and round their probabilities
+to multiples of $1/\lceil 4K/\eps\rceil$ summing to one. Rounding down then
+distributing the remaining units gives $\ell_1$ error at most $\eps/4$.
+Counting weak compositions gives $O(K\log(1/\eps))$ bits for these weights.
+Take the cheaper of this and the $mr$ code.
+
+For the lower bound take
+$n=\min(\lfloor(K-1)/2\rfloor,\lfloor c_7 2^{t-1}/\eps^2\rfloor)$
+and $d=m$, and use $\tfrac34 Q_V+\tfrac14\delta_{(+1)^d}$.
+If $n\ge2^{t-1}$, apply Lemma~\ref{lem:match} with $p=1/2$.
+Set $f=0$ on all-positive feedback and use the alleged predictor elsewhere.
+Only $O(\sigma 2^{-t/2})$ of the absolute signal is excluded, so a sufficiently
+small $c_7$ forces the required correlation. If $n<2^{t-1}$, reduce $n$ to
+at most $2^{t-3}$, losing at most a factor four. Use independent uniform rows
+without conditioning. Given a chosen signed row, the probability of another
+row matching its observations up to sign is at most $(n-1)/2^{t-1}$.
+On the complement the full $Q_V$ decoder knows the target. Hence
+$\E\int|z_V|\ge3/4$, with at most $2^{-t}$ lost on average by excluding
+all-positive feedback. The entropy argument in Section~\ref{sec:edge}
+now forces $\Omega(n(m-t))=\Omega(nm)$ bits in this range.
+
+With pairs public an additional bound is
+$O(K\min(m,K)+K\log(1/\eps))$ bits. Select a maximal independent set
+$J$ of columns of $G$ by a public rule. Each supported profile satisfies
+$X=G_{:,J}G_{J,J}^{-1}X_J$ since the linear prediction residual has variance
+and mean square zero. Thus only $|J|\le K$ coordinates per profile are needed.
+
+A much stronger counterpoint holds for a typical low-support law.
+If $K\le m/2$ profiles are drawn independently and uniformly from the cube,
+with probability tending to one the public means and pairs determine the
+\emph{entire} law for every choice of mixing weights.
+Odlyzko's theorem \cite{odlyzko} implies that the span contains no sign
+vectors other than these profiles and their negatives with high probability.
+They are also linearly independent with high probability, since a subspace of
+dimension $l$ contains at most $2^l$ sign vectors by projecting onto independent
+coordinates. Use a union bound during sequential sampling.
+Every possible response lies in the range of $G$, which is the span of the
+active profiles. For independent sign representatives $x_i$ of these lines,
+the matrices $x_ix_i^\top$ are linearly independent, as seen by applying a left
+inverse to the matrix of their columns. The table $G$ therefore gives the
+total mass on each antipodal pair and the means give the difference.
+This also applies to the empirical law of a sample supported on the same
+profiles. Kueng and Tropp \cite[Thm.~I]{kt} give an efficient decomposition
+under the stronger condition of Schur independence.
+These results explain why a random small database by itself can fail as a
+lower bound construction once pairs are public.

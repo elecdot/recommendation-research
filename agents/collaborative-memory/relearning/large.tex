@@ -1,0 +1,627 @@
+\section{What survives one large empirical table?}\label{sec:large}
+
+At a fixed sample size the encoder can exploit a free table to shorten
+its message. Increasing the sample size changes the table too. The following
+bounds concern a single release, with no access to earlier aggregates.
+
+\begin{theorem}\label{thm:large}
+Use the range of Theorem~\ref{thm:main}, reducing $\eps_0$ and increasing
+$C_c,t_c$ if necessary. Give both parties all empirical means and pairs
+of $N$ independent profiles. The encoder sees these profiles, and the test
+profile is independent of them given $P$. For each task, and jointly,
+any protocol meeting the risk requirement needs a supplementary message
+of length
+\begin{align}
+ b&=\Omega_c\!\left(r\min\{m,r,N/\log(2N)\}\right)
+      &&(N\ge C r),\label{eq:large-coarse}\\
+ b&=\Omega_c\!\left(r^2\log(1+\min\{m/r,t,N/r^2\})\right)
+      &&(N\ge C r^2).\label{eq:large-sharp}
+\end{align}
+Here $C$ is a sufficiently large absolute constant. The lower bounds hold
+even if both parties also know $(a,G)$ and the encoder knows $P$.
+
+In particular, for every fixed $\delta>0$ and $N\ge C r^2 t^\delta$
+the minimax cost is
+$\Theta_{c,\delta}(r^2\log(1+\min\{t,m/r\}))$.
+\end{theorem}
+
+The upper bound follows from Section~\ref{sec:samples}. Use the cover
+indexed by the empirical moments and include the sampling error
+$O(\sqrt{2^t/N})$. For the last lower bound use
+$\log(1+t^\delta)\ge\min(1,\delta)\log(1+t)$.
+Equation~\eqref{eq:large-coarse} already gives the full order for
+$m=O(r)$ and $N\gtrsim r\log r$. These are sufficient conditions.
+We do not identify the smallest $N$ giving the population rate.
+
+We write entropies and logarithms in nats throughout this section.
+The proof bounds the information in actual integer counts. In particular
+the observation of many counts near their population means cannot be
+replaced by knowledge of those means. We first give two entropy estimates.
+We then construct populations whose count covariances have a small
+log determinant gap, and apply Lemma~\ref{lem:match}.
+Here $N$ always counts sample rows, $n$ counts private rows in that
+lemma, and $d$ is the number of coordinates before copying.
+
+\subsection{Entropy of the empirical counts}
+For $x\in\{-1,1\}^d$ put $y_i=(1+x_i)/2$ and write
+\[
+ \psi=((x_i)_i,(x_i x_j)_{i<j}),\qquad T=((y_i)_i,(y_i y_j)_{i<j}),
+ \qquad D=d+\binom d2.
+\]
+Each vector consists of $d$ singles followed by all unordered pairs.
+Write $T=b_0+L\psi$, with $L$ triangular of diagonal $1/2$ on singles
+and $1/4$ on pairs. The empirical table is equivalent to the count vector
+$S_N=\sum_{i=1}^N T(X_i)$ given $N$. In the entropy estimates the rows
+are i.i.d.\ from a law $P\ge qU$, where $U$ denotes the uniform law
+on the cube and $0<q\le1$. Write $C_P=\operatorname{Cov}_P(\psi)$ and
+$\Sigma=LC_P L^\top$. By orthogonality under $U$ and total variance,
+$C_P\succeq qI$. Also $\tr C_P\le D$ and
+$\tr\Sigma^{-1}\le q^{-1}\norm{L^{-1}}_{\mathrm F}^2\le24D/q$.
+
+\begin{lemma}\label{lem:coarse}
+For $N\ge C_q d\log(2d)$,
+$H(S_N)\ge(D/2)\log N-O_q(D)$.
+\end{lemma}
+\begin{proof}
+First consider $l$ uniform rows, with $l\ge C_0d\log(2d)$.
+Use signed sums and products, an invertible change of the counts.
+For column $j$ let $Z_j$ consist of its sum and its inner products
+with the preceding columns $X_{<j}$. Write $p_j$ for its conditional
+mass function given $X_{<j}$. By conditioning and Jensen's inequality,
+\[
+ H(Z_j\mid Z_{<j})\ge H(Z_j\mid X_{<j})
+ \ge -\log \E\sum_z p_j(z)^2 .
+\]
+Compare two independent copies of the current column. They disagree in
+$h\sim\operatorname{Bin}(l,1/2)$ positions. At each disagreement the
+sign of their difference and its products with the $j-1$ preceding signs
+are independent fair signs, averaging also over those preceding columns.
+This is an invertible change of $j$ independent signs. Consequently
+\[
+ \E\sum_z p_j(z)^2
+ =\E_h\left(2^{-h}\binom{h}{h/2}\right)^j
+ \le e^{-l/8}+(C_1/\sqrt l)^j.
+\]
+The bracket is zero at odd $h$ and one at zero. We split at $l/4$
+and used the central binomial bound. For large $C_0$ the first term
+is at most $l^{-j/2}$ uniformly for $j\le d$.
+Summing over columns gives $(D/2)\log l-O(D)$.
+
+For $P\ge qU$ condition on the mixture labels and all rows from the
+other component. The remaining count vector is translated by a fixed
+vector. With probability $1-e^{-\Omega_q(N)}$ it has $l\ge qN/2$
+independent uniform rows. Taking $C_q$ large proves the bound.
+\end{proof}
+
+For a much wider table the $O(D)$ error can exceed the information
+needed for prediction. We need control of the full covariance and an error
+smaller than $D$ when $N/D$ grows.
+
+\begin{lemma}\label{lem:counts-entropy}
+For $N\ge C_q D$,
+\begin{equation}\label{eq:counts-entropy}
+ H(S_N)\ge \tfrac12\log\det(2\pi e N\Sigma)-O_q(1+D^2/N).
+\end{equation}
+\end{lemma}
+
+For uniform signs, adjoining an independent sign $x_0$ and replacing
+$x_i$ by $x_0 x_i$ identifies $\psi$ in distribution with all pair
+products of $d+1$ independent signs. Fourier estimates for this walk
+appear in counts of partial Hadamard matrices \cite{dll,davis}. We need
+an entropy estimate for nonuniform laws, including contributions away
+from the center. We give the details. Two small independent groups of
+rows will control the Fourier integral away from zero. This removes
+a factor $\log D$ in the sample size one would incur from a volume
+bound alone.
+
+\begin{proof}
+\textit{A uniform phase estimate.}
+Use $u=L^\top\theta$ for $\theta\in[-\pi,\pi]^D$.
+For fixed pair frequencies each single frequency ranges over a translated
+interval of length $\pi$. Shifting any single frequency by $\pi$ changes
+only the overall sign of $e^{iu^\top\psi}$. Thus for the characteristic
+function modulus we can use the box
+\[
+ \mathcal B=[-\pi/2,\pi/2]^d\times[-\pi/4,\pi/4]^{D-d}.
+\]
+We fold the single frequencies into this box, with Jacobian
+$|\det L|^{-1}$ from $u$ back to $\theta$.
+On this box, for an absolute $a_0>0$,
+\begin{equation}\label{eq:uniform-phase}
+ \beta:=1-|\E_U e^{iu^\top\psi}|\ge a_0\min(1,\norm u^2).
+\end{equation}
+Indeed, set $F=u^\top\psi$. For any coupling of uniform $X,X'$,
+$\E[1-\cos(F(X)-F(X'))]\le4\beta$ by comparing both phases to the
+same unit complex number with mean squared error $2\beta$.
+Flipping coordinate $i$ gives
+$\cos(2u_i)\prod_{j\ne i}\cos(2u_{ij})\ge1-4\beta$.
+The pair cosines are nonnegative. For small $\beta$ all the cosines
+are positive, with arguments in $(-\pi/2,\pi/2)$.
+Using $\cos x\le e^{-x^2/2}$ there gives
+$r_i=u_i^2+\sum_{j\ne i}u_{ij}^2=O(\beta)$.
+
+Resample a subset $I$ of coordinates independently. The phase difference
+is a polynomial of degree at most two in independent signs. Its variance $V_I$ is
+twice the sum of squared coefficients touching $I$, so
+$\sum_{i\in I}r_i\le V_I\le 2\sum_{i\in I}r_i$.
+Its fourth moment is at most $81 V_I^2$. In fact
+$\norm{G+xH}_4^2\le\norm G_4^2+3\norm H_4^2$
+for an independent fair sign $x$, by expansion and Cauchy--Schwarz.
+Induction bounds the squared fourth norm of any sign polynomial $H_0$ by
+$\sum_A3^{|A|}\widehat{H_0}(A)^2$ in terms of its Walsh coefficients.
+Hence $4\beta\ge V_I/2-81 V_I^2/24$.
+Let $a=1/100$ and take $\beta$ small enough that
+$\max_i r_i\le a$ and $4\beta<a/4$.
+If the $r_i$ sum to at least $a$, stop adding indices when their sum
+first reaches $a$. Then $a\le V_I\le4a$, giving $4\beta\ge V_I/4$,
+a contradiction. Otherwise take $I=[d]$ to get $V_I=2\norm u^2$
+and \eqref{eq:uniform-phase}. For larger $\beta$ decrease $a_0$.
+
+\medskip
+\noindent\textit{Tilts and a local integral.}
+Set $Y=C_P^{-1/2}(\psi-\E_P\psi)$, so $Y$ is centered and isotropic
+with $\norm Y\le2\sqrt{D/q}$. Write
+$M(v)=\E_P e^{v^\top Y}$ and $dP_v/dP=e^{v^\top Y}/M(v)$.
+Let $\phi_v$ be the characteristic function of $\psi$ under $P_v$,
+with covariance $C_v$, and put $\Sigma_v=LC_vL^\top$.
+Consider all tilts satisfying
+\begin{equation}\label{eq:count-tilt}
+ \norm v\le a_q,\qquad M(2v)\le 2
+\end{equation}
+for small enough $a_q$. In particular $1\le M(v)\le\sqrt2$.
+For two independent $P_v$ rows the difference
+$w=\psi(X)-\psi(X')$ has a law dominating the submeasure
+\[
+ \omega(B)= (q/(2e))^2
+ \Pr_{U\otimes U}(w\in B,\ X,X'\in A_v),
+ \qquad A_v=\{|v^\top Y|\le1\}.
+\]
+Here $U(A_v^c)\le\norm v^2/q$ by isotropy under $P$.
+Under $U\otimes U$, $\E(u^\top w)^2=2\norm u^2$ and
+$\E(u^\top w)^4\le324\norm u^4$. By Cauchy--Schwarz the restriction
+to $A_v$ deletes at most
+$O(\sqrt{U(A_v^c)}\min(1,\norm u^2))$ from the expectation of
+$1-\cos(u^\top w)$, and at most $O(\sqrt{U(A_v^c)}\norm u^2)$ from
+the second moment. Using \eqref{eq:uniform-phase} and
+$1-|\phi_v(u)|^2=\E_{P_v\otimes P_v}[1-\cos(u^\top w)]$, we obtain
+\begin{equation}\label{eq:count-damping}
+ A=\tfrac12\int ww^\top\,d\omega\succeq a'_q I,\qquad
+ |\phi_v(u)|\le e^{-a'_q\min(1,\norm u^2)}\quad (u\in\mathcal B)
+\end{equation}
+for a constant $a'_q>0$.
+
+For $k\ge C_q D$ we claim
+\begin{equation}\label{eq:count-local}
+ \int_{\mathcal B\cap\{\norm u\le1\}} |\phi_v(u)|^k\,du
+ \le \frac{(2\pi/k)^{D/2}}{\sqrt{\det C_v}}\,
+       e^{O_q(1+D^2/k)} .
+\end{equation}
+Take $R=C'_q\sqrt{D/k}\le1$, first choosing $C'_q$ large and then
+$C_q$ larger. On $R\le\norm u\le1$ the integral is at most
+$e^{-a'_q kR^2/2}(2\pi/(a'_q k))^{D/2}\le(2\pi/k)^{D/2}$
+by \eqref{eq:count-damping}, and $\det C_v\le1$ by the diagonal bound.
+Let $\nu$ be the remaining difference measure after removing $\omega$,
+so $C_v=A+\frac12\int ww^\top d\nu$.
+On the inner ball use
+$\log |\phi_v|\le-(1-|\phi_v|^2)/2$ and expand the cosine on
+$\omega$ only. Its fourth moment costs $O(kR^4)$ in the exponent.
+Thus
+\[
+ |\phi_v(u)|^k\le e^{O_q(D^2/k)} e^{-ku^\top A u/2}g(u),\qquad
+ g(u)=\exp\left[-\tfrac k2\int(1-\cos(w^\top u))\,d\nu(w)\right].
+\]
+Let $J$ denote the integral of $e^{-ku^\top A u/2}g(u)$ over $\R^D$
+and $\mu$ the probability measure with that normalized density.
+The function $g$ is the characteristic function of a sum $Z$ of a
+Poisson number of jumps, of mean $k\nu(\R^D)/2$, drawn independently
+from normalized $\nu$ with independent fair signs. For zero mass use $Z=0$.
+The Gaussian integral gives
+\[
+ \int e^{-ku^\top A u/2}g(u+h)\,du
+ =\frac{(2\pi/k)^{D/2}}{\sqrt{\det A}}\,
+ \E\left[e^{-Z^\top A^{-1}Z/(2k)}\cos(Z^\top h)\right]\le J .
+\]
+Completing the square yields
+$\E_\mu e^{h^\top u}\le e^{h^\top A^{-1}h/(2k)}$.
+Integrating the resulting two-sided Chernoff bound gives
+$\E_\mu(w^\top u)^4\le C_q\norm w^4/k^2$.
+Now Jensen's inequality gives the needed direction of comparison,
+\begin{align*}
+ \frac{(2\pi/k)^{D/2}}{\sqrt{\det C_v}\,J}
+ &=\E_\mu\exp\left[-\tfrac k2\int
+    ((w^\top u)^2/2-1+\cos(w^\top u))\,d\nu(w)\right]\\
+ &\ge \exp\left[-\tfrac k{48}\int \E_\mu(w^\top u)^4\,d\nu(w)\right]
+ \ge e^{-O_q(D^2/k)} ,
+\end{align*}
+since $\norm w\le2\sqrt D$. This proves \eqref{eq:count-local}.
+
+\medskip
+\noindent\textit{Two independent groups for the remaining frequencies.}
+Use a main group of $k=N-2D$ rows and two more groups of $D$ rows each,
+all independent. For a group of $D$ rows write $p_D$ for the mass function
+of its count vector. Call the group good if
+\[
+ p_D(S_D)\le e^{aN}D^{-D/2},\qquad a=a'_q/4.
+\]
+Its probability $p$ satisfies $1-p=O_q(D/N)$.
+Indeed Lemma~\ref{lem:coarse} gives
+$H(S_D)\ge (D/2)\log D-O_q(D)$, enlarging the error constant for
+the finitely many $d$ too small for that lemma. Conditional on failure
+the support size is at most $D^{D/2}e^{-aN}$. Conditional on success
+the covariance has trace at most $D^2/p$, by centering at the unconditional
+mean. Adding independent uniform noise on $[-1/2,1/2]^D$ turns discrete
+entropy into differential entropy. Gaussian maximal entropy and the trace
+bound therefore give conditional entropy at most
+$(D/2)\log(C_2 D/p)$. Splitting according to success gives
+\[
+ H(S_D)\le \log 2+(D/2)\log D+p(D/2)\log(C_2/p)-(1-p)aN
+\]
+with zero-probability terms omitted. Since $p\log(1/p)\le1$, comparison
+with the lower bound proves the claim. Increase $C_q$ so that $p\ge1/2$.
+
+Condition on both small groups being good, an event $\mathcal G$.
+For a count vector $s$ from $l$ rows put
+$R_l(s)=C_P^{-1/2}L^{-1}(s-l\E_P T)$, the corresponding sum of $Y$'s.
+Let $p_{\mathcal G}$ denote the conditional mass function of the total
+counts and define
+\[
+ F_v(\theta)=\E\left[
+ e^{v^\top R_D(S_D)+i\theta^\top S_D}\mid\text{group good}\right].
+\]
+Writing $d\bar\theta=(2\pi)^{-D}d\theta$ on $[-\pi,\pi]^D$, we have
+\begin{align*}
+ \norm{F_v}_\infty &\le p^{-1}M(v)^D,\\
+ \int |F_v|^2\,d\bar\theta
+ &=p^{-2}\sum_{s\ \mathrm{good}}p_D(s)^2 e^{2v^\top R_D(s)}
+ \le p^{-2}e^{aN}D^{-D/2}M(2v)^D .
+\end{align*}
+The equality is Parseval on the integer count lattice. The bound uses
+the cutoff on one factor of $p_D$. By independence and Fourier inversion
+of the exponentially weighted mass function,
+\[
+ p_{\mathcal G}(s)e^{v^\top R_N(s)}
+ \le M(v)^k\int |\phi_v(u)|^k |F_v(\theta)|^2\,d\bar\theta ,
+\]
+where $u$ denotes the folded image of $L^\top\theta$.
+On $\norm u\le1$ use the supremum bound and \eqref{eq:count-local}.
+The Jacobian gives the factor $\det(2\pi k\Sigma_v)^{-1/2}$.
+On $\norm u>1$ use \eqref{eq:count-damping} and Parseval. Under
+\eqref{eq:count-tilt} the latter integral is at most
+\[
+ p^{-2}e^{-a'_q k+aN}D^{-D/2}2^D\le (2\pi k)^{-D/2}
+ \le \det(2\pi k\Sigma_v)^{-1/2}.
+\]
+For the first inequality it suffices to take $N/D$ sufficiently large,
+since $k=N-2D$ and $\log(N/D)=o(N/D)$.
+Thus for all admissible $v$ and all $s$ of positive conditional mass,
+\begin{equation}\label{eq:count-point}
+ -\log p_{\mathcal G}(s)\ge
+ \tfrac12\log\det(2\pi k\Sigma_v)+v^\top R_N(s)
+ -N\log M(v)-O_q(1+D^2/N).
+\end{equation}
+
+\medskip
+\noindent\textit{Recovering the entropy by a random tilt.}
+Take $v_0=k^{-1}\sum_{i=1}^k Y_i$ from the main group. It is independent
+of the two small groups even under $\mathcal G$. Use $v=v_0$ if
+\eqref{eq:count-tilt} holds, and $v=0$ on the exceptional event $B$.
+The bound \eqref{eq:count-point} is pointwise in both arguments, so $v$
+need not be determined by the total counts.
+
+For any fixed $b$ with $\norm b\le8\sqrt{D/q}$,
+\[
+ \E e^{v_0^\top b}
+ =\big(\E e^{Y^\top b/k}\big)^k
+ =1+\frac{\norm b^2}{2k}+O_q(D^2/k^2).
+\]
+Indeed $|Y^\top b|=O_q(D)$ and $\E(Y^\top b)^2=\norm b^2$.
+Taylor's remainder in a single factor is $O_q(D\norm b^2/k^3)$,
+and the quadratic and higher powers of the deviation of the factor
+from one cost $O_q(D^2/k^2)$ after exponentiation.
+Integrate with $b$ equal to an independent $Y$, to $2Y$, and to
+$2(Y+Y')$ for independent copies. This yields
+\[
+ \E M(v_0)=1+D/(2k)+O_q(D^2/k^2),\qquad
+ \E(M(2v_0)-1)^2=O_q(D^2/k^2).
+\]
+Also $\E\norm{v_0}^4=O_q(D^2/k^2)$ by expanding the fourth power of
+a sum of independent centered vectors. Hence $\Pr(B)=O_q(D^2/k^2)$.
+By Cauchy--Schwarz and $M\ge1$,
+\begin{align*}
+ k\E\norm v^2&=D-O_q(D^2/k),&
+ \E\log M(v)&\le D/(2k)+O_q(D^2/k^2).
+\end{align*}
+The main group's contribution to $\E[v^\top R_N(S_N)\mid\mathcal G]$
+is $k\E\norm v^2$. The other two groups contribute $O_q(D^2/k)$
+in absolute value. Indeed in any unit direction the variance of $v_0$
+is $1/k$, so $\norm{\E v}\le\sqrt{\Pr(B)/k}$ by centering before
+truncation. The conditional expected norm of each extra sum is $O(D)$
+by its unconditional second moment $D^2$ and $p\ge1/2$.
+
+Finally put $W=(1,Y^\top)^\top$, so $\E_P WW^\top=I$. The Schur
+complement and Jensen's inequality give
+\begin{align*}
+ \log\frac{\det\Sigma_v}{\det\Sigma}
+ &=\log\det\E_P[e^{v^\top Y}WW^\top]-(D+1)\log M(v)\\
+ &\ge v^\top b_*-(D+1)\log M(v),
+ \qquad b_*=\E_P[(1+\norm Y^2)Y].
+\end{align*}
+For fixed $v$ use an orthonormal eigenbasis of the matrix inside the
+determinant. Each unit eigenvector $h$ gives a probability weight
+$(h^\top W)^2$ under $P$ for Jensen's inequality on the associated
+eigenvalue. Sum over the basis. By isotropy and Cauchy--Schwarz
+$\norm{b_*}=O_q(D)$, so the expected determinant loss is $O_q(D^2/k)$.
+
+In particular, since $N-k=2D$,
+\[
+ \E[v^\top R_N(S_N)-N\log M(v)\mid\mathcal G]
+ \ge D-ND/(2k)-O_q(D^2/k)=D/2-O_q(D^2/N).
+\]
+Taking the conditional expectation in \eqref{eq:count-point} now gives
+the asserted bound on $\mathcal G$, using $D\log(N/k)=O(D^2/N)$.
+On $\mathcal G^c$ the main group is still
+independent of the others, so the conditional entropy of the total
+counts is at least that of the main group. By Lemma~\ref{lem:coarse}
+this is within $O_q(D)$ from below of the target Gaussian entropy,
+since $\det\Sigma\le1$. Weighting by
+$\Pr(\mathcal G^c)=O_q(D/N)$ and dropping the conditioning proves
+\eqref{eq:counts-entropy}.
+\end{proof}
+
+\paragraph{Information in one table.}
+Suppose the law is indexed by a finite random variable $V$, with
+common $\E_PT$ and the same lower bound $q$. Write $C_V,\Sigma_V$
+for the conditional covariances of $\psi,T$.
+Adding independent uniform noise as above, the unconditional covariance
+of the resulting observation is $N\E\Sigma_V+I/12$. Hence
+\[
+ H(S_N)\le\tfrac12\log\det(2\pi e N\E\Sigma_V)+O_q(D/N)
+\]
+by Gaussian maximal entropy and the inverse trace bound applied to
+$\E\Sigma_V$. Lemma~\ref{lem:coarse} gives
+$I(V;S_N)=O_q(D)$ for $N\ge C_qd\log(2d)$.
+For $N\ge C_q D$, Lemma~\ref{lem:counts-entropy} gives the finer bound
+\begin{equation}\label{eq:count-info}
+ I(V;S_N)\le\tfrac12\big(\log\det\E C_V-\E\log\det C_V\big)
+       +O_q(1+D^2/N),
+\end{equation}
+where the two terms from the change of basis $L$ cancel.
+
+\subsection{A family with a small log determinant gap}
+
+Use $A,V,p,a_*,Q_V$ and the good events of Section~\ref{sec:lower},
+including \eqref{eq:extra}, in the pair regime $d\le nt/K_0$.
+Write $\sigma^2=2^{t-1}/n$ and put
+\[
+ B=A^\top A/n,\qquad M_V=V^\top V/n,\qquad W=I+B .
+\]
+Both Grams have unit diagonal and off-diagonal entries bounded by
+$C_4\sqrt{\log n/n}$. Also
+$M_V\preceq 2a_*^2 B+2C_3^2 I\preceq C' W$.
+We modify the mixture used to make all pairs agree. A fixed component
+supplies variance in directions determined by $A$. Two Gaussian
+components will cancel a term in the fourth moments as well as the
+private part of the second moments.
+
+\paragraph{A fixed component.}
+Draw $a,b$ independently, each a uniform row of $A$ times a fair
+sign. Conditional on them draw independent signs with means
+$v=(a+b)/4$. Denote their law by $R_A$. Its means vanish and its
+off-diagonal second moments are $B_{ij}/8$.
+For a product of $l$ distinct coordinates the squared moment, averaged
+over the initial random $A$, is at most $4\cdot 4^{-l}/n$ for $l\ge1$.
+In two independent draws of the row labels the two pairs of labels
+intersect with probability at most $4/n$. Outside that event the
+expectation over $A$ vanishes by independence and centering, and each
+conditional mean has magnitude at most $1/2$. Thus by Parseval
+\[
+ \E_A\norm{z_{R_A}}_2^2
+ \le\frac4n\sum_{j=0}^t\binom tj4^{-(j+1)}
+ =\frac{(5/4)^t}{n}=o(\sigma^2).
+\]
+Require $\norm{z_{R_A}}_2\le (2(5/8)^t)^{1/4}\sigma$ before fixing $A$.
+This costs $o(1)$ probability, so the first-moment argument after
+\eqref{eq:mom} still fixes $A$ with good conditional mass at least
+$1/24$ and $\E\norm{z_V}_1\ge\sigma/3$ on the conditioned prior.
+
+Let $S$ have orthonormal columns
+$(e_i\otimes e_j+e_j\otimes e_i)/\sqrt2$ for $i<j$. Define
+\[
+ K=S^\top(W\otimes W)S,\qquad
+ \mathcal K=\operatorname{diag}(I_d,K).
+\]
+We claim $\operatorname{Cov}_{R_A}(\psi)\succeq\mathcal K/128$.
+The singles have conditional variances at least $3/4$ and the cross
+block vanishes by global sign symmetry. For pair coefficients $u_{ij}$
+let $H$ be the symmetric zero-diagonal matrix with $H_{ij}=u_{ij}/2$.
+The pair statistic is $X^\top H X$. In $X=v+\xi$ the centered noises are
+conditionally independent, so the linear and quadratic terms in $\xi$
+are conditionally orthogonal. Their mean conditional variance is at least
+\[
+ 3\E\norm{Hv}^2+\tfrac98\norm H_{\mathrm F}^2
+ =\tfrac38\tr(H^2 B)+\tfrac98\norm H_{\mathrm F}^2.
+\]
+The variance of the conditional mean $v^\top Hv$ is at least
+$\tr(HBHB)/64$, since $a^\top Hb/8$ is orthogonal to the self-products.
+Together these bounds dominate
+$u^\top K u/128=\tr(HWHW)/64$.
+
+\paragraph{Two corrections.}
+With a sufficiently small absolute $s>0$, set
+\[
+ \gamma_1=2s,\quad b_1=s,\qquad
+ \gamma_2=s,\quad b_2=-s(1-2s)/(1-s),\qquad c_i=\gamma_i+b_i .
+\]
+Thus $b_1+b_2=s^2/(1-s)>0$ and
+$\sum_i(1-\gamma_i)b_i=0$. Put
+\[
+ F_i=c_i B-b_i M_V,\qquad
+ R_i=I+\sin\big((\pi/2)\off(F_i)\big)
+\]
+with entrywise sine. The diagonal of $F_i$ equals $\gamma_i$.
+We have $F_1=3sB-sM_V\succeq-2sC_3^2 I$ and $F_2\succeq0$
+since $c_2=s^2/(1-s)$ and $-b_2>0$. For small $s$,
+$I+(\pi/2)\off(F_i)\succeq(3/4)I$.
+The sine remainder has operator norm $O(d(\log n/n)^{3/2})=o(1)$.
+Hence $R_i\succeq I/2$ for large $t$.
+Let $W_i$ be the law of the signs of a centered Gaussian with covariance
+$R_i$. Its off-diagonal second moments equal $(F_i)_{jk}$ by the sign
+formula, and on any $t+1$ coordinates its variation distance to uniform
+signs is $O(t\sqrt{\log n/n})=o(\sigma)$ as in \eqref{eq:small}.
+
+Use the same references $U_h$ as in \eqref{eq:mix} and set
+\begin{align}
+ \alpha&=(b_1+b_2)/8,\qquad
+ P'_V=\alpha Q_V+\tfrac18(W_1+W_2+R_A)+(5/8-\alpha)U,\notag\\
+ P'_{V,h}&=\tfrac12 P'_V+\tfrac14\delta_{(+1)^d}+\tfrac14 U_h .
+ \label{eq:large-mix}
+\end{align}
+The coefficient of $M_V$ in the off-diagonal second moments of $P'_V$
+is zero. All final laws have means $1/4$, the same second moments,
+and uniform weight at least $1/4$. Moreover
+$\norm{z_{P'_V}-\alpha z_V}_1=o(\sigma)$.
+The reference event and all three reductions in Section~\ref{sec:lower}
+therefore apply with $\lambda=\alpha/2$. Choose $s$ small enough for
+the coin clipping bound using the absolute constants $c_5,C_3$ there,
+then choose the orientation, matching and risk constants in the same
+order as in that section.
+
+\paragraph{Fourth moments.}
+Fix $h$ and let $C_V$ be the covariance of $\psi$ under
+\eqref{eq:large-mix}. Total variance gives
+$C_V\succeq\mathcal K/2048$. The centering term and singles block
+are fixed. The single-pair block is fixed too, since the components
+depending on $V$ are symmetric. We will bound the variation of the
+remaining block after scaling on both sides by $K^{-1/2}$.
+
+Write $T_0=W^{-1/2}$ and
+$J=K^{-1/2}S^\top(W^{1/2}\otimes W^{1/2})$, so $JJ^\top=I$.
+For the private law $Q_V$, the pair vector of a row $v$ becomes
+$J(T_0v\otimes T_0v)/\sqrt2$ after scaling. Since
+$vv^\top/n\preceq M_V\preceq C'W$, its squared norm is $O(n^2)$.
+Averaging the corresponding outer products bounds the nuclear norm
+of their scaled raw moment by $O(n^2)$.
+
+For one correction write $F=F_i$, $\gamma=\gamma_i$. Let $f$
+collect $F_{jk}$ for $j<k$, and $f_j$ retain just the pairs containing
+$j$, with zeros elsewhere. Define
+\[
+ \mathcal A(F)=S^\top(F\otimes F)S+ff^\top,\qquad
+ \mathcal B(F)=S^\top(F\otimes I+I\otimes F)S .
+\]
+The raw second moment of the pair vector under $W_i$ is
+\begin{equation}\label{eq:large-fourth}
+ \mathcal A(F)+(1-\gamma)\mathcal B(F)+(1-\gamma)^2I
+ -2\sum_j f_j f_j^\top+2\operatorname{diag}(f^2)+E_i ,
+\end{equation}
+where $f^2$ is entrywise. The remainder $E_i$ vanishes on overlapping
+pairs. For identical pairs the first three terms give $1+2F_{jk}^2$,
+and the next two subtract $2F_{jk}^2$.
+On $\{j,k\},\{j,l\}$ the first term gives
+$\gamma F_{kl}+2F_{jk}F_{jl}$ and the sum reduces to $F_{kl}$.
+
+For four distinct coordinates $\mathcal A(F)$ gives the sum over the
+three matchings of products of two entries of $F$.
+The remainder is $O((\log n/n)^{3/2})$ entrywise. Indeed, Taylor expand
+the four-sign expectation in the six Gaussian correlations at zero.
+In a fixed neighborhood of identity the first three derivatives of the
+density are dominated by an integrable polynomial times a decaying
+Gaussian. By flipping individual coordinates, every index must have
+odd degree in a contributing monomial. Through degree two this leaves
+only matchings. Their coefficients are $(2/\pi)^2$ by restricting to
+two independent bivariate blocks and differentiating their product
+of sign correlations. Substituting the sine entries proves the estimate.
+
+The equal weights of $W_1,W_2$ and $\sum_i(1-\gamma_i)b_i=0$
+cancel the $\mathcal B(M_V)$ term in \eqref{eq:large-fourth}.
+The remaining linear and identity terms are fixed.
+For the other terms, denote nuclear norm by $\norm{\cdot}_*$.
+\begin{itemize}
+\item $F'=T_0FT_0$ has rank at most $2n$ and bounded operator norm
+since $B,M_V\preceq C'W$ after enlarging $C'$.
+The scaled $\mathcal A(F)$ is the compression by $J$ of
+$F'\otimes F'+\tfrac12\operatorname{vec}(F')\operatorname{vec}(F')^\top$.
+Indeed $S^\top\operatorname{vec}(F)=\sqrt2 f$.
+Thus the nuclear norm is at most
+$\norm{F'}_*^2+\norm{F'}_{\mathrm F}^2/2=O(n^2)$.
+\item The explicit overlap corrections have combined nuclear norm at
+most $6\norm f^2=O(d^2\log n/n)$, since
+$\sum_j\norm{f_j}^2=2\norm f^2$.
+\item $\norm{E_i}_*\le\sqrt{\binom d2}\norm{E_i}_{\mathrm F}
+=O(d^3(\log n/n)^{3/2})=o(n^2)$.
+Here $d\le nt/K_0$ and $t=O(\log n)$. Scaling cannot increase the last
+two bounds since $K\succeq I$.
+\end{itemize}
+
+It follows that $\mathcal K^{-1/2}C_V\mathcal K^{-1/2}$ differs from a
+fixed matrix by nuclear norm $O(n^2)$, hence also from its prior mean
+by $O(n^2)$. The scaled covariance and its mean are both bounded below
+by $I/2048$. Integrating the trace derivative of $\log\det$ along the
+segment between them bounds the difference of log determinants by
+$2048$ times this nuclear norm. The congruence cancels out of
+\eqref{eq:count-info}. We conclude, for any prior on the good matrices
+with this $A$ and fixed $h$, that
+\begin{equation}\label{eq:large-information}
+ I(V;S_N)\le
+ \begin{cases}
+ O(d^2), & N\ge C d\log(2d),\\
+ O(\min\{d^2,n^2\}+d^4/N), & N\ge C d^2.
+ \end{cases}
+\end{equation}
+
+\subsection{From count information to the message lower bounds}
+
+\begin{proof}[Proof of the lower bounds in Theorem~\ref{thm:large}]
+Take $n=\lfloor c_7 2^{t-1}/\eps^2\rfloor=\Theta(r)$ as in
+Section~\ref{sec:lower}, with the constants for \eqref{eq:large-mix}.
+In particular the reductions allow error $2\eps$. Apply the proof
+of Lemma~\ref{lem:match} up through its information lower bound to the
+transcript of the table, the message and the shared coins. For the coin
+comparison use two transcripts generated from conditionally independent
+samples at $h=1,2$ with the same $V$. The tables then give at most the
+sum of their individual informations. Independent shared coins add none.
+Conditional on the tables and coins, the messages together add at most
+$2b\log 2$, even if computed from the same data as the tables.
+Writing $I_*$ for a bound on the information of one table, we obtain
+\begin{equation}\label{eq:large-budget}
+ 2b\log 2+2I_*\ge c_* n^2\log(1+d/n)
+\end{equation}
+for some $c_*>0$, since $ndp\log(1/p)$ has that order.
+
+For any cap $D_*\le m$ used below, take $l=\lceil m/D_*\rceil$
+and $d=\lfloor m/l\rfloor\ge D_*/2-1$. Repeat each coordinate $l$
+times and fill the extra positions as in Section~\ref{sec:lower}.
+When copying is necessary, $d\gg t^2$. Thus with probability at least
+$1/2$ the query avoids extra positions and has distinct underlying
+coordinates, in uniform order. This costs at most a factor two in risk.
+All counts involving copies are determined by the original counts.
+The uniform component used in the entropy estimates is in dimension $d$
+before copying.
+
+For \eqref{eq:large-coarse} use
+$D_*=\min\{m,\lfloor\eta n\rfloor,\lfloor\eta N/\log(2N)\rfloor\}$.
+Choose $0<\eta\le1$ small enough to apply the first bound in
+\eqref{eq:large-information} and to make $2I_*\le c_*nd/4$.
+This is possible since $d\le\eta n$ and $I_*=O(d^2)$.
+Now $\log(1+d/n)\ge d/(2n)$, so $b=\Omega_c(nd)$ as required.
+
+For \eqref{eq:large-sharp} put
+\[
+ D_0=\min\{m,\lfloor nt/K_0\rfloor,
+                 \lfloor n(N/n^2)^{1/4}\rfloor\}.
+\]
+For $d\le D_0$ we have $d^4/N\le n^2$ and $d^2/N\le n/\sqrt N$,
+so the second bound in \eqref{eq:large-information} applies for
+$N\ge Cr^2$ with a sufficiently large absolute $C$.
+In particular $I_*\le C_*n^2$. Fix a constant $T_*>1$ with
+$c_*\log(1+T_*/3)>4C_*$.
+If $D_0/n>T_*$, use $D_*=D_0$.
+Then $d\ge D_0/3$ and \eqref{eq:large-budget} gives
+$b=\Omega_c(n^2\log(1+D_0/n))$.
+If $D_0/n\le T_*$, \eqref{eq:large-coarse} already implies this
+bound since $N/\log(2N)\gg r$ and
+$\log(1+D_0/n)=O_c(\min\{1,m/n\})$.
+Finally, $n=\Theta(r)$ and
+$\log(1+x^{1/4})\ge\tfrac14\log(1+x)$ for $x\ge0$.
+This gives \eqref{eq:large-sharp}.
+\end{proof}
