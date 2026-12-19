@@ -1,0 +1,162 @@
+\appendix
+\section{Independent checks of the separating degrees}\label{sec:alternate}
+The proof of Theorem~\ref{thm:colors} suffices for the main results.
+We give an alternative geometric reason for termination and explicit
+small coefficient systems for independent verification.
+\paragraph{Why the test terminates.}
+Suppose \eqref{eq:tiny-stop} fails at every $D$. Then $[q]_D$
+lies in the span of the jets to be annihilated at each $D$.
+This gives a formal identity
+\begin{equation}\label{eq:tiny-formal}
+              q-G((M_A)_A)=qW,\qquad W(0)=0 ,
+\end{equation}
+where $G$ is a polynomial of degree at most three in the nuisance
+moments and $W$ a power series in $t$. Indeed, the possible coefficient
+vectors of $G$ at successive truncations form nested nonempty affine
+subspaces of a fixed finite-dimensional space, hence stabilize.
+For a common $G$ the successive $W$'s agree through degree $D-m$
+at truncation $D$, since multiplication by the leading form of $q$
+is injective.
+
+For positive $z$, the $M_A$ are the moments of the law proportional
+to $Z_x$. We first show that $G$ vanishes for every such law with
+$q=0$ and some nonzero singleton derivative of $q$. Write
+$H_K=A(w)+z_i B_i(w)$ for a singleton parameter $z_i$ and all
+remaining parameters $w$. Set the other singleton parameters to
+$1+u$ and all pairs to one, obtaining $w_0(u)$. Here
+$-A=B_i=2^{-k}u^{k-1}$. For any fixed vector $v$, along
+$w=w_0(u)+u^k v$ we can thus take $z_i=-A/B_i=1+O(u)$.
+Substituting this arc into \eqref{eq:tiny-formal} gives $G=0$
+as a formal series in $u$, hence as a rational function.
+Clearing denominators gives a polynomial identity in $(u,v)$.
+At fixed $u\ne0$ varying $v$ covers every $w$, proving the assertion
+where $B_i\ne0$. Repeat for each $i$.
+
+Next give the two parity classes equal total mass. We claim $G=0$
+whenever one class is supported on a single vertex and the other
+on at most three. We need a quadratic $D_0$ on the cube, nonnegative
+with precisely these support points as zeros. Project their affine
+span injectively to $r$ original coordinates, where $r\le3$ is
+its dimension. The remaining coordinates on this span are affine
+in the projections. The sum of their squared residuals vanishes
+exactly on the span. For $r\le2$ add the indicator of unselected
+projections, a quadratic. For $r=3$ there are four selected projections.
+If their complement contains both parities, put positive weights
+on the complement with equal totals on the two parities and zero
+elsewhere. This function has zero cubic coefficient, hence is quadratic.
+Add it to the squared residuals.
+
+In the remaining case the selected projections form a parity class
+of the three-cube. If an opposite vertex has no lift in the span
+to the original cube, put weight one on each liftable opposite vertex,
+the negative of their count on that missing vertex and zero elsewhere.
+Again the cubic coefficient vanishes. Adding a sufficiently large
+multiple of the squared residuals gives $D_0$. If all lift, each
+remaining affine coordinate takes sign values on the entire three-cube.
+Squaring it shows it is a constant sign or a signed coordinate.
+The original parity is then a signed character, constant or balanced
+on the selected class, impossible for a three-to-one split.
+
+An affine function $L_0$ of the features can prescribe the log masses
+on this support, by the projected indicators for $r\le2$ and affine
+independence for $r=3$. The laws proportional to $\exp(L_0-MD_0)$
+therefore converge to the desired law as $M\to\infty$. At the limit
+$p(f b_i)\ne0$ for some singleton, since a cube vertex cannot be a
+mixture of other vertices. For each approximating law $p'$ multiply
+the weights with $b_i=1$ by $1-p'f/p'(f b_i)$, tending to one.
+This enforces exactly zero parity with a nonzero singleton derivative.
+The preceding identity and continuity prove the claim.
+
+Fix a vertex of one conditional simplex. Homogenize $G$ to degree
+three in the other conditional probabilities using their sum.
+Every monomial involves at most three vertices, so vanishing on
+all those faces forces every coefficient to vanish. This works
+with the classes exchanged too. In affine coordinates on each
+simplex use the basis of constants, linear monomials and higher
+monomials minus their affine interpolants at the vertices. In the
+product basis the only possible surviving terms use higher monomials
+on both sides and thus have degree at least four. This basis change
+preserves the degree filtration. Hence $G$ vanishes on the whole
+product. By Walsh inversion the nuisance moments give full affine
+coordinates there, so $G$ is identically zero. This contradicts
+the leading term in \eqref{eq:tiny-formal} and proves termination.
+
+\paragraph{Evaluation for five and six signs.}
+Adjoin a fixed sign $x_0=1$, so the sign features correspond to
+edges $ij$ of the complete graph, with monomials $x_ix_j$.
+Identify labels with even vertex sets by adding vertex zero to
+odd sets. The target $S$ has six vertices, relabeled $0,\ldots,5$
+for the lists below. There is one outside vertex when $k=6$.
+Use the tilt $\prod_e(1+y_e x_ix_j)$ in place of $Z_x$. This
+preserves the degree filtration since sign and binary features are
+invertibly affinely related and the new log parameters are
+$\operatorname{arctanh}y_e$. Expanding gives
+\[
+ J_A=\sum_{G:\partial G=A}\prod_{e\in G} y_e,\qquad
+ M_A=J_A/J_\varnothing,\qquad q=M_S ,
+\]
+where $G$ is a simple edge set and $\partial G$ the odd-degree vertices.
+
+For each graph in the next display take its coefficient after
+multiplying the input by $J_\varnothing^4$, averaged over permutations
+of $S$. The five graphs, allowing repeated edges, are
+\[
+ (01,23,45),\quad(01,02,03,45),\quad(01,01,01,23,45),\quad
+ (01,01,02,13,45),\quad(01,02,03,04,05).
+\]
+Use the following three linear combinations of these functionals,
+of degrees $3,4,5$ respectively,
+\[
+ (1,0,0,0,0),\qquad (7,-3,0,0,0)/4,\qquad
+ (125,-80,-35,35,3)/48 .
+\]
+Here are the coefficients summed over distinct ordered tuples
+of four labels in each orbit, padding with empty labels. Numbers
+denote sizes of proper labels.
+\[
+\begin{array}{c|rrrrr}
+ &1&2&3&4&5\\ \hline
+ S &4&4&0&0&4\\
+ 2,4 &36&84&0&48&180\\
+ S,2,2 &0&0&12&12&0\\
+ 2,2,4 &0&72&0&144&240\\
+ 2,2,2 &24&72&0&48&360\\
+ 2,4,4 &0&0&24&24&0
+\end{array}
+\]
+To count, assign an edge of multiplicity $b$ to a $b$-subset of
+the four factors and take each factor's boundary. An outside vertex
+cannot occur. Total boundary $S$ fixes the orbit for each row.
+For three proper labels each vertex occurs once or three times,
+and the sizes fix all such multiplicities up to permutation.
+Three size-four labels require six edges. By symmetry the sums
+thus check every individual product. Each functional takes value
+one on $q$ and kills constants. To test a multiple of $q$ by a
+positive-order series, the extra monomial must have empty boundary
+and degree at most two, hence be $y_e^2$. Through degree five
+$q y_e^2=q M_e^2$, covered by the third row. The three functionals
+kill pure nuisance products through orders one, two and three
+respectively. They give the three upper bounds in \eqref{eq:tiny-rate}.
+
+For the matching lower bounds put
+\[
+ P_2=\tfrac13\sum_{e\subset S,\ |e|=2} M_e M_{S\setminus e},\qquad
+ P_3=-\tfrac49\sum_{\{i,j\}\subset S}\sum_{l\in S\setminus\{i,j\}}
+       M_{\{i,l\}} M_{\{j,l\}} M_{S\setminus\{i,j\}} .
+\]
+Then $q-P_2$ has order at least four and $q-P_2-P_3$ at least
+five. Each perfect matching is counted three times in $3P_2$.
+At degree four no edge can repeat. A three-leaf star and a disjoint
+edge give $7/3$ in $P_2$ (four single edges and three paths)
+and $-4/3$ in $P_3$ (the three paths). A path through the outside
+vertex and two disjoint edges give one and zero respectively.
+These exhaust the possibilities, and $J_\varnothing-1$ has order
+three. These cancellations exclude $D=3,4$ in \eqref{eq:tiny-stop},
+so the degree-five functional proves $D=5$.
+Using the approximations $0,P_2,P_2+P_3$ in
+\eqref{eq:tiny-rank} gives the lower bound
+\[
+ \max\{1\wedge s_3,\ b_2^*\wedge s_4,\ b_3^*\wedge s_5,\ b_4^*\}.
+\]
+As $s_d$ increases and $b_l^*$ decreases, this equals
+\eqref{eq:tiny-rate} with sums replaced by maxima. \hfill$\square$

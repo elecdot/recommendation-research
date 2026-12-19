@@ -1,0 +1,147 @@
+\subsection{When an honest purchase forecast still overpays}
+\label{sec:policy-eval}
+
+We fixed a synthetic policy test including the seeds, distributions,
+costs and comparators before generating these samples
+(\texttt{assurance/plan.md}, revision \texttt{5e64b49}).
+The scenarios were informed by earlier examples. Use $B=M=4096$,
+$n=128$, $c=0.10$, $\kappa=0.04$, and 256 independent archives
+per scenario. Each panel entry contains only the product of signs
+from one new person in one new market. No new data are read before
+the purchase choice. For scoring we can simulate the hypothetical
+panels even when not purchased. We integrate outcomes and action
+randomization over the true mean row law. There are separate results
+for one simulated audit and for exact integration over the 4,097
+possible panel bit totals. The latter is the relevant target for
+the conditional guarantee.
+
+\paragraph{Frozen choice.}
+Take \eqref{eq:acquisition} and the 30-event split above. With
+$l=\log(30/0.05)$ take $\lambda=\min(1/8,\sqrt{l/(2B)})$ in
+\eqref{eq:uppercenter} and $\min(1/2,\sqrt{2l/(3B)})$ in
+\eqref{eq:upperraw}. The no-audit comparator keeps the interval
+actions. The always-audit comparator pays on every archive and uses
+the new interaction estimate in every cell. Two more alternatives
+plug in the common-law estimator $[U]_{-1}^1$ or use the maximum-entropy law
+(ME) matching the estimated six moments. For three answers this
+latter fit is a scalar concave optimization on the interval allowed
+by the eight nonnegative row masses. No comparator knows the true
+market law. The separate diagonal heuristic clips $U,V$ to
+$[-1,1],[0,1]$ respectively and intersects $U\pm V$ with $[-1,1]$,
+without resetting the center at unit radius. A sensitivity version
+resets that center to zero.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Commissioning test at a fee of 0.04 per future request.
+Buy is the frozen audit rate. The remaining columns are mean
+regrets including fees, smaller is better. Common and ME use
+the old tables alone. Revised is a post hoc comparison with
+$q=1$ on the same samples. Values round to four decimals.}
+\label{tab:integrated}
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Case & Buy & Frozen & Never & Always & Common & ME & Revised\\
+\midrule
+Stable $+$ & .000 & .0000 & .0000 & .0400 & .0000 & .2500 & .0000\\
+Stable $-$ & .000 & .0000 & .0000 & .0400 & .0000 & .0000 & .0000\\
+Two adverse $+$ & .000 & .0000 & .0000 & .0400 & .2500 & .2500 & .0000\\
+Two adverse $-$ & .000 & .0000 & .0000 & .0400 & .0000 & .0000 & .0000\\
+Cancellation $+$ & 1.000 & .0400 & .1509 & .0400 & .2500 & .2500 & .0400\\
+Cancellation $-$ & 1.000 & .0400 & .1800 & .0400 & .0000 & .0000 & .0400\\
+Mixed inputs & .000 & .0000 & .0000 & .0400 & .0000 & .0000 & .0000\\
+$T=.08$ & .172 & .0142 & .0085 & .0423 & .0004 & .0000 & .0109\\
+$T=.12$ & .121 & .0126 & .0085 & .0421 & .0004 & .0200 & .0089\\
+\midrule
+Random, 0 & .051 & .0075 & .0061 & .0401 & .0001 & .0192 & .0023\\
+Random, .02 & .059 & .0080 & .0066 & .0401 & .0000 & .0156 & .0029\\
+Random, .10 & .277 & .0168 & .0116 & .0401 & .0005 & .0142 & .0081\\
+Random, .50 & .992 & .0403 & .0581 & .0402 & .0790 & .0160 & .0403\\
+Random, 1 & 1.000 & .0404 & .0699 & .0403 & .0632 & .0097 & .0403\\
+\bottomrule
+\end{tabular}
+
+\smallskip
+\begin{minipage}{.97\linewidth}\footnotesize
+Frozen and Always use one common simulated panel draw per archive,
+as specified before simulation. Revised integrates the panel. For
+paired comparisons in the text both arms integrate it. The outputs
+report Monte Carlo standard errors and the results for fees
+$0,.01,.10,.25$ as well as the two further baselines and the
+diagonal heuristic.
+\end{minipage}
+\end{table}
+
+\paragraph{Scenarios.}
+In the first six cases $T=\pm0.35$ in every market and the mean
+of each lower feature across markets is zero. Stable laws have
+zero lower moments in every market. For the next pair of cases
+choose two complementary feature pairs and set their within-market
+mean pairs equal to $(b,-\operatorname{sign}(T)b)$ with independent
+fair signs of $b$, $|b|=\sqrt{0.45/(n-1)}$. Keep the third pair
+at zero, cycling its identity across replicates. For the cancellation
+cases apply this change to all three pairs with 0.35 in place of 0.45.
+These two alternatives agree in the first two moments of the table.
+They need not agree in higher moments. In the mixed-input case
+$T=0.15$, the mean of $(X,Y,Z,XY,XZ,YZ)$ is $(0,0,.42,0,.08,0)$
+with independent fair shifts of $\pm.02$ in the first five entries.
+Two cells benefit from switching. The marginal rule of always
+predicting $+1$ also attains zero loss here. The two cases close to
+the switch price have zero lower moments. All nine cases use the
+row probabilities from sign inversion.
+
+In the random cases draw nine independent uniform laws on the
+eight-profile simplex in each replicate. Interpolate a shared one
+with each of the other eight at the indicated strength. Each market
+independently chooses one of these eight interpolated distributions
+uniformly. No observed prevalence is attached to any scenario.
+
+\paragraph{Failure modes.}
+In Table~\ref{tab:integrated} knowing which of three estimates to
+use matters. When two complementary pairs are adverse, using their
+average together with the third can reverse the sign of the net
+gain. Intersecting the valid limits still resolves all decisions in
+these samples. With cancellation on all pairs it commissions.
+In contrast, near price indifference the confidence procedure can
+pay more for information than the mistakes cost. In the fully
+random case even ignoring the opportunity to commission and fitting
+ME is considerably better. The simultaneous event for all old-archive
+means, the interaction, and all four decisions held in 3,579 of
+the 3,584 archives. The conditional expected regret bound held
+on every tested archive. This check does not establish optimal
+coverage or economic optimality.
+
+\paragraph{Post hoc revision.}
+The procedure of Proposition~\ref{prop:joint} with all indicated
+intersections, $q=1$ and $\alpha_0=.05$ reduced the purchase rate
+from 17.2\% to 7.0\% at $T=.08$, and from 12.1\% to 2.3\% at
+$T=.12$. Mean panel-integrated regret fell by 0.00330 and 0.00360
+(paired Monte Carlo standard errors 0.00063 and 0.00062).
+It still lost to the common-law alternative in these two cases and
+to ME in the most heterogeneous random cases. A cap of $q=1/2$
+changed mean regrets from 0.040 to 0.0955 and 0.1100 in the two
+cancellation cases. These data were used in developing the revision.
+The exact minimax statement comes from the proof, and does not
+depend on these comparisons.
+
+\paragraph{What the coverage check must include.}
+In the revised rule all four gain intervals covered on all 3,584
+archives, but the seven moment intervals jointly covered on 3,579.
+Gain coverage alone would be inadequate. With $p(x,y,z)=(1+.8z)/8$,
+it is possible for the old file to have 512 markets consisting
+entirely of each of the eight profiles. At the prices above this
+archive's reported four gain intervals include the truths
+$(.7,-.9,-.9,.7)$, but its interval for the mean third answer
+misses $.8$. The revised rule buys and updates all cells at $q=1$.
+Conditional expected regret including the fee is about 0.3900,
+above the reported 0.2448. The event falls outside the joint
+guarantee. The verification checks all seven moments before
+requiring the covered-archive inequality.
+
+The mathematical bounds use exact arithmetic. The companion
+implementation pads numerical intervals outward and includes
+a decision tolerance of $10^{-13}$ in its post-audit allowance.
+It omits the optional raw test for even $n>4096$.
+The independent check enumerates all possible panel totals and
+the 64 corners of the six-mean box, and reconstructs all archive
+draws for the paired comparison from the fixed seeds.

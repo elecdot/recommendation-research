@@ -1,0 +1,169 @@
+\section{How much deviation can a self-audit tolerate?}\label{sec:departure}
+
+The impossibility in Section~\ref{sec:records} uses an unrestricted
+class. We finish by quantifying exactly when a particular restricted
+model ceases to help. The scale is smaller than a single market's
+sampling standard error.
+
+Take $k\ge5$ binary signs, $f=\chi_{[k]}$ with
+$\chi_S(x)=\prod_{j\in S}x_j$, and all single and pair features.
+Let $m=\lceil k/2\rceil$ and fix $0<a<1$. Within each market
+assume
+\begin{equation}\label{eq:departure}
+ |\theta|=|pf|\le a,\qquad
+ |p\chi_S|\le h\quad(\varnothing\ne S\subsetneq[k]).
+\end{equation}
+The markets are otherwise mixed arbitrarily. The record consists of
+the table and the deployed majority sign $S_n$ of Section~\ref{sec:fidelity},
+including its public tie coin $U$. The target is $V_n$ as there.
+At $h=0$ the law is $p_\theta(x)=2^{-k}(1+\theta f(x))$ by sign
+inversion. The radius here bounds all lower-order moments within
+\emph{each} market. A variance budget on just the published feature
+means would define a different problem.
+
+\begin{theorem}[Stability of valuation from the deployed sign]\label{thm:departure}
+For sufficiently large even $n$ and $h\ge 1/n$ the minimax absolute
+error for $V_n$ and the regret at the worst known price are of order
+\begin{equation}\label{eq:departure-rate}
+        1\wedge\left(\frac{n^{m/2-1}}{\sqrt B}+n^{m-1}h^m\right).
+\end{equation}
+The same formula holds at $h=0$ for all $B$, and for all $h\ge0$
+when $B\le n^m$. The lower bound holds even if every tie discloses
+the full sample, including when the exact law of the record is
+given (the first term inside the parentheses then vanishes).
+For $0<h<1/n$ and $B>n^m$ we give an upper bound replacing the bias
+term by $nh^2$. Section~\ref{sec:tiny} gives the remaining matching bound by a finite rank test.
+Uniformly over sequences $h=h_n$, consistency holds
+if and only if
+\[
+            B/n^{m-2}\longrightarrow\infty,\qquad
+            h=o(n^{-1+1/m}).
+\]
+\end{theorem}
+
+In particular an archive whose only extra information is the deployed
+action can fail even if every population marginal short of the full
+interaction is close to uniform. At $k=5$ or $6$ a radius of order
+$n^{-2/3}$ already suffices for a constant lower bound.
+This is a worst-case comparison over varying market populations.
+
+\begin{proof}
+\emph{An upper bound using only counts and the action.}
+Partition the $k$ items into $m$ sets of size at most two. Let
+$Z_{ij}$ be the product of the signs in part $j$ on row $i$,
+$R_i=\prod_j Z_{ij}$, and set
+\[
+       T=\frac1n\prod_{j=1}^m\sum_{i=1}^n Z_{ij},\qquad
+       Q=S_n(T-U)/2.
+\]
+This is computable from the record. Given $R_i=r$ the conditional
+expectation of any nonempty proper product $\chi_H$ equals
+$(p\chi_H+r\,p\chi_{H^c})/(1+r\theta)$, of absolute value at most
+$2h/(1-a)$. Expand $T$ conditional on all $R_i$.
+Terms sharing the same row yield exactly $\bar R$. A term using
+$l\ge2$ different rows has conditional mean bounded by
+$(2h/(1-a))^l$, by conditional independence, and there are
+$O_k(n^l)$ such terms. Since $S_n$ depends only on the $R_i$ and $U$,
+and $\E S_n U=\Pr(\bar R=0)$, the leave-one-out identity gives
+\[
+          |\E_p Q-v_n(p)|\le C_{k,a}\sum_{l=2}^m n^{l-1}h^l .
+\]
+This is zero at $h=0$, bounded by $Cnh^2$ when $nh\le1$, and by
+$Cn^{m-1}h^m$ otherwise. Use a constant when $h\ge n^{-1+1/m}$.
+Below that threshold $h\le1/\sqrt n$, so every sum of $n$ bounded
+signs in the product has $2m$-th norm $O_k(\sqrt n)$ by centering
+and expansion. H\"older gives $\E_p T^2\le C n^{m-2}$.
+Average $Q$ across markets and clip to the feasible range.
+A comparison with the price has regret bounded by estimation error.
+
+\emph{Sampling lower bound.}
+Use single populations $p_\theta$ on a fixed compact interval of
+positive $\theta$ inside $(0,a)$. The score norm for the table is
+$O(n^{1-m/2})$ by the derivative argument following
+\eqref{eq:algebra} because $v=\partial_\theta p_\theta$ annihilates
+all polynomials of degree below $m$ in the features. The full-sample
+score is bounded by $C n$ pointwise. Conditional on the table,
+adjoining the direction and any tied rows increases the Fisher
+information by the expected conditional variance of the refined
+score. On the usual event $\bar R>0$ this score is constant given
+the table (and any independent public tie seed).
+Bounding the variance about that constant when defined, and about
+zero otherwise, gives an increase at most
+$C n^2\Pr(\bar R\le0)\le Cn^2 e^{-c n}$.
+The derivative of $v_n(p_\theta)$ tends uniformly to $1/2$,
+since both the sign error and its derivative are exponentially small
+by the same bound. Use two parameters separated by a small constant
+times $1\wedge(n^{m/2-1}/\sqrt B)$, integrate the square-root mass
+derivative and apply two-point testing.
+
+\emph{Exact ambiguity under departures.}
+The key is to retain the high order of the derivatives in
+\eqref{eq:algebra} while disclosing the computed sign. Use affine
+coordinates $(\theta,\zeta)$ on the simplex, with $\zeta$ the vector
+of the other nonconstant sign moments. The operator
+\[
+ D_n=\partial_\theta-
+   \sum_{j=m}^R\frac{n}{(n)_j}\sum_l c_{jl}(p)
+               \partial_{u_{jl1}}\cdots\partial_{u_{jlj}}
+\]
+annihilates every table probability. We explain why this operator too
+can be filtered as in Theorem~\ref{thm:records}. Represent each
+directional derivative by the ambient derivative in that tangent
+direction. Multiply each term by a suitable power of
+$\sum_x p_x$ to make its output on a degree-$n$ homogeneous
+polynomial homogeneous of the same degree $s=n+O(1)$ for all terms,
+first expanding the fixed polynomial coefficients into monomials.
+The output on an unrestricted table probability vanishes on the
+simplex, hence identically by homogeneity. Each output monomial
+comes only from input histograms at bounded $\ell_1$ distance from
+its exponent, since the derivative orders and degrees of all
+multipliers are bounded. Restrict to the positive vote, negative
+vote or a tied histogram. Outside a fixed-width band of output
+exponents at the vote boundary, either all contributing inputs
+survive or none do. Coefficients there therefore still vanish.
+Apply the normalized Euler filter for $f$ on degree $s$ from
+Section~\ref{sec:records}. Its product with $D_n$ now annihilates
+the entire observation, including tied rows.
+
+Work on a fixed interval strictly inside $(0,a)$ in $\theta$.
+On a sufficiently small neighborhood of $\zeta=0$ all probabilities
+are interior. Denote the normalized filter there by $P_n$.
+Its terms of order $l\ge1$ have coefficients $O(n^{-l})$,
+including all fixed-order derivatives. Indeed every
+derivative factor of a restricted Euler operator costs $1/s$, the
+outer normalizer is smooth away from the boundary, and the zeroth
+order term can differ from one by $O(1/n)$ when derivatives hit
+other coefficients. Thus the zeroth coefficient is $1+O(1/n)$, with the same derivative
+control on its error.
+
+Take a smooth unit-mass product bump $b_{s_0}$ in these coordinates,
+of fixed width in $\theta$ and width
+$s_0=\epsilon\min\{h,n^{-1+1/m}\}$ in each coordinate of $\zeta$,
+where $h\ge1/n$ and $\epsilon>0$ is small and fixed. Let
+$\mathcal M_n=D_n^*P_n^* b_{s_0}$ be the signed density given by the
+affine adjoint. It has mass zero and is invisible to every report.
+Since $n s_0\ge\epsilon$, the $L^1$ norms of $P_n^* b_{s_0}$ and its
+$\theta$ derivative are bounded, and any $j$ fixed further derivatives
+cost at most $C_j s_0^{-j}$. The product rule therefore gives
+\[
+ \|\mathcal M_n\|_1
+    \le C\left(1+\sum_{j=m}^R n^{1-j}s_0^{-j}\right)
+    \le C'\big(1+n^{1-m}s_0^{-m}\big).
+\]
+On our positive interval $v_n(p_\theta)=\theta/2+O(e^{-c n})$.
+All derivatives to any fixed order of this remainder are
+exponentially small by differentiating the finite binomial vote
+probabilities on the compact interval. The functional $v_n(p)$
+depends only on $\theta$ irrespective of $\zeta$. Consequently
+\[
+ \int v_n(p)\,\mathcal M_n(p)\,dp
+       =\int b_{s_0}(p)\,P_n D_n v_n(p)\,dp=1/2+o(1).
+\]
+Normalizing the positive and negative parts proves an exact-law
+lower bound of order $1\wedge n^{m-1}h^m$.
+The midpoint price gives the same order of regret.
+If $0<h<1/n$ and $B\le n^m$ the sampling term is at least $1/n$,
+dominating the stated upper bias. This also proves the consistency
+criterion by monotonicity of the risk in the radius and the bounds
+at zero and above $1/n$.
+\end{proof}

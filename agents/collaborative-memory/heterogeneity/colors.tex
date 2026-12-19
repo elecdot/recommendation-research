@@ -1,0 +1,305 @@
+\section{Three Taylor degrees for the complete binary table}\label{sec:colors}
+
+How many orders of the table law does the analyst need to use?
+For $\ell=1,2,3$, let $D_\ell$ be the first degree passing
+\eqref{eq:tiny-stop} when its last line runs only through $\ell$
+nuisance factors. In all three tests we still require the functional
+to kill $q$ times \emph{every} series with zero constant term.
+Call a product of one to $\ell$ nuisance moments a pure product.
+
+\begin{theorem}\label{thm:colors}
+For $k\ge5$ and $m=\lceil k/2\rceil$,
+\begin{equation}\label{eq:color-degrees}
+ D_1=m,\qquad D_2=m+\lfloor m/2\rfloor,\qquad
+ D_3=m+\lceil 2m/3\rceil .
+\end{equation}
+At every degree below $D_\ell$ the jet of $q$ is in the span of
+the pure products alone. Under the assumptions of
+Theorem~\ref{thm:tiny}, put $s_d=n^{d/2-1}/\sqrt B$ and
+$b_j^*=n^{j-1}h^j$. The rank threshold \eqref{eq:tiny-rank} is
+\begin{equation}\label{eq:color-risk}
+ \rho=1\wedge\min_{\ell=1,2,3}
+                   \big(s_{D_\ell}\vee b_{\ell+1}^*\big).
+\end{equation}
+Thus both risks have order
+$1\wedge\min\{s_m+b_2^*,\,s_{D_2}+b_3^*,\,s_{D_3}+b_4^*\}$.
+\end{theorem}
+
+For instance the triples for $k=5,7,9,11$ are $(3,4,5)$,
+$(4,6,7)$, $(5,7,9)$ and $(6,9,10)$, each unchanged by adding
+one sign. At eleven signs the third degree first falls below $2m-1$.
+
+\begin{proof}
+\emph{From separation to risk.}
+Given the degree assertions, extend a functional at $D_\ell$ to
+$D_3$ by truncation. It kills every model column of weight greater
+than $b_{\ell+1}^*$, since $nh\le1$ and every additional factor
+beside $q$ has positive order. It kills every noise column of
+degree greater than $D_\ell$. This gives the upper bound in
+\eqref{eq:color-risk}. Conversely, a pure representation through
+$D_\ell-1$ extends through $D_3$ using noise columns only at
+degrees at least $D_\ell$. For $\ell=1$ use the zero representation.
+Together with the four-row identity in Section~\ref{sec:tiny}
+this gives
+\[
+ \rho\ \ge\ \max\{1\wedge s_m,\ b_2^*\wedge s_{D_2},\
+                      b_3^*\wedge s_{D_3},\ b_4^*\}.
+\]
+If this maximum is below one, take the first $\ell$ for which
+$b_{\ell+1}^*$ is at most the maximum. Then $s_{D_\ell}$ is also
+at most the maximum. This proves equality, including at tied
+weights and with the exact law.
+
+\paragraph{Rows indexed by multigraphs.}
+Append $X_0=1$. The sign features are the edge characters $X_iX_j$
+of the complete graph. Label characters by even vertex sets, adding
+vertex zero to each odd set. This identifies the target with a set
+$S$ of $2m$ vertices, leaving at most one outside vertex.
+Use log parameters $\lambda_e$ on the edges and write
+\[
+ H_A=\E_{\rm unif}\left[\chi_A(X)
+               \exp\Big(\sum_{e=ij}\lambda_e X_iX_j\Big)\right],
+ \qquad H=H_\varnothing,\quad M_A=H_A/H,\quad q=M_S .
+\]
+These ratios are the previous moments in new coordinates. Taking
+logs at one and changing features by an invertible affine map
+preserve Taylor order, and the common exponential factor cancels.
+We may average over independent fair signs at \emph{all} vertices,
+since global sign reversal fixes every even character.
+
+For a loopless multigraph $G$, let $\partial G$ denote its odd
+vertices and let $\partial_G$ take one partial derivative per edge
+occurrence and evaluate at zero. Then
+\[
+               \partial_G H_A=\mathbf1\{\partial G=A\}.
+\]
+This is the coefficient calculation in the Ising random current
+expansion. See
+\href{https://arxiv.org/pdf/1607.06933}{Duminil-Copin, (7)--(9)
+and Lemma~3.1}, and for partitions of labelled edge copies see
+\href{https://arxiv.org/pdf/2207.12247}{Camia, Jiang and Newman, (38)--(40)}.
+A perfect matching on $S$ separates $q$ from each single nuisance
+moment after multiplying by $H$. Fewer edges cannot yield boundary
+$S$. This proves the claims for $\ell=1$.
+
+For $\ell=2,3$ multiply all input jets by $H^\ell$, an invertible
+linear operation. The rows $F\mapsto\partial_G(H^\ell F)$ through
+the chosen degree span the dual space. For a product of $\ell$
+moments, padding with $M_\varnothing=1$, the row counts colorings
+of the distinguishable edge occurrences with $\ell$ colors having
+the prescribed ordered list of boundaries. This follows by the
+product rule. The symmetric difference of the list must equal
+$\partial G$.
+
+For a lower bound on degree, restrict the pure products to labels
+contained in $S$ with symmetric difference $S$. The target and
+all these columns vanish off the rows with $\partial G=S$.
+If the target were outside their column span, a combination of
+the remaining rows would take value one on $q$ and kill the
+restricted products. We will exclude even this possibility below
+the stated degrees. For an upper bound we construct rows using
+edges in $S$ only. Such rows already kill products with any label
+meeting the outside vertex. In both arguments we can work with sums
+of columns over orbits under permutations of $S$ and of the factors.
+Indeed, a separator kills the sums if it kills the columns.
+Conversely, averaging a separator of the sums over permutations of
+$S$ makes its value constant on each orbit, since permuting factors
+leaves the product unchanged. The value on $q$ is preserved.
+
+Rows of boundary $S$ kill constants. To kill the extra columns
+it suffices to kill $q\lambda^\beta$ for $|\beta|>0$. A contributing
+row must contain a submultiset of edges with multiplicities $\beta$
+and empty boundary, since the remaining derivative of $H_S H^{\ell-1}$
+requires boundary $S$. Thus every forest row kills all these columns.
+
+\paragraph{Two colors.}
+The partition of the marked vertices by connected components
+already governs exact identities between products of two Ising
+correlations in
+\href{https://doi.org/10.1007/BF01940764}{Boel and Kasteleyn}
+(see \href{https://www.lorentz.leidenuniv.nl/IL-publications/dissertations/sources/Boel_1978.pdf}{Boel,
+Chapter~II, (27)--(30)}). Here we track the minimum number of
+edges needed to separate the target.
+Count only colorings with both boundaries contained in $S$.
+Record one by $u^b$ when the first boundary has size $2b$.
+The second boundary is its complement in $S$, so an interior
+coefficient sums pure columns, and each endpoint is the entry on
+$q$. In a component containing $2j$ target vertices, the first
+boundary can be any even subset of these vertices, with equal
+counts. Indeed the map from edge subsets to boundaries is linear
+over $\mathbb F_2$ and paths realize every pair. Its fibers have
+equal size even after limiting the allowed images to sets avoiding
+the outside vertex. Ignore isolated vertices. Up to a nonzero
+scalar, the row polynomial is the product over components of
+\[
+ E_j(u)=\sum_b\binom{2j}{2b}u^b
+       =(1+u)^j\sum_i\binom j{2i}4^i v^i,
+ \qquad v=\frac{u}{(1+u)^2}.
+\]
+The last identity follows by averaging $(1\pm\sqrt u)^{2j}$.
+A component uses at least $2j-1$ edges, and
+$\lfloor j/2\rfloor\le j-1$. Every row with at most $m+r$
+edges thus gives $(1+u)^m$ times a polynomial of degree at most
+$r$ in $v$.
+
+A separator must give $1+u^m$. Dividing by $(1+u)^m$ gives the
+power sum $p_m$ of two numbers with sum one and product $v$.
+From $p_0=2$, $p_1=1$, $p_j=p_{j-1}-vp_{j-2}$, the leading
+coefficients at degrees $i$ of $p_{2i},p_{2i+1}$ are respectively
+$2(-1)^i,(2i+1)(-1)^i$. Hence $r\ge\lfloor m/2\rfloor$.
+Conversely $i$ disjoint three-leaf stars with $m-2i$ isolated
+edges give $(1+u)^m(1+4v)^i$ with $m+i$ edges. For
+$0\le i\le\lfloor m/2\rfloor$ these forest rows span the required
+polynomial. This proves both claims for two colors.
+
+\paragraph{Three colors and the lower bound.}
+Keep colorings whose boundaries lie in $S$. Mark a vertex of $S$
+by $x,y,z$ when it lies only in the corresponding color boundary,
+or by $w$ when it lies in all three. Since the total boundary is
+$S$, these four types exhaust the possibilities. Let $\Phi_G$
+sum the products of these symbols over the colorings. It multiplies
+under disjoint union. The four counts determine the ordered list
+of boundaries up to permutation of $S$. Thus the coefficients
+encode exactly the required orbit sums, with color permutations
+giving equal coefficients.
+
+Use the following polynomials, writing $P$ for the second
+elementary symmetric function to keep $B$ for the market count.
+\[
+\begin{gathered}
+ A=x^2+y^2+z^2,\quad P=x^2y^2+y^2z^2+z^2x^2,\quad C=x^2y^2z^2,\\
+ E=w^2,\quad W=xyzw,\quad T=P+\tfrac32W,\quad
+ R_j=x^{2j}+y^{2j}+z^{2j}.
+\end{gathered}
+\]
+Any row combination taking value one on $q$ and killing the
+restricted pure products must give
+\begin{equation}\label{eq:color-residual}
+                     R_m+\sum_{j=1}^m u_j E^j R_{m-j}
+\end{equation}
+for some scalars $u_j$. Indeed, any remaining triple must contain
+$S$, so its other two labels coincide. If their size is $2j$,
+they give $2j$ vertices marked $w$. The case $j=m$ uses $R_0=3$.
+We have imposed no constraints from positive-order multiples of
+$q$ in this necessary condition.
+
+Every $\Phi_G$ belongs to the ring
+\[
+          \mathbb R[A,P,C,E,W]/(W^2-CE).
+\]
+Each boundary has even size, hence all four exponents in a monomial
+have the same parity. Factoring out $W$ in the odd case leaves
+a polynomial in squares symmetric in the first three. This also
+proves the presentation is exact, since the two parity classes are
+independent and $A,P,C$ are algebraically independent.
+
+Assign a component with $2j$ target vertices and $j+r'$ edges
+the integer $2j-3r'$. If it includes the outside vertex then
+$r'\ge j$. Otherwise $r'\ge j-1$. The only positive contributions
+are a single edge (integer two, polynomial $A$) and a tree on
+four odd vertices, necessarily a star (integer one, polynomial
+$A^2+4T$). For $m+r$ edges the integers sum to $2m-3r$.
+Thus if $r<\lceil2m/3\rceil$, all rows belong to $(A,T)$.
+When $m\equiv1\bmod 3$ the sum is at least two, so each row
+belongs to $(A,T^2)$. These ideals constrain the color polynomials.
+We use no multiplicative closure of the span of pure moment products.
+
+Invert $C$ and set $A=0$. The resulting ring has independent
+coordinates $P,C,T$ with $C$ invertible and
+$E=4(P-T)^2/(9C)$. The identity
+\[
+ \sum_{j\ge1}\frac{R_j}{j}t^j=-\log(1+Pt^2-Ct^3)
+\]
+follows by factoring the cubic inside the logarithm. Its expansion
+gives the lowest powers of $P$ in each power sum,
+\[
+\begin{array}{ll}
+ R_{3s}=3C^s+O(P^3),&
+ R_{3s+2}=-(3s+2)PC^s+O(P^4),\\
+ R_{3s+1}=\tfrac12(3s+1)sP^2 C^{s-1}+O(P^5)&(s\ge1).
+\end{array}
+\]
+Here $O(P^i)$ denotes divisibility by $P^i$. For $m\equiv0,2\bmod3$,
+putting $T=0$ leaves the lowest term of $R_m$ uncanceled in
+\eqref{eq:color-residual}, since each other term contains $P^2$.
+For $m=3s+1$, work modulo $T^2$. The coefficient of $TP$ is
+$-8u_1 C^{s-1}/3$, so vanishing requires $u_1=0$. But then the
+$P^2$ term at $T=0$ survives. In all cases the necessary polynomial
+is impossible below the claimed degree. By the column argument this
+proves pure representation there.
+
+\paragraph{Three colors and the construction.}
+Say that a polynomial on $2j$ target vertices is attainable at
+excess $r$ if it is a linear combination of the $\Phi_G$ for rows
+on those vertices of boundary the full set and with at most $j+r$
+edges, and the same combination of rows kills all positive-order
+multiples of the local $q$. Pure cancellation is not required in
+this definition.
+
+Products of attainable polynomials are attainable with the excesses
+added. Form the bilinear disjoint union of the two row combinations
+on separate blocks. A monomial multiplier containing a cross edge
+gives zero. With all cross parameters set to zero, independence of
+the uniform signs factors $H_S H^2$ into the two corresponding
+block expressions. The multiplier splits across the blocks and
+has positive order on at least one. The derivative combination on
+that block kills its factor. Thus even a monomial using both blocks
+satisfies the required constraint.
+
+The following rows are trees. In the fourth row the two centers
+are adjacent and each has two leaves.
+\begin{center}
+\begin{tabular}{@{}lcl@{}}
+\toprule
+Tree & Excess & $\Phi_G$\\
+\midrule
+Edge & 0 & $A$\\
+Three-leaf star & 1 & $A^2+4P+6W$\\
+Five-leaf star & 2 & $A^3+12AP+48C+20AW$\\
+Two centers & 2 & $A^3+12AP+12C+28AW+4PE$\\
+Seven-leaf star & 3 & $A^4+24A^2P+16P^2+256AC+42A^2W+56PW$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For a star with $p$ leaves expand $(x+y+z)^p$, multiplying each
+monomial by the center symbol specified by its odd exponents.
+For the two centers, condition on the middle edge having color
+$x$. The two leaves and center on one side contribute
+$x^3+3x(y^2+z^2)+2yzw$. Square this expression and sum over the
+three middle colors.
+
+We also use two multigraphs on $u,v,a,b$. Let $X$ have three
+copies of $uv$ and one edge $ab$, and $Y$ two copies of $uv$
+and the edges $ua,vb$. Coloring the repeated copies gives
+\[
+ \Phi_X=7A^2+6AE,\qquad
+ \Phi_Y=3A^2+8P+24W+2AE .
+\]
+For example the triple edge has seven colorings for each single
+boundary type and six with all colors odd. In $Y$ the parallel
+edges of equal color contribute $3A^2$. For distinct colors $x,y$
+in that order, each end with its leaf contributes $2xy+zw$.
+Sum the squares over ordered distinct colors.
+The only possible positive-order multiplier is $\lambda_{uv}^2$.
+Removing two copies leaves a perfect matching. The derivative on
+$\lambda_{uv}^2 H_S H^2$ is therefore $3\cdot2!$ for $X$ and
+$2!$ for $Y$. Thus $Y-X/3$ satisfies all the extra constraints,
+and gives $\tfrac23 A^2+16T-8P$.
+
+The first two trees give $A,T$ at excesses zero and one.
+The multigraph combination gives $P$, hence $W$, at excess two.
+The five-leaf star now gives $C$ at two, and the two-center tree
+gives $PE$ at two. In the seven-leaf row substitute $W=2(T-P)/3$.
+The coefficient of $P^2$ becomes $-64/3$, with every other term
+attainable at three. This gives $P^2$ at three. Finally $W^2=CE$
+gives
+\[
+                   P^3=2TP^2-T^2P+\tfrac94 C(PE),
+\]
+so $P^3$ is attainable at four. Grouping factors in threes gives
+$P^b$ at $\lceil4b/3\rceil$. By symmetry, $R_m$ is a linear
+combination of $A^aP^bC^c$ with $a+2b+3c=m$. Each is attainable
+at $\lceil4b/3\rceil+2c\le\lceil2m/3\rceil$. The polynomial $R_m$
+alone gives the normalized target with every pure coefficient zero.
+Averaging over $S$ completes the construction.
+\end{proof}

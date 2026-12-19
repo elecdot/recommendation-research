@@ -30,8 +30,9 @@ For one common group size tending to infinity, even knowing the exact
 distribution of the sums leaves a limiting minimax absolute error of
 half the largest target difference at equal population feature means.
 A family of size-dependent differential operators produces exact
-observational equivalence at each finite size. For products of observed
-features we characterize the information in a general size design by
+observational equivalence at each sufficiently large finite size.
+For products of observed features we characterize the information
+in a general size design by
 the spread of the reciprocal group sizes and the number of populations
 providing linked independent reports. At the scale of sampling noise we characterize the limiting risk for
 every finite menu whose losses depend continuously on the mean profile
@@ -39,7 +40,11 @@ law. Adaptation to unknown positive heterogeneity at this scale is
 possible for every such decision exactly when the feature vectors
 lie on a common sphere. For any fixed polynomial degree $m\ge2$,
 linking two reports within each population can reduce the number of
-populations required at group size $n$ by a factor of order $n^m$.
+populations required by a factor of order $n^m$ when batch sizes of order $n$ can vary.
+For a binary recommendation we derive the tradeoff between worst
+regret and buying new evidence where it has zero value. One procedure
+attains this limit while also reporting an upper confidence bound on
+its expected loss before each audit decision.
 \end{abstract}
 \input{introduction}
 \input{collapse}
@@ -48,7 +53,10 @@ populations required at group size $n$ by a factor of order $n^m$.
 \input{matrix}
 \input{sharp}
 \input{adaptive}
+\input{audit-game}
+\input{../assurance/finite}
 \input{orders}
 \input{stress}
+\input{../assurance/evaluation}
 \input{references}
 \end{document}

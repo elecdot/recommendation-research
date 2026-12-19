@@ -1,0 +1,345 @@
+\section{A finite decision before the audit}\label{sec:finite}
+
+The minimax rule of Theorem~\ref{thm:audit} attains a sharp limiting
+risk over a class. A different promise is useful when deciding
+whether to commission data today. Can we bound the regret of the
+specific decisions after seeing an archive, without knowing any
+heterogeneity budget? We give a finite-sample procedure. It can
+decline to certify either action. The intervals can be conservative.
+
+\subsection{A one-sided estimate that tolerates arbitrary market shifts}
+
+Suppose each row gives a scalar $Z\in[-1,1]$, of which we observe only
+the sum $S$ in a market. Use one table of $n$ rows per market, let
+$y=S/n$ and set $R=\E_\Pi\E_p Z^2$. Use overbars for the arithmetic
+average over $B$ markets. Define
+\[
+ W=\bar y^2+n\,\overline{(y-\bar y)^2},\qquad
+ U(x,\lambda,b,d)=\frac{1-\exp(-\lambda x-\log(1/b)/B)}{d}.
+\]
+The statistic $W$ has a direct predecessor in the debiased square
+loss for learning from label proportions \cite[\S3]{li}, with related
+centered objectives in \cite{busa}. Yu et al.\ \cite[\S6.2]{yu}
+analyze count discrepancies and errors under conditions including
+matching marginal rates. Here a different row law is allowed at
+each independent market and its mean of $Z$ can be arbitrary.
+The price of this generality is one-sided control.
+
+\begin{theorem}[Upper confidence limits]\label{thm:upperlimit}
+For $\alpha,\beta\in(0,1)$ and fixed $0<\lambda<1/4$,
+\begin{equation}\label{eq:uppercenter}
+ R\le U\left(W+2\log(2/\alpha)/B,\lambda,\beta,
+               1-e^{-\lambda(1-4\lambda)}\right)
+\end{equation}
+except with probability at most $\alpha+\beta$.
+For ternary $Z\in\{-1,0,1\}$, even $n$, and fixed $\lambda>0$,
+with error probability at most $\beta$ we have
+\begin{equation}\label{eq:upperraw}
+ R\le U\big(\overline{S^2/n},\lambda,\beta,1-c_n(\lambda)\big),
+ \quad
+ c_n(\lambda)=\E\exp(-\lambda H_n^2/n),
+\end{equation}
+where $H_n$ is a sum of $n$ independent fair signs.
+The underlying bound on the one-market Laplace transform in
+\eqref{eq:upperraw} is exact at every $R\in[0,1]$ for the class of
+arbitrary mixtures.
+\end{theorem}
+
+\begin{proof}
+\emph{Centering without a known population mean.}
+Condition on all market laws. Within a market write
+$\mu=\E_p Z$, $v=\operatorname{Var}_p Z$, $r=\E_p Z^2$.
+For a common center $b=\bar\mu$ let
+\[
+ V_b=(S-(n-1)b)^2/n+(1-1/n)b^2,\quad
+ X=(S-n\mu)/\sqrt n,\quad d=\sqrt n(\mu-b)+b/\sqrt n.
+\]
+Then $V_b=(X+d)^2+(1-1/n)b^2$ and
+$\E_p V_b=r+(n-1)(\mu-b)^2$. By independence,
+$\E_p X^4=\E_p(Z-\mu)^4/n+3(1-1/n)v^2\le4v$.
+Use Cauchy--Schwarz on the quadratic and linear parts and the bounded
+sum inequality $\E_p e^{sX}\le e^{s^2/2}$.
+\begin{align*}
+ \E_p e^{-\lambda V_b}
+ &\le e^{-\lambda(d^2+(1-1/n)b^2)}
+          (\E_p e^{-2\lambda X^2})^{1/2}
+          (\E_p e^{-4\lambda dX})^{1/2}\\
+ &\le e^{-\lambda\E_p V_b+4\lambda^2(v+d^2)}
+ \le e^{-\lambda(1-4\lambda)r}.
+\end{align*}
+For the second line apply $e^{-t}\le1-t+t^2/2$ for $t\ge0$ and
+$1+t\le e^t$. The bound holds with $b$ a function of all the latent
+laws since the rows are conditionally independent. Multiplying and
+averaging over independent markets, using the chord of the convex
+exponential function on $0\le r\le1$, gives
+\[
+ \E e^{-\lambda B\overline{V_b}}
+ \le \big[1-R(1-e^{-\lambda(1-4\lambda)})\big]^B .
+\]
+Meanwhile $\overline{V_b}=W+(n-1)(\bar y-\bar\mu)^2$.
+Hoeffding's inequality on the $nB$ rows conditional on the market
+laws makes the second term at most $2\log(2/\alpha)/B$ except with
+probability $\alpha$. Markov's inequality for the preceding
+exponential with error probability $\beta$ and inversion prove
+\eqref{eq:uppercenter}.
+
+\emph{Ternary rows.}
+Condition on the number $k$ of nonzero entries of $Z$ in a market.
+The absolute sum of $k$ biased signs stochastically dominates that
+for fair signs. For example, relative to fairness the likelihood ratio
+at absolute sum $j$ is proportional to
+$\cosh(j\operatorname{arctanh} b)$ at sign mean $b$, with endpoints
+by continuity. Thus fairness maximizes the Laplace transform.
+For a standard normal $G$ the transform at fairness is
+$\E \cos(\sqrt{2\lambda/n}G)^k$ by the Gaussian characteristic
+function. Averaging over $k\sim\operatorname{Bin}(n,r)$ yields at most
+\[
+        \E\big(1-r+r\cos(\sqrt{2\lambda/n}G)\big)^n
+                 \le 1-r+r c_n(\lambda).
+\]
+Evenness makes the power convex on the whole line. A mixture of
+all-zero markets and markets of fair signs attains equality with
+respective weights $1-R,R$. Average over markets, multiply, and
+invert as before to get \eqref{eq:upperraw}.
+\end{proof}
+
+Three details matter. First, a smaller upper limit means stronger
+evidence for a small second moment. Large between-market shifts can
+make the bound vacuous. Second, within either formula one can take
+the infimum over a predetermined grid of positive $\lambda$ values
+without a multiplicity charge. At fixed true $R$ all rejection events
+for that formula are lower tails of the same scalar. They are nested.
+Different projections and different statistics still require joint
+control. Third, \eqref{eq:upperraw} also has a design-based variant.
+For arbitrary fixed ternary rows, multiply each by its own independent
+fair sign before aggregation. With $k$ active rows in a market,
+$x^k\le1-k/n+(k/n)x^n$ for $-1\le x\le1$ and even $n$.
+Apply this to the cosine, and bound the product over markets by
+the power of its arithmetic mean. The same inequality now concerns
+the active fraction of that file with probability over random signs.
+It requires signed summaries, and gives no guarantee conditional
+on already fixing the signs.
+
+\subsection{Converting the bounds to an acquisition rule}
+
+The procedure uses only six sums on each three-answer market. For a
+complementary pair of signs $a,b$ with $ab=XYZ$, the variables
+$Z_\pm=(a\pm b)/2$ are ternary and their second moments are
+$(1\pm T)/2$. Each sum is computable. Use all three pairs, each at
+both signs. An upper bound for $Z_+$ gives an upper bound on $T$,
+and one for $Z_-$ gives a lower bound. Use both
+\eqref{eq:uppercenter} and \eqref{eq:upperraw} for each when $n$ is
+even. Also form two-sided intervals for the six means. For a table
+average $a_i\in[-1,1]$ of one feature with proposed true mean $m$,
+each product $\prod_i(1\pm(a_i-m)/2)$ is nonnegative with expectation
+one at the true $m$ \cite{betting}. Invert the two Markov tests.
+At total error probability 0.05, divide by 30 for the 12 mean tails,
+12 centered events and six raw events. Intersect the bounds, including
+$|T|\le1$ and necessary bounds from the eight nonnegative profile
+probabilities. Use the full range on an empty intersection.
+
+Evaluate the intervals for $G_{xy}=T+l_{xy}$ by linear interval
+arithmetic. This simultaneously bounds every gain before the target
+is seen. Conditional gains follow by dividing by $d_{xy}$ whenever
+its lower endpoint is positive. Apply the equalizing interval rule
+as in Theorem~\ref{thm:audit} with scaled regret bound $r_{xy}$.
+Let $e_{xy}$ bound the error in estimating $l_{xy}$ by plugging in the
+six empirical means, from the simultaneous intervals. A panel of $M$
+independent audit bits gives an alternative with worst expected
+scaled regret at most $r'_{xy}=M^{-1/2}+e_{xy}$ on this event.
+Commission the audit if
+\begin{equation}\label{eq:acquisition}
+                \tfrac14\sum_{x,y}(r_{xy}-r'_{xy})_+>\kappa .
+\end{equation}
+If purchased, use the plug-in rule only where $r'_{xy}<r_{xy}$
+and otherwise retain the old interval rule. With probability at least
+0.95 over the old archive, the total regret including fees conditional
+on that archive is at most
+\[
+ \min\left\{\tfrac14\sum r_{xy},\
+       \kappa+\tfrac14\sum \min(r_{xy},r'_{xy})\right\}.
+\]
+The probability statement is simultaneous over fees. It averages
+over the independent audit and subsequent action randomization.
+The two terms are upper bounds on two policies' losses. Their
+difference is \emph{not} an unbiased estimate of the gain from buying.
+
+\subsection{A tighter centered bound}\label{sec:stronger}
+
+The following refinement reduces the cost of guaranteeing coverage.
+In \eqref{eq:uppercenter} one can use any $\lambda>0$ and the
+denominator
+\[
+          (1-e^{-\lambda C_n})/C_n,\qquad C_n=3-2/n,
+\]
+with center adjustment $2(1-1/n)\log(2/\alpha)/B$.
+Its expansion at zero is sharp through the second-order term.
+
+To prove this, use the notation of Theorem~\ref{thm:upperlimit}.
+Let $\gamma=1-1/n$, $h=(n-1)(\mu-b)^2$ and $w=r+h$.
+We first show $r\E_p V_b^2\le C_n w^2$.
+The case $n=1$ follows from $Z^2\le1$.
+For $n\ge2$ expand $V_b$ as the sum of the average of $Z_i^2$
+and $2\sum_{i<j}(Z_i-b)(Z_j-b)/n$. Its centered linear part
+is the average of centered copies of $Z^2+2(n-1)(\mu-b)Z$.
+The remaining centered pair products are mutually uncorrelated
+and orthogonal to the linear part. Hence
+\[
+ \operatorname{Var}(V_b)=
+ \operatorname{Var}\big(Z^2+2(n-1)(\mu-b)Z\big)/n+2\gamma v^2 .
+\]
+The absolute covariance of $Z^2$ and $Z$ is at most
+$2\sqrt r(1-r)$. Indeed, it equals in absolute value
+$\E[(1-Z^2)(\mu-Z)]$, and for $r<1$ the law weighted by
+$(1-Z^2)/(1-r)$ has second moment at most $r$.
+With $0<r\le1$, $v\le r$ and
+$\operatorname{Var}(Z^2)\le r(1-r)$, substitution gives
+\[
+ \frac{C_n w^2}{r}-\E V_b^2
+ \ \ge\ (1-r)\left(3\gamma r+2C_n h-8\sqrt{\gamma r h/n}\right)
+                        +(C_n-r)h^2/r\ \ge\ 0,
+\]
+the last step using $3nC_n\ge8$. The zero case is automatic.
+The constant is attained by fair signs at $b=0$.
+For $r>0$, apply Jensen to the decreasing convex function
+$F(x)=\int_0^\lambda e^{-t x}\,dt$ under the law weighted by $V_b/w$.
+This gives
+\[
+ 1-\E e^{-\lambda V_b}\ge w F(\E V_b^2/w)
+    \ge w F(C_n w/r)\ge r(1-e^{-\lambda C_n})/C_n .
+\]
+Conclude as in the original centering proof, keeping the exact
+factor $1-1/n$ in the adjustment. Fair signs prove the second-order
+claim. This is not a fixed-$\lambda$ optimality assertion.
+
+\subsection{One procedure for both promises}\label{sec:both}
+
+A 95\% certificate alone imposes no constraint on unnecessary
+purchases. For example take $c=0$ and $\kappa=0.04$. Let each
+market choose a mean vector uniformly among the twelve possibilities
+$\mu=\pm\sqrt{3/(n-1)}e_i$ for sufficiently large even $n$, using
+row law $(1+\mu^\top\psi)/8$. The mean profile law is uniform and
+the platform is indifferent in every cell. Yet in each complementary
+sum or difference projection, $R=1/2$ and the between-market
+variance is $1/[4(n-1)]$. Both the raw and centered squared statistics
+therefore converge in probability to $3/4$, by bounded fourth moments
+of $S/\sqrt n$. With $\lambda$ of order $1/\sqrt B$ their upper
+bounds tend to $3/4$. The first-moment tests shrink to zero since
+the table means themselves concentrate at zero. Thus the interval
+for $T$ tends to $[-1/2,1/2]$. Rule \eqref{eq:acquisition} buys with
+probability tending to one, despite the absence of any decision gain.
+
+Here is a rule that also respects the cap. Its finite guarantee
+and optimal limiting risk concern the \emph{same} rule.
+
+\begin{proposition}\label{prop:joint}
+Fix a confidence error $\alpha_0\in(0,1)$.
+Without knowing $h_n$, one can satisfy the cap $q$ of
+Theorem~\ref{thm:audit}, attain its asymptotic optimum and report,
+before commissioning, a conditional upper bound on total expected
+regret valid with probability at least $1-\alpha_0$ over the archive.
+The bound holds simultaneously in the audit fee and cap. The
+finite risk bound of Theorem~\ref{thm:audit} holds with constants
+allowed to depend on $\alpha_0$.
+\end{proposition}
+
+\begin{proof}
+\emph{Intervals and choice.}
+Use $\delta=\alpha_0/42$ for each scalar tail event.
+Use the strengthened centered bound for the six projections, with
+$\alpha=\beta=\delta$, clipping at one. One can intersect with the
+raw bounds when applicable and take the best upper limit over
+$\lambda=2^j/\sqrt B$ for $-3\le j\le4$ by nestedness.
+For each of the six means intersect the product-test interval with
+the Hoeffding interval of radius $\epsilon=\sqrt{2\log(1/\delta)/B}$
+around the empirical mean. All such intervals contain the empirical
+mean by the arithmetic-geometric mean inequality. The product tests
+and raw bounds can also be omitted. There are at most 42 tail events.
+
+Use the interval $I$ for $T$ from the six upper bounds.
+If the left endpoint exceeds the right, replace both by their
+midpoint. Optionally project both endpoints onto the outer range
+from nonnegative profile probabilities and the mean box, obtained
+by maximizing $1+\mu^\top\psi(x)$ in the box for each row $x$.
+This range is nonempty because the empirical distribution is
+feasible. In each cell $i$ take $I$ plus the interval for $l_i$,
+then clip endpoints to $[-(1+c)d_i^+,(1-c)d_i^+]$ where $d_i^+$
+is the upper bound on $d_i$ from the mean box. These operations
+preserve coverage. Use the same $r_i,r'_i$ as above, and put
+$R_0=\sum_i r_i/4$, $\Delta=\sum_i(r_i-r'_i)_+/4$.
+If $\Delta>\kappa$ buy with probability $q$.
+On purchase update only cells with $r'_i<r_i$ using the independent
+audit. Otherwise use the interval decisions. On the coverage event
+the conditional bound including randomization is
+\begin{equation}\label{eq:both}
+                       R_0-q(\Delta-\kappa)_+.
+\end{equation}
+
+\emph{Why the exceptional probability need not be added to the
+limiting risk.}
+For any projection denote its between-market term on the latent
+sample by $D=(n-1)\overline{(\mu-\bar\mu)^2}$. Conditional on the
+latent laws the statistic $W$ satisfies
+\[
+ \E W=\bar r+D-(1-1/n)\bar v/B,\qquad
+ \operatorname{Var}(W)\le C(1+D)/B.
+\]
+Indeed insert $y_i=\mu_i+\xi_i$ in
+$W=n\overline{y^2}-(n-1)\bar y^2$. The linear term in the noises
+is $2\sum_i[n(\mu_i-\bar\mu)+\bar\mu]\xi_i/B$.
+The quadratic terms have conditional variance $O(1/B)$ by the
+second and fourth moment bounds for independent centered row sums.
+This also proves the expectation identity.
+
+Each combined upper limit $U$ obeys
+\[
+             \min(1,W)\le U\le(1+C/\sqrt B)W+C/\sqrt B .
+\]
+For the first inequality, the raw statistic dominates $W$ and both
+denominators are at most $1-e^{-\lambda}$ by Jensen and $C_n\ge1$.
+Use the chord on $[0,1]$. For the second inequality use just the
+centered formula at $1/(8\sqrt B)$. On $D\le2$ the conditional
+expected positive part $(\bar r-U)_+$ is $O(B^{-1/2})$ by the two
+moment bounds. On $D>2$ it requires $W<1$, with conditional
+probability $O(1/B)$ by Chebyshev. Also $\E|\bar r-R|\le1/\sqrt B$.
+Adding the six one-sided errors bounds the expected distance of
+$T$ to $I$ by $O(B^{-1/2})$, including when endpoints cross.
+Projection on the profile range adds at most a fixed multiple of
+the errors in the six empirical means, also $O(B^{-1/2})$ on average.
+
+Writing $e$ for the half-width of $I$, the minimum of each set of
+three upper bounds is at most their average. Quadraticity gives
+$\sum_{j,\pm} W_{j\pm}/3=\sum_{i=1}^6 W_{\psi_i}/6=:W_{\rm diag}$.
+Thus
+\[
+ e\le\min\{1,[(1+C/\sqrt B)W_{\rm diag}-1+C/\sqrt B]_+\}.
+\]
+Condition on latent laws. If the average $D$ of the six diagonal
+features is at most one, the conditional mean of the right hand side
+is at most this $D$ plus $O(B^{-1/2})$ by the same variance calculation.
+Otherwise use one. Since the expectation of the average $D$ is at
+most $(n-1)h_n^2/6$, Jensen's inequality yields
+$\E e\le\min(1,(n-1)h_n^2/6)+O(B^{-1/2})$.
+
+\emph{Regret.}
+The cell radii are at most $e+6\epsilon$ and
+$\sum_i d_i^+/4\le1+3\epsilon$.
+The concavity calculation in Theorem~\ref{thm:audit} gives
+\[
+ R_0\le (1+3\epsilon)
+    D_c\!\left(\min\{1,(e+6\epsilon)/(1+3\epsilon)\}\right)
+          \le D_c(e)+O(\epsilon).
+\]
+For the first inequality use homogeneity of the endpoint regret
+and the bounds on average capacities on the two sides.
+Expected uncovered distances in the four cells cost only $O(B^{-1/2})$
+even without conditioning on coverage, by the preceding estimates.
+For updated cells the expected errors of the six empirical means
+likewise cost $O(B^{-1/2})$ and the independent audit costs at most
+$M^{-1/2}$ in expectation. Selection can only reduce these nonnegative
+error terms. The overall risk is therefore bounded by the expectation
+of \eqref{eq:both} plus $O(B^{-1/2})$, since $r'_i$ already includes
+$M^{-1/2}$. Finally $\Delta\ge R_0-6\epsilon-M^{-1/2}$. Apply the
+nondecreasing concave functions $F_q$ and $D_c$ as in
+Theorem~\ref{thm:audit} to obtain its finite upper bound.
+\end{proof}

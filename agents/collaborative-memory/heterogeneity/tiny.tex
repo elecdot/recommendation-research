@@ -1,0 +1,245 @@
+\subsection{Valuation below the inverse group size}\label{sec:tiny}
+
+Keep \eqref{eq:departure} with $0<h\le 1/n$. The public fair sign
+$U$ is drawn independently and revealed in every market, including
+when there is no tie. Write $B=\infty$ for access to the exact law
+of one record at this $n$, and set $1/\sqrt B=0$ then.
+Higher moments of the table can reduce the bias when there are
+enough markets. Even the exact law leaves an error of order $n^3h^4$
+for \emph{every} fixed $k\ge5$.
+
+To specify the finite-$B$ answer, put $K=[k]$ and index the nuisance
+moments $\zeta_A=p\chi_A$ by $\varnothing\ne A\subsetneq K$.
+Recode the features as the indicators $b_i=\mathbf1\{x_i=1\}$
+and their pair products, an invertible change of table given $n$.
+Write $Y$ for their sums and define
+\[
+ Z_x=z^{b(x)},\qquad H_A=2^{-k}\sum_x\chi_A(x) Z_x,\qquad
+ H=H_\varnothing,\qquad M_A=H_A/H,\qquad q=M_K .
+\]
+Use Taylor coefficients in $t=z-\mathbf1$ through total degree $D$,
+denoted $[\,\cdot\,]_D$ and called a jet. Each nonempty label has
+positive order. The order of $q$ is $m=\lceil k/2\rceil$. Fewer
+than $m$ features miss some sign, while a product covering all signs
+has nonzero parity coefficient.
+
+Starting at $D=m$, stop when there is a linear functional $\Lambda_*$
+on jets with
+\begin{equation}\label{eq:tiny-stop}
+ \begin{aligned}
+ \Lambda_*(q)&=1,\qquad \Lambda_*(1)=0,\qquad
+ \Lambda_*(qt^\beta)=0\quad(1\le|\beta|\le D-m),\\
+ \Lambda_*\Big(\prod_{i=1}^l M_{A_i}\Big)&=0\qquad(1\le l\le3).
+ \end{aligned}
+\end{equation}
+We suppress truncation inside functionals. All $A_i$ are nuisance
+labels and repetitions are allowed. Form columns $c$ in the space of
+jets with zero constant, with the following weights $w_c$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Column & Indices & Weight\\
+\midrule
+$[q^r\prod_{i=1}^l M_{A_i}]_D$ &
+$r,l\ge0,\ 1\le r+l\le D,\ (r,l)\ne(1,0)$ &
+$n^{r+l-1}h^l$\\
+$t^\beta$ & $1\le d=|\beta|\le D$ &
+$s_d=n^{d/2-1}/\sqrt B$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Insert columns by decreasing weight, including zeros, until they
+span $[q]_D$. Equivalently, take
+\begin{equation}\label{eq:tiny-rank}
+ \rho=1\wedge\max\{w:\ [q]_D\in
+       \operatorname{span}\{c:w_c\ge w\}\}.
+\end{equation}
+
+\begin{theorem}[Valuation at small radii]\label{thm:tiny}
+The test \eqref{eq:tiny-stop} terminates at a finite $D$ depending
+only on $k$. For the given radius, both the minimax expected absolute
+error for $V_n$ and the minimax expected regret at the worst known
+price are of order $\rho$. This holds uniformly for sufficiently
+large even $n$, $0<h\le1/n$ and $1\le B\le\infty$, even with the
+entire sample released on ties. At $B=\infty$, $\rho=n^3h^4$.
+For $k=5,6$ both risks have order
+\begin{equation}\label{eq:tiny-rate}
+ 1\wedge\min\left\{
+ \frac{\sqrt n}{\sqrt B}+nh^2,\quad
+ \frac{n}{\sqrt B}+n^2h^3,\quad
+ \frac{n^{3/2}}{\sqrt B}+n^3h^4\right\}.
+\end{equation}
+\end{theorem}
+
+\paragraph{Proof strategy.}
+The degree assertions of Theorem~\ref{thm:colors} below are purely
+algebraic, independent of the statistical argument. They show directly
+that the test stops, with $D=m+\lceil 2m/3\rceil$, and evaluate the
+rank threshold, including the case $k=5,6$. Section~\ref{sec:alternate}
+gives a second proof of termination. We now prove the statistical
+bounds at the stopping degree.
+
+\paragraph{Proof of Theorem~\ref{thm:tiny}, rank and upper bound.}
+Write $b_l^*=n^{l-1}h^l$. The noise columns $t^\beta$ alone give
+$\rho\ge1\wedge s_m$. Also $\rho\ge b_4^*$. Indeed, fix $k-3$
+signs at $+1$ and split the remaining three-cube by parity into
+two four-row multisets $a_+,a_-$. Their feature sums agree.
+In the resulting identity between products of four $Z_x/H$ substitute
+\[
+             Z_x/H=1+f(x)q+\sum_A\chi_A(x)M_A .
+\]
+The difference has linear $q$ coefficient eight, with all other
+nonconstant terms of weight at least $b_4^*$ since $nh\le1$.
+Products with more than $D$ factors vanish upon truncation.
+Conversely \eqref{eq:tiny-stop} kills every first-row column of
+weight above $b_4^*$, since every multiple of $q$ by a series of
+positive order is killed. This proves the exact-law rank assertion.
+
+Use a constant estimate when $\rho=1$. Otherwise choose $\Lambda$
+with $\Lambda(1)=0$, $\Lambda(q)=1$ annihilating the span of
+columns of weight \emph{strictly above} $\rho$. Its coefficients
+can be bounded uniformly by fixing a choice for each of finitely
+many possible subsets. Use the statistic
+\[
+ T=\frac1n\Lambda(z^Y/H^n),\qquad Q=S_n(T-U)/2 .
+\]
+Given the row votes $R_i$, the conditional expectation of $z^Y/H^n$
+is, by Walsh inversion,
+\[
+ \prod_{i=1}^n\left(1+R_iq+
+      \sum_A\frac{\zeta_A+R_i\zeta_{A^c}}{1+R_i\theta}M_A\right).
+\]
+The linear $q$ term in $T$ gives $\bar R$. Each remaining product
+with $r$ full and $l$ nuisance factors costs at most a constant
+times its weight, counting $O(n^{r+l})$ choices of rows and using
+$|\theta|\le a$. Since $\E_p S_n U=\Pr_p(\bar R=0)$,
+Section~\ref{sec:fidelity} gives $\E_p S_n(\bar R-U)=2v_n(p)$.
+Thus $|\E_p Q-v_n(p)|\le C\rho$.
+
+The linear coefficients of $\log(z^Y/H^n)$ have $2D$-th norm
+$O(\sqrt n)$ by centering bounded row sums and using the shift
+$O(nh)$ from uniform means. All higher coefficients through $D$
+are $O(n)$. Exponentiating gives $L^2$ norm $O(n^{d/2})$ at
+degree $d$. Hence averaging $Q$ costs $O(\rho)$ in standard
+deviation, since used coefficients have $s_d\le\rho$ and
+$1/\sqrt B\le\rho$. With the exact law use the expectation.
+Comparison with the price costs at most the absolute error.
+
+\paragraph{An exact lower bound even at arbitrarily small radii.}
+Work on a compact interval inside $(0,a)$ in $\theta$ and in
+$|\zeta_A|<h$, uniformly interior for large $n$. Here
+$v_n=\theta/2+O(e^{-cn})$ with all required fixed derivatives as
+in Theorem~\ref{thm:departure}. Take a smooth product probability
+bump $b$ of fixed compact support in $(\theta,y)$ with $\zeta=h y$,
+writing densities in the original coordinates after rescaling.
+For the trade above put $C_n=n(U_{a_+,n}-U_{a_-,n})$ as in
+Lemma~\ref{lem:trade}. Apply the normalized Euler filter $P_n$ of
+Theorem~\ref{thm:records} after $C_n$, with $s=n-4$ and integer
+eigenvalues from $-4$ to $4$. Outside this band adjoining either
+half gives the same strict vote. Thus $P_n C_n$ annihilates every
+report probability, including all tied samples and the coin.
+
+Crucially the restricted Euler operator divided by $s$ is
+\[
+ \theta+\frac1s\left((1-\theta^2)\partial_\theta+
+       \sum_A(y_{A^c}-\theta y_A)\partial_{y_A}\right),
+\]
+since $f\chi_A=\chi_{A^c}$. In these coordinates the normalized
+filter is the identity plus $O(1/n)$ in coefficients with derivatives,
+uniformly even when $nh\to0$. By Lemma~\ref{lem:trade},
+\[
+ \|C_n^*P_n^*b\|_1\le C\sum_{j=1}^4 n^{1-j}h^{-j}
+     \le C'/b_4^*,\qquad
+ \int b\,P_n C_n v_n=4+o(1),
+\]
+where $C_n\theta=8$. Normalizing the positive and negative parts
+of this mass-zero adjoint gives equal report laws with value gap
+at least $c b_4^*$. This suffices whenever $\rho=b_4^*$.
+
+\paragraph{The remaining lower bound for arbitrary numbers of markets.}
+Suppose $\rho>b_4^*$. A representation of $[q]_D$ at weights
+at least $\rho$ must use noise columns by \eqref{eq:tiny-stop},
+even when $\rho$ was capped at one. Let $d$ be the smallest degree
+of a used noise column. Removing the noise columns gives
+\[
+ P=H^D\left(q-\sum_{r,\boldsymbol A}
+      c_{r,\boldsymbol A}q^r\prod_{i=1}^l M_{A_i}\right)
+      =O(\|t\|^d),\qquad
+       \rho\le s_d .
+\]
+Use fixed representations for the finitely many possible subsets.
+Put $F=\sum_x p_x Z_x$. Expand $n F^{n-D}P$ using
+$H=F-\theta H_K-\sum_A\zeta_AH_A$. Replace each
+$n F^{n-j}\prod_{i=1}^j H_{A_i}$, now allowing $A_i=K$, by
+$n/(n)_j$ times the corresponding mixed moment-coordinate derivative
+acting on $F^n$. Keep coefficients on the left of derivatives.
+The resulting operator $L$ satisfies
+\[
+ L F^n=n F^{n-D}P,\qquad L1=0,\qquad L\theta=1,\qquad
+ Lv_n=1/2+o(1).
+\]
+Indeed the only first derivative in $\theta$ comes from the leading
+$q$, and $v_n$ depends only on $\theta$.
+
+Use a probability density $g$ on a slightly larger interior box,
+bounded below in rescaled coordinates on the support of $b$.
+Then $|L^* b|\le Cg/\rho$. A product with $r$ full and $l$
+nuisance factors acquiring $u$ more nuisance and $v$ more full
+factors in the expansion costs at most
+$C n^{1-r-l-u-v}h^{-l}$ relative to $g$. The $u$ extra factors
+of $\zeta$ pay for $u$ derivatives after rescaling, including when
+derivatives hit the coefficients. The weight condition gives the
+bound, and the leading $q$ costs $O(1)$.
+
+For the conditional mass $Q_p$ of the record, including tied rows,
+we claim on this box
+\begin{equation}\label{eq:tiny-score}
+              \sum_{w:Q_p(w)>0}\frac{(LQ_p(w))^2}{Q_p(w)}
+                       \le C n^{2-d}.
+\end{equation}
+First take just the table. We spell out how \eqref{eq:algebra}
+applies at the edge of its support. For each anchor row $a_0$,
+$W=P/Z_{a_0}^D$ belongs to the algebra generated by
+$u_x=Z_x/Z_{a_0}$. The row differences generate the full lattice
+by using the zero, singleton and pair binary rows. Hence the order
+of vanishing puts $W$ in the $d$th power of $(u_x-1)_x$ in the
+Laurent ring. As in Section~\ref{sec:orders}, clear inverses by a
+monomial $M$ in the $u_x$ and use
+$W=MW\sum_{j=0}^{d-1}(1-M)^j+(1-M)^dW$
+to get membership in the original algebra. Padding by the anchor
+gives $P Z_{a_0}^{J-D}$ as a sum of products of $d$ differences
+and $J-d$ free atom monomials for a common $J\ge D$.
+Choose fixed $N$ so any $N-D$ rows contain $J-D$ copies of some
+anchor. Expand $P F^{N-D}$ and replace each free $Z_x$ by
+$F+\sum_y p_y(Z_x-Z_y)$. Multiplication by $nF^{n-N}$ now realizes
+the same table derivatives by orders $j=d,\ldots,N$ with bounded
+coefficients times $n/(n)_j$. Each raw mixed derivative divided
+by the sample likelihood has norm $O(n^{j/2})$ in $L^2$ by the
+centered score calculation in Section~\ref{sec:orders}.
+Conditioning on the table proves the desired bound there.
+
+For the refinement return to the \emph{original} $L$. For raw
+sample mass $R$, the ratio $LR/R$ is bounded pointwise by $Cn$
+from the derivative multipliers. Coarsening takes conditional
+expectations of this ratio. Reveal the three-way vote,
+coin and all tied rows. Conditional on the table and coin, the
+refined ratio is constant on strictly positive votes. Bounding
+conditional variance about this value, or zero when unavailable,
+adds at most $Cn^2\Pr_p(\bar R\le0)\le Cn^2e^{-cn}$ to the squared
+norm. This proves \eqref{eq:tiny-score} also for any coarsening.
+
+Take mixing densities $g\pm\delta L^*b$, with $\delta=c_0\rho$
+small enough that both dominate $g/2$. The values differ by
+$2\delta\int b\,Lv_n=\delta(1+o(1))$. The mixed report laws are
+$Q_0\pm\delta\Delta$ where $Q_0=\int g Q_p$, $\Delta=\int b LQ_p$.
+By Cauchy--Schwarz and \eqref{eq:tiny-score},
+\[
+        \sum_{w:Q_0(w)>0}\Delta(w)^2/Q_0(w)
+             \le C n^{2-d}\int b^2/g\le C' n^{2-d}.
+\]
+The relative entropy over $B$ markets is at most
+$CB\delta^2 n^{2-d}\le C c_0^2$ by $\rho\le s_d$. Take $c_0$
+small to bound total variation away from one. Two-point testing
+gives both lower bounds, taking the known price at the midpoint
+of the two values. The mixing laws and this price may depend on
+$(n,B,h)$. \hfill$\square$

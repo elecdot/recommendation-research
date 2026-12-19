@@ -1,0 +1,176 @@
+\section{How often must a cautious system buy a useless audit?}
+\label{sec:audit-game}
+
+A bound on decision error does not state what an extra measurement
+will actually be worth. We now let the platform decide both what
+evidence to buy and which decisions to change. Even an optimal
+procedure may have to buy when the extra evidence is worth exactly zero.
+
+Use the three-sign setting of Section~\ref{sec:sharp}.
+A new market supplies a fresh profile $(X,Y,Z)$, with the first
+two answers revealed. The default predicts $-XY$. At a known cost
+$c\in[0,1]$ in units of hits the platform can switch to $XY$.
+Each of the four contexts can make a different decision. The benchmark
+knows the mean profile law $p_*$ and optimizes each context, paying the
+same switch cost. Before seeing any new request the platform may pay
+an additional fee $\kappa\ge0$, amortized per request, to commission
+a panel of $M$ independent new markets from the same mixing law.
+Each supplies just one bit, the product of all three signs from one
+random representative. The new request is independent of that panel.
+The objective is expected regret against the benchmark including
+any panel fee.
+
+For a context $(x,y)$ put
+\begin{align}
+ d_{xy}&=1+x\,\E X+y\,\E Y+xy\,\E XY, \\
+ G_{xy}&=T+x\,\E YZ+y\,\E XZ+xy\,\E Z-cd_{xy}
+          =T+l_{xy}.\label{eq:context}
+\end{align}
+Here all means are under $p_*$ and $T=\E XYZ$.
+The context has probability $d_{xy}/4$. If positive, the conditional
+gain from switching is $G_{xy}/d_{xy}$. Thus the total pre-fee regret of
+switch probabilities $\pi_{xy}$ is
+\[
+        \tfrac14\sum_{x,y}\big((G_{xy})_+-\pi_{xy}G_{xy}\big).
+\]
+In an empty context $G_{xy}=0$, so no conditional convention is needed.
+
+Call a population indifferent when $G_{xy}=0$ for every context.
+Even perfect information cannot improve these decisions. For a tolerance
+$q\in[0,1]$, require the probability of commissioning (including at zero fee) to be at
+most $q$ at \emph{each} such population in the class. There is no
+constraint at other populations. The choice $q=1$ is unrestricted.
+
+\begin{theorem}[Price of limiting unnecessary audits]\label{thm:audit}
+Suppose $n,B,M\to\infty$ at arbitrary relative rates and
+$nh_n^2\to\tau\in[0,\infty]$ for the sign-coordinate variation class
+of Theorem~\ref{thm:sharp}. Write $w=\min(1,\tau/6)$ and
+\[
+ D_c(w)=
+ \begin{cases}
+ w/2, & 0\le w\le 1-c,\\[1mm]
+ (1-c)\big(1-(1-c)/(2w)\big),&1-c<w\le1.
+ \end{cases}
+\]
+The limiting minimax regret including the audit fee is
+\begin{equation}\label{eq:frontier}
+      D_c(w)-q\big(D_c(w)-\kappa\big)_+ .
+\end{equation}
+The procedure attaining this limit need not know $h_n$ or $\tau$.
+The lower bound holds even if the analyst has the exact law of the
+old table and purchasing reveals the full mixing law.
+For all $B\ge2,n\ge2,M\ge1$, the same procedure has regret at most
+\eqref{eq:frontier} evaluated at $w=\min(1,(n-1)h_n^2/6)$ plus
+$C_0 B^{-1/2}+M^{-1/2}$ with an absolute constant $C_0$.
+\end{theorem}
+
+For example, if $c=0.1$, $\tau=3$, $\kappa=0.04$, the best limiting
+worst risk is $0.25-0.21q$. The unrestricted optimum is 0.04.
+Whenever $\kappa<D_c(w)$, attaining the unrestricted optimum forces
+the supremum of the purchase probabilities over indifferent
+populations to tend to one. The worst populations can depend on $n$.
+This need not be true for each fixed indifferent population.
+
+\begin{proof}
+\emph{Action and purchase rule.}
+Use the two numbers $U,V$ in Proposition~\ref{prop:adaptive}.
+Take $e=[V]_0^1$ and $t=[U]_{-1}^1$ if $V<1$, and $t=0$
+otherwise. Estimate $d_{xy},l_{xy}$ from the mean of all table
+features, writing $\widehat d_{xy},\widehat l_{xy}$. The estimated
+$d$'s are nonnegative with sum four, since the two-answer cells
+are directly observed in every table.
+Start with the four intervals
+\[
+ [t+\widehat l_{xy}-e,\ t+\widehat l_{xy}+e].
+\]
+Clip both endpoints separately to the natural range
+$[-(1+c)\widehat d_{xy},(1-c)\widehat d_{xy}]$.
+For an interval $[L,H]$ use the dominant action if wholly on one
+side of zero. Otherwise switch with probability $H/(H-L)$.
+Use the default at a zero-width tie. Denote the resulting worst
+scaled regret by $r_{xy}$, either zero or $-LH/(H-L)$.
+Set $r=\sum r_{xy}/4$. If $r>\kappa$ commission the panel with
+probability $q$ and use the sign of its estimated net gain in
+each context. Otherwise, or when declining, use the interval actions.
+The cap holds even conditional on the old data.
+
+\emph{Why a single bound covers all four decisions.}
+For an interval crossing zero put $a=-L,b=H$.
+Then $a+b\le 2e$, $0\le a\le(1+c)\widehat d_{xy}$ and
+$0\le b\le(1-c)\widehat d_{xy}$. The maximum of $ab/(a+b)$
+under these constraints is concave in $(e,\widehat d_{xy})$.
+Indeed the objective is concave on the positive quadrant by
+differentiation, continuous at zero, and convex combinations of
+feasible pairs remain feasible at the averaged bounds.
+Thus the average of the four maxima is at most the maximum at
+$(e,1)$, namely $D_c(e)$. This follows by taking $a=b=e$
+when permitted and otherwise $b=1-c$, $a=2e-b$.
+In particular $D_c$ is concave and nondecreasing.
+
+Write $d_*=(n-1)\operatorname{tr}(C)/6$ for the latent sample
+quantity in \eqref{eq:monitor}. The proof of
+Proposition~\ref{prop:adaptive} gives
+\[
+ \E (|t-T|-e)_+\le C/\sqrt B,\qquad
+ \E|e-\min(1,d_*)|\le C/\sqrt B .
+\]
+On $d_*\le2$ use the conditional deviations there, and on $d_*>2$
+use the conditional probability $O(1/B)$ of $V<1$.
+The estimates of $d_{xy}$ and $l_{xy}$ each have expected absolute
+error $O(B^{-1/2})$ by bounded independent markets.
+Before clipping, the expected distance of $G_{xy}$ to each interval
+is therefore $O(B^{-1/2})$. Clipping adds at most
+$(1+c)|d_{xy}-\widehat d_{xy}|$ since the true gain lies in the
+corresponding true natural range. The regret is Lipschitz with
+constant one in the scaled gain. Without the panel the regret is at most $r$ plus a nonnegative
+remainder of expectation $O(B^{-1/2})$. With the panel, replacing $T$ by the sample
+mean of the new bits gives expected absolute error at most
+$M^{-1/2}$, and using the estimated sign costs at most the sum of
+the two plug-in errors. This bound holds averaged over the independent
+panel, with no selection effect on the old error bound.
+
+Set $F_q(r)=r-q(r-\kappa)_+$. The expected total cost is bounded by
+$\E F_q(r)+O(B^{-1/2}+M^{-1/2})$, with coefficient one on the
+panel term. Both $F_q$ and $D_c$ are concave, nondecreasing and
+one-Lipschitz. Use $r\le D_c(e)$, Jensen's inequality and
+$\E d_*\le(n-1)h_n^2/6$ to finish the upper bound.
+
+\emph{One law for both urgent and useless purchases.}
+Suppose $c<1$ and $w>0$. The interval of length $2w$ maximizing
+the two-action regret at price $c$ inside $[-1,1]$ is centered
+at $c$ when possible, and otherwise has upper endpoint one.
+Its deviations on either side of $c$ attain $D_c(w)$.
+Contract both endpoints by a fixed small fraction toward $c$
+and call the resulting interval $[t_-,t_+]$ with midpoint $t_0$.
+Choose $s$ strictly between its half-width and $w$.
+Consider also $t=c$. At all three values take the interior row laws
+and nuisance matrices
+\[
+ p_t(x,y,z)=\tfrac18(1+txyz),\qquad
+ C_t=s I+(t_0-t)P ,
+\]
+with the complementary swap matrix $P$ from the proof of
+Theorem~\ref{thm:sharp}. These matrices are positive definite
+with trace $6s<\tau$. At every point $Ap_t=0$ and
+$R p_t+C_t=(1+s)I+t_0P$. Lemma~\ref{lem:common} supplies three
+admissible mixing laws giving exactly the same archive law for all
+sufficiently large $n$. The average row law at each is exactly $p_t$.
+Every context therefore has probability $1/4$ and gain $t-c$.
+The middle population $t=c$ is indifferent. Equivalently, once
+the two endpoint mixing laws are constructed, a convex combination
+produces the indifferent one because the observed means are both zero.
+
+The purchase probability $\lambda$ is common and at most $q$.
+Write $z$ for the joint probability of declining and switching,
+averaged over the four contexts. It is common at the two endpoints
+and $0\le z\le1-\lambda$. Their risks are at least
+$\lambda\kappa+(c-t_-)z$ and
+$\lambda\kappa+(t_+-c)(1-\lambda-z)$, respectively.
+Minimizing their maximum over $z$ gives the lower bound
+\[
+ \lambda\kappa+(1-\lambda)
+         \frac{(c-t_-)(t_+-c)}{t_+-t_-}.
+\]
+Minimize this affine function over $0\le\lambda\le q$ and remove
+the contraction. When $w=0$ or $c=1$ nonnegativity suffices.
+\end{proof}

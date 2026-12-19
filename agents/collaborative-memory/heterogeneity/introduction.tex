@@ -45,8 +45,10 @@ independent. Under unrestricted variation we show the following.
  $n$ and suitable variation (Theorem~\ref{thm:higher}).
 \end{itemize}
 
-The main positive result concerns what the archive can learn about
-\emph{its own ambiguity}. Suppose the root mean squared displacement
+Can the analyst attain the risk of someone who knows a heterogeneity
+bound, without being given that bound? This is adaptation in
+worst-case decision risk. The actual market variance can remain
+impossible to estimate consistently even if adaptation succeeds. Suppose the root mean squared displacement
 of population feature means is on the scale of a sampling standard
 error. Then the full limiting problem for finite actions with losses
 depending on the mean profile law reduces to a positive semidefinite
@@ -61,6 +63,18 @@ For three binary answers the sharp regret ranges from zero to the
 cost of a fair coin, and an explicit procedure adapts using only
 a pair of scalars (Proposition~\ref{prop:adaptive}).
 
+We then ask which comparisons to keep in a future audit. A
+recommendation can depend on the two revealed answers. We solve
+the tradeoff between worst regret and the frequency of paying for
+evidence on populations where it is worth exactly zero
+(Theorem~\ref{thm:audit}). A separate procedure gives simultaneous
+finite-sample bounds and chooses whether to collect an additional
+bit in future markets (Section~\ref{sec:finite}). It succeeds in
+some settings where assuming identical markets fails, and can
+overpay near indifference. Proposition~\ref{prop:joint} shows how
+one decision rule can provide the conditional guarantee, honor a
+cap on unnecessary purchases and attain the sharp limiting risk.
+
 \paragraph{What the comparison costs.}
 If any one comparison is known before logging, a running total of
 its per-row utility difference is sufficient. If individual rows can
@@ -73,6 +87,16 @@ alternative. We study evaluation on complete profiles under specified
 question sampling. Feedback that changes with the displayed rule
 would require a separate exposure model.
 
+\paragraph{Relation to the companion calculations.}
+The article on retaining comparison winners in this investigation
+reuses Section~\ref{sec:collapse} and the finite-support derivative
+calculation of Section~\ref{sec:orders}. These arguments are common
+background for two extensions of the same experiment. The present
+article asks which changes to a shared rule can be justified from the
+old tables, and when a new audit is worth ordering. The other asks
+what survives when an additional recorded bit must also serve the
+current population.
+
 \subsection{Connections and distinctions}
 
 \paragraph{Aggregation and missing matches.}
@@ -84,8 +108,9 @@ Recent work on label proportions, broken samples and hidden pairs
 uses or quantifies the dependence left in the counts of a common
 population \cite{apple,bi,hang}. In particular the centered product
 estimator for a fixed population has a direct antecedent in
-\cite[Lemma 3.1]{apple}. Here even the law generating a single
-market's counts can vary freely. Lin \cite{lin} studies the laws of
+\cite[Lemma 3.1]{apple}. Chen et al.\ \cite{chen} give a general model of hidden correspondence
+graphs for independent pairs. Here a single market's population law can
+itself vary freely. Lin \cite{lin} studies the laws of
 partial sums of an exchangeable sequence at \emph{all} sizes.
 For the alphabet $\{0,1,2\}$ and the sum of the entries, all sizes
 identify the mixing distribution in his setting. With one large size

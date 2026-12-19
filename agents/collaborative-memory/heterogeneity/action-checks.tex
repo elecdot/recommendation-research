@@ -1,0 +1,88 @@
+\section{Exact checks and limitations}\label{sec:action-checks}
+
+\paragraph{A finite difference construction.}
+One can independently verify the possibility of ambiguity with all
+ties disclosed without differential operators. Use four row values
+$-2,-1,1,2$ as the reported feature and $f=(1,-1,-1,1)$.
+Take $n=6$ and the histograms $h_0=(3,0,0,3)$ and $h_1=(2,1,1,2)$.
+They give the same sum and strict positive majority. The respective
+values of the leave-one-out statistic $L$ are one and $1/3$.
+For $c=(3,1,1,3)$, each $z\le h$ defines an atom
+$p_z=(c+z)/(|c|+|z|)$ with signed weight
+\[
+ W_h(z)=(-1)^{n-|z|}(|c|+|z|)^n\prod_i\binom{h_i}{z_i}.
+\]
+For a homogeneous probability $P_o$ of a histogram-based report
+outcome $o$, $\sum_z W_h(z)P_o(p_z)$ is an $n$th order finite
+difference of $P_o(c+z)$. Only the monomial with exponent $h$
+survives. Its contribution is $n!$ times the report indicator on
+$h$. Thus the normalized positive and negative parts of
+$W_{h_0}-W_{h_1}$ give identical laws including tied histograms.
+Their gain difference is given by the same calculation for half
+the expectation of $L$.
+The program \texttt{check\_records.py} checks all 58 report outcomes
+with rational numbers. The tie probability is $1671680/14587753$
+and the value gap $30/14587753$. This is an exact witness,
+without an assertion that the gap is large.
+
+\paragraph{Controls.}
+A second calculation at sizes 8, 9 and 10 checks two comparison
+windows by applying the filtered adjoint. Every outcome residual is
+zero. Replacing the reduced degree $s$ by the original size $n$
+in the threshold shifts incorrectly leaves 18, 26 and 31 nonzero
+residuals. Two separate polynomial programs
+\texttt{check\_departure.py} and \texttt{check\_tiny.py} verify
+the three orders in \eqref{eq:tiny-rate} by symmetry-reduced
+rational ranks and by expanding binary coefficients directly.
+The second checks the cancellations on 3,244 ordered tuples.
+
+\paragraph{Deployment interpretation.}
+Our rate at zero deployment loss in the unrestricted model is a
+warning about evaluation without new rewards. It does not preclude
+a good policy. Measuring its value can demand information that the
+policy does not use. If the target utility is known in time to
+store a dedicated statistic, if subsequent rewards arrive, or if
+a central coordinator can retain the running total of all the
+leave-one-out estimates, the lower bound on the direct action bit
+does not describe that system. The small-radius formula depends on a
+bound on every lower population sign moment and a common sample size.
+The constants, sizes required and cost of computing the rank test
+are not claimed to be favorable when the number of answers increases.
+
+\paragraph{A test that distinguishes exponents.}
+For $k=7,8$ a separate program \texttt{joint\_referee.py}
+computes the three separating degrees as $4,6,7$, using rational
+arithmetic on symmetry-reduced multigraph rows. With $h=n^{-2}$
+and $B=n^{11}$ the rate is $n^{-7/2}$.
+Interpolating from smaller dimensions by guessing a middle degree
+of five would give $n^{-4}$. The two-color and three-color
+identities are also checked independently using
+\texttt{graph\_degree.py} and \texttt{check\_colors.py}.
+Figure~\ref{fig:orders} shows what the different powers mean for
+data requirements.
+
+\begin{figure}[!htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[width=.87\linewidth,height=6cm,
+    xlabel={Number of markets on a power scale, $u=\log_n B$},
+    ylabel={Error exponent $z$},grid=major,grid style={black!9},
+    tick label style={font=\small},label style={font=\small},
+    xtick={0,2,4,6,8,10,12,13,15,17},ytick={0,1,2,3,4,5},
+    xmin=0,xmax=17,ymin=-.12,ymax=5.7,
+    legend style={at={(.02,.98)},anchor=north west,font=\footnotesize,draw=none}]
+\addplot[thick,teal] coordinates {(0,0)(2,0)(8,3)(10,3)(12,4)(13,4)(15,5)(17,5)};
+\addlegendentry{Best of three orders}
+\addplot[orange!85!black,dashed,thick] coordinates {(0,0)(2,0)(8,3)(17,3)};
+\addlegendentry{First order only, degree four}
+\addplot[only marks,mark=*,ink] coordinates {(11,3.5)};
+\node[anchor=south east,font=\scriptsize,text=ink] at (axis cs:10.95,3.52)
+    {$B=n^{11}$};
+\end{axis}
+\end{tikzpicture}
+\caption{Seven or eight signs at radius $h=n^{-2}$. Risk has order
+$n^{-z}$ for $B=n^u$. Horizontal portions correspond to bias that
+cannot yet be reduced by using higher-degree table statistics.
+These exponents are theoretical, with constants suppressed.}
+\label{fig:orders}
+\end{figure}

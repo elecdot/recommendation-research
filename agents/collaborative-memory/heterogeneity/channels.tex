@@ -1,0 +1,74 @@
+\subsection{Three ways to defeat a wider interpretation}\label{sec:channels}
+
+The sample parity, the pointwise deployment obligation and the
+absence of private state are consequential.
+
+\paragraph{Odd sample size.}
+For $n=2r+1$ consider sign profiles with
+$p_\theta(x)=2^{-k}(1+\theta f(x))$, where $f$ is the product
+of the $k$ signs and $|\theta|\le a\le1$. Even the exact law of
+the full ordered sample leaves minimax absolute error exactly
+\[
+                 a^{n+1}\binom{2r}{r}/4^n
+\]
+for the trained value. Indeed it gives precisely the mixing moments
+up to order $n$, since the row likelihood is affine in $\theta$ and
+products of distinct row votes recover the moments. Write
+$m_n(\theta)=\E_\theta S_n$. Differentiating a binomial tail gives
+$m'_n(\theta)=n\,2^{-2r}\binom{2r}{r}(1-\theta^2)^r$, so
+$\theta m_n(\theta)/2$ has leading coefficient
+$(-1)^r2^{-n}\binom{2r}{r}$ at degree $n+1$.
+By the Chebyshev alternation property, the minimum uniform norm of
+a monic polynomial of degree $n+1$ on this interval is
+$a^{n+1}2^{-n}$. The product gives the asserted error. For clarity,
+a polynomial approximation gives an upper bound by integration.
+For the lower bound a unit total variation signed measure annihilating
+the first $n$ powers and constants realizes the uniform approximation
+distance by duality. Its two parts have mass one half, so normalizing
+them gives indistinguishable priors separated by twice that distance.
+Since the upper bound uses only the votes, at $a=1$ this error also
+holds for the full simplex. It is exponentially small in $n$, but
+cannot be neglected when the number of markets is unrestricted.
+
+The remaining two examples return to even sample size.
+
+\paragraph{Fidelity on only one side.}
+Suppose \eqref{eq:action_fidelity} holds only for
+$1/5\le\theta\le5/7$. With public probability $\beta=7^{-n}$
+deploy the randomized audit sign of conditional mean $L$.
+Otherwise always predict the positive direction. The probability
+of a negative action is at most $\beta$, while even the event of
+all negative votes has probability at least $\beta$ under the
+original majority. Hence deployment has no expected loss relative
+to majority. With $B\beta\to\infty$, the audit signs give consistent
+valuation of the original policy at zero deployment loss.
+
+\paragraph{One hidden bit between markets.}
+Now allow a local mechanism to pass one private bit to a later market.
+Keep the full pointwise requirement with $\delta=0$.
+Use groups of three successive markets. Deploy majority in the
+first and privately keep an audit sign $D$ of conditional mean $L$.
+On the next two markets deploy majority off ties. On ties, use
+$U_2$ and $U_3 D$ respectively with fresh independent public fair
+coins $U_i$. The deployed bit is still the entire message at each
+market. Even given the private past the actions meet the requirement.
+With $Z_i=U_i A_{{\rm act},i}$, independence gives
+\[
+ \E Z_2=q,\qquad \E Z_3=2q V_n,\qquad
+ q=2^{-n}\binom n{n/2}\E_\Pi(1-\theta^2)^{n/2}.
+\]
+For $V_n\le1/2-\eta$, the uniform approximation to $|\theta|/2$,
+$1-\theta^2\ge1-|\theta|$, Jensen's inequality and the largest
+binomial coefficient give
+$q\ge [2\eta-2/\sqrt n]_+^{n/2}/(n+1)$.
+Take $\eta=n^{-1/4}$ and $r_n=n^{-n/8}/(n+1)$. Then
+$q\ge r_n$ in this case for large even $n$.
+For $B=n^n$ markets the two empirical means have errors at most
+$\eta r_n/8$ with probability tending to one uniformly, by
+independence across groups. If the first estimate is below
+$r_n/2$ report $1/2$. Otherwise return the ratio of the estimate
+of $\E Z_3$ to twice that of $\E Z_2$, clipped to $[0,1/2]$.
+On the specified event either branch has error at most $\eta$.
+This shows why transmitting private information across markets
+must be addressed even when \emph{each} recorded bit is the actual
+deployment. The example uses an extremely large number of markets.

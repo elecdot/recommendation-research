@@ -361,3 +361,43 @@ menu with continuous regret losses, proving the final necessity.
 The condition uses the same metric as the variation budget. Arbitrary
 rescaling can change the budget. Failure is existential in the target.
 An affine utility, for instance, is directly estimable in either case.
+
+\paragraph{Adaptation need not estimate the actual variance.}
+Take a binary row with success probability $p$ and report the sum.
+For two fixed positive $\tau_i$ and large $n$, consider
+\[
+ \Pi_i=(1-16\tau_i/n)\delta_{1/2}
+       +(8\tau_i/n)(\delta_{1/4}+\delta_{3/4}).
+\]
+Then $n\operatorname{Var}_{\Pi_i}(p)=\tau_i$. Even observing each
+market's $p$ leaves the total variation distance of the two
+experiments at most $16B|\tau_1-\tau_2|/n=o(1)$ for $B=o(n)$.
+The binary map satisfies \eqref{eq:sphere}. Estimating a valid
+constraint for decisions can suffice even when the actual variance
+cannot be recovered.
+
+\paragraph{A finite failure of adaptation.}
+For $\phi(x)=x$ on $\{-1,0,1\}$ take $f(x)=x^2$.
+A triple $(i,j,k)$ denotes row probabilities $(i,j,k)/7$,
+mixed equally with the reflection $(k,j,i)/7$. Use the two mixtures
+below, with weights divided by 54.
+\begin{center}
+\small
+\begin{tabular}{@{}llcc@{}}
+\toprule
+ & Triples with weights & $T=\E_\Pi p f$ &
+ $C=3\operatorname{Var}_\Pi(p\phi)$\\
+\midrule
+A & $2(2,2,3),\,39(1,4,2),\,13(1,3,3)$ & $179/378$ & $31/294$\\
+B & $52(2,3,2),\,1(1,5,1),\,1(1,2,4)$ & $215/378$ & $1/98$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Expanding the reflected mixtures of
+$(i z^{-1}+j+kz)^4/7^4$ gives identical coefficients in all nine
+positions. The laws differ at five rows. With the exact four-row law
+the analyst knows $D=T+C$. Knowing that $C$ is bounded by $C_i$
+allows error at most $C_i/2$ using the midpoint of $[D-C_i,D]$.
+The target difference $2/21$ exceeds $(C_A+C_B)/2$, so one rule
+cannot attain both known-budget guarantees. This example does not
+require the asymptotic construction.

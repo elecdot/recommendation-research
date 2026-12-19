@@ -1,0 +1,197 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,booktabs,microtype,graphicx}
+\usepackage{xcolor,pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{154563}
+\definecolor{teal}{HTML}{006C66}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=teal,citecolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Id}{\mathrm{Id}}
+\setlength{\emergencystretch}{1.5em}
+\title{\bfseries Remembering Who Won Can Lose the Value of Winning\\[2mm]\large Exact ambiguity, action quality and the cost of misspecification}
+\author{Collaborative memory investigation \quad$\cdot$\quad Research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Each population retains sums of features and the empirical winners
+of several comparisons. Can these records reveal how much it was worth
+choosing the winners? Over arbitrary mixtures of populations we compute
+the limiting minimax ambiguity, even if complete samples are disclosed
+at every tie and the analyst knows the exact law of the reports.
+For even group size $n$, suppose one local bit must itself be the
+deployed direction. Under a uniform per-population deployment loss
+allowance $\delta$, the worst absolute error in valuing the
+full-sample majority policy across $B$ populations has order
+$(1+B\delta)^{-1/2}$. We distinguish a recorded
+direction from a message decoded with the table. Finally, for all
+single and pair counts of binary responses we characterize the effect
+of departures from a pure interaction model. Consistency can fail
+at departures smaller than the sampling standard error. For smaller
+departures a graph coloring argument determines three optimal Taylor
+orders, trading bias for sampling error.
+\end{abstract}
+
+\section{The archive still contains the action}
+
+Suppose an analyst wants to evaluate a decision on a new person in
+each of many populations. The archive records which of two alternatives
+was selected from a local training sample and the exact marginal
+counts that were kept. No future outcome labels come back. A
+comparison rule can be much smaller than its training data. Could
+preserving the decision preserve the evidence needed to audit it too?
+
+For example, let the first two answers of a person be binary signs.
+A proposed rule predicts their product for the third answer, and a
+second rule predicts the opposite. The better rule on a sample is
+given by the sign of the sum of all three-way products. One bit
+encodes this direction. Even recording the empirical winner and
+all pair counts in each market can leave a limiting worst absolute
+error of $1/4$ in estimating the learned gain over a coin, the same
+as reporting the midpoint of the entire range. This limit holds
+when we allow arbitrary mixing of the distributions of complete
+responses. The exact aggregate law, including all the tied samples,
+can agree at each finite group size in the lower bound.
+
+\paragraph{Which record is available?}
+Each market has $n$ rows from its own law $p$. These laws are
+independent draws from an unknown mixing distribution, which
+may vary with $n,B$ in the minimax problem. For a binary direction
+write $f\in\{-1,1\}$ for the row vote. Let $S_n$ be the direction of
+the full-sample majority with a fresh independent fair tie coin.
+The value $V_n$ is its gain over a coin on new people in those
+populations, averaged over training and the populations.
+In the last three rows of Table~\ref{tab:contracts}, $n$ is even
+and sufficiently large. The prescribed policy being valued is always
+majority, including when probes deploy other actions.
+
+\begin{table}[!htbp]
+\centering\small
+\begin{tabular}{@{}p{.29\linewidth}p{.36\linewidth}p{.265\linewidth}@{}}
+\toprule
+Alongside the exact table & Constraint & Scope\\
+\midrule
+Fixed finite comparisons & Nonconstant integer scores and fixed margins.
+Full samples allowed near ties &
+Continuous average target, any growing $B,n$\\[2mm]
+Actual direction bit & Each local rule loses at most $\delta$
+in expectation for every row law and public past &
+Full simplex, all $B$, target $V_n$\\[2mm]
+Any bit decoded with the table & Same local requirement, including
+fresh public randomization &
+Matching rate for $B\le e^{\alpha n}$\\[2mm]
+Majority bit and public tie seed on every market &
+All lower population sign moments bounded by a known radius $h$
+per market. $|\E_p f|\le a$ with $0<a<1$ &
+$k\ge5$ binary answers, all $B$, target $V_n$\\
+\bottomrule
+\end{tabular}
+\caption{The bit protocols permit no private state across markets.
+Section~\ref{sec:channels} gives counterexamples when this changes.
+The table itself is given without a space charge.}
+\label{tab:contracts}
+\end{table}
+
+\paragraph{What is new in the calculation?}
+The count polynomials obey the integer trade and Euler equations
+of the Gel'fand--Kapranov--Zelevinsky system
+\cite[eqs.~(5)--(7)]{mano}. The adjoint perturbation of a mixing
+density has a direct antecedent in \cite[Theorem~1]{le}. Classical
+approximation duality, testing and interval decisions are related
+to \cite{cai,poly,stoye}. Section~\ref{sec:collapse} repeats the
+single-size result of the companion study on aggregate decisions
+to make this article self-contained. When the analyst can also see a
+thresholded comparison, the same equation produces a boundary error.
+Composing with an operator that kills a boundary term has a direct
+precedent in incomplete hypergeometric systems
+\cite[Theorem~1 and eq.~(4)]{nt}. Here the remaining exponents lie
+on a bounded number of integer levels. The same filter kills all
+reports at once and retains its differential limit on the simplex.
+Theorem~\ref{thm:records} removes this error exactly with a bounded
+number of extra derivatives, including when ties can report arbitrary
+information. This exact cancellation is needed when the number of
+markets can grow arbitrarily quickly.
+
+Performance and inference can compete in adaptive experiments
+\cite{slw} and sequentially constrained inference \cite{acharya}.
+Here the signal to a later analyst is itself the direction deployed.
+The leave-one-out formula for a binary majority occurs in
+\cite[eq.~(37)]{braga}. Its application to the original sample
+size uses fair ties and even size. Theorem~\ref{thm:direct}
+and Proposition~\ref{prop:recoded} bound what any mechanism meeting
+a per-market deployment requirement can still reveal.
+Sections~\ref{sec:orders}--\ref{sec:departure} use a finite-support
+derivative calculation shared with the companion study, then a
+weighted linear system for the departure model. Here the target is
+the benefit of the trained rule on new users. The value of knowing
+the population's optimal direction can be different even with the
+entire law of the raw sample.
+
+The lack of quadratic and cubic relations in the complete binary
+graph model is related background \cite[Corollaries 4.9--4.10]{ds}.
+Our alternative proof in Appendix~\ref{sec:alternate} rules out relations
+on the additional zero-parity section, where new relations could
+appear. The graph construction in Section~\ref{sec:colors} resolves
+the stopping question explicitly, including arbitrary positive-order
+multiples of the target. Both approaches are given here.
+
+\input{collapse}
+\input{records}
+\input{channels}
+\section{A derivative bound for the full table}\label{sec:orders}
+For this section let the row utility $f$ have minimum polynomial
+degree $m\ge2$ in the released features. For $k$ signs and their
+single and pair features, the product of all $k$ signs has minimum
+degree $\lceil k/2\rceil$. Grouping into pairs gives sufficiency,
+and a product of fewer features omits some coordinate.
+More generally the definition of the minimum degree and linear
+duality supply a direction with the following properties.
+Write $(s)_j$ for the falling factorial.
+
+\input{lift}
+\input{departure}
+\input{tiny}
+\input{colors}
+\input{action-checks}
+\input{alternative}
+\newcommand{\preprint}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{thebibliography}{99}
+\small
+\bibitem{cai} T. T. Cai and M. G. Low. Testing composite hypotheses,
+Hermite polynomials and optimal estimation of a nonsmooth functional.
+\preprint{1105.3039}.
+\bibitem{le} D. Le, N. Bariletto, A. Rinaldo and N. Ho.
+Partial differential equation barriers to identifiability in infinite
+mixture models. \preprint{2608.08597}.
+\bibitem{mano} S. Mano and N. Takayama. Algorithm for direct sampling
+from conditional distributions of toric models. \preprint{2110.14992}.
+\bibitem{poly} Y. Polyanskiy and Y. Wu. Dualizing Le Cam's method
+for functional estimation, with applications to estimating the unseens.
+\preprint{1902.05616}.
+\bibitem{stoye} J. Stoye.
+\href{https://stoye.economics.cornell.edu/docs/ManyTreatments.pdf}{Minimax
+regret treatment choice with incomplete data and many treatments}. 2006.
+\bibitem{braga} U. Braga-Neto and E. Dougherty.
+\href{https://gsp.tamu.edu/wp-content/uploads/sites/71/2017/01/pap_PR_exact.pdf}{Exact performance of error estimators for discrete classifiers}.
+\emph{Pattern Recognition} 38, 1799--1814, 2005.
+\bibitem{slw} D. Simchi-Levi and C. Wang.
+\href{https://proceedings.mlr.press/v206/simchi-levi23a.html}{Multi-armed bandit
+experimental design. Online decision-making and adaptive inference}.
+AISTATS, 2023.
+
+\bibitem{acharya} J. Acharya, C. L. Canonne, Y. Liu, Z. Sun and H. Tyagi.
+Interactive inference under information constraints. \preprint{2007.10976}.
+\bibitem{nt} K. Nishiyama and N. Takayama.
+Incomplete A-hypergeometric systems. \preprint{0907.0745}.
+\bibitem{ds} M. Develin and S. Sullivant. Markov bases of binary
+graph models. \preprint{math/0308280}.
+\end{thebibliography}
+\end{document}

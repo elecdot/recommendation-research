@@ -1,0 +1,334 @@
+\section{Keeping a decision can still lose its value}\label{sec:records}
+
+A natural repair is to record the action selected before aggregation.
+For instance the analyst could retain which of two rules won a
+historical comparison in each market. We give the analyst all these
+actions and, on ties, even the full histogram of row types. We first
+consider a fixed finite collection of comparisons.
+
+Let $f_1,\ldots,f_L$ be integer functions on $\mathcal X$.
+In addition to $Y_n$ report for each $j$ whether
+$\sum_i f_j(X_i)$ is above, below or equal to $n c_j$, with fixed
+real thresholds $c_j$. Only nonconstant comparisons are permitted to trigger disclosure,
+and we omit all constant comparisons. Allow the report to include the
+entire sample whenever \emph{any} total is within a fixed constant
+$C$ of its threshold. Define
+\begin{equation}\label{eq:recordwidth}
+ W_g=\max\left\{|g(p)-g(q)|:\ p,q\in\mathcal K,\ Ap=Aq,\
+        (pf_j-c_j)(qf_j-c_j)\ge0\text{ for every }j\right\}.
+\end{equation}
+
+\begin{theorem}[Aggregation with comparison records]\label{thm:records}
+Under the assumptions of Theorem~\ref{thm:collapse}, the limiting
+minimax absolute error for $T_g$ with these additional reports is
+$W_g/2$. The limiting regret for purchase at the worst known price
+is $W_g/4$. The lower bounds still hold given the exact law of the
+whole report at each size.
+\end{theorem}
+
+The maximization permits ties at the population level. Its two
+endpoints must lie on the same weak side of each hyperplane.
+The theorem concerns the vector of all specified comparisons.
+An argmax alone need not reveal all of them.
+
+\begin{proof}
+For the upper bound take the same approximate fiber of $Y_n/n$
+as before, intersected with the reported half-spaces in $p$, relaxing
+each inequality by $n^{-1/4}$ and relaxing equality in both directions.
+Uniform concentration and compactness give coverage with probability
+$1-o(1)$ and width at most $W_g+o(1)$. The estimation and pricing
+rules of Theorem~\ref{thm:collapse} apply.
+
+For the lower bound assume $W_g>0$. Choose nearly maximizing
+$p,q$ with $Ap=Aq$ and strictly on the same side of every comparison.
+This reduction is valid even for a maximizing pair involving ties.
+First contract both slightly toward their midpoint. All comparisons
+except those tied at both endpoints are then strict. Move both a
+smaller fraction toward a common interior point off all the
+hyperplanes. This makes all remaining comparisons strict and puts
+the segment in the interior. Work on a fixed compact tube in the
+interior around that segment, away from the hyperplanes.
+
+\emph{Filtering out the boundary.}
+Consider one trade $v=a-b$ of size $r$. Write
+$\partial^a=\prod_x\partial_{p_x}^{a_x}$ in ambient coordinates
+of independent mass variables. For a table value $y$ and comparison
+pattern the conditional probability is a homogeneous polynomial
+$F$ of degree $n$ in those variables, obtained by summing the
+multinomial monomials. The normalized derivative
+$(\partial^a-\partial^b)F/(n)_r$ is homogeneous of degree $s=n-r$.
+At a residual histogram $h$ of $s$ rows, its coefficient is the
+multinomial coefficient of $h$ times the difference of the two
+report indicators on $h+a$ and $h+b$. The table condition agrees.
+Thus a surviving monomial must have for some $j$
+\[
+ \left|\sum_x h_x f_j(x)-n c_j\right|\le C',
+\]
+where $C'$ depends only on the fixed trade, comparisons and $C$.
+This includes any full-histogram report near a boundary. Row order
+given a histogram is uniform independently of $p$, so disclosing
+order there adds no information.
+
+Write $E_j=\sum_x f_j(x)p_x\partial_{p_x}$.
+These commuting operators are diagonal on monomials $p^h$ with
+integer eigenvalues $\sum h_x f_j(x)$. For this trade put
+\[
+ B_{j,n}=\{l\in\mathbb Z:\ |l-nc_j|\le C'\},\qquad
+ \mathcal B_n=\prod_{j=1}^L\prod_{l\in B_{j,n}}(E_j/s-l/s).
+\]
+There are boundedly many factors. Applying $\mathcal B_n$ to the
+normalized derivative annihilates all the surviving monomials,
+for every outcome and every sufficiently large $n$.
+
+\emph{Restriction to the simplex.}
+On a homogeneous function of degree $s$ restricted to total mass one,
+$E_j/s$ acts as multiplication by $pf_j$ plus
+$s^{-1}\sum_x p_x f_j(x)L_x$. This follows by writing the homogeneous
+extension as total mass to power $s$ times the function of the normalized
+probabilities. The normalized ambient derivative restricted to the
+simplex acts as $U_{a,n}-U_{b,n}$ by the same calculation with one
+mass variable at a time. All intermediate polynomials in the filter
+have degree $s$. Hence we have an exact annihilator on the simplex
+obtained by composing the restricted filter with
+$n(U_{a,n}-U_{b,n})$ and finally multiplying on the left by
+\[
+                 \left(\prod_{j,l\in B_{j,n}}(pf_j-l/s)\right)^{-1},
+\]
+where the product ranges over the same pairs as in the filter.
+For large $n$ the denominator and its reciprocal have uniformly
+bounded derivatives of every fixed order on our tube, and the
+denominator is bounded away from zero there.
+Each derivative part of a filter factor carries a factor $1/s$.
+Thus the normalized filter is the identity plus $O(1/n)$ in
+coefficients and any fixed number of their derivatives. The order
+is uniformly bounded, even if the number of integers in a window
+varies with $n$.
+
+Take the same linear combination of these operators as for $q-p$
+in Lemma~\ref{lem:trade}. The result is an exact annihilator of the
+whole report converging in coefficients with derivatives to
+$\partial_{q-p}$. Apply its adjoint to the smooth tube density of
+Theorem~\ref{thm:collapse}. The signed density integrates to zero
+against every probability, including their sum. Its positive and
+negative parts again approximate the endpoint masses. Normalizing
+gives exact equality of report laws and a target separation arbitrarily
+close to $W_g$, proving both lower bounds.
+\end{proof}
+
+\subsection{The price of requiring one bit to serve the current user}
+\label{sec:fidelity}
+
+Let $f$ be a sign function outside $\mathcal F=\operatorname{span}(1,\phi_1,\ldots,\phi_d)$ and take the full
+simplex of row laws. Given a rule direction $A_{\rm act}\in\{-1,1\}$, a new
+row yields success $(1+A_{\rm act} f(X))/2$. Write $\theta=pf$,
+$R_i=f(X_i)$, $\bar R=n^{-1}\sum_i R_i$, and $S$ for the sign of
+$\bar R$ with independent fair tie breaking. The value of this
+specific learned majority policy over a fair coin is
+\[
+ v_n(p)=\theta\,\E_p S/2,\qquad V_n=\E_\Pi v_n(p).
+\]
+It satisfies $0\le|\theta|/2-v_n(p)\le n^{-1/2}$ uniformly since
+an incorrect sign costs at most $|\bar R-\theta|$.
+Thus Theorem~\ref{thm:records} applies to this changing target by
+uniform approximation. For the binary parity comparison with full
+pair counts and at least three items, the limiting worst absolute
+error is $1/4$, unchanged by saving $S$. Indeed the positive-parity
+law and the uniform law have equal reported means, and the values
+of $|\theta|/2$ differ by $1/2$ while the signs are weakly compatible.
+
+Now allow the system to \emph{choose} the bit as long as it directly
+records the direction deployed. The analyst receives $Y_n$ and this
+single direction from each market. A fresh market may use a different
+recording rule based on previous reports and independent public
+randomness. The local mechanism can use only the current data, past public
+reports and fresh independent random seeds. There is no private
+state carried between markets, and no separate channel for rewards. For every possible past, require for every $p$
+\begin{equation}\label{eq:action_fidelity}
+          \theta\,\E_p A_{\rm act}/2\ge v_n(p)-\delta ,
+\end{equation}
+averaging over the new rows and fresh randomization. The target remains
+the value of the prescribed majority rule. The analyst knows the
+recording protocol and the independent public coins.
+
+\begin{theorem}[Distribution-free price of an action record]\label{thm:direct}
+For all sufficiently large even $n$, $B\ge1$, $0\le\delta\le1$,
+in the model just described the minimax expected absolute error
+for $V_n$ and the minimax regret at the worst known price have order
+\begin{equation}\label{eq:direct}
+                 (1+B\delta)^{-1/2}.
+\end{equation}
+The constants can depend on $f,\phi$. One additional audit bit per
+market gives order $B^{-1/2}$ with no deployment loss.
+\end{theorem}
+
+\begin{proof}
+\emph{Upper bound.}
+For even $n$ the bounded statistic
+\[
+ L=|\bar R|-\mathbf1\{\bar R=0\}
+    =\frac1n\sum_i R_i\,\operatorname{sign}\Big(\sum_{j\ne i}R_j\Big)
+\]
+has expectation $2v_n(p)$. For the identity, dropping one row leaves
+a nonzero majority unchanged and on a tie gives the opposite of that
+row. The mean leave-one-out direction is the expected full direction
+after averaging over the fair tie. Independence of the dropped row
+then proves the expectation claim for every $p$.
+With independent public probability $\delta$ record and deploy a
+randomized sign of conditional mean $L$. Otherwise use majority.
+The per-market expected loss is at most $\delta$. Averaging the
+flagged signs divided by $2\delta$, counting the other rounds as zero,
+gives variance at most $1/(4B\delta)$. Use a constant estimate for
+$B\delta\le1$ and compare the estimated value to the price. With two
+bits always deploy majority and independently report the audit sign.
+
+\emph{A faithful rule has little freedom even at rare histograms.}
+If $0<|\theta|<1$, write
+$p(x)=(1+\theta f(x))p^\circ(x)$, where $p^\circ$ gives equal mass
+to both classes. The reflected law $(1-\theta f(x))p^\circ(x)$ is
+also admissible. Under the equal mixture of these two possibilities
+the posterior mean of the signed parameter, given the rows, is
+\[
+ |\theta|\tanh\!\left(\Big(\sum_i R_i\Big)
+                                  \operatorname{arctanh}|\theta|\right).
+\]
+Majority is optimal and on every nontie its advantage over the
+opposite action is at least $\theta^2$. Applying
+\eqref{eq:action_fidelity} to both laws and using nonnegative
+conditional regret gives
+\begin{equation}\label{eq:mistakes}
+ \Pr_p(A_{\rm act}\ne S,\ \bar R\ne0)\le 2\delta/\theta^2 .
+\end{equation}
+This uses the pointwise guarantee on all row laws, including reflected
+ones outside the eventual lower-bound support.
+
+\emph{Exact elimination of the tie channel.}
+There are two interior points with common $Ap$ and different strictly
+positive $\theta$. Start with a positive-contrast interior point and
+move a small distance along a kernel vector not annihilating $f$.
+Apply the construction of Theorem~\ref{thm:records} to their segment,
+with the single comparison $f$ at zero and disclose the entire histogram
+on ties. For each sufficiently large $n$ it yields two mixing laws $\Pi_0,\Pi_1$ (depending on $n$) supported where
+$0<b_0\le\theta\le b_1<1$, with the same exact law of the table,
+empirical comparison and every tied histogram, while their $V_n$'s
+differ by at least a fixed positive constant for all large $n$.
+
+At each fixed past compare the actual report to an ideal one that
+forces majority off ties and uses the chosen mechanism on ties.
+For each prior, including the public coins, their total variation
+distance is $O(\delta)$ by \eqref{eq:mistakes}. The two ideal laws
+coincide \emph{exactly}, since the conditional ordering of tied rows
+is uniform. Consequently the two actual conditional laws have squared
+Hellinger distance $O(\delta)$. Mix the priors with weights
+$1/2\pm u$ on the second one for $0<u\le1/4$. Their per-market KL
+divergence is at most $C u^2\delta$. Indeed both mixtures dominate
+a quarter of the component sum and
+$(p-q)^2/(p+q)\le2(\sqrt p-\sqrt q)^2$ for any two densities.
+This inequality holds conditionally on the past for the experiment
+including the fresh coins. The chain rule gives total KL
+$O(Bu^2\delta)$. Take $u$ a small constant times
+$(1+B\delta)^{-1/2}$ and apply two-point testing for the value and
+for its midpoint price. With unrestricted extra information, revealing
+the latent mixture component gives the same argument with $\delta$
+replaced by one, proving the two-bit lower rate.
+\end{proof}
+
+\subsection{What if the bit can be decoded with the table?}
+\label{sec:recoded}
+
+Suppose the transmitted bit need only \emph{enable} the deployed
+direction, using the table and public seeds. When that direction
+is already determined by the table the encoder might use its
+bit for a different purpose.
+
+\begin{proposition}\label{prop:recoded}
+For this more general contract the two rates in
+Theorem~\ref{thm:direct} still hold for $B\le e^{\alpha n}$, with
+a constant $\alpha>0$ depending on the fixed model. More generally
+the lower bound is of order at least
+$(1+B(\delta+e^{-\alpha n}))^{-1/2}$.
+\end{proposition}
+
+\begin{proof}
+The original upper bound applies. In the lower bound, choose an
+integer trade $v$ with $vf>0$ and an interior center $p_*$ with
+$p_* f=0$. There is such a center because $f$ takes both signs.
+Fix small $\epsilon>0$ so $p_*+t v$ stays interior for
+$|t|\le4\epsilon$. Build the two priors of
+Theorem~\ref{thm:direct} on the segment with endpoints
+$p_*+\epsilon v,p_*+2\epsilon v$, using a sufficiently narrow
+fixed tube. Their densities are bounded uniformly in $n$ by the
+coefficient and mass convergence in Theorem~\ref{thm:records}.
+Use two more nested, slightly larger tubes about the segment such
+that all three tubes and their translates by $-3\epsilon v$ are
+interior, with contrasts bounded away from zero on opposite sides.
+Let $\Pi_-$ be uniform on the largest translated tube.
+
+Fix a past and include fresh public seeds in the experiment. The
+decoder can be taken deterministic given them, by revealing extra
+independent randomization. We first bound the probability of a
+constant decoder under either of the two original priors.
+A constant negative output has probability $O(\delta+e^{-\alpha n})$
+by \eqref{eq:mistakes} and the exponential sign tail. For a constant
+positive output we compare the table law to that under $\Pi_-$.
+
+The row histogram $h$ has $h/n$ in the middle tube except with
+exponentially small probability under either original prior, by
+bounded independent sampling and the fixed buffer. For each such
+histogram, $h'=h-\lfloor3\epsilon n\rfloor v$ is an integer
+histogram with the same table, and $h'/n$ lies a fixed distance
+inside the largest translated tube for large $n$. The map is
+injective. Under uniform mixing on the full simplex every histogram
+of size $n$ has the same probability, by the Dirichlet integral.
+Its conditional law of $p$ for $h'$ is Dirichlet with parameters
+$h'_x+1$, with mean within $O(1/n)$ of $h'/n$ and covariance trace
+$O(1/n)$. Thus the probability of $h'$ under $\Pi_-$ is at least a
+constant times that uniform-histogram probability. Uniform boundedness
+of the two original densities gives the reverse upper bound for $h$.
+Summing over the indicated histograms and then over seeds gives
+\[
+ \Pr_{\Pi_i}(\text{constant positive})
+ \le C\Pr_{\Pi_-}(\text{constant positive})+C e^{-\alpha n}
+ = O(\delta+e^{-\alpha n}),\qquad i=0,1 .
+\]
+The last step uses the mistake bound under the negative reference
+prior. Constants including $\alpha$ may be decreased as needed.
+
+On a nontie with invertible decoder, use the inverse image of
+majority as the idealized bit. On constant-decoder nonties choose
+a fixed bit. Keep the actual message at every tie. The idealized
+laws still coincide exactly under the two priors, and the respective
+coupling errors are $O(\delta+e^{-\alpha n})$. Finish as in
+Theorem~\ref{thm:direct}.
+\end{proof}
+
+An exponentially small term is relevant when the number of releases
+has no upper bound. This proof makes no claim that every possible
+recoding loses its extra information with infinitely many markets.
+The exact assertion of Theorem~\ref{thm:records} applies to the
+specified comparisons and near-boundary reports themselves.
+
+\paragraph{When even a little probing cannot help.}
+For $g(p)=|pf|/2$ and the sole comparison $pf$ to zero,
+$W_g$ is the full oscillation in Theorem~\ref{thm:collapse}.
+Indeed, if two points on the same fiber have opposite signs, replace
+the one of smaller magnitude by the point of zero contrast on their
+segment. The absolute gap only increases. In particular, for the
+full binary pair table and a parity direction on at least three
+answers, $W_g=1/2$.
+
+Suppose $n,B\to\infty$ with $B\delta\to0$. For the direct action
+contract the limiting risks are precisely $W_g/2$ and $W_g/4$.
+Use strict nearly maximizing endpoints of the same sign, with absolute
+contrasts bounded away from zero and one on the fixed tube.
+The conditional coupling in the proof of Theorem~\ref{thm:direct}
+costs $O(\delta)$ in total variation per round, so the two transcript
+laws differ by $o(1)$ over all rounds. Let the endpoint approximations
+become arbitrarily accurate. The upper bounds follow by using just
+the table. In the binary parity example this gives $1/4,1/8$
+respectively, even for the recoded version if $B=e^{o(n)}$.
+Indeed use the segment $p_t(x)=2^{-k}(1+t f(x))$,
+$\epsilon\le t\le1-\epsilon$, with $k\ge3$. Translation by
+$-2^{-k} f$ maps it to the negative segment with the same observed
+means. This is a scalar multiple of an integer trade, so the translated
+tube proof above applies, rounding the multiplier of the trade at
+histogram scale. Take $\epsilon$ to zero after the limit.
