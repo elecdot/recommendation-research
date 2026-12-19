@@ -18,6 +18,8 @@ Study a fixed, finite set of binary choices with positive cell probabilities. Su
 
 ## Next step
 
+**Transfer check, 2026-12-19.** The ten-item reversal disappears in the eight questions common to later data. Test whether refreshing lower-order statistics can improve value forecasts on later releases. [Fixed protocol](transfer-plan.md)
+
 **Fixed before new labels, 2026-12-19.** The [Jester panel protocol](panel-protocol.md) uses ten shared questions from a dense anonymous rating survey. We froze the rules and the audit before decoding the second and third volumes. With two answers on the development volume, the empirical and pairwise maximum-entropy rules differed in only eight of 180 cells. The empirical rule gained 0.000526 in positive ratings on the 8,569 development users. The estimated value of choosing which cells to change also needs out-of-sample testing. [Development comparisons](panel_results/dev-1-choices.csv) · [Selection diagnostics](panel_results/dev-overrides.csv)
 
 Prove or disprove a joint bound for the complete released table, check finite likelihoods independently, and test whether the signals matter to a held-out choice. Compare with saving a random sample of complete records when that is an available alternative. Look for existing results on reconstruction from grouped samples and on estimating functions of higher moments before assigning novelty.
