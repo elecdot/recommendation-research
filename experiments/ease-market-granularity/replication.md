@@ -15,7 +15,7 @@
 ## 明确未完成的部分
 
 - 未在干净副本中运行 `spatial`、`spatial-pricing`。原工作区的[地理补充分析](transfer/spatial-results.md)已执行，含开发选参、单项和联合比较、计时、实现对照及汇总核验。它在看到原结果后设计，使用已经评估的用户。关于距离组合上计数优于幅度、不同榜单长度下收益变化以及具体延时的判断，仍是探索性证据。不能将其当作独立验证过的部署方案。此项与已完成的新 Gowalla 用户上预先规定的距离比较分开。
-- 未执行 [compare_replay.py](compare_replay.py) 和 [compare_costs.py](compare_costs.py) 的最终全量导出。没有生成 `replication.csv`、`replication-cpu.csv` 和 `replication-build.csv`。表内是已完成的分阶段核对记录，不能宣称整个工作区逐文件相同。临时复现副本留在本机，未纳入版本库。
+- 未执行 [compare_replay.py](compare_replay.py) 和 [compare_costs.py](compare_costs.py) 的最终全量导出。没有生成 `replication.csv`、`replication-cpu.csv` 和 `replication-build.csv`。表内是已完成的分阶段核对记录，不能宣称整个工作区逐文件相同。临时复现副本在交付时仅保存在本机。2026-12-19 回收时，原临时目录已不存在。[P 盘归档](../../artifacts/README.md#ease-model-packages-on-the-p-drive)只包含原研究的部署模型包。
 - 因此，保留原始主结论和明确的数据条件。此次收束限制的是补充结论的复现强度，尤其是用计数替代幅度的可迁移性。主要证据已经足以否定“统一保留一个比例即可”和“整体排名追平即保住逐对信息”这两种推断。
 
 ## 执行条件和发现的差异

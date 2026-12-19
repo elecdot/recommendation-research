@@ -1,5 +1,36 @@
 # Experiment artifacts
 
+## EASE model packages on the P drive
+
+The 2026-12-19 archive at `/mnt/p/labs/rec/artifacts/lightgcn-2026-12-19/` holds the 538 serialized CPU model packages from the [EASE granularity study](../agents/ease-market-granularity/README.md). The four archives contain only the original `artifacts/ease-market-granularity/<dataset>/packed/*.npz` files. Some packages retain training adjacency. Keep them private. The original inputs, user splits, reserved users, individual scoring records and other fitted arrays remain in the Linux workspace.
+
+| Dataset | Archive | Files | Restored GiB | Archive GiB |
+| --- | --- | ---: | ---: | ---: |
+| Brightkite | `ease-market-granularity-bright-packed.tar.zst` | 168 | 0.859 | 0.279 |
+| Foursquare | `ease-market-granularity-fsq-packed.tar.zst` | 181 | 6.319 | 2.756 |
+| Gowalla | `ease-market-granularity-transfer-packed.tar.zst` | 18 | 0.558 | 0.297 |
+| Yelp | `ease-market-granularity-yelp-packed.tar.zst` | 171 | 6.955 | 2.864 |
+
+To restore all four archives, run the following from the repository root on a Linux filesystem with about 15 GiB free. Use a checkout with empty or absent `packed/` directories. Some member names contain colons. The [Git manifest](2026-12-19.sha256) records checksums for the archives and the per-file checksum list on the drive. Extraction refuses to overwrite existing files.
+
+```sh
+(
+  set -eu
+  archive=/mnt/p/labs/rec/artifacts/lightgcn-2026-12-19
+  manifest="$PWD/artifacts/2026-12-19.sha256"
+  (cd "$archive" && sha256sum --check "$manifest")
+  for dataset in bright fsq transfer yelp
+  do
+    tar --zstd --keep-old-files -xf "$archive/ease-market-granularity-$dataset-packed.tar.zst"
+  done
+  sha256sum --check --quiet "$archive/packed-files.sha256"
+)
+```
+
+The report, offline comparison page and [aggregate evidence](../experiments/ease-market-granularity/README.md) can be read without restoring any packages. Directly scoring an archived model requires its package and the corresponding local inputs.
+
+## Other local inputs
+
 As of 2026-12-10, `short-video-co-watch/` holds the KuaiRand-Pure and KuaiRec source archives, extracted inputs, and regenerable event scores and panel arrays. The [reproduction guide](../agents/short-video-co-watch/reproduction.md) gives the source checksums and commands.
 
 ## Completed studies on the P drive

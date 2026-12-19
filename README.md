@@ -30,4 +30,4 @@ Start a mainline reading or discussion note under `docs/` when there is evidence
 
 Keep compact evidence alongside the question that produced it. Large local downloads, checkpoints, and raw logs can live under `artifacts/<question>/`, which Git ignores. Record how to retrieve or regenerate any such artifact used in a finding.
 
-The [artifact inventory and restore commands](artifacts/README.md) locate the short-video inputs and the archived data, fitted models and event-level results from the three earlier studies.
+The [artifact inventory and restore commands](artifacts/README.md) locate the short-video inputs, the archived EASE model packages and the data, fitted models and event-level results from three earlier studies.
