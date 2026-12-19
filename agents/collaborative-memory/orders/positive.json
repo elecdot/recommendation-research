@@ -1,0 +1,205 @@
+{
+  "initial": {
+    "baseline": 12671476,
+    "gain": -600,
+    "gain_1k": -0.031746031746031744,
+    "point": false,
+    "cautious": false,
+    "statistic": 0.03284633337683317
+  },
+  "final": {
+    "baseline": 12671476,
+    "gain": 4806,
+    "gain_1k": 0.2542857142857143,
+    "point": true,
+    "cautious": true,
+    "statistic": 597292.5089965253
+  },
+  "mode": "direct-score-position",
+  "nodes": 48,
+  "trials": 45,
+  "direction": 1,
+  "priority": [
+    41,
+    29,
+    40,
+    28,
+    14,
+    0,
+    9,
+    30,
+    44,
+    12,
+    26,
+    6,
+    4,
+    3,
+    11,
+    21,
+    7,
+    34,
+    22,
+    17,
+    20,
+    32,
+    31,
+    35,
+    16,
+    37,
+    1,
+    25,
+    36,
+    19,
+    27,
+    8,
+    38,
+    5,
+    13,
+    42,
+    15,
+    24,
+    2,
+    10,
+    23,
+    33,
+    39,
+    18,
+    43
+  ],
+  "moves": [
+    {
+      "attempt": 1,
+      "edge": 41,
+      "swaps": 348,
+      "gain": 522
+    },
+    {
+      "attempt": 4,
+      "edge": 28,
+      "swaps": 184,
+      "gain": 296
+    },
+    {
+      "attempt": 5,
+      "edge": 14,
+      "swaps": 182,
+      "gain": 370
+    },
+    {
+      "attempt": 6,
+      "edge": 0,
+      "swaps": 226,
+      "gain": 422
+    },
+    {
+      "attempt": 7,
+      "edge": 9,
+      "swaps": 146,
+      "gain": 390
+    },
+    {
+      "attempt": 8,
+      "edge": 30,
+      "swaps": 314,
+      "gain": 336
+    },
+    {
+      "attempt": 11,
+      "edge": 26,
+      "swaps": 190,
+      "gain": 294
+    },
+    {
+      "attempt": 13,
+      "edge": 4,
+      "swaps": 158,
+      "gain": 236
+    },
+    {
+      "attempt": 15,
+      "edge": 11,
+      "swaps": 176,
+      "gain": 276
+    },
+    {
+      "attempt": 17,
+      "edge": 7,
+      "swaps": 180,
+      "gain": 204
+    },
+    {
+      "attempt": 19,
+      "edge": 22,
+      "swaps": 278,
+      "gain": 222
+    },
+    {
+      "attempt": 20,
+      "edge": 17,
+      "swaps": 160,
+      "gain": 204
+    },
+    {
+      "attempt": 22,
+      "edge": 32,
+      "swaps": 208,
+      "gain": 208
+    },
+    {
+      "attempt": 25,
+      "edge": 16,
+      "swaps": 134,
+      "gain": 166
+    },
+    {
+      "attempt": 27,
+      "edge": 1,
+      "swaps": 192,
+      "gain": 224
+    },
+    {
+      "attempt": 29,
+      "edge": 36,
+      "swaps": 202,
+      "gain": 196
+    },
+    {
+      "attempt": 30,
+      "edge": 19,
+      "swaps": 136,
+      "gain": 154
+    },
+    {
+      "attempt": 33,
+      "edge": 38,
+      "swaps": 134,
+      "gain": 142
+    },
+    {
+      "attempt": 35,
+      "edge": 13,
+      "swaps": 168,
+      "gain": 156
+    },
+    {
+      "attempt": 37,
+      "edge": 15,
+      "swaps": 192,
+      "gain": 164
+    },
+    {
+      "attempt": 39,
+      "edge": 2,
+      "swaps": 230,
+      "gain": 116
+    },
+    {
+      "attempt": 40,
+      "edge": 10,
+      "swaps": 184,
+      "gain": 108
+    }
+  ],
+  "changed_people": 1840,
+  "changed_pairs": 4322
+}

@@ -97,6 +97,12 @@ def run():
     assert not alg.gates(np.zeros(500, int), 0)["cautious"]
     assert alg.gates(np.zeros(500, int), 0, 0.)["statistic"] is None
     assert alg.gates(np.zeros(500, int), 3, 0.)["statistic"] == 1.
+    long = np.repeat([51, -44], [3000, 4000])
+    for y in (long, long[::-1]):
+        result = alg.gates(y, 164)
+        assert not result["cautious"] and 4.06e-13 < result["statistic"] < 4.07e-13
+    huge = alg.gates(np.full(8000, 51), 164)
+    assert huge["cautious"] and huge["statistic"] is None and huge["log_statistic"] > 709
     print("Checks passed. Synthetic fitted moment errors", s["diagnostics"], diagnostic)
 
 

@@ -1,0 +1,169 @@
+{
+  "initial": {
+    "baseline": 12671476,
+    "gain": -600,
+    "gain_1k": -0.031746031746031744,
+    "point": false,
+    "cautious": false,
+    "statistic": 0.03284633337683317
+  },
+  "final": {
+    "baseline": 12671476,
+    "gain": 3556,
+    "gain_1k": 0.18814814814814815,
+    "point": true,
+    "cautious": true,
+    "statistic": 408.2196275333802
+  },
+  "mode": "direct-score",
+  "nodes": 32,
+  "trials": 45,
+  "direction": 1,
+  "priority": [
+    41,
+    29,
+    40,
+    28,
+    9,
+    14,
+    0,
+    30,
+    44,
+    12,
+    26,
+    6,
+    4,
+    3,
+    11,
+    21,
+    7,
+    34,
+    17,
+    22,
+    31,
+    20,
+    32,
+    35,
+    16,
+    1,
+    37,
+    25,
+    36,
+    27,
+    19,
+    8,
+    38,
+    5,
+    42,
+    13,
+    15,
+    10,
+    23,
+    24,
+    2,
+    33,
+    39,
+    18,
+    43
+  ],
+  "moves": [
+    {
+      "attempt": 1,
+      "edge": 41,
+      "swaps": 362,
+      "gain": 532
+    },
+    {
+      "attempt": 4,
+      "edge": 28,
+      "swaps": 162,
+      "gain": 296
+    },
+    {
+      "attempt": 5,
+      "edge": 9,
+      "swaps": 134,
+      "gain": 368
+    },
+    {
+      "attempt": 7,
+      "edge": 0,
+      "swaps": 230,
+      "gain": 416
+    },
+    {
+      "attempt": 8,
+      "edge": 30,
+      "swaps": 320,
+      "gain": 374
+    },
+    {
+      "attempt": 13,
+      "edge": 4,
+      "swaps": 182,
+      "gain": 300
+    },
+    {
+      "attempt": 15,
+      "edge": 11,
+      "swaps": 198,
+      "gain": 280
+    },
+    {
+      "attempt": 20,
+      "edge": 22,
+      "swaps": 280,
+      "gain": 234
+    },
+    {
+      "attempt": 23,
+      "edge": 32,
+      "swaps": 214,
+      "gain": 212
+    },
+    {
+      "attempt": 25,
+      "edge": 16,
+      "swaps": 138,
+      "gain": 180
+    },
+    {
+      "attempt": 26,
+      "edge": 1,
+      "swaps": 190,
+      "gain": 222
+    },
+    {
+      "attempt": 29,
+      "edge": 36,
+      "swaps": 200,
+      "gain": 188
+    },
+    {
+      "attempt": 30,
+      "edge": 27,
+      "swaps": 110,
+      "gain": 160
+    },
+    {
+      "attempt": 31,
+      "edge": 19,
+      "swaps": 180,
+      "gain": 182
+    },
+    {
+      "attempt": 38,
+      "edge": 10,
+      "swaps": 186,
+      "gain": 116
+    },
+    {
+      "attempt": 41,
+      "edge": 2,
+      "swaps": 232,
+      "gain": 96
+    }
+  ],
+  "changed_people": 1698,
+  "changed_pairs": 3318
+}

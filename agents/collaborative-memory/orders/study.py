@@ -123,7 +123,7 @@ def hits(tab, code):
 
 
 def gates(gain_counts, bound_count, price=COST):
-    """Use an integer comparison at the preregistered price."""
+    """Use exact thresholds. The original small-sample display is kept if accurate."""
     if not bound_count and not price:
         return dict(point=False, cautious=False, statistic=None)
     assert np.abs(gain_counts).max() <= bound_count
@@ -135,8 +135,27 @@ def gates(gain_counts, bound_count, price=COST):
     ratio = (gain_counts - price * NQ) / (bound_count + price * NQ)
     factors = 1 + BETS[:, None] * ratio
     assert np.min(factors) >= 0
-    value = float(np.prod(factors, axis=1).mean())
-    return dict(point=point, cautious=(value >= 20), statistic=value)
+    # Exact product check added after the registered experiment. Direct
+    # floating products can overflow on long streams even for small final values.
+    offset = NQ if price else 0
+    unit = 10000 * int(bound_count) + offset
+    v, n = np.unique(gain_counts, return_counts=True)
+    assert np.array_equal(v, v.astype(np.int64))
+    num = sum(math.prod((8 * unit + k * (10000 * int(g) - offset)) ** int(count)
+                        for g, count in zip(v, n, strict=True))
+              for k in (1, 2, 4, 6, 8))
+    den = 5 * (8 * unit) ** len(gain_counts)
+    decision = num >= 20 * den
+    try:
+        exact_display = num / den
+    except OverflowError:
+        return dict(point=point, cautious=decision, statistic=None,
+                    log_statistic=math.log(num) - math.log(den))
+    with np.errstate(over="ignore", invalid="ignore", under="ignore"):
+        value = float(np.prod(factors, axis=1).mean())
+    if not math.isclose(value, exact_display, rel_tol=1e-12) or (value >= 20) != decision:
+        value = exact_display
+    return dict(point=point, cautious=decision, statistic=value)
 
 
 def summary(counts):

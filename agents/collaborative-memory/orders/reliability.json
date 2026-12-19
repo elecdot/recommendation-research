@@ -1,0 +1,86 @@
+{
+  "mode": "all",
+  "nodes": 10,
+  "trials": 45,
+  "direction": 1,
+  "before": {
+    "total": 3002,
+    "squares": 156480,
+    "point": true,
+    "cautious": true,
+    "statistic": 21.5560323869609
+  },
+  "after": {
+    "total": 3002,
+    "squares": 190798,
+    "point": true,
+    "cautious": false,
+    "statistic": 14.157441949387712
+  },
+  "steps": [
+    {
+      "edge": 12,
+      "swaps": 128,
+      "total": 3002,
+      "squares": 162454,
+      "point": true,
+      "cautious": false,
+      "statistic": 19.9972459446033
+    },
+    {
+      "edge": 9,
+      "swaps": 86,
+      "total": 3002,
+      "squares": 167224,
+      "point": true,
+      "cautious": false,
+      "statistic": 18.809406298729808
+    },
+    {
+      "edge": 7,
+      "swaps": 172,
+      "total": 3002,
+      "squares": 171884,
+      "point": true,
+      "cautious": false,
+      "statistic": 17.7679519573324
+    },
+    {
+      "edge": 19,
+      "swaps": 164,
+      "total": 3002,
+      "squares": 177196,
+      "point": true,
+      "cautious": false,
+      "statistic": 16.656658961445903
+    },
+    {
+      "edge": 17,
+      "swaps": 168,
+      "total": 3002,
+      "squares": 181164,
+      "point": true,
+      "cautious": false,
+      "statistic": 15.872367033719389
+    },
+    {
+      "edge": 5,
+      "swaps": 170,
+      "total": 3002,
+      "squares": 184644,
+      "point": true,
+      "cautious": false,
+      "statistic": 15.256032940710885
+    },
+    {
+      "edge": 4,
+      "swaps": 120,
+      "total": 3002,
+      "squares": 190798,
+      "point": true,
+      "cautious": false,
+      "statistic": 14.157441949387712
+    }
+  ],
+  "limit": 12
+}
