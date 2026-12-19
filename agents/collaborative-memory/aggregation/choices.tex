@@ -1,0 +1,140 @@
+\section{What to retain for a future choice}\label{sec:choice}
+
+\paragraph{One table or many?}
+Suppose all conjunctions of at most $r$ items are counted separately
+in each of the same groups. If $k=|T|$ the best cover uses $\lceil k/r\rceil$
+sets. Thus
+\begin{equation}\label{eq:batch}
+ W_T=\sum_g b_g^{2-\lceil k/r\rceil}.
+\end{equation}
+For a single binary Gram matrix including its diagonal, each first or
+second moment has weight $n$. A third or fourth moment has weight one,
+and a fifth or sixth moment has weight $1/n$. The excess of a count over
+its population mean has size about $\sqrt n$. An order-$j$ joint cumulant
+of the normalized sums has size $n^{1-j/2}$ times the row cumulant.
+The square gives the exponent in \eqref{eq:batch}. The converse shows
+that even procedures using the exact integer counts are subject to this
+limit in the interior model.
+
+\paragraph{An irrelevant item as a group label.}
+Append a one-hot group label to every binary row and share only the
+resulting Gram matrix. Conditional on the design, the new columns have
+no information on the response distribution. Their cross counts with the
+original items give precisely the single counts per group. The original
+pair counts remain pooled. For $k\ge 2$,
+\begin{equation}\label{eq:tags}
+ W_T=\max\left\{ n^{2-\lceil k/2\rceil},\quad
+                    \sum_g b_g^{2-k}\right\}.
+\end{equation}
+For $k=1$ the weight is $n$.
+To see \eqref{eq:tags}, consider a cover with $a\ge1$ singleton and
+$c$ pair factors, $a+2c\ge k$. Its weight is
+$n^{-c}\sum_g b_g^{2-a}$. Put $h=\lceil k/2\rceil$,
+$U=\sum_g b_g^{2-k}$ and $V=n^{2-h}$. For $k>1$,
+H\"older's inequality gives
+\[
+ n^{-c}\sum_g b_g^{2-a}
+ \le n^{-c}U^{(a-1)/(k-1)} n^{(k-a)/(k-1)}
+ \le U^{(a-1)/(k-1)}V^{(k-a)/(k-1)} .
+\]
+The second inequality follows from
+$c\ge(k-a)/2\ge (k-a)(h-1)/(k-1)$.
+The all-singleton cover attains $U$. For $k\ge2$ a cover by $h$ pairs
+alone (one overlap for odd $k$) attains $V$.
+
+For $G$ balanced groups of size $b=n/G$ the second term is
+$G^{k-1}/n^{k-2}$. Uniformly consistent estimation of an unrestricted
+$k$-item moment, $k\ge3$, is possible precisely when
+\begin{equation}\label{eq:threshold}
+ G / n^{(k-2)/(k-1)}\longrightarrow\infty.
+\end{equation}
+The threshold is $\sqrt n$ for three items and $n^{2/3}$ for four.
+The two terms in \eqref{eq:tags} need not be independent.
+Counting \emph{pairs} separately in each group instead would give
+weight $G$ for either order by \eqref{eq:batch}.
+When grouping is optional and costs are measured per included row,
+retaining $s$ complete random rows gives weight $s$ for every order.
+There is no claim that adding tags beats this option. Tags can be
+especially inefficient if complete rows can be stored at the same cost.
+
+\paragraph{When combining resolutions creates additional information.}
+Two-item tallies with ancillary labels have the special simplification
+\eqref{eq:tags}. A higher-order release need not. Count singletons and pairs
+per group and triples globally. For a seven-item moment and equal group
+size $b$, the covers by grouped counts alone or pooled triples alone
+have best weights $n/b^3$ and $1/n$. A cover by two grouped pairs and
+one pooled triple has weight $1/b$. For $b=n^{2/3}$ the latter improves
+on both by a factor $n^{1/3}$. These three possibilities exhaust the
+maximizers: with one pooled triple at least two grouped factors are needed,
+with two at least one, and three pooled factors suffice. Each weight
+vanishes in this example. On independent replications of this design
+they add, making the difference operational. For instance, with $n^{5/6}$
+replications the mixed design is consistent for this moment while either
+resolution alone is not. Take $n$ along perfect sixth powers.
+
+\paragraph{Recommendation and the value of forgetting.}
+A transparent subproblem uses $k-1$ binary observations to choose one of
+two alternatives. Set $Z_j=2X_j-1$, $T=[k]$, $\chi_T=\prod_{j\in T} Z_j$,
+and
+\begin{equation}\label{eq:parity}
+ P_\theta(x)=2^{-d}(1+\theta\chi_T(x)),\qquad |\theta|\le a<1 .
+\end{equation}
+Assume $a\le1-2^d\eta$ and $a>0$. All moments of order below $k$
+are identical and only moments containing $T$ differ.
+Given the first $k-1$ responses of a new user, recommend one of two
+mutually exclusive choices for $Z_k$. The optimal direction is
+$\operatorname{sign}(\theta)\prod_{j<k}Z_j$. Replacing this rule by
+a fair coin costs $|\theta|/2$ in conditional success probability for
+every prefix. Choosing the wrong direction costs $|\theta|$.
+In both \eqref{eq:batch} and \eqref{eq:tags}, weights cannot increase
+when adding items to $T$.
+
+\begin{corollary}[Learning, forecasting and deciding to retain]\label{cor:decision}
+In either design, the following minimax risks over \eqref{eq:parity}
+are each of order $1\wedge W_T^{-1/2}$, with constants allowed to depend
+on $d,a$:
+\begin{enumerate}
+\item excess error in the fresh two-choice task relative to the Bayes rule;
+\item absolute error in predicting the conditional opportunity loss
+$|\theta|/2$ before the new response;
+\item excess expected cost of choosing between the fair fallback and
+storing one of the two directions at a specified price $0<c<a/2$
+in success-probability units, relative to making that choice knowing
+$\theta$. Here constants may also depend on the distance of $2c$ from
+$0$ and $a$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+Estimate $\theta=\E\chi_T$ by expanding the product in binary moments.
+In the two designs every required submoment has weight at least $W_T$.
+Theorem~\ref{thm:minimax} and plugging into the three decisions give
+the upper bounds. For lower bounds let $\delta$ be a small constant
+times $1\wedge W_T^{-1/2}$. Compare $-\delta$ and $+\delta$ for the
+first task, $0$ and $\delta$ for the second, and $2c-\delta$ and
+$2c+\delta$ for the third. By Theorem~\ref{thm:metric}, their release
+laws have total variation at most $1/2$ for a sufficiently small
+constant. The fresh prefix has the same law in each pair and is
+independent of the release. In the first case the recommendation and
+prefix together give a sign test, in the second threshold the estimate,
+and in the third use whether the learner pays. A wrong test costs at
+least a constant times $\delta$.
+\end{proof}
+
+In this contract the price is for using the additional rule. The report
+need not be stored after the choice. It would be inappropriate to read
+the corollary as a bit-complexity bound on reporting both quantities.
+Indeed a plug-in estimate suffices for the decision, and a separate
+prediction module is not required. Restricting to a positive interval
+around $2c$ makes the best direction known with no data; deciding whether
+it is worth the price still has the third lower bound. The priced decision
+is a way of testing the value of knowing more than the direction.
+
+\paragraph{A boundary failure.}
+For $\theta=\pm1$ a parity constraint holds on every row. If $n$ is odd,
+the product of the $k$ column parities of the signs is exactly $\theta$.
+The diagonal alone distinguishes the two alternatives. The converse is
+not uniform to the boundary, to growing $d$, to labels assigned using the
+preferences, or to dependence between rows. In particular, a rare
+item occurring once can expose the entire corresponding basket through
+its row of a binary Gram matrix.

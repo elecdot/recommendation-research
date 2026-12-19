@@ -1,0 +1,491 @@
+\section{Numerical checks under known laws}\label{sec:checks}
+
+\paragraph{A crossed design.}
+For a check of the joint bounds beyond nested releases, split six rows
+into three pairs of rows. Release the three single-item counts per
+group, counts of $X_1X_2$ merging the first two groups, and counts of
+$X_2X_3$ merging the last two. Assign probabilities
+$(2,1,4,1,3,4,2,3)/20$ to atoms in increasing order of $x_1+2x_2+4x_3$.
+All $8^6$ samples yield 38,232 distinct releases. Direct summation of
+the seven signed derivatives in Section~\ref{sec:converse} gives
+generalized eigenvalues of the Fisher matrix relative to
+$\operatorname{diag}(W_T)$ ranging from $1.80$ to $283.63$
+(\texttt{audit\_math.py}). The weights in binary mask order are
+$(6,6,6,6,3,6,2)$. Even this small example illustrates how far the
+weights can be from numerical Fisher information.
+
+\paragraph{Exact finite likelihoods.}
+For the remaining interior checks, use the equal-prior parity laws,
+$k=d$, $\theta=1/2$ and $c=0.10$. In \texttt{exact.py}, integer
+convolution accumulates the mass under each sign by released count
+vector. For $k=5$, $n=4$ and one group there are 52,100 such vectors.
+The optimal sign accuracies are $0.839172$ from the Gram matrix and
+$0.843750$ from all profiles (\texttt{exact.csv}). At $k=3,n=6$,
+the table optimum changes from $0.830566$ to $0.870941$ on releasing
+single counts in three groups of two. The full profiles give $0.896484$.
+These are optima over decoders, without a fitted rule.
+
+The purchase decision is more delicate. In a second enumeration
+(\texttt{audit\_options.py}), sum over unordered samples in each
+labeled group, weighting by their numbers of orderings. For each
+released table take the smaller of the two accumulated masses to
+calculate the table error contribution. Summing the smaller masses
+\emph{before} combining samples gives the full-profile error contribution.
+The difference yields \eqref{eq:bitvalue} after normalization.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Exact comparison with a finite-sample score policy, $G=1$.
+The first two gains use the better fixed Bayes strategy. The last
+column instead uses the better of always buying and always skipping
+with the \emph{same score} as fallback. Values are per choice.}
+\label{tab:purchase}
+\begin{tabular}{@{}rr rrrr rrr@{}}
+\toprule
+&&\multicolumn{2}{c}{Buy probability}&\multicolumn{2}{c}{Mean gross value}
+ &\multicolumn{3}{c}{Net gain}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}\cmidrule(l){7-9}
+$k$ & $n$ & Bayes & Score & $\E v_n$ & $\E\widehat v$
+ & $\Gamma_n$ & Score & Same fallback\\
+\midrule
+5 & 2 & .0000 & .3750 & .0000 & .0945 & .00000 & $-.03750$ & $-.03750$\\
+5 & 4 & .0094 & .4957 & .0023 & .1136 & .00135 & $-.05277$ & $-.01890$\\
+3 & 8 & .2987 & .4811 & .0502 & .0960 & .01896 & $-.00975$ & $+.01371$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Table~\ref{tab:purchase} the score can lose money even against its
+own fixed alternatives. At $n=2$ the Gram matrix determines both rows
+up to a swap. Columns with diagonal 0 or 2 are known. For columns
+with diagonal 1, co-occurrence with any one of them determines whether
+the ones are in the same row. Hence $v_n=0$ everywhere, yet the
+approximation triggers purchase on $37.5\%$ of the prior mass.
+At $k=5,n=4$ the exact policy now has positive value but the score
+still pays on nearly half the mass. These examples evaluate the score
+formula directly, without the simulation sampler's divisibility limits.
+
+\paragraph{Approach to the testing limit.}
+In each Monte Carlo setting we drew 8,192 training samples under the
+positive sign. Reflection of one column interchanges the two
+populations and negates the scores. Thus the reported averages, with
+fair ties integrated, have the equal-prior interpretation.
+Table~\ref{tab:parity} shows the largest $n$ for each $k$ in
+\texttt{parity-3.csv} through \texttt{parity-5.csv}, at $G=1$ and
+at $\tau_n=1$. Each group was drawn as a multinomial sample of
+profiles. The last column is a limiting Bayes target. The preceding
+columns evaluate the two terms of \eqref{eq:score} separately and
+together on the \emph{same} release.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Sign accuracy under synthetic parity laws. Parentheses give
+Monte Carlo standard errors for the sum of scores. For $G=1$ the target
+uses $\tau=0$. To convert any accuracy $p$ to a fresh-choice hit
+probability, use $1/2+\theta(p-1/2)$.}
+\label{tab:parity}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$k$ & $n$ & $G$ & $b$ & Pooled & Group & Sum (SE) & Limit\\
+\midrule
+3 & 65,536 & 1 & 65,536 & .8029 & .5009 & .8029 (.0044) & .8045\\
+4 & 32,768 & 1 & 32,768 & .8074 & .4936 & .8074 (.0044) & .8045\\
+5 & 65,536 & 1 & 65,536 & .4974 & .4998 & .4974 (.0055) & .5000\\
+\midrule
+3 & 65,536 & 256 & 256 & .7991 & .6851 & .8407 (.0040) & .8440\\
+4 & 32,768 & 1,024 & 32 & .8011 & .6906 & .8359 (.0041) & .8440\\
+5 & 65,536 & 4,096 & 16 & .5049 & .6923 & .6924 (.0051) & .6915\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The difference at order five is visible across scales. With one group,
+the combined score gives $0.5312$ (SE $0.0055$) at $n=256$, then
+$0.5131$ (SE $0.0055$) at $n=4,096$. At $n=65,536$ it is within one
+standard error of chance. With $\tau_n=1$, pooled pairs still add to
+the limiting sign evidence at orders three and four.
+
+\paragraph{Selective purchase.}
+Figure~\ref{fig:price} evaluates \eqref{eq:conditionalodds} for five
+items. The analytic maximum is at $\tau_*=2.833305$, with purchase
+probability $0.444869$ and gain $0.031545$. At orders three and four,
+$h(0)\simeq0.09775<c$ so the maximum occurs at zero. Independent
+integration conditional on $R$ agrees with the tabulated limit
+columns to absolute tolerance $10^{-8}$ (\texttt{audit\_options.py}).
+Values printed as zero in the far tails can reflect numerical
+cancellation.
+
+\begin{figure}[htbp]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+width=.93\linewidth,height=5.7cm,
+xmode=log,xmin=.05,xmax=35,xtick={.05,.1,.3,1,2.833305,10,30},
+xticklabels={.05,.1,.3,1,$\tau_*$,10,30},
+ymin=0,ymax=.24,ytick={0,.05,.1,.15,.20},yticklabels={0,.05,.10,.15,.20},
+ylabel={Loss or gain per choice},
+xlabel={Evidence from groups $\tau$ (log scale)},
+tick label style={font=\small},label style={font=\small},
+axis lines=left,axis line style={black!65},
+ymajorgrids=true,grid style={black!12},
+legend style={font=\small,draw=none,fill=none,at={(.99,.98)},anchor=north east},
+legend columns=2,legend cell align=left,
+legend style={column sep=2pt,/tikz/every even column/.append style={column sep=7pt}},
+]
+\addplot[ink,thick] table[x=tau,y=risk,col sep=comma]{price-curve.csv};
+\addlegendentry{Always skip}
+\addplot[black!65,densely dashed,thick] table[x=tau,y=always,col sep=comma]{price-curve.csv};
+\addlegendentry{Always buy}
+\addplot[teal,very thick] table[x=tau,y=selective,col sep=comma]{price-curve.csv};
+\addlegendentry{Selective}
+\addplot[rust,very thick,dashdotted] table[x=tau,y=margin,col sep=comma]{price-curve.csv};
+\addlegendentry{Selective gain}
+\addplot[black!60,dotted,forget plot] coordinates {(2.833305,0) (2.833305,.10)};
+\addplot[rust,only marks,mark=*,mark size=1.7pt,forget plot]
+ coordinates {(2.833305,.03154518)};
+\end{axis}
+\end{tikzpicture}
+\caption{Limiting experiment for $k=5$, $\theta=1/2$, $c=0.10$,
+computed on a logarithmic grid in \texttt{price-curve.csv}.
+The three losses use the free full-data action as reference.
+Selective gain is the smaller fixed loss minus the selective loss.
+The dot marks the analytic peak.}
+\label{fig:price}
+\end{figure}
+
+A new set of 8,192 samples per design using a bit-packed sampler gives
+Table~\ref{tab:prices}. The sampler flips the product with probability
+$1/4$ and requires $\theta=1/2$. Future outcomes and ties are integrated
+exactly. We compare the mean forecast $\widehat v$ with the average difference
+in hit probability between the full-data action and
+the \emph{score} fallback, before paying. The net columns compare
+selective use of this score to each fixed rule using paired differences.
+Taking the smaller of two noisy gains would bias that comparison
+downward. Neither column estimates the finite-sample Bayes optimum
+$\Gamma_n$. The final two designs were chosen after locating the peak
+analytically. They probe its magnitude with changing $n$ and $b$,
+without identifying a finite-sample maximizer.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Synthetic purchase decisions at $\tau_n=1$
+(\texttt{selective.csv}) and near the predicted peak
+(\texttt{peak.csv}). Gross values use all tables. The last columns
+give mean net gain per choice with paired Monte Carlo standard error.}
+\label{tab:prices}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+$k$ & $n$ & $G$ & Buy rate & Forecast & Gross & vs.\ skip (SE) & vs.\ buy (SE)\\
+\midrule
+3 & 65,536 & 256 & .3322 & .0761 & .0760 & .0242 (.0016) & .0482 (.0011)\\
+4 & 32,768 & 1,024 & .3524 & .0799 & .0796 & .0262 (.0016) & .0466 (.0011)\\
+5 & 65,536 & 4,096 & .7858 & .1551 & .1526 & .0606 (.0024) & .0080 (.0009)\\
+\midrule
+5 & 11,584 & 1,448 & .4529 & .1012 & .0993 & .0316 (.0018) & .0323 (.0012)\\
+5 & 185,664 & 11,604 & .4460 & .1002 & .1017 & .0305 (.0018) & .0287 (.0012)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{An arithmetic check outside the interior.}
+For the clean laws in Theorem~\ref{thm:defects} with $d=5$, integer
+enumeration finds disjoint supports at $n=1,2,3,5,6,7$. At $n=4,8$
+there are 80 and 2,886 common tables, and the respective optimal errors
+are $15/1024$ and $438165/67108864$. The limiting value $1/64$ along
+multiples of four is no finite-sample lower bound. At defect intensity
+$\lambda=1$, summing the \emph{limiting} finite-group laws in
+\eqref{eq:defects} yields errors $(.13231,.08001,.14344,.11053)$ for
+residues $0,1,2,3$ in order, truncating the Poisson count at 60
+(\texttt{audit\_math.py}). The error has period four even though
+the labeled laws may translate after four steps.
+
+\section{A controlled comparison on anonymous ratings}\label{sec:jester}
+
+\subsection{What do better estimates buy?}
+
+Jester \cite{jester} lets us ask a narrower empirical question. Given
+two binary ratings, can a learner using triples choose a more frequently
+liked joke than a strong rule trained on pairs? A positive rating means
+strictly above zero. We used complete profiles on jokes
+$5,7,8,13,15,16,17,18,19,20$ in Dataset~1, treating 99 as missing.
+For each anonymous profile we revealed each of the 45 question pairs in
+turn, and only their binary answers. The rule picked one of the other
+eight items. We averaged the indicator that its recorded rating was
+positive, first over all question pairs, then equally over profiles.
+These human ratings are fixed across policies. Multiple candidates can
+be positive, so the mutually exclusive outcome calculation in
+Section~\ref{sec:assessment} does not apply.
+
+\paragraph{Fixed comparison.}
+We randomly split the first volume into 16,384 training and 8,569
+development profiles. The reference matches all training single and
+pair moments by fitting a maximum-entropy law over $2^{10}$ patterns
+(maximum sign-moment discrepancy at most $10^{-6}$). The competitor
+uses the empirical law of the same training profiles. Both maximize the
+joint mass of the answer pattern and a positive candidate rating,
+breaking ties after rounding to twelve decimals by smallest item index.
+These masses only need moments through order three. For instance, given
+a positive $A$ and a nonpositive $B$, the mass for $C$ is
+$\mu_{AC}-\mu_{ABC}$. Any fixed policy contrast therefore has degree
+at most three, an instance of \eqref{eq:functional} for a common law.
+
+The choices differ in eight of 180 question-and-answer contexts.
+The development gain was $+0.526$ positives per thousand. We fixed
+the policies and primary comparison before decoding volumes 2 and 3
+(\texttt{panel-protocol.md}, revision \texttt{831c9b2}).
+The gain reversed between files (Table~\ref{tab:jester}).
+Volumes 1 and 2 cover profiles with at least 36 ratings, volume 3
+those with 15--35 ratings. A common law across the cohorts is unnecessary
+for this replay and is not assumed.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Jester Dataset 1, two answers. Gain is empirical minus
+pairwise maximum entropy (ME) per thousand choices. The last two
+columns bound the gain over ME of \emph{any} rule with the same
+inputs on each complete evaluation file. Hindsight is the exact
+file ceiling. Audit is a random half-file upper limit with at least
+95\% joint coverage of the two whole-file ceilings. Both columns
+round up to .001 per thousand.}
+\label{tab:jester}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Vol. & Profiles & ME (\%) & Empirical (\%) & Gain (interval) & Hindsight & Audit\\
+\midrule
+2 & 23,494 & 55.6725 & 55.7319 & $+.594\ [+.303,+.885]$ & 6.728 & 16.194\\
+3 & 24,904 & 54.2834 & 54.2153 & $-.681\ [-.950,-.411]$ & 2.610 & 7.760\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Which upper bound?}
+The point estimates are exact file averages. The approximate
+simultaneous 95\% intervals multiply the paired standard error across
+profiles by $2.241403$ (Bonferroni across two files), conditional on
+the fitted rules and hypothetical independent profiles. Anonymity
+precludes verifying distinct individuals. The hindsight ceiling instead
+uses the best item in each context on the full file itself. Every rule
+that takes the same action within each context, or randomizes with the
+same distribution there, is bounded by this ceiling in expectation.
+
+A second bound uses a simple random half of each file without
+replacement, targeting the \emph{whole file including the audit rows}.
+Here is its justification. Fix a whole-file optimal rule before
+sampling. Suppose it changes at least one action in $L>0$ of $H=45$
+question pairs. For a profile let $D$ be its reward difference averaged
+over those $L$ pairs, with full-file mean $\mu$. The optimal gain is
+$L\mu/H$. For a sample of $m$ profiles, the elementary symmetric mean
+inequality bounds $\E\prod_i(1-\beta D_i)$ by $(1-\beta\mu)^m$.
+For each question pair, maximize the audit average of $-\log(1-\beta d)$
+over alternative action tables for that pair, where $d$ is the
+per-profile reward difference. Sort these maxima $z_{(j)}$ in decreasing
+order. By convexity of $-\log(1-\beta d)$ and Markov's inequality, an
+upper bound with coverage at least $1-\alpha$ is
+\[
+ \max_{0\le L\le H}\frac{L}{H\beta}\left[
+ 1-\exp\left(\frac{\log\alpha}{m}-\frac1L\sum_{j=1}^L z_{(j)}\right)
+ \right],
+\]
+with the term at $L=0$ set to zero. The probability statement need
+hold only for the fixed whole-file maximizer. All subsequent maxima
+can only enlarge the bound. Using $\beta=.075,\alpha=.025$ per file
+gives at least 95\% joint coverage. The bound excludes gains of 20 per
+thousand on either file. It provides no such guarantee for the unaudited
+half alone or for future populations.
+
+\paragraph{Can a value estimate improve the selection?}
+Switching all eight actions turned a nonpositive rating into a positive
+one $7.079$ times per thousand on volume~2 and $5.806$ on volume~3.
+The corresponding losses were $6.485$ and $6.487$. We also required
+exactly four switches. Prioritizing the largest development contributions
+to the net gain (including context frequencies) gave $+0.576$ and
+$-0.033$ over ME, compared with $+0.487$ and $-0.016$ for the most
+frequent contexts. This comparison gives little support for selecting
+changes by value. In a secondary five-answer task, requiring 648 of
+1,296 possible switches favored the same value rule over frequency
+by $+0.737$ and $+0.315$. Yet relative to making no changes its
+gains were $-0.160$ and $+0.023$. Spending the development sample
+on refitting ME instead gave $+0.354$ and $+0.634$, with no switch
+quota (\texttt{panel\_results/confirm-overrides.csv}). The choice
+of allowed actions changes what the comparison measures.
+
+\paragraph{An intervention on grouping.}
+Keeping the pooled Gram matrix fixed, we released per-item totals in
+$G$ groups from 64 common random permutations of the training file.
+Each scheme needs $G-1$ extra vectors, since the last follows from the
+diagonal. We compared balanced groups with $G-1$ groups of size two
+and a residual, and with saving $G-1$ random profiles directly. To
+target \emph{training-file} moments under this randomization we used
+a finite-population correction, separate from \eqref{eq:recur}. Let
+$S_{gj}=\sum_{r\in g}(X_{rj}-\bar X_j)$ use the full training mean
+$\bar X_j$, and let $T$ be the file mean of the centered triple
+product. For distinct $i,j,l$,
+\[
+ \E S_{gi} S_{gj} S_{gl}=b_g a_g T,\qquad
+ a_g=\frac{(n-b_g)(n-2b_g)}{(n-1)(n-2)} .
+\]
+Indeed the sums over ordered row indices all equal, exactly two equal,
+and all distinct are $nT,-3nT,2nT$, respectively, before sampling.
+Weight by the corresponding inclusion probabilities. Thus
+$\sum_g a_g S_{gi} S_{gj} S_{gl}/b_g^2$ divided by
+$\sum_g a_g^2/b_g$ estimates $T$ without grouping bias. The sample
+comparator simply averages centered triple products over saved rows.
+We used the pooled lower moments to convert to raw triple frequencies,
+then ranked without shrinkage, even when a score fell outside $[0,1]$.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Jester grouping intervention at $G=1,024$. RMSE pools all
+120 training triples. Grouped releases average 64 permutations.
+Rates are percentages of positive ratings, with grouping standard
+errors in percentage points conditional on the files. The first two
+RMSE comparisons are post hoc and need no further counts.}
+\label{tab:group}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Release in addition to pairs & $\sum_g b_g^{-1}$ & RMSE
+ & Vol.~2 (SE) & Vol.~3 (SE)\\
+\midrule
+None, ME & --- & .00294 & 55.672 & 54.283\\
+None, zero centered third & --- & .00237 & 55.660 & 54.248\\
+\midrule
+Groups of 16 & 64.0 & .01536 & 53.760 (.039) & 51.500 (.050)\\
+1,023 pairs of profiles & 511.5 & .00529 & 55.358 (.014) & 53.689 (.016)\\
+1,023 complete profiles & 1,023.0 & .00366 & 55.492 (.008) & 53.921 (.012)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Among the three extra releases, the unshrunk estimates have the
+ordering suggested by \eqref{eq:tags}. Direct sampling did best and
+uses fewer bits per item than counts ranging from zero to 16.
+All three rules trailed ME in mean hit rate on both volumes, also at
+$G=64,256,4096$ (\texttt{panel\_results/confirm-tags.csv}).
+
+The post hoc controls in Table~\ref{tab:group} challenge the need
+for any extra release here. Write $p_i,q_{ij}$ for the training
+marginal and pair probabilities. Setting the third centered moment
+to zero gives the score input
+\[
+ \widehat\mu_{ijl}=p_i q_{jl}+p_j q_{il}+p_l q_{ij}-2p_i p_j p_l .
+\]
+The resulting three-item cells are nonnegative on this file.
+We make no claim that they have a common ten-item joint law.
+This estimate and ME both have smaller training RMSE than all three
+unshrunk estimators at $G=1,024$. The zero-centered choice changes
+four contexts relative to ME. Despite smaller RMSE it loses
+0.120 and 0.359 positives per thousand on the evaluation files
+(paired standard errors 0.067 and 0.062). There are 1,007 distinct
+profiles among the 1,024 possible in training. The empirical law
+itself need not satisfy the population lower-mass assumption.
+This tests particular estimators on fixed data. A learner with extra
+counts can always ignore them and use ME. We have no evidence here
+that such a learner must do worse, or that unequal grouping is
+optimal in bytes or under disclosure constraints.
+
+\subsection{Forecasting a change versus updating the rule}
+
+A post hoc explanation of Table~\ref{tab:jester} comes from evaluating
+the fixed reward difference under a new maximum-entropy fit to each
+evaluation file's own Gram matrix. This gives $+0.370$ and $-0.913$
+per thousand. Even the lower moments can therefore account for the
+change in sign in a fitted model. These projections used the evaluation
+files after the comparison and do not establish forecasting performance.
+
+We next fixed a separate test before decoding two later Jester releases
+(\texttt{transfer-plan.md}, revision \texttt{2f337f1}, reader amendment
+\texttt{3bd6c7e}). Coverage required changing the panel to eight items,
+omitting jokes 5 and 20. We refitted both old rules on the original
+training split restricted to these items. The original reversal did
+not persist on the reduced panel in the two early evaluation files.
+For each later dataset, randomly disclose half the complete profiles
+to update a forecast or refit a policy, and evaluate once on the rest.
+The disclosure order is random. The goal is again to pick a positive
+item after revealing two answers, now averaging all 28 question pairs.
+
+\begin{table}[htbp]
+\centering\small
+\caption{Later eight-item comparison, in positives per thousand.
+Forecasts predict the difference between two \emph{old} rules, empirical
+minus ME. Refit gains compare updated ME to old ME. Dataset~3 here is
+a later release, distinct from volume 3 in Table~\ref{tab:jester}.}
+\label{tab:transfer}
+\begin{tabular}{@{}lrr rrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Profiles}&\multicolumn{2}{c}{Forecast}&
+  \multicolumn{2}{c}{Evaluation}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Dataset & Update & Test & Old pilot & Updated ME & Old difference & Refit gain\\
+\midrule
+3 & 27,453 & 27,452 & $+.558$ & $-2.528$ & $-2.741$ & $+54.606$\\
+4 & 39 & 39 & $+.558$ & $+7.633$ & $+10.073$ & $-102.564$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+In Dataset~3 a current Gram matrix supplied a useful forecast,
+yet directly refitting ME improved much more than selecting between
+the two old rules (Table~\ref{tab:transfer}). Direct comparison
+on the complete update rows forecast $-2.284$, also correct in sign.
+One split cannot establish a precision winner. Refitting empirical
+choice gained $54.541$. The hindsight ceiling over the old ME rule
+was $55.021$. An updated popularity rule added post hoc already
+gained $47.562$. The prespecified forecast that updated just the
+degree-one terms of the old sign expansion predicted $+1.160$.
+Two post hoc forecasts using only new single-item rates predicted
+the correct direction. Reweighting the old ME law to match these
+rates gave $-0.807$, and adjusting the pilot estimate by the change
+under independent-item laws gave $-0.293$. Thus this reversal
+supplies no evidence that new pairs were \emph{necessary} to get the
+sign right.
+
+The approximate simultaneous intervals for the old differences,
+using the same paired convention across the two later files, are
+$[-3.164,-2.318]$ and $[-0.092,20.238]$. The latter is especially
+fragile. Only 80 of 7,699 Dataset~4 profiles covered all eight items,
+and two had ratings outside the published range. The reader amendment
+retained 78 for this diagnostic. Including both out-of-range profiles
+by sign and resplitting gave a refit gain of $-83.929$.
+The datasets differ in coverage and rating behavior, and the files
+need not identify disjoint individuals. In both comparisons, even
+an aggregate update required access to \emph{earlier target feedback}.
+The results cannot certify a forecast before any target feedback
+exists.
+
+\section{Discussion}
+
+For a specified loss on a fresh profile, checking which coefficients
+are large on poorly observed moments identifies where additional
+evidence could matter. With pooled pairs, even exact knowledge of the
+sampling law of the counts would be a different resource from one draw.
+An independent group label is useful because it changes the number
+and sizes of fluctuations we can observe. In the interior model the
+joint converse rules out an improvement in rate from a more elaborate
+decoder of the same tables. In the boundary model the residue of a
+table can instead determine the answer exactly.
+
+For recommendation, estimating a moment accurately matters only
+through the choices it changes. The Jester evidence illustrates how
+a large improvement in one estimation criterion can coexist with
+losses relative to a regularized rule using less information. The
+paid experiment demonstrates a benefit to assessing uncertainty in
+a specified model, and failure of a plausible approximation even
+in that model. Neither the prior, the price, nor the response to an
+actual recommendation is identified by a replay of recorded ratings.
+The results do not quantify production storage, latency, privacy, or
+the effect of changing exposure.
+
+\paragraph{Reproducibility.}
+The accompanying study directory contains the synthetic scripts and
+CSV files used above. \texttt{parity.py} uses NumPy seeds
+$(20261219,k,n,G)$, and \texttt{selective.py} and \texttt{peak.py}
+use $(871528,k,n,G)$ for simulations. No synthetic parameters were
+fitted. \texttt{panel-protocol.md} and \texttt{transfer-plan.md}
+specify data sources, splits, seeds and commands. Their readers pin
+archive hashes. The ten-item results are recorded at
+\texttt{388c292} and the later comparison at \texttt{e1f4e35}.
+The files \texttt{panel-results.md} and \texttt{transfer-results.md}
+locate all comparisons, including exploratory ones. In the parent
+directory \texttt{audit-real.md} documents a second implementation
+of the principal checks and the two post hoc marginal forecasts.

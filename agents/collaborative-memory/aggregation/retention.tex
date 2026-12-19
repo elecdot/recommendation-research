@@ -1,0 +1,115 @@
+\section{Which labels are worth keeping?}\label{sec:retention}
+
+Suppose each profile contains a group label that is never offered as a
+candidate and is independent of the items of interest. The recorder has
+decided to keep the binary co-occurrence matrix for those items. It must
+now decide which of the cross counts with the group labels to retain.
+The problem can also arise when a designer adds a random label solely
+to the training data. We analyze two concrete choices. They separate
+the costs of aggregation from changes to the population.
+
+\paragraph{A fixed number of labels.}
+For $k\ge3$, $x^{2-k}$ is decreasing and strictly convex.
+Among $G$ cells of total size $n$ with minimum size $m_0\ge1$,
+the sum in \eqref{eq:tags} is largest for $G-1$ cells of size $m_0$
+and one cell holding the rest. It is smallest for groups as equal as
+possible. Transferring one row from the smaller of two cells to the
+larger increases the sum, until a constraint binds. The same designs
+are extremal simultaneously for every $k\ge3$.
+
+If the groups are given, keep $G-1$ of them and pool all remaining
+groups as one residual cell, inferable by subtraction from the diagonal.
+Keeping the smallest groups maximizes this same criterion. Indeed,
+suppose one retained group of size $x$ is larger than a discarded
+one of size $y$ and the rest of the discarded mass is $z$. Replacing
+$(x,y+z)$ by $(y,x+z)$ increases or preserves the sum by convexity.
+This maximizes the effective weight in the rate theorem. It need not
+minimize the exact finite-sample error for a specified pair of laws.
+The selection uses group sizes alone; selecting the identity of the
+retained labels in response to the outcomes can itself convey information.
+Costs here count cells, with known labels and sizes. Bits for values,
+dictionaries and any metadata are separate.
+
+As an example, take $G=\lfloor n^{1/3}\rfloor$ and any fixed minimum
+size $m_0$, even one greater than one. For the triple in
+\eqref{eq:parity}, balanced groups have limiting error bounded away
+from zero, whereas the imbalanced design has vanishing error. If raw
+rows are permissible, $G-1$ randomly sampled profiles already give the
+same consistency conclusion as the latter design and may cost less.
+A cell containing one profile exposes its binary pattern. None of these
+aggregation procedures constitutes a privacy guarantee.
+
+\paragraph{A frequency cutoff under a long tail.}
+Let group labels be independent draws from the infinite frequency law
+$p_j=c_\alpha j^{-1/\alpha}$ for $j\ge1$, where $0<\alpha<1$ and
+$c_\alpha=1/\zeta(1/\alpha)$. Their randomness is independent of
+all $X_i$. Keep the cross counts of groups having at least $h=h_n$
+rows. Pool all others into a single residual group, when nonempty.
+The head-item Gram matrix is identical at all cutoffs.
+Classical infinite occupancy theory describes the counts of rare
+symbols \cite{occupancy}; here the question is how an increasing
+cutoff affects learning.
+
+\begin{corollary}[Critical frequency cutoff]\label{cor:tail}
+For two fixed alternatives as in Theorem~\ref{thm:sharp} and
+$1\le h=o(n)$, consistent testing is possible precisely when
+\[
+ h=o\big(n^{\alpha/(\alpha+k-2)}\big).
+\]
+For $h\sim a n^{\alpha/(\alpha+k-2)}$, $a>0$, the limit in
+Theorem~\ref{thm:sharp} holds with
+$\tau=c_\alpha^\alpha\alpha a^{-(\alpha+k-2)}/(\alpha+k-2)$.
+For larger cutoffs with ratio tending to infinity the limit has
+$\tau=0$, even if the number of retained labels diverges.
+\end{corollary}
+
+\begin{proof}
+Write $N_j$ for the number of occurrences of label $j$ and
+$K_x=\#\{j:N_j\ge x\}$. For $x\to\infty$ and $x=o(n)$,
+\[
+ K_x / (n c_\alpha/x)^\alpha \ \longrightarrow\ 1
+ \quad\text{in probability}.
+\]
+For the mean, put $L=(n c_\alpha/x)^\alpha$ and form the step function
+whose value at $u>0$ is
+$\Pr(N_{\lceil Lu\rceil}\ge x)$. Away from $u=1$ it converges to
+$\mathbf1\{u<1\}$ by the binomial variance bound and is dominated by
+$\min(1,u^{-1/\alpha})$ by Markov's inequality. Its integral is
+$\E K_x/L$. The indicators have pairwise nonpositive covariance:
+conditionally on $N_i$, the probability that $N_j\ge x$ for $j\ne i$
+is decreasing in $N_i$. Thus $\operatorname{Var} K_x\le\E K_x$.
+The same argument works on finite prefixes and passes to the limit.
+
+If $h\to\infty$, the ratios $K_{th}/K_h$ for fixed $t\ge1$ converge
+in probability to $t^{-\alpha}$. Consequently the empirical law of
+$N_j/h$ over retained labels converges weakly in probability to that
+Pareto law (use a finite mesh and control its tail). With $r=k-2>0$,
+integrating the bounded continuous function $u^{-r}$ on $[1,\infty)$
+gives
+\begin{equation}\label{eq:occupancy}
+ \sum_{j:N_j\ge h}N_j^{-r}
+   =(1+o_{\Pr}(1))\frac{c_\alpha^\alpha\alpha}{\alpha+r}\,
+           n^\alpha h^{-(\alpha+r)} .
+\end{equation}
+There are order $n^\alpha$ singleton labels with high probability.
+For completeness, $K_1,K_2$ each have mean $O(n^\alpha)$ by the same
+integrable bound. The difference of their expectations is at least
+a positive multiple of $n^\alpha$ by restricting to $j$ with
+$1/2\le np_j\le1$, each having singleton probability bounded below.
+Concentration of both follows from the covariance argument. The
+residual group therefore has diverging size and contributes $o_{\Pr}(1)$
+when $h\ge2$. For $h=1$ there is no residual group.
+For bounded $h$ the retained sum diverges by comparison to
+\eqref{eq:occupancy} with a slowly diverging cutoff. Apply the conditional
+result of Theorem~\ref{thm:sharp} along subsequences (taking almost surely
+convergent further subsequences of the design statistics), then average
+the bounded testing errors. The design law is common to both hypotheses.
+\end{proof}
+
+For probabilities proportional to $j^{-2}$ and a third-order decision,
+cutting at a constant multiple of $n^{1/3}$ already yields a nonzero
+limiting testing error. Neither a high number of users nor a large
+catalog of labels suffices to diagnose learning value from the surviving
+head counts. The mechanism here is finite-sample variation induced by
+aggregation. Real long-tail items may also reflect substantial behavioral
+differences. The corollary assumes those differences away.

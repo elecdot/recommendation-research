@@ -1,0 +1,145 @@
+\section*{Introduction}
+
+Suppose that after learning how someone rated two items, we must recommend
+a third. Training profiles have already been discarded. We have a table
+of item counts and pair counts, including $N_{AB}$, the number of people
+who liked both $A$ and $B$, and $N_C$, the number who liked $C$. The
+population probabilities of all pairs can agree across two populations
+that disagree on which third item to recommend. Yet for $n$ independent
+profiles from a common distribution,
+\[
+ \operatorname{Cov}(N_{AB},N_C)
+   =n\{\Pr(ABC)-\Pr(AB)\Pr(C)\}.
+\]
+The sample table can carry evidence about the missing triple. We see just
+one draw of this table. How much could even an optimal learner extract?
+Could the recorder change the answer by retaining separate totals for
+random groups of people?
+
+\paragraph{The joint observation.}
+Our main result gives matching bounds for any decoder of the complete
+integer tables and a constructive estimator from a single release
+(Theorems~\ref{thm:metric} and~\ref{thm:minimax}). We work in fixed
+dimension and assume independent draws from a common law with a fixed
+positive lower bound on every binary pattern probability. Each recorded
+conjunction has one known partition into cells. All single items share
+the finest partition. Other partitions can cross one another.
+For a target set $T$, choose recorded conjunctions whose union is
+exactly $T$. For each choice of one cell per conjunction, square the size
+of their common intersection and divide by the product of their sizes.
+Sum over the cell choices, then maximize over such covers of $T$. This
+number $W_T$ gives the order of Fisher information in the direction
+changing just the moment of $T$. Absolute estimation error has minimax
+order $\min(1,W_T^{-1/2})$. The key upper bound on information distributes
+each signed change of the row law over interchangeable tuples without
+altering its effect on any released count (Section~\ref{sec:converse}).
+
+For example, suppose the table contains all pairs from the whole sample
+and single counts in groups of sizes $b_g$. For $k=|T|\ge3$,
+\[
+  W_T=\max\left\{n^{2-\lceil k/2\rceil},\ \sum_g b_g^{2-k}\right\}.
+\]
+The second term can grow even when the first tends to zero. With equal
+groups, uniform consistency holds exactly when the number of groups
+grows faster than $n^{(k-2)/(k-1)}$. For two fixed positive laws first differing
+at order $k$, Theorem~\ref{thm:sharp} determines what happens at a finite
+limit of that second term when \emph{every} group grows. A single Gaussian
+vector retains the pooled covariance difference at orders three and four.
+An independent scalar shift captures the additional evidence from groups.
+A conditional local limit justifies combining them despite the shared
+rows. A group of size one can change this limit, and an exact parity
+constraint can preserve information even for $k\ge5$ in a single table
+(Sections~\ref{sec:assessment} and~\ref{sec:boundary}).
+
+\paragraph{Which loss matters?}
+Three targets can be confused in deciding whether to keep additional
+information. One may want to select a rule, estimate the regret of the
+rule actually selected, or report what is lost by eliminating part of
+the menu. For fixed finite menus the first two minimax rates coincide
+even if the learner is chosen to simplify reporting. A report of zero
+can attain this rate. The third target depends on which rules can win
+simultaneously in the two menus (Theorem~\ref{thm:value}). To ask
+whether assessing the loss can actually improve an action, we also
+study a specified purchase under a known prior. In that experiment we
+can compute the gain over the better fixed choice. Sections~\ref{sec:checks}
+and~\ref{sec:jester} separate synthetic tests of the formulas from an
+offline comparison on human ratings.
+
+\paragraph{Scope of the bounds.}
+The weights compare statistical rates. Their constants can be large.
+In the five-item pooled design a particular block used in the proof
+has 25 rows and probability $2^{-125}$ under the uniform law.
+No usable confidence cutoff follows from this construction alone.
+A budget on the number of known groups differs from a budget in bits.
+If storing random profiles is permissible, they are an important
+comparator (Section~\ref{sec:retention}). We assume no noise, suppression,
+or outcome-dependent choice of the published cells.
+
+\subsection*{Connections with earlier results}
+
+\paragraph{What is already available from aggregates.}
+Ecological inference quantifies Fisher information loss for incomplete
+$2\times 2$ tables \cite[Secs.~2--4]{eisinga}. Even supplementing such
+aggregates with a sample of individual records has been studied
+\cite[Ch.~2]{steel}. Bernstein and Sheldon
+\cite[Secs.~3--5]{bernstein} estimate Markov transitions from repeated
+population counts. In network tomography, joint cumulants isolate
+shared paths and M\"obius inversion recovers exact contributions
+\cite[Lemmas 4 and 6]{smith}. These results motivate the intersection
+identity in \eqref{eq:cumulant}. The harder question here is how to bound
+the information in \emph{all} functions of the overlapping tables.
+Counting only pairwise covariances, or treating cell estimates as
+independent, would leave this question open.
+
+\paragraph{Loss of pairing and Gaussian limits.}
+For two unordered lists, Bi, Schmitzer and Stier
+\cite[Theorems 1.8--1.9]{bi} give parametric concentration bounds across
+batches that are uniform in large batch size under their conditions.
+For two binary counts from one growing cohort, Hang et al.\
+\cite[Proposition 2]{hang} show mutual contiguity at distinct fixed
+correlations. Jiao, Wu and Xu \cite[Sec.~3.4]{broken} analyze
+fixed-distribution power through Gaussian covariance tests for broken
+samples. Cumulant expansions of scalar mean information go back at
+least to Lloyd \cite[Sec.~2]{lloyd}. Duval \cite[Secs.~2--3]{duval}
+identifies a loss of estimability under coarse sampling of compound
+Poisson processes. The exponent $2-k$ and a squared Hermite coefficient
+also occur in the expansion of relative entropy to a Gaussian for sums
+admitting a density \cite[Corollary 6.2]{bobkov}. We compare two lattice
+laws that can share nonzero lower cumulants, retaining a pooled pair
+table alongside \emph{every} batch's single counts. Modular obstructions
+to local expansions are well studied \cite[Sec.~1]{dolgopyat}. Our
+boundary calculation identifies the particular lattices, error by
+sample size modulo four, and effect of rare violations for this table.
+For frequency cutoffs, the exponent $\alpha/(\alpha+1)$ already appears
+in growing occupancy counts \cite[Theorem 2.1]{buraczewski}. Here a
+weighted sum over all retained frequencies determines testing error.
+
+\paragraph{Recommendation and model restrictions.}
+Pennock et al.\ \cite[Sec.~5, p.~479]{pennock} proposed using information
+value to prune collaborative data. The AdKDD challenge combined noisy
+tables, including labels aggregated by feature pairs, with individual
+examples \cite[Secs.~3.1 and 5.2]{diemert}. Those labeled aggregates
+already include third-order observations. Gilotte et al.\
+\cite[pp.~4--5]{gilotte} choose a model in which the aggregates are
+sufficient. With suitable latent factors and coverage, even the population
+pair marginals can identify a joint law \cite[Theorem 2]{ibrahim}.
+At the sample level, distinct hypergraphs can have identical pair
+multiplicities \cite[Appendix D, Eq.~(8)]{bu}, while exact recovery is
+possible in some sparse random hypergraph models \cite{bresler}.
+Our question concerns the \emph{distribution} of the released table
+under unrestricted interior laws in fixed dimension. Neither a collision
+of two realized tables nor identifiability under a structural assumption
+settles the attainable error in this experiment.
+
+\paragraph{Decisions and uncertainty.}
+Estimating a population Bayes error can require fewer samples than
+approaching it in classification \cite[Corollary 1]{jiao}. Zero is
+already known to be a rate-optimal loss report in some sparse regression
+settings \cite[discussion before Eq.~(2.11)]{cai}. Policy selection with
+a confidence bound on the chosen policy's welfare has also been studied
+\cite[Proposition 3]{policy}. Our target in \eqref{eq:own} is the
+conditional regret of the realized action under absolute loss. The
+priced comparison in Section~\ref{sec:assessment} uses classical
+rejection theory \cite{chow,franc} and expected value of information
+\cite{active}. Its specific content is the distribution of posterior
+error induced by these releases and the limits of approximating it.

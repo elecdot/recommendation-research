@@ -1,0 +1,239 @@
+\section{How much of an interaction survives?}\label{sec:law}
+
+\paragraph{Data.}
+There are $n\ge1$ independent rows $X_i\in\{0,1\}^d$ with common law $P$.
+For the statistical results $d$ is fixed and
+$P\in\mathcal P_\eta=\{P:\min_x P(x)\ge\eta\}$, where
+$0<\eta<2^{-d}$. This condition concerns the binary \emph{patterns}, not just
+the one-item frequencies. Write $x^S=\prod_{j\in S}x_j$ and
+$\mu_S(P)=\E_P X^S$. A row can record a basket or responses to a panel of
+items. A nonempty set $S$ specifies a conjunction. A fixed collection $\mathcal D$
+of conjunctions includes all the singletons.
+For each $S\in\mathcal D$, partition the $n$ rows into nonempty cells
+$\mathcal B_S$. Release
+\begin{equation}\label{eq:y}
+ Y_{S,B}=\frac{1}{\sqrt{|B|}}\sum_{i\in B} X_i^S,\qquad B\in\mathcal B_S.
+\end{equation}
+The cell designs are fixed and known. The same results hold conditional on
+a design independent of the rows. The scaling is invertible. All singletons
+use the same partition $\mathcal G$ into groups. Every other partition
+coarsens $\mathcal G$; the coarsenings need not be nested. Write $B_S(i)$
+for the cell containing row $i$, and $B_S(g)$ for the cell containing
+group $g\in\mathcal G$. Let $L_P$ be the law of the entire release.
+
+\paragraph{A count determined by design alone.}
+For a nonempty collection $I\subseteq\mathcal D$ put
+\begin{align}
+ A_I((B_S)_{S\in I})&=\frac{|\bigcap_{S\in I}B_S|}{\prod_{S\in I}\sqrt{|B_S|}},
+ &w_I&=\|A_I\|_F^2
+ =\sum_{i,j=1}^{n}\prod_{S\in I}
+       \frac{\mathbf 1\{B_S(i)=B_S(j)\}}{|B_S(i)|}. \label{eq:weights}
+\end{align}
+For each nonempty $T\subseteq[d]$ define
+\begin{equation}\label{eq:w}
+ W_T=\max_{I\subseteq\mathcal D:\,\cup_{S\in I}S=T} w_I.
+\end{equation}
+We call $I$ with exactly this union a cover of $T$. The requirement of
+equality excludes conjunctions involving items outside $T$. Indeed, those
+are nuisance moments for the full model considered here. The singleton cover
+ensures $W_T>0$. Removing a factor from a collection of at least two factors
+can only increase $w_I$. Each one-factor weight is $n$. These two observations
+also follow from the row-pair formula in \eqref{eq:weights}. In particular
+$W_T=n$ if $T$ is directly counted.
+
+\begin{theorem}[Information in overlapping counts]\label{thm:metric}
+Use the convention $H^2(R,S)=\sum_z(\sqrt{R(z)}-\sqrt{S(z)})^2$. Uniformly
+over all $n$, designs as above and $P,Q\in\mathcal P_\eta$,
+\begin{equation}\label{eq:metric}
+ H^2(L_P,L_Q)\asymp_{d,\eta}
+ 1\wedge \sum_{\varnothing\ne T\subseteq[d]}W_T\,
+            (\mu_T(P)-\mu_T(Q))^2 .
+\end{equation}
+Also $\TV(L_P,L_Q)\asymp_{d,\eta} H(L_P,L_Q)$, where total variation is
+one half the $\ell^1$ distance. The constants may depend on $d,\eta$,
+even when not displayed. For any
+tangent signed measure $v$ of total mass zero, the Fisher information of
+the released data along $P+t v$ at zero is comparable to
+$\sum_T W_T(\sum_x v(x)x^T)^2$ with the same convention on constants.
+\end{theorem}
+
+The theorem measures the best possible distinguishability using \emph{all}
+the correlated tables. In particular it rules out an arbitrarily large
+improvement over the best cover from using complicated nonlinear relations
+among tables in this model. The conclusion is finite-sample. It contains
+no normal approximation and does not assume distinct groups have equal size.
+
+\begin{theorem}[Estimation and the price of a decision]\label{thm:minimax}
+There are estimators using only \eqref{eq:y} and the design such that for
+each nonempty $T$ and each fixed $p\ge1$,
+\begin{equation}\label{eq:estimator}
+ \sup_{P\in\mathcal P_\eta}\|\widehat\mu_T-\mu_T(P)\|_{L^p(P)}
+ \le C_{d,p}(1\wedge W_T^{-1/2}).
+\end{equation}
+In fact this upper bound allows zero pattern probabilities.
+For a specified real-valued function $f(x)=\sum_T f_T x^T$ on binary rows,
+the minimax absolute error for estimating $\E_P f$ over $\mathcal P_\eta$
+satisfies
+\begin{equation}\label{eq:functional}
+ \inf_{\widehat v}\sup_P \E_P|\widehat v-\E_P f|
+ \asymp_{d,\eta}\max_{T\ne\varnothing}|f_T|(1\wedge W_T^{-1/2}).
+\end{equation}
+The infimum includes randomized learners. For a comparison of two
+prespecified rules, $f$ can be the difference of their rewards on a fresh
+row. It can also be the indicator that one incurs a loss relative to the
+other on that row.
+\end{theorem}
+
+Equation \eqref{eq:functional} concerns the population mean of a specified
+quantity, averaged over the randomness of the release. For a conditional
+comparison on an observed context $C$, one can estimate both
+$\E[f\,\mathbf1_C]$ and $P(C)$; division is well conditioned if $P(C)$ is
+bounded away from zero. If a rule is chosen after seeing the release,
+simultaneous control of all moments in \eqref{eq:estimator} still gives
+the upper bound by summing the absolute coefficient errors. The two-point
+lower bound concerns a fixed functional. A comparison of two potential
+outcomes unobserved together requires separate identification assumptions.
+
+\subsection{Proof of the lower bound on information}\label{sec:lower}
+
+All products of arrays indexed by disjoint sets of labels below are outer
+products, with indices restored to their original order. Their Frobenius
+norms multiply. For a row, write $\kappa_I(P)$ for the joint cumulant of
+$(X^S:S\in I)$. Independence and multilinearity give the following
+\emph{array} of joint cumulants across cells:
+\begin{equation}\label{eq:cumulant}
+ K_I(P)=A_I \kappa_I(P).
+\end{equation}
+For example, the covariance between normalized cell counts involves the
+overlap size divided by the geometric mean of the two cell sizes.
+
+For clarity, introduce the following centered polynomials. For one chosen
+cell $B_S$ per $S\in I$, let $U_I(P)$ be the coefficient of
+$\prod_{S\in I}t_S$ in
+\begin{equation}\label{eq:wick}
+ \frac{\exp(\sum_{S\in I} t_SY_{S,B_S})}
+ {\E_P\exp(\sum_{S\in I} t_SY_{S,B_S})}.
+\end{equation}
+All coefficients are used as arrays over the choices of cells.
+Set $U_\varnothing=1$. Only square-free coefficients are needed,
+so the calculations can use $t_S^2=0$ throughout.
+For nonempty $I$, $\E_P U_I(P)=0$.
+
+\begin{lemma}[Dimension-free contraction in the cell indices]\label{lem:wick}
+For a deterministic array $F$ of the same size as $U_I(P)$ and fixed
+$p\ge1$, $\|\langle F,U_I(P)\rangle\|_{L^p(P)}
+\le C_{|I|,p}\|F\|_F$.
+The bound is independent of the number of rows, cells, and atom masses.
+\end{lemma}
+
+\begin{proof}
+Lift $F$ to row indices $(i_S:S\in I)$ by the tensor product of the
+maps sending a cell vector to the corresponding normalized indicators.
+Each map is an isometry since its cells are disjoint.
+By multilinearity, or by substituting \eqref{eq:y} into \eqref{eq:wick},
+the contraction now uses the centered polynomials of raw row features.
+For a fixed tuple of row indices the polynomial factors over the distinct
+rows into centered functions, each bounded by a constant depending only on
+$|I|$. This follows by factoring the denominator using independence and
+expanding a reciprocal series of fixed degree with bounded coefficients.
+
+Here are details for higher moments that also cover vanishing atom masses.
+Group the lifted sum by the pattern of equalities among row indices.
+For a pattern with $r$ distinct rows the result has the form
+$\sum_{i_1,\dots,i_r\text{ distinct}} a_{i_1\cdots i_r}
+\prod_{j=1}^r h_j(X_{i_j})$, with $h_j$ centered and bounded as above.
+Color the rows independently and uniformly in $[r]$.
+Retaining only tuples with row $i_j$ of color $j$, and multiplying by
+$r^r$, gives an unbiased representation of the sum conditional on the data.
+For fixed colors, successive applications of the centered bounded sum
+moment bound $\|\sum_i c_i h(X_i)\|_p\le C_p\|h\|_\infty\|c\|_2$
+give a bound $C_{|I|,p}\|a\|_2$. Indeed, condition on all colors except one
+color's data at a time and use
+$\|(\sum Z_i^2)^{1/2}\|_p\le(\sum\|Z_i\|_p^2)^{1/2}$ for $p\ge2$.
+The bounded sum bound follows by integrating Hoeffding's tail inequality.
+Use Jensen over the colors, sum over the finitely many patterns and use
+$p=2$ for $p<2$.
+\end{proof}
+
+Let $h=H(L_P,L_Q)$. Let $D_I$ be the coefficient array of the ratio of
+the generating functions in the order $\E_Q\exp/\E_P\exp$.
+Then $\E_Q U_I(P)=D_I$ and
+\[
+ U_I(P)=\sum_{J\subseteq I}D_J\otimes U_{I\setminus J}(Q).
+\]
+For $h$ sufficiently small, induction gives $\|D_I\|_F\le C_d h$
+for all nonempty $I$. Indeed, take a unit test array $F$ in the direction
+of $D_I$. Lemma~\ref{lem:wick} controls the $P$ second moment of the
+contraction and the displayed expansion bounds its $Q$ root second moment
+by $C_d+\|D_I\|_F$, using the induction hypothesis. For any test $Z$,
+$|\E_Q Z-\E_P Z|\le h(\|Z\|_{L^2(P)}+\|Z\|_{L^2(Q)})$ by Cauchy--Schwarz.
+Absorb the term $h\|D_I\|_F$. Taking the logarithm of the ratio gives
+$\|K_I(Q)-K_I(P)\|_F\le C_d h$, by the finite expansion in products of the
+$D_J$. Thus $\sqrt{w_I}\,|\kappa_I(P)-\kappa_I(Q)|\le C_d h$.
+
+For a maximizing cover $I$ of $T$, $\prod_{S\in I}X^S=X^T$.
+Express its expectation as a sum over set partitions of $I$ of products of
+row cumulants. Every nonempty subcollection $J\subseteq I$ has
+$w_J\ge w_I=W_T$, and all row cumulants are bounded. Hence
+$\sqrt{W_T}\,|\mu_T(P)-\mu_T(Q)|\le C_d h$. For $h$ larger than the fixed
+threshold the clipped lower bound is automatic. This completes the lower
+bound in \eqref{eq:metric}.
+
+\subsection{An estimator from one collection of tables}\label{sec:estproof}
+
+Fix a maximizing cover $I$. Estimate each $\kappa_J$ for
+$\varnothing\ne J\subseteq I$ in increasing cardinality. Use
+\begin{equation}\label{eq:recur}
+ \widehat\kappa_J=\frac{\langle A_J,\widetilde U_J\rangle}{w_J},
+\quad
+ \widetilde U_J=[t_J]\exp\left(
+    \sum_{S\in J} t_SY_{S,B_S}
+    -\sum_{\varnothing\ne L\subsetneq J}t_L A_L\widehat\kappa_L
+ \right),\qquad t_L=\prod_{S\in L}t_S.
+\end{equation}
+The coefficient is evaluated for each tuple of cells, restricting each
+array on the right to its own indices. The estimates need no independent
+replicates or known means.
+
+For every fixed $p$, $\sqrt{w_J}(\widehat\kappa_J-\kappa_J)$ is bounded
+in $L^p$ uniformly. To see this multiply \eqref{eq:wick} by the exponential
+of the omitted full cumulant and the errors in lower cumulants.
+After subtracting $A_J\kappa_J$, the resulting expression for
+$\widetilde U_J$ consists of terms of the form
+\[
+ U_{J\setminus\cup\mathcal L}(P)
+ \otimes\bigotimes_{L\in\mathcal L}
+  \big[A_L(\kappa_L-\widehat\kappa_L)\big]
+\]
+where $\mathcal L$ ranges over disjoint nonempty proper subsets of $J$
+(including the empty family). Contract with $A_J/\sqrt{w_J}$. After
+pulling out the scalar errors multiplied by $\sqrt{w_L}$, the deterministic
+array contracting $U$ has norm at most one by Cauchy--Schwarz.
+Lemma~\ref{lem:wick}, induction for all fixed moments and H\"older's
+inequality give the claim. For $W_T\ge1$, clip each cumulant estimate to
+a constant interval containing its possible values, then use the
+moment--cumulant formula and clip the result to $[0,1]$. For $W_T<1$
+use any constant in $[0,1]$. This proves \eqref{eq:estimator}, hence the
+upper bound in \eqref{eq:functional}. The tensor notation is for proof and
+for a finite algorithm. It does not imply that materializing a dense tensor
+is economical.
+
+\paragraph{Why one partition per conjunction matters.}
+Consider a change of protocol. On three binary columns with $n=b^2$,
+release singles in $b$ common groups of size $b$. Move one specified
+person per group cyclically to the next group and release a second
+set of single counts. Even if one treats the duplicate columns as
+separate tags, every triple cover uses at least three factors.
+Each intersection has size at most $b$ and all intersection sizes
+sum to $n$, giving the naive weight at most $bn/b^3=1$.
+Yet in each column subtracting the two sets of counts gives all
+cyclic adjacent differences of the $b$ designated responses. A
+nonconstant binary string is uniquely determined by these differences.
+Across all three columns the probability of any constant string is at
+most $6(1-4\eta)^b$. On success the $b$ recovered profiles estimate
+the triple probability with expected error $O(1/\sqrt b)$, including
+the cost of failures. Moreover, in the parity family on these three
+columns at parameters $\pm b^{-1/4}$, the sign of the recovered
+sample interaction distinguishes the laws with vanishing error.
+The naive weighted distance would tend to zero. The second release
+violates the partition assumptions of Theorem~\ref{thm:metric}.

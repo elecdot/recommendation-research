@@ -1,0 +1,242 @@
+\section{The critical experiment for a tagged Gram matrix}\label{sec:sharp}
+
+The uniform bounds above allow the two populations to approach each other.
+Failure of uniform estimation does not by itself preclude successful testing
+of two \emph{fixed} populations. We now give the limiting optimal error for
+two specified alternatives. There is an extra Gaussian observation from the
+pooled pairs, even though these pairs reuse exactly the rows in the group sums.
+
+Let $P,Q$ be fixed, strictly positive laws with identical one- and
+two-item probabilities. Let $k\ge3$ be the smallest size of a set on
+which their binary moments differ. Write $U=X$, $V=(X_jX_l)_{j<l}$,
+$\Sigma=\operatorname{Cov}(U)$, and $\Omega_R$ for the covariance of
+the concatenated vector $(U,V)$ under $R=P,Q$. Let
+\[
+ \tau_n=\sum_g b_g^{2-k},\qquad
+ J=\frac{1}{k!}\left\|
+ (\Sigma^{-1/2})^{\otimes k}
+     \big(\kappa_k^U(Q)-\kappa_k^U(P)\big)\right\|_F^2 ,
+\]
+where $\kappa_k^U$ is the order-$k$ joint cumulant tensor with all ordered
+indices, allowing repeats. Here $J>0$ by the definition of $k$. All the
+covariance matrices just introduced are positive definite by linear
+independence of distinct binary monomials and the constant.
+
+\begin{theorem}[Fixed alternatives]\label{thm:sharp}
+In the tagged design of \eqref{eq:tags}, the optimal equal-prior testing
+error for $P$ against $Q$ tends to zero if and only if
+$\tau_n\to\infty$. If $\min_g b_g\to\infty$ and $\tau_n\to\tau<\infty$,
+the limiting error is the optimal equal-prior error for observing two
+independent draws with the following laws:
+\begin{center}
+\begin{tabular}{lcc}
+\toprule
+ & first observation & second observation\\ \midrule
+$P$ & $\mathcal N(0,\Omega_P)$ & $\mathcal N(0,1)$\\
+$Q$ & $\mathcal N(0,\Omega_Q)$ & $\mathcal N(\sqrt{\tau J},1)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first observation is a single vector regardless of the number
+of groups. For $k\ge5$ its two laws coincide, so the error tends to
+$\Phi(-\sqrt{\tau J}/2)$, where $\Phi$ is the standard normal cdf.
+\end{theorem}
+
+For one table $G=1$ we always have $\tau_n\to0$.
+At orders three and four the limiting error is strictly between zero
+and $1/2$, since the pooled covariance changes. From order five on,
+the two laws of the table merge in total variation. Increasing
+the number of observations while maintaining a single table can reduce
+the attainable value of personalization, even though one learns its
+population pairwise probabilities ever more precisely.
+
+\paragraph{A numerical prediction without fitted parameters.}
+For $P=P_{\theta}$ and $Q=P_{-\theta}$ in \eqref{eq:parity},
+$0<\theta<1$, $J=4\theta^2$. Use the centered signs and their pair
+products as an invertible affine change of coordinates. For $k=3,4$
+the only nonidentity covariances are three disjoint pairs of features
+whose symmetric differences equal $T$, with correlations $+\theta$
+or $-\theta$. For $k\ge5$ there are none. In particular, the limiting
+optimal probability of identifying the sign for $G=1$, $k=3,4$ is
+\begin{equation}\label{eq:beta}
+ \Pr\{(1+\theta)\chi^2_3>(1-\theta)\widetilde\chi^2_3\}
+ = I_{(1+\theta)/2}(3/2,3/2)
+\end{equation}
+for independent chi-squares and the regularized incomplete beta function.
+Indeed, the log likelihood ratio for $P$ over $Q$ in the Gaussian vector
+is $2\theta/(1-\theta^2)$ times the sum of the three cross products.
+Diagonalizing each correlated pair gives \eqref{eq:beta}.
+The fresh user's optimal hit probability under equal priors is
+$1/2+\theta(\Pr\{\text{correct sign}\}-1/2)$, using the corresponding
+test. No target feedback is used in learning the sign.
+
+\subsection{A conditional local limit for the pooled pairs}\label{sec:cond}
+
+We give the details because separate central limit theorems for each
+released table would not justify the assertion about the joint release.
+Use $R$ for either population. Set
+$D_R=\operatorname{Cov}_R(V,U)\Sigma^{-1}$ and
+$F=V-\E_R V-D_R(U-\E_R U)$, with $\Lambda_R=\operatorname{Cov}_R(F)>0$.
+Let $\mathcal S$ be the group singleton sums, and let
+$Z=n^{-1/2}\sum_i(U_i-\E_R U_i)$. Suppose that for each fixed $M$
+the fraction of rows in groups of size $\le M$ tends to zero. We claim
+that the conditional law of the pooled integer pair counts, given
+$\mathcal S$, differs by $o(1)$ in \emph{mean} total variation from
+rounding the vector
+\begin{equation}\label{eq:round}
+ n\E_R V+\sqrt{n}(D_R Z+\Lambda_R^{1/2}W),\qquad
+ W\sim\mathcal N(0,\mathrm{Id})\ \text{independent of }\mathcal S .
+\end{equation}
+
+First consider a group of size $b\to\infty$. Conditional on its singleton
+sums, $F_b=b^{-1/2}\sum_{i\in g}F_i$ tends weakly in probability
+to $\mathcal N(0,\Lambda_R)$. To verify this, the vector $(U,V)$ has
+integer span equal to the entire lattice, by the zero, singleton, and
+two-item atoms. For such a bounded vector the local Gaussian approximation
+has uniform error $o(b^{-p/2})$ for probabilities in dimension $p$.
+Indeed, rescale Fourier inversion by $\sqrt b$, use a Gaussian bound on
+the modulus near zero by positive definiteness, and a strict bound below
+one for the modulus away from zero in the Fourier cube. Dominated
+convergence gives the assertion. Apply this both to the joint sum and
+to the singleton sum. For bounded standardized singleton deviations the
+latter probability is bounded below by $c b^{-d/2}$. Division and
+Riemann summation give the conditional assertion on compact sets.
+The Gaussian limit integrates to one and the standardized singleton
+deviations are tight. The conditional assertion follows. Moreover,
+$\E\|\E[F_b\mid \mathcal S]\|^2=o(1)$ by the uniform fourth moment bound
+and truncation.
+
+For fixed $t$ let $\psi_b(t)$ be the conditional characteristic function
+of $F_b$ given this group's singletons, and let $s_b=\sqrt{b/n}$.
+We have
+\begin{equation}\label{eq:replica}
+ \E|\psi_b(s_b t)|^2
+ =\exp(-s_b^2 t^\top\Lambda_R t)+s_b^2 o_b(1),
+\end{equation}
+uniformly in $0<s_b\le1$. For $s_b$ bounded away from zero this
+follows from the conditional convergence and equicontinuity in mean.
+For $s_b\to0$, the left side is the characteristic function of the
+difference of two conditionally independent copies of $F_b$ given the
+same singleton sums. Their difference has covariance $2\Lambda_R+o(1)$
+by the conditional mean bound, and bounded third absolute moment. Taylor
+expansion proves \eqref{eq:replica}. For bounded $b$ the error is
+$O(s_b^2)$. Multiplying \eqref{eq:replica} over groups gives convergence
+of the second moment of the conditional characteristic function of
+$n^{-1/2}\sum_i F_i$ to $\exp(-t^\top\Lambda_R t)$. Its expectation
+converges to $\exp(-t^\top\Lambda_R t/2)$ by the ordinary CLT. Thus
+convergence to this deterministic function holds in $L^2$.
+
+To upgrade to a local result, allocate disjoint pairs of rows inside
+each large group to each pair of items $j,l$. Use at least $c_d n$
+positions per item pair in total, possible by the assumption on small
+groups. In each position reveal membership of the tuple in
+$\{(e_j,e_l),(0,e_j+e_l)\}$ without revealing which member;
+reveal all other values. This refinement determines $\mathcal S$.
+The remaining random increments are independent Bernoulli variables
+of parameters bounded away from zero and one, each affecting only the
+specified pair count. Averaging the absolute conditional characteristic
+function at $t/\sqrt n$ on the Fourier cube $[-\pi\sqrt n,\pi\sqrt n]^m$,
+$m=\binom d2$, is therefore bounded by
+$\exp(-c_R\sum_{j<l}n\sin^2(t_{jl}/(2\sqrt n)))\le\exp(-c'_R\|t\|^2)$.
+Here one first conditions on the refinement, then averages eligibility
+indicators; centering by $\mathcal S$ changes only phases. The previous
+pointwise convergence and this integrable bound imply by Fourier
+inversion that the mean supremum error in the local probabilities is
+$o(n^{-m/2})$. Rounding the normal in \eqref{eq:round} makes
+the same local approximation. Summing over a fixed standardized box
+about its conditional mean and bounding both tails by their unconditional
+second moments proves the claim. Conversely, adding independent uniform
+unit-cell jitter to the rounded Gaussian costs $o(1)$ in total variation
+relative to the unrounded version, uniformly in the translation, by
+integrability of the gradient of the standardized density. Thus for
+testing we can use the exact singleton data and a continuous conditional
+Gaussian.
+
+\subsection{Information in the singleton reports}\label{sec:singleton}
+
+For one group of size $b$ let $p_b,q_b$ be the probability masses of its
+singleton sums and $L_b=\log(q_b/p_b)$ evaluated at the observed sums.
+Under $P$, with $Z_b=b^{-1/2}\sum_{i\in g}(U_i-\E_P U_i)$,
+\begin{equation}\label{eq:logmoment}
+\begin{split}
+ \E L_b&=-J b^{2-k}/2+o(b^{2-k}),\qquad
+ \operatorname{Var}(L_b)=J b^{2-k}+o(b^{2-k}),\\
+ \E|L_b|^3&=O(b^{3(1-k/2)}),\qquad
+ \|\E[Z_b L_b]\|=O(b^{2-k}).
+\end{split}
+\end{equation}
+
+Here is a derivation, including the treatment of small probabilities.
+Let $z=\Sigma^{-1/2} Z_b$. On $\|z\|\le C\sqrt{\log b}$, lattice
+inversion gives
+\begin{equation}\label{eq:edge}
+ q_b/p_b-1=b^{1-k/2}
+ \big[h(z)+O(b^{-1/2}(1+\|z\|^D))\big],\quad
+ h(z)=\frac{\langle (\Sigma^{-1/2})^{\otimes k}
+   (\kappa_k^U(Q)-\kappa_k^U(P)),\mathcal H_k(z)\rangle}{k!},
+\end{equation}
+where $\mathcal H_k$ is the multivariate probabilists' Hermite tensor
+and $D$ can depend on $C,k,P,Q$. To see the relative error, expand the
+log characteristic function of a standardized row at zero to order
+$M+2$, multiply by $b$ with argument $t/\sqrt b$, and expand the
+exponential through powers $b^{-M/2}$. On $\|t\|\le \log b$ the
+remainder is bounded by $C_M b^{-(M+1)/2}$ times a polynomial in
+$\|t\|$ times $\exp(-\|t\|^2/4)$, by analyticity near zero. Outside
+that ball the Fourier integrals over the rescaled fundamental domain
+are smaller than every inverse power by the same bounds used above.
+The resulting absolute expansion of $b^{d/2}p_b$ or $b^{d/2}q_b$ is
+the common Gaussian density (with Jacobian) times a polynomial series,
+plus $O(b^{-(M+1)/2})$ uniformly. Choose $M$ sufficiently large compared
+to $C^2+k$. The denominator after division by the density tends uniformly
+to one on the stated ball. The first unmatched term in the numerator
+uses only the difference of the order-$k$ cumulants, giving
+\eqref{eq:edge} by Gaussian differentiation.
+
+Under either law the ball complement has probability $O(b^{-A})$
+for any required fixed $A$ by taking $C$ large. On that complement the
+absolute log ratio is at most $C_{P,Q} b$ by positivity. For the linear
+term $q_b/p_b-1$ use its exact zero mean under $P$, bounding the
+omitted tail integral by the two tail probabilities. Its product with
+$Z_b$ likewise has zero mean, and the tail integral costs at most an
+additional $O(\sqrt b)$. On the ball apply the cubic remainder bound for
+$\log(1+x)$ through degree two. Polynomial moments of $z$ converge to
+Gaussian moments with all fixed moments uniformly bounded. The Gaussian
+second moment of $h$ is $J$, by the generating function
+$\exp(t^\top z-\|t\|^2/2)$ and coefficient comparison. These facts give
+\eqref{eq:logmoment}. No untruncated second moment of the likelihood
+ratio is required.
+
+\paragraph{Proof of Theorem~\ref{thm:sharp}.}
+If $\tau_n\to\infty$, use \eqref{eq:estimator} on a differing moment
+of order $k$. Otherwise take a subsequence with $\tau_n$ bounded.
+The fraction of rows in bounded groups vanishes. By \eqref{eq:logmoment}
+and positivity at the finitely many small sizes, the KL divergence of
+the singleton data is at most $C_{P,Q}\tau_n$. Adding the conditional
+Gaussian contributes bounded KL by \eqref{eq:round}, since $\E\|Z\|^2$
+is fixed. Bounded KL precludes vanishing equal-prior error by applying
+the data processing inequality to a putative consistent test.
+The conditional total variation approximation transfers this conclusion.
+
+Finally suppose $\min_g b_g\to\infty$ and $\tau_n\to\tau<\infty$.
+Under $P$, the sum of the $L_{b_g}$ converges to
+$\mathcal N(-\tau J/2,\tau J)$ by \eqref{eq:logmoment} and independence
+(with a point mass at zero if $\tau=0$). This convergence is joint with
+$Z\Rightarrow\mathcal N(0,\Sigma)$, with independent limits.
+Indeed the covariance is $O(\sum_g s_{b_g} b_g^{2-k})=o(1)$
+by Cauchy--Schwarz and $\max_g b_g^{2-k}\to0$. For group fractions
+$b_g/n>\epsilon_n=(\max_g b_g^{2-k})^{1/2}$ the total log ratio has
+vanishing variance and mean. For those groups take the individual
+summands of $Z$ in the triangular array. For the other groups take
+the two group quantities jointly; the sum of third absolute moments
+of centered terms tends to zero by \eqref{eq:logmoment} and
+$\sum_g s_{b_g}^3\le\sqrt{\epsilon_n}$ over those groups.
+This proves the joint assertion.
+
+In the continuous conditional experiment, the remaining log ratio is
+the log ratio of the two conditional Gaussian densities at the observed
+vector given $Z$. It is continuous in $Z$ and the independent Gaussian
+noise. The limiting joint covariance of the normalized totals is
+$\Omega_R$, and $Z$ has the same limiting law under $P,Q$.
+Taking expectations of the bounded continuous function
+$\tfrac12\min(1,\exp(\cdot))$ of the total log ratio under $P$ now gives
+the stated limiting error. \hfill$\square$

@@ -1,0 +1,191 @@
+\subsection{Why even a joint decoder cannot do better}\label{sec:converse}
+
+The essential point is to bound the score of the \emph{entire} release.
+An argument that treats a set of overlapping aggregates as independent
+experiments would not suffice.
+
+\paragraph{A direction changing only one moment.}
+Identify an atom of the binary cube with its set of ones. For nonempty $T$
+put
+\[
+ v_T(x)=(-1)^{|T|-|x|}\mathbf1\{x\subseteq T\}.
+\]
+Its total mass is zero and $\sum_x v_T(x)x^R=\mathbf1\{T=R\}$ for
+nonempty $R$. At an interior law the score in this direction is the
+conditional expectation, given the release, of
+$\sum_{i=1}^n v_T(X_i)/P(X_i)$. We show that its squared $L^2(P)$ norm
+is at most $C_{d,\eta} W_T$. It suffices to construct a weight $Z$ on
+the raw rows with that norm bound and the correct conditional expectation.
+Equivalently, multiplying $P^{\otimes n}$ by $Z$ must project to the
+signed derivative measure on the released counts.
+
+Use unscaled integer counts in this proof and a variable $z_{S,B}$ for
+each. A signed measure on counts is represented by the polynomial
+whose coefficient at a count vector is its mass. Independent sums multiply
+polynomials. By exchangeability inside each group $g$ we may use one
+designated row for the derivative and multiply by $b_g=|g|$.
+Writing $z_S=z_{S,B_S(g)}$ locally, the signed row contributes
+\begin{equation}\label{eq:coverexpansion}
+ \sum_{x\subseteq T}(-1)^{|T|-|x|}
+           \prod_{S\in\mathcal D:S\subseteq x}z_S
+ =\sum_{I:\,\cup I=T}\prod_{S\in I}(z_S-1).
+\end{equation}
+Expand each variable as $1+(z_S-1)$ and sum by inclusion--exclusion.
+Each summand on the right is a formal difference. On its own it may
+describe infeasible counts. The following construction makes it a
+difference of feasible configurations, including near support boundaries.
+
+\paragraph{Tuples realizing unit increments.}
+For $S\in\mathcal D$ form two ordered lists $u_S^+,u_S^-$ containing
+respectively all atoms with $v_S=1$ and $v_S=-1$ in a fixed order.
+Each list has length $\ell_S=2^{|S|-1}$. When placed within one group,
+swapping the minus list for the plus list increases the count for $S$
+by one, with every other released count unchanged. This follows from the
+moment identity for $v_S$ and from coarsening. The increment in the
+release depends only on $S$ and its cell $B_S(g)$, even though the
+other counts contributed by the lists may depend on their group.
+
+Let $L=\sum_{S\in\mathcal D}\ell_S$. A block of $L$ rows is divided into one
+tuple position of each type $S$. Call the all-minus block $u^-$.
+Denote its probability by $\alpha$ and put $q=1-\alpha<1$.
+These probabilities and each list probability
+$p_{S,\pm}=P^{\otimes\ell_S}(u_S^\pm)$ are fixed across groups.
+All list probabilities and $\alpha$ are bounded below by positive
+constants depending only on $d,\eta$.
+
+\paragraph{Allocating independent positions.}
+Call a group small if $b_g<b_0=4L+2$. Each other group has a designated
+row, followed by $m_g=\lfloor(b_g-1)/(2L)\rfloor$ blocks called anchor
+blocks and another $m_g$ blocks called donor blocks, with any remaining
+rows left unchanged. Thus $m_g\ge c_d b_g$ in these groups.
+For type $S$ in cell $B$, its donor positions are the type-$S$ tuples
+in all donor blocks of nonsmall groups in $B$.
+Let $M$ be the total number of rows in small groups. For the singleton
+cover of $T$,
+\[
+ W_T\ge\sum_{g\in\mathcal G} b_g^{2-|T|}\ge b_0^{1-|T|}M.
+\]
+Treat as exceptional the small groups and all groups lying in any cell
+of any type with more than half its rows in small groups. For each type
+these cells are disjoint. Thus the exceptional groups have at most
+$(1+2|\mathcal D|)M$ rows altogether. Their raw score already has
+squared norm at most $C_{d,\eta}W_T$ by independence. Retain their
+donor blocks whenever allocated. For every other group, called regular,
+each of its cells $B$ has at least $c'_d |B|$ donor positions of its type.
+
+\paragraph{Putting the signed derivative on the support.}
+In a regular group look for the first anchor block equal to $u^-$.
+If there is none, keep $b_g$ times the designated row score multiplied by
+this failure indicator. These terms are centered, independent across
+groups, and together have squared norm at most
+\[
+ C_{d,\eta}\sum_g b_g^2 q^{m_g}
+ \le C'_{d,\eta}\sum_g b_g^{2-|T|}\le C'_{d,\eta} W_T
+\]
+where sums with $m_g$ run over regular groups.
+Otherwise let the first success be at position $j$. For each cover $I$,
+replace the designated signed row by a row of zeros. Keep the first
+$j-1$ failures. In anchor block $j$ put $u^-_S$ for $S\notin I$ and the
+signed difference $\delta_{u^+_S}-\delta_{u^-_S}$ for $S\in I$, multiplying
+the resulting measure by $\alpha$. By \eqref{eq:coverexpansion}, summing
+over covers gives exactly the derivative measure projected to the release
+on this part of the split. In polynomial form the original successful
+block contributed $\alpha z^{\mathrm{counts}(u^-)}$, and the signed
+row supplied the left side of \eqref{eq:coverexpansion}. Each change of a
+minus list contributes the corresponding $z_S-1$ on the right.
+
+More explicitly, omit the multiplier $b_g$ temporarily. Relative to the
+raw row law the weight for group $g$, position $j$ and cover $I$ is
+\begin{equation}\label{eq:rawweight}
+ R_{g,j,I}\prod_{S\in I}D_S(U_{g,j,S}),\qquad
+ D_S(u)=\frac{\mathbf1\{u=u_S^+\}}{p_{S,+}}-
+         \frac{\mathbf1\{u=u_S^-\}}{p_{S,-}},
+\end{equation}
+where $U_{g,j,S}$ is the tuple at the designated anchor position and
+\[
+ R_{g,j,I}=\alpha\,\mathbf1\{\text{earlier anchors fail}\}
+ \frac{\mathbf1\{\text{designated row empty}\}}{P(\varnothing)}
+ \prod_{S\notin I}\frac{\mathbf1\{U_{g,j,S}=u_S^-\}}{p_{S,-}}.
+\]
+This factor is independent of all tuple positions used by the product
+in \eqref{eq:rawweight} and of the donors, and
+$\E R_{g,j,I}^2\le C_{d,\eta}q^{j-1}$.
+
+\paragraph{Averaging signed increments without altering the release.}
+Call a tuple of type $S$ eligible if it equals either of its two lists.
+For each $S\in I$ let $\mathcal U$ consist of the designated anchor
+tuple and all donors for $S$ in $B=B_S(g)$. Replace its factor $D_S$
+in \eqref{eq:rawweight} by
+\[
+ \overline D_{g,j,S}=
+ \mathbf1\{\text{designated tuple eligible}\}
+ \frac{\sum_{u\in\mathcal U}D_S(u)}
+ {1+\#\{\text{eligible donors in }\mathcal U\}} .
+\]
+The sum is over positions, with multiplicities. Conditional on eligibility
+indicators, all ineligible values, the other rows and the number of plus
+lists among eligible positions, the signs are exchangeable.
+All these arrangements give identical released counts since the increment
+is constant throughout the cell. The displayed factor is the conditional
+average of the original one. The averaging applies simultaneously for
+the distinct types since their positions are disjoint. In particular,
+multiplication by any test of the release and integration gives the same
+answer before and after averaging.
+
+Each averaged factor is centered. Its second moment is bounded by
+$C_{d,\eta}/|B|$: conditional on eligibility and given an eligible anchor,
+we average independent centered marks over one plus a binomial number
+$K$ of eligible donors, before conditioning on the number of plus lists.
+For $K\sim\operatorname{Bin}(m,p)$,
+$\E[1/(1+K)]\le1/((m+1)p)$ and $m\ge c'_d|B|$ here.
+For fixed $j,I$ denote the resulting weight including $R$ by $Z_{g,j,I}$,
+using zero when $j>m_g$. Independence among types yields
+\[
+ \E Z_{g,j,I}^2\le C_{d,\eta}q^{j-1}\prod_{S\in I}|B_S(g)|^{-1}.
+\]
+For groups $g,h$ with $B_S(g)\ne B_S(h)$ for any $S\in I$, their
+cross moment is zero. Indeed, the centered factor of that type for $g$
+uses no positions in any other factor of the product for $g,h$.
+This is why anchor and donor blocks were allocated separately. For
+coincident cell tuples use Cauchy--Schwarz. Restoring $b_g$ gives
+\begin{align*}
+ \E\left(\sum_g b_g Z_{g,j,I}\right)^2
+ &\le C_{d,\eta}q^{j-1}\sum_{g,h} b_g b_h
+ \prod_{S\in I}\frac{\mathbf1\{B_S(g)=B_S(h)\}}{|B_S(g)|}\\
+ &\le C_{d,\eta}q^{j-1} w_I .
+\end{align*}
+Summing the \emph{norms} over $j$ is a convergent geometric series.
+The number of covers depends only on $d$. Adding the exceptional and
+no-success parts proves the asserted score bound.
+
+\paragraph{From scores to experiments.}
+Every tangent $v$ is $\sum_{T\ne\varnothing}(\sum_x v(x)x^T)v_T$ by
+Boolean inversion. Cauchy--Schwarz gives the Fisher upper bound. Integrate
+the derivative of $\sqrt{L_P}$ on the line segment from $P$ to $Q$;
+its squared norm is one quarter of the Fisher information. This proves
+the upper bound in Theorem~\ref{thm:metric}, using also $H^2\le2$.
+Taking infinitesimal segments gives the Fisher lower bound.
+For directions at $\min_x P(x)=\eta$ use the same argument with $\eta/2$.
+
+\paragraph{Total variation.}
+Write $h=H(L_P,L_Q)$. The inequalities $h^2/2\le\TV\le h$ suffice
+when $h$ is bounded away from zero. For small $h>0$, the lower-bound
+argument bounds the weighted differences of moments by
+$C_d\max_I\|D_I\|_F$, since each product in the logarithm has a
+nonconstant factor and all the norms are bounded. The upper bound on $h$
+therefore gives some $I$ with $\|D_I\|_F\ge c_{d,\eta}h$.
+The associated unit contraction $Z$ of $U_I(P)$ has this difference in
+expectations and bounded fourth moments under both laws, by the lemma
+and the coefficient expansion. Clipping $Z$ at $\pm K$ changes the
+difference in expectations by at most $C_d h/K$, by the same Hellinger
+inequality applied to the removed tails. Choose $K$ a sufficiently
+large constant and use bounded-test duality.
+
+\paragraph{Lower bound for a specified loss.}
+Perturb the uniform law by $\pm c_{d,\eta}(1\wedge W_T^{-1/2})v_T$
+at an index attaining the maximum in \eqref{eq:functional}.
+For $c_{d,\eta}>0$ small the two laws are admissible and the total
+variation distance of their releases is at most $1/2$ by
+Theorem~\ref{thm:metric}. Their target expectations differ by twice
+the perturbation amplitude times $|f_T|$. The two-point testing bound
+now proves the remaining claim of Theorem~\ref{thm:minimax}.

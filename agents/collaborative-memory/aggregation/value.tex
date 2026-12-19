@@ -1,0 +1,125 @@
+\section{Which errors can a system anticipate?}\label{sec:value}
+
+A recommender must often choose a representation before learning which
+request it will serve. Fix a finite set $\mathcal A$ of rules, each
+mapping future observable contexts to responses. A rule may include
+an encoder, a list for each permitted query, and a price for the
+information it retains. Write $u_a(x)$ for its utility on a fresh complete
+profile $x$, including any price and integrating any known request
+randomness. Exclude infeasible rules if the budget is hard. Let
+$V_{\mathcal A}(P)=\max_a P u_a$ where $P f=\E_P f(X)$.
+We do not charge for computation of the best rule in this section.
+The experiment available to the learner is the released training table.
+At prediction time the deployed rule receives just its stipulated inputs.
+It does not see the unrevealed target.
+
+Write $[f]_T$ for the coefficient of $x^T$ in $f$ and set
+\[
+ \rho_T=1\wedge W_T^{-1/2},\qquad
+ B(f)=\max_{T\ne\varnothing}\rho_T|[f]_T|.
+\]
+Ignore duplicate payoff vectors. Call $a$ active if it uniquely maximizes
+expected payoff somewhere in the relative interior of $\mathcal P_\eta$.
+For two menus $\mathcal A,\mathcal B$ call $(a,b)$ jointly active if
+both uniquely maximize on the \emph{same} open region there. Denote these
+sets by $E_{\mathcal A},E_{\mathcal A,\mathcal B}$. They depend on the
+payoffs and $\eta$ but not the release. Define
+\[
+ D_{\mathcal A}=\max_{a,a'\in E_{\mathcal A}} B(u_a-u_{a'}),\qquad
+ C_{\mathcal A,\mathcal B}
+   =\max_{(a,b)\in E_{\mathcal A,\mathcal B}} B(u_a-u_b).
+\]
+The first maximum permits $a=a'$. For a learner $\delta(Y)$ taking values
+in $\mathcal A$ let
+$R_P(\delta)=V_{\mathcal A}(P)-P u_{\delta(Y)}$. This random variable is
+a conditional \emph{expected} regret: it averages the fresh profile while
+retaining the particular learned rule. Randomized learners are allowed;
+when a draw selects the rule, condition on that draw as well.
+
+\begin{theorem}[Action, self-assessment and loss of a menu]\label{thm:value}
+For fixed finite menus, with comparison constants also allowed to
+depend on the menus, the following minimax risks hold:
+\begin{align}
+ \inf_\delta \sup_P \E_P R_P(\delta)&\asymp D_{\mathcal A},\label{eq:act}\\
+ \inf_{\delta,\widehat r}\sup_P \E_P
+       |\widehat r(Y)-R_P(\delta)|&\asymp D_{\mathcal A},\label{eq:own}\\
+ \inf_{\widehat c}\sup_P \E_P
+ \big|\widehat c(Y)-(V_{\mathcal A}(P)-V_{\mathcal B}(P))\big|
+   &\asymp C_{\mathcal A,\mathcal B}.\label{eq:menu}
+\end{align}
+The estimator in \eqref{eq:own} may use the learner's random coins.
+The lower bound there holds for \emph{every} learner, even one chosen
+solely to make its regret easy to report. For zero right-hand sides
+the corresponding risks are zero. The same orders hold for simultaneous
+tasks from a fixed finite list with maximum error, using the maximum of
+their rates when the actions are unconstrained across tasks.
+\end{theorem}
+
+\begin{proof}
+Project the estimates of Theorem~\ref{thm:minimax} onto $\mathcal P_\eta$
+by minimizing the largest absolute moment error divided by $\rho_T$.
+For the resulting $\widehat P$,
+$\E\max_T|\mu_T(\widehat P)-\mu_T(P)|/\rho_T$ is bounded, by feasibility
+of $P$ and the triangle inequality. Active rules suffice to attain the
+value everywhere by density and continuity. Choose any active maximizer
+at $\widehat P$. Its regret is bounded by the largest error in an active
+payoff contrast, proving \eqref{eq:act} above. A zero report for this
+learner proves \eqref{eq:own} above. Indeed reporting the regret of the
+chosen rule under that same fitted law also gives exactly zero.
+For \eqref{eq:menu}, the difference of the two envelopes is continuous
+piecewise affine. Its linear parts on full-dimensional pieces are the
+jointly active contrasts. Integrate along the segment joining $P$ and
+$\widehat P$ (perturb endpoints and pass to a limit for a segment on a
+boundary). This yields the corresponding upper bound.
+
+For the menu lower bound choose a jointly active contrast and coordinate
+attaining the maximum. Perturb a center in that open piece in opposite
+directions by $s v_T$ where $s=c\rho_T$ and $v_T$ is the signed measure
+of Section~\ref{sec:converse}. Both alternatives remain in the piece
+for a sufficiently small constant. Their values of the target differ by
+$2c C_{\mathcal A,\mathcal B}$. The testing argument of
+Section~\ref{sec:converse} applies.
+
+For the first two lower bounds take a coordinate $T$ witnessing
+$D_{\mathcal A}>0$. There exists an interior point $P_0$ where two
+maximizers have different slopes along $v_T$. In fact join interior
+points where the two witnessing active rules uniquely win. The upper
+envelope on this segment has finitely many linear pieces, with tied
+maximizers at transitions. Somewhere among these transitions the slope
+along $v_T$ must change. The positive slope difference can be lower
+bounded by a fixed multiple of the maximum slope difference because
+the menus and coordinates are finite. Put $P_\pm=P_0\pm c\rho_T v_T$.
+The two supporting planes at $P_0$ imply
+\begin{equation}\label{eq:curvature}
+ V_{\mathcal A}(P_+)+V_{\mathcal A}(P_-)-2 V_{\mathcal A}(P_0)
+ \ \ge\ c' D_{\mathcal A}.
+\end{equation}
+At any given table and common coin draw, subtracting the expected payoff
+of the learner's \emph{same} selected rule leaves this second difference
+unchanged. Thus its two endpoint regrets sum to at least $c'D_{\mathcal A}$.
+Subtracting the same report from all three regrets also leaves the
+difference unchanged, so the two absolute endpoint errors plus twice
+the center absolute error are at least $c'D_{\mathcal A}$. For $c$
+sufficiently small the common part of the three data laws has mass
+at least $1/2$: each endpoint has total variation distance at most $1/4$
+from the center by Theorem~\ref{thm:metric}. Integrate the two pointwise
+inequalities on the common part including the independent coins.
+\end{proof}
+
+\paragraph{Consequences and limits.}
+The second rate can be attained without an informative report. A report
+that always says zero is a serious benchmark for a low-regret policy.
+An estimator aimed at useful discrimination must be checked against that
+benchmark, at the relevant scale and on the decisions that will use it.
+The third rate addresses the value of an opportunity removed before
+training. It can behave differently from self-assessment. For instance,
+if the richer menu only adds an option that is never optimal, its value
+is identically zero however hard it is to learn the best surviving rule.
+Conversely, consider a single rule worth $1+x^T$ on a row and another
+worth zero. Choosing between them is trivial; reporting what would
+be lost if only the latter were available requires estimating $\mu_T$.
+A fixed conditional probability or ranking constraint can be represented
+by rewards limited to a particular context, giving its ex ante contribution.
+These comparisons require joint observability of the stipulated utility
+functions on complete profiles. They give no permission to substitute
+a logged response to one action for the unobserved response to another.

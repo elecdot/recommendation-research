@@ -1,0 +1,242 @@
+\section{When is it worth assessing the loss?}\label{sec:assessment}
+
+\subsection{An exact purchase decision}
+
+In Corollary~\ref{cor:decision} the price is for storing a rule. Here
+the price buys evidence from someone who still has the training profiles.
+Consider the two populations $P_{s\theta}$ in \eqref{eq:parity},
+$k\ge3$, with fixed known $0<\theta<1$ and a common hidden orientation
+$s=\pm1$ drawn once with equal probabilities. The keeper offers one bit,
+the sign of the sum of the row products $\chi_T$ in the full training
+sample $X$, breaking ties with an independent fair coin. The price
+$c\in(0,\theta/2)$ is charged per future choice in units of success
+probability. The buyer sees just the tagged Gram matrix $Y$ before
+deciding whether to pay. On declining, the buyer uses the posterior
+modal sign given $Y$. Either sign is multiplied by the product of the
+fresh prefix. This contract fixes the meaning of the bit and places
+the cost of maintaining $X$ outside the comparison. It gives no lower
+bound on the size of an unrestricted joint encoding.
+
+Let $e_Y$ and $e_X$ be the smaller of the two posterior probabilities
+of $s$ given $Y$ and given $X$, respectively. The full likelihood ratio
+is $((1+\theta)/(1-\theta))^{\sum_i\chi_T(X_i)}$. The bit thus implements
+a full-data Bayes action. All conditional expectations in this subsection
+use the \emph{prior mixture}. Since a wrong sign costs $\theta$, the
+conditional gross gain of buying is
+\begin{equation}\label{eq:bitvalue}
+ v_n(Y)=\theta\{e_Y-\E[e_X\mid Y]\}.
+\end{equation}
+It is nonnegative by concavity of the smaller posterior probability.
+Buy when $v_n>c$ and skip at equality. Let $D_n(Y)$ be the conditional
+probability of disagreement between the two actions, integrating their
+independent tie coins. Evaluate both on the \emph{same} fresh binary
+outcome, with mutually exclusive choices. On disagreement exactly one
+is correct. Dropping the bit therefore turns a hit into a miss with
+conditional probability $(D_n+v_n)/2$ and a miss into a hit with
+probability $(D_n-v_n)/2$. The net gain of conditioning the purchase on
+the table over the \emph{better} of always buying and always skipping is
+\begin{equation}\label{eq:adaptive}
+ \Gamma_n(c)=\min\{c,\E v_n\}-\E\min\{c,v_n\}.
+\end{equation}
+These are expectations over training samples and future targets. The
+fresh prefix alone is independent of the sign and adds no evidence.
+
+\subsection{Optimal performance with growing groups}
+
+Suppose $\min_g b_g\to\infty$ and $\tau_n=\sum_g b_g^{2-k}\to\tau<\infty$.
+As $\E e_X\le e^{-n\theta^2/2}$ by Hoeffding's inequality,
+$v_n-\theta e_Y\to0$ in $L^1$. Likewise $D_n-e_Y\to0$ in $L^1$
+by coupling the purchased action to the true sign. Thus the two
+conditional change probabilities above are approximated in mean
+absolute error by $(1+\theta)e_Y/2$ and $(1-\theta)e_Y/2$.
+
+Write $e$ for the smaller posterior probability in the limiting
+experiment of Theorem~\ref{thm:sharp}. Then $e_Y\Rightarrow e$.
+Indeed, add independent uniform unit-cell jitter to the integer
+pair counts, which can be recovered by rounding. The conditional
+Gaussian replacement in Section~\ref{sec:cond} changes the joint law
+of the observations by $o(1)$ in total variation under each sign.
+This changes the posterior probability by $o(1)$ in integrated absolute
+error. For mixture densities $m,m'$ and corresponding positive-sign
+posteriors $\pi,\pi'$, use
+$\int m|\pi-\pi'|\le\int|m\pi-m'\pi'|+\int|m-m'|$.
+Under the replacement the log ratios converge under both signs by
+Section~\ref{sec:singleton}. The posterior is a bounded continuous
+function of the log ratio. Thus $\E v_n$ and \eqref{eq:adaptive}
+converge to $h(\tau)$ and $\Gamma(\tau,c)$ obtained by substituting
+$v=\theta e$ for $v_n$. If $\tau_n\to\infty$, both expectations
+$\E v_n$ and $\Gamma_n$ tend to zero by consistency of the table test.
+
+\begin{proposition}[Where selective purchase helps most]\label{prop:peak}
+For the two-sign experiment with equal priors, $0<c<\theta/2$ and
+$\min_g b_g\to\infty$, consider the limiting gain $\Gamma(\tau,c)$.
+If $c<h(0)$, the unique maximum over $\tau\ge0$ occurs where
+$h(\tau)=c$. If $c\ge h(0)$, the maximum is at zero.
+For $k\ge5$, $h(0)=\theta/2$ and the peak occurs at
+\[
+ \tau_*=\{\Phi^{-1}(c/\theta)/\theta\}^2 .
+\]
+In this case $\Gamma(0,c)=\Gamma(\infty,c)=0$, with a positive gain
+at every finite positive $\tau$.
+\end{proposition}
+
+\begin{proof}
+For $k=3,4$, condition on the three left coordinates $U$ of the
+correlated Gaussian pairs in \eqref{eq:beta}. They are independent
+standard normals. The right coordinates are
+$s\theta U+\sqrt{1-\theta^2}Z$ with independent standard normal $Z$.
+Put $R=\|U\|^2\sim\chi^2_3$, and take $R=0$ for $k\ge5$.
+The scalar shift, after translation and choice of orientation, has law
+$\mathcal N(s\theta\sqrt{\tau},1)$. Combining its log ratio with that
+of the pairs, the positive versus negative log odds $\ell$ satisfy
+\begin{equation}\label{eq:conditionalodds}
+ a=\theta\sqrt{\tau+R/(1-\theta^2)},\qquad
+ \ell\mid R,s\sim\mathcal N(2sa^2,4a^2).
+\end{equation}
+Consequently $|\ell|$ given $R$ is distributed as $2a|Z_1+a|$ for a
+standard normal $Z_1$. For $x>0$ the event $|\ell|\le x$ corresponds
+when $a>0$ to an interval of radius $x/(2a)$ centered at $-a$. Increasing
+$a$ strictly decreases its probability by both narrowing the interval
+and moving its center away from zero. At $a=0$, $\ell=0$.
+Thus $v=\theta/(1+\exp|\ell|)$ decreases strictly in stochastic order
+as $\tau$ increases. The gains over always buying and always skipping,
+$\E(c-v)_+$ and $\E(v-c)_+$, respectively increase and decrease strictly.
+Their difference is $c-h(\tau)$, where
+$h(\tau)=\theta\E\Phi(-a)$ decreases continuously to zero.
+Taking their minimum proves the claims, including the formula when
+$R=0$.
+\end{proof}
+
+Conditional on $R$, this is Chow's equal-prior Gaussian rejection
+calculation with threshold $c/\theta$ and standardized separation $2a$
+\cite[Secs.~V--VI.A]{chow}. The aggregation model supplies the mixing
+law of $R$ and the scale $\tau$. The peak concerns the advantage of
+\emph{selecting} when to pay. If more information is free,
+$\E\min(c,v)$ continues to decrease past the peak. Choosing a storage
+budget requires a separate price for the counts.
+
+\paragraph{A group of one changes the experiment.}
+For $k\ge5$ take groups of sizes $(1,n-1)$. Then $\tau_n\to1$,
+yet the first group exposes one entire profile. Its contribution can be
+subtracted from the table, leaving an asymptotically uninformative pooled
+table by Theorem~\ref{thm:sharp}. The limiting posterior error is the
+constant $q=(1-\theta)/2$. For $\theta=1/2$ and $c=1/10$, the mean
+value and selective gain are $0.125$ and zero. With growing groups at
+the same $\tau=1$, they are $0.154269$ and $0.006922$ by
+\eqref{eq:conditionalodds}. Even the shape of the gain can change.
+Keep one singleton, take $c=0.15$ and partition the remaining rows
+into growing groups. With zero limiting shift from those groups,
+$\theta q<c$ and selective gain is zero. Any positive finite shift
+gives the log odds full support on the real line, so both fixed
+strategies are strictly worse than selective purchase. This example
+leaves the consistency criterion in Theorem~\ref{thm:sharp} intact.
+
+\subsection{A computable approximation and its limits}\label{sec:score}
+
+Here take $k=d$, as in the simulations. In the sign coordinates of
+\eqref{eq:parity}, write $S_{gj}=\sum_{i\in g}Z_{ij}$,
+$H_B=n^{-1/2}\sum_i\prod_{j\in B} Z_{ij}$ for $|B|\in\{1,2\}$, and
+$m=\lceil k/2\rceil$. Let $\mathcal M$ consist of partitions of $[k]$
+into pairs and at most one singleton. The simulations use
+\begin{align}
+ L_{\rm group}&=2\theta\sum_g A_g,\qquad
+ A_g=b_g^{1-k}\prod_j S_{gj},\nonumber\\
+ L_{\rm pool}&=\frac{2\theta n^{1-m/2}}{r_k}
+      \sum_{M\in\mathcal M}\prod_{B\in M}H_B,\qquad
+ r_k=\begin{cases}1-\theta^2&k=3,4,\\1&k\ge5.\end{cases}
+ \label{eq:score}
+\end{align}
+Let $L=L_{\rm group}+L_{\rm pool}$. Skip with sign $\operatorname{sign} L$
+unless $\widehat v=\theta/(1+\exp|L|)>c$, in which case buy.
+Use a fair coin at a sign tie. This replaces both the posterior sign
+and the value in \eqref{eq:bitvalue}, including omission of the
+full-data error. The following justification concerns its limit.
+
+\begin{proposition}[Use of the approximate score]\label{prop:score}
+Under the preceding prior at fixed $0<\theta<1$, with $k=d$, $\min_g b_g\to\infty$ and
+$\tau_n\to\tau<\infty$, $(1+\exp(-L))^{-1}$ approximates the posterior
+probability of $s=+1$ given $Y$ in $L^1$. Consequently
+$\E|\widehat v-v_n|\to0$, and the difference in expected net utility
+between the score policy and the optimal purchase policy tends to zero.
+\end{proposition}
+
+\begin{proof}
+First use only groupwise single counts. In one group of size $b$, let
+$m_j(r)$ be the conditional mean under the fair product law $P_0$ of
+the product of signs in column $j$ over any fixed $r$ rows, given its
+column sum. By exchangeability this is the average of such products
+over all $r$-subsets. These are the normalized Krawtchouk polynomials
+in the negative counts \cite{dlmf}. Expanding the row likelihood and conditioning on
+each column shows that the likelihood of the group single counts
+relative to $P_0$ is
+\[
+ D_s=\sum_{r=0}^b \binom br(s\theta)^r\prod_{j=1}^k m_j(r),\qquad
+ \E_0 m_j(r)m_j(t)=\frac{\mathbf 1\{r=t\}}{\binom br}.
+\]
+For the second identity, two different subsets have nonempty symmetric
+difference and their products are orthogonal. Put $u=b^{2-k}$, omit
+the group index on $A_g$, and write $D_s=1+s\theta A+R_s$. Then
+\[
+ \E_0 A^2=u,\quad \E_0 A^4\le3^k u^2,\quad \E_0 R_s=0,\quad
+ \E_0 R_s^2=\sum_{r=2}^b \theta^{2r}\binom br^{2-k}=O_{k,\theta}(u^2).
+\]
+Use the fourth moment of a sum of independent signs for $A$, and
+$\binom br\ge\binom b2$ up to $r=b-2$ for the remainder, with the last
+two terms exponentially small.
+
+Now $\sum_g u_g^2\to0$. Under $P_0$ independence across groups gives
+$\sum_g R_{s,g}=o_P(1)$, $\sum_g R_{s,g}^2=o_P(1)$,
+$\max_g|A_g|=o_P(1)$ and $\sum_g A_g^2=O_P(1)$.
+Taylor expand $\log D_{s,g}$ through degree two in $D_{s,g}-1$.
+The summed cubic remainder vanishes in probability by the maximum
+and sum-of-squares bounds. The common quadratic terms in $A_g$ cancel
+between signs, and the cross terms vanish by Cauchy--Schwarz. Hence
+$\sum_g\log(D_{+,g}/D_{-,g})=L_{\rm group}+o_P(1)$.
+The approximation holds under either sign since it only involves
+group counts and
+$\prod_g\E_0 D_{s,g}^2\le\exp(C\sum_g u_g)$ is bounded.
+
+Next jitter the pooled pairs as above. In the conditional Gaussian
+replacement, the pooled conditional log ratio given the single counts
+is the joint Gaussian log ratio evaluated at the observed totals,
+since the singleton Gaussian marginal is common to the two signs.
+For $k=3,4$ this is precisely the three cross products in
+$L_{\rm pool}$ by \eqref{eq:beta}, up to $o_P(1)$ from the jitter in
+the normalized counts. For $k\ge5$ the conditional log ratio is zero.
+The extra term used in \eqref{eq:score} then has order
+$O_P(n^{1-m/2})=o_P(1)$ by tightness of the totals. This term is a
+finite-sample choice without an optimality claim. The posterior in
+the replacement experiment therefore differs from the logistic
+transform of $L$ by $o(1)$ in mean, using boundedness and continuity.
+The integrated posterior bound above transfers the assertion to
+the original experiment.
+
+Finally, the map from sign probability to smaller posterior probability
+is Lipschitz and $\E e_X\to0$. Choosing the wrong side of the payment
+threshold costs at most $|\widehat v-v_n|$. When skipping, choosing a
+suboptimal sign adds at most twice $\theta$ times the absolute posterior
+approximation error. Taking expectations proves the claim.
+\end{proof}
+
+\paragraph{No uniformity at the boundary.}
+For $k\ge5$, one group and odd $n$, consider
+$\theta_n=1-2/n^2$. Each pattern has positive probability at
+each size. All row products match the hidden direction except with
+probability at most $1/n$. Multiplying the column parities thus
+identifies the direction with error at most $1/n$ and
+$\E v_n\le\theta_n/n$. But the standardized single and pair sums
+have bounded second moments, so both terms of \eqref{eq:score}
+converge in probability to zero and $\widehat v\to1/2$.
+At fixed $0<c<1/2$ the score buys with probability tending to one
+and loses $c+o(1)$ relative to optimal purchasing.
+
+\paragraph{Which calibration follows?}
+Given the true sign $s=+1$ and the table, a fixed table action has
+asymptotic gross loss $\theta\mathbf1\{\text{table sign negative}\}$
+relative to buying, in mean absolute error, since the full action
+becomes correct. Take a deterministic tie convention here. When
+$k\ge5$ and $G=1$, the mixture forecast approaches $\theta/2$,
+so the mean absolute discrepancy from this fixed-sign conditional
+loss approaches $\theta/2$. Calibration is relative to the specified
+prior. Symmetry can justify simulating one sign for certain averages
+without establishing conditional calibration for a fixed population.

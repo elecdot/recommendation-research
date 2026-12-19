@@ -1,0 +1,59 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,booktabs,microtype,graphicx}
+\usepackage{xcolor,pgfplots}
+\pgfplotsset{compat=1.17}
+\definecolor{ink}{HTML}{154563}
+\definecolor{teal}{HTML}{006C66}
+\definecolor{rust}{HTML}{9B4912}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=teal,citecolor=teal,
+  pdftitle={What survives aggregation? Learning higher-order preferences from overlapping counts},
+  pdfauthor={Collaborative memory investigation}]{hyperref}
+\usepackage[nameinlink,capitalise]{cleveref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Id}{\mathrm{Id}}
+\setlength{\emergencystretch}{1.5em}
+\title{\bfseries What survives aggregation?\\[2mm]\large Learning higher-order preferences from overlapping counts}
+\author{Collaborative memory investigation \quad$\cdot$\quad Research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A recommender that discards individual profiles may still learn about a
+triple from fluctuations in pair counts. How much information can it
+extract from all the counts together? We study independent, identically
+distributed binary profiles in fixed dimension, with a positive lower
+bound on all pattern probabilities. Each recorded conjunction has one known
+partition of the sample. Single items share a partition refining all
+the others. We prove two-sided, finite-sample bounds on Hellinger
+distance and Fisher information for the joint release. Each population
+moment has a weight determined by intersections of cells in the tables.
+A recursive estimator attains the corresponding minimax rates. For
+pooled pairs and groupwise single counts, we also derive the limiting
+testing error. At critical scaling with growing groups, the limit
+combines one Gaussian vector and an independent scalar shift despite
+reuse of the same rows. We apply these results to forecasting loss
+and paying for an additional bit. Exact enumeration exposes failures
+of the asymptotic rule in small samples. In a Jester rating task,
+unequal groups improved estimates of triples over balanced groups.
+Both resulting rules trailed a pairwise maximum-entropy model.
+\end{abstract}
+\input{counts-intro}
+\input{information}
+\input{converse}
+\input{value}
+\input{choices}
+\input{limit}
+\input{pricing}
+\input{retention}
+\input{boundary}
+\input{counts-checks}
+\input{counts-refs}
+\end{document}
