@@ -1,0 +1,86 @@
+\section{The spherical rearrangement step}\label{sec:rearrange}
+
+We include the argument to specify precisely the sets and kernels
+used in the two converses. This is the classical spherical
+rearrangement of Baernstein and Taylor~\cite{bt}.
+See also Burchard and Hajaiej~\cite[Theorem~2]{bh} for a more general
+integral inequality and Hack and Pivovarov~\cite[Proposition~3.1]{hp}
+for the passage from two-point symmetrization to caps.
+
+\begin{lemma}[Spherical rearrangement]\label{lem:rearrange}
+For measurable $A,B\subset\Sph$, write $A^*,B^*$ for caps about
+the same north pole $n$ having the respective masses. If $K$ is
+a bounded nonnegative nondecreasing measurable function on $[-1,1]$,
+then
+\[
+ \int_A\int_B K(\ip{v}{x})\dd\sigma(x)\dd\sigma(v)
+ \le\int_{A^*}\int_{B^*}K(\ip{v}{x})\dd\sigma(x)\dd\sigma(v).
+\]
+\end{lemma}
+
+\begin{proof}
+First replace the two indicators in the integral over the full
+product sphere by $[0,1]$-valued Lipschitz functions $f,g$.
+Fix their respective value distributions and upper bounds on
+their Lipschitz constants for angular distance. The admissible
+pairs form a compact set in the uniform norm by Arzel\`a--Ascoli,
+since uniform limits preserve distributions. Maximize the integral
+over such pairs, then among maximizers maximize
+$\int(f+g)(x)\ip{n}{x}\dd\sigma(x)$. Both objectives are continuous
+in the uniform norm.
+
+Take a reflection $R$ in a linear hyperplane with $n$ strictly on
+the positive side. In each pair $x,Rx$ put the larger function
+value on the positive side, separately for $f$ and $g$. This
+preserves the two distributions and the Lipschitz bounds. On each
+hemisphere the new function is the maximum or minimum of two
+Lipschitz functions, and across the boundary split a shortest arc
+where it meets the hyperplane. For positive-side $v,x$ we have
+$\ip{v}{x}\ge\ip{v}{Rx}$. In the four terms for the pairs
+$v,Rv$ and $x,Rx$, the larger kernel weight therefore multiplies
+the sum of same-side products. Sorting both pairs in the same order
+can only increase that sum, keeping the sum of all products fixed.
+Hence the integral cannot decrease.
+
+If a function at the chosen maximum takes a smaller value at a
+higher point than at a lower one, reflect in the plane perpendicular
+to their difference. This exchanges the points, and the higher one
+is on the positive side. Continuity gives a strict increase of the
+second objective on a set of positive measure, with no decrease
+elsewhere, a contradiction. Both functions are therefore
+nondecreasing in height, with equality at equal heights by
+continuity. Their superlevel sets are caps up to null sets.
+
+Approximate the indicators in $L^1$ by such Lipschitz functions,
+using regularity of $\sigma$ and distance functions between compact
+sets and the complements of open neighborhoods. For $f$ approximating
+$\ind_A$, its rearranged version $f^*$ satisfies
+\[
+ \|f^*-\ind_{A^*}\|_1
+ =\int_0^1|\sigma\{f>s\}-\sigma(A)|\dd s
+ \le\|f-\ind_A\|_1 ,
+\]
+by nesting of the caps and integration of level sets. The same holds
+for $g$. Boundedness of $K$ permits passage to the limit.
+\end{proof}
+
+\begin{corollary}[Open neighborhoods]\label{cor:iso}
+If $\sigma(A)=F(t)>0$ and $0<d<\pi$, then
+\[
+ \sigma(A^{<d})\ge F(\min\{\pi,t+d\}),\qquad
+ A^{<d}=\{x:\inf_{v\in A}\ang(x,v)<d\}.
+\]
+\end{corollary}
+\begin{proof}
+If the complement $B$ of the neighborhood has positive mass
+$F(w)$, then $\ang(v,-x)\le\pi-d$ for $v\in A,x\in B$.
+Apply Lemma~\ref{lem:rearrange} to $A,-B$ with
+$K(z)=\ind_{\{z\ge-\cos d\}}$. The integral already equals the
+product of the masses. The two north caps must therefore have
+$t+w\le\pi-d$. Otherwise, pick interior points on opposite
+meridians whose angular distances from the north pole sum to
+a number strictly between $\pi-d$ and $\pi$. Neighborhoods of
+this pair would give positive product mass on which the kernel
+vanishes. Now use $1-F(w)=F(\pi-w)$. If $\sigma(B)=0$ the
+claim is immediate.
+\end{proof}

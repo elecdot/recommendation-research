@@ -1,0 +1,237 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{154563}
+\definecolor{teal}{HTML}{006C66}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=teal,citecolor=teal,
+  pdftitle={Encoding a linear decision with abstention},
+  pdfauthor={Collaborative memory investigation}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Sph}{S^{p-1}}
+\newcommand{\Mpub}{M_{\mathrm{pub}}}
+\newcommand{\Mav}{M_{\mathrm{av}}}
+\newcommand{\Mdet}{M_{\mathrm{det}}}
+\newcommand{\Nout}{N_{\mathrm{out}}}
+\newcommand{\Nbr}{N_{[\,]}}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\ang}{\operatorname{ang}}
+\newcommand{\bits}[1]{\left\lceil\log_2 #1\right\rceil}
+\newcommand{\dd}{\,d}
+\setlength{\emergencystretch}{1.5em}
+\title{\bfseries Encoding a linear decision with abstention}
+\author{Collaborative memory investigation \quad$\cdot$\quad Research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A finite message encodes a unit vector $v$ before a query $x$ arrives.
+Given the message and $x$, a decoder predicts the sign of $\ip{v}{x}$
+under separate limits on the probabilities of a wrong answer and
+an abstention. For uniform queries on the sphere in $\R^p$, $p\ge3$,
+and positive total budget at most $1/64$, we determine the
+minimum fixed length with public randomness to within five bits.
+A single spherical cap gives the answer to this accuracy. The converse
+allows arbitrary measurable encodings and holds even on average over
+uniform directions. The construction uses several radii and controls
+both losses for each direction. At fixed positive abstention budget,
+requiring zero error costs $\tfrac{p-1}{2}\log_2 p+O(p)$ bits.
+Allowing error polynomially small in $p$ reduces this to
+$\tfrac{p-1}{2}\log_2\ln p+O(p)$. We also construct finite point sets
+on which even one-sided halfspace containers require
+$\Omega(p\log p)$ bits at fixed error, contradicting the
+dimension dependence in the ITCS 2022 bounds of Dutta, Ghosh and
+Moran. For nonuniform queries we give an upper bound under a condition
+on mass near the true decision boundary.
+\end{abstract}
+
+\section{A message before the query}\label{sec:model}
+Consider two candidates with feature vectors $z_1,z_2$ and a fitted
+linear score. The sign of $\ip{v}{z_1-z_2}$ orders the candidates.
+Suppose we can store only a message about $v$, and see the pair later.
+A refusal to decide may trigger a more expensive comparison. How
+much storage buys a prescribed chance of making a mistake and a
+separate limit on how often the comparison must be deferred?
+
+Approximating a direction to a small angle suffices for small average
+error under a uniform query. If a deterministic decoder must be
+correct on every answered query, all directions represented by a
+message must agree wherever the decoder answers. Their individual
+disagreement regions can have small mass while their union occupies a
+wide equatorial band. Our aim is to quantify this effect when some
+errors are permitted, including probabilities far below the abstention
+budget.
+
+\paragraph{Model.}
+Fix $p\ge3$ and equip $\Sph\subset\R^p$ with uniform probability
+$\sigma$ and angular distance $\ang(v,x)=\arccos\ip{v}{x}$.
+An encoder sees $v\in\Sph$ and sends one of $M$ messages.
+A decoder sees the message and $X\sim\sigma$. It returns
+$D\in\{+,-,\bot\}$. Write $h_v(x)=+$ for $\ip{v}{x}\ge0$
+and $h_v(x)=-$ otherwise.
+The two constraints are
+\begin{equation}\label{eq:budgets}
+ \Pr(D=\bot)\le\eps,\qquad
+ \Pr(D\ne\bot,\ D\ne h_v(X))\le\delta .
+\end{equation}
+Both probabilities are measured over all queries.
+All maps are measurable. The parties may use shared and private
+randomness independent of the inputs. The query is independent of
+the direction and the random seeds. The cost is $\bits M$ bits
+for a fixed-length message. The program, an input-independent codebook,
+shared randomness and computation are free. Nothing else depending on
+$v$ reaches the decoder.
+
+Let $\Mpub$ be the minimum $M$ satisfying \eqref{eq:budgets} for
+every $v$, after averaging over query and seeds. Let $\Mav$ require
+the bounds only after also averaging over $v\sim\sigma$.
+Use $\Mdet$ and $\Mav^{\mathrm{det}}$ for the deterministic versions
+of the respective requirements. For the randomized versions,
+\begin{equation}\label{eq:rotation}
+ \Mav=\Mpub .
+\end{equation}
+Indeed, the per-direction requirement implies the average one. In
+the other direction apply an independent shared uniform orthogonal
+matrix $U$ to both inputs before using an average code. For each
+fixed $v$, $Uv$ is uniform and $UX$ is uniform conditionally on $U$,
+so the inputs to the code are independent uniforms. The target sign
+is unchanged. Such a matrix can be obtained by orthonormalizing
+independent standard Gaussian columns in order.
+
+\paragraph{Two radii.}
+Put $m=p-2$. A cap of angular radius $t$ has probability
+\[
+ F(t)=\frac1{I_p}\int_0^t\sin^m s\dd s,\qquad
+ I_p=\int_0^\pi\sin^m s\dd s,\qquad 0\le t\le\pi .
+\]
+For $b\in[0,1]$ choose $r(b)\in[0,\pi/2]$ so that
+$2F(\pi/2+r(b))-1=b$ and set $k(b)=\sin r(b)$.
+At a center $w$ we can answer $h_w(X)$ except when
+$|\ip{w}{X}|\le k(b)$. This rule abstains with probability $b$.
+Its error probability at angle $t$ from $w$ is
+\begin{equation}\label{eq:psi}
+ \Psi(t,b)=\frac1\pi\int_0^t
+ \left(1-\frac{k(b)^2}{\sin^2 s}\right)_+^{m/2}\dd s ,
+ \qquad \Psi(t,0)=t/\pi ,
+\end{equation}
+where $u_+=\max(u,0)$ and endpoint values of the integrand are immaterial.
+We prove the formula in Section~\ref{sec:local}.
+Let $T_t$ denote the angle from the center of a point drawn uniformly
+in a cap of radius $t$, with $T_0=0$. Define
+\begin{align}
+ \tau &=\max\{0\le t\le\pi/2:\ \Psi(t,\eps)\le\delta\},
+       \label{eq:tau}\\
+ t_* &=\max\{0\le t\le\pi:\ \E\Psi(T_t,\eps)\le\delta\}.
+       \label{eq:tstar}
+\end{align}
+The first radius tests the edge of the cap. The second tests the
+whole cap on average.
+
+\begin{theorem}[Fixed-length coding]\label{thm:main}
+Suppose $\eps,\delta\ge0$ and $0<a=\eps+\delta\le1/64$. Then
+\begin{equation}\label{eq:main}
+ \boxed{\displaystyle
+ \frac1{eF(\tau)}\ \le\ \frac1{F(t_*)}\ \le\
+ \Mav=\Mpub\ \le\ \Mav^{\mathrm{det}}\ \le\ \frac{11.152}{F(\tau)} .}
+\end{equation}
+If $\delta=0$ then $t_*=\tau=r(\eps)$. For deterministic
+per-direction guarantees,
+\[
+ \Mpub\le \Mdet\le
+ \frac{2+e(p-1)\ln(2p)}{F(\tau)} .
+\]
+\end{theorem}
+
+The outer bounds in \eqref{eq:main} differ by a factor at most $11.152e<32$.
+Taking binary logarithms and rounding each up gives a gap of at
+most five bits, uniformly in $p,\eps,\delta$. The theorem does not
+give the exact integer optimum. If both budgets vanish, no finite
+alphabet suffices, as follows by letting $\delta$ decrease to zero
+with $\eps=0$.
+
+\begin{corollary}[Dependence on the two budgets]\label{cor:rate}
+Under the same hypotheses set
+\[
+ J=\min\{p,1+\ln(a/\delta)\},\qquad J=p\ \text{if }\delta=0 .
+\]
+For every message count in Theorem~\ref{thm:main},
+\begin{equation}\label{eq:rate}
+ \log_2 M=(p-1)\log_2\frac{\sqrt J}{a}+O(p),
+\end{equation}
+with an absolute constant.
+\end{corollary}
+
+For example, fix $0<\eps<1/64$ and let $p$ grow. The table gives
+the implications of \eqref{eq:rate} for a few error budgets.
+For a fixed positive error probability the linear lower bound follows
+directly from \eqref{eq:main} and $\tau\le\pi a$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Error budget $\delta$ & Required bits\\
+\midrule
+Fixed in $(0,1/64-\eps]$ & $\Theta(p)$\\
+$p^{-c}$, fixed $c>0$ & $\frac{p-1}{2}\log_2\ln p+O(p)$\\
+$\exp(-p^\alpha)$, fixed $0<\alpha\le1$
+ & $\frac{\alpha(p-1)}2\log_2 p+O(p)$\\
+Zero & $\frac{p-1}2\log_2 p+O(p)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The five-bit guarantee uses the cap formula. The elementary expression
+\eqref{eq:rate} trades this accuracy for a simpler dependence on the
+budgets.
+
+\paragraph{Proof strategy.}
+For one message, spherical rearrangement replaces the region of
+directions and the two answer regions by caps. The resulting lower
+bound depends on two quantities which can vary across messages,
+the reciprocal mass of the region and its abstention rate.
+Section~\ref{sec:lower} proves an affine lower bound that holds even
+for unusually large regions. Its first variable averages to the number
+of used messages. In Section~\ref{sec:upper} a randomized encoder
+tries successively larger caps. The less accurate matches are rare,
+and one common factor controls both losses. This also gives a fixed
+code for the average criterion.
+
+\paragraph{Related questions.}
+Ahlswede, Yang and Zhang~\cite{ayz} studied identification from
+compressed data with two kinds of errors. In quadratic similarity
+identification, Ingber, Courtade and Weissman~\cite[eqs.~(80)--(81)]{icw}
+used spherical isoperimetry on the regions of a code.
+Steiner et al.~\cite[Theorem~5]{steiner} obtained finite-length bounds
+on the probability of a possible match under a no-miss constraint.
+Biton et al.~\cite[Theorem~IV.10]{capcover} give the continuous
+one-sided lower bound we use for comparison in
+Section~\ref{sec:containers}. In our problem either sign can be
+reported in error and a third output consumes its own budget.
+
+Confidence-rated prediction already asks how much to abstain for a
+given family of hypotheses~\cite{zc}. Section~\ref{sec:local} gives
+the exact value for a ball of homogeneous halfspaces. The coding
+problem must also choose the family represented by each message.
+At the zero-error endpoint this relates to halfspace brackets
+and containers. We give finite, equally weighted counterexamples
+to a dimension-uniform estimate in Section~\ref{sec:containers}.
+Section~\ref{sec:margin} treats other query laws, including finite
+catalogues when they satisfy a margin condition. Throughout, the
+target is the decision of a supplied score. Training, the quality
+of the score as a model of preference, and the cost of resolving a
+deferred comparison lie outside the model.
+
+\input{sphere-local}
+\input{sphere-lower}
+\input{sphere-upper}
+\input{sphere-finite}
+\input{sphere-margin}
+\appendix
+\input{sphere-rearrangement}
+\input{sphere-references}
+\end{document}

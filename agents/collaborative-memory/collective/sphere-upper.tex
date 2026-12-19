@@ -1,0 +1,171 @@
+\section{Codes for uniform queries}\label{sec:upper}
+
+\subsection{A deterministic cover}
+A cap cover of radius $\tau$ gives a per-direction code. Send the
+index of the first cap containing $v$, then use its center and
+abstention rate $\eps$. We give the elementary covering argument
+with an explicit constant. The density order $O(p\ln p)$ for equal
+caps is classical, due to B\"or\"oczky and Wintsche~\cite{bw}.
+See also Nasz\'odi~\cite[Theorem~2.2]{naszodi}.
+
+\begin{lemma}\label{lem:cover}
+For every $0<t<\pi/2$ the sphere can be covered by at most
+$D_p/F(t)$ caps of radius $t$, where
+$D_p=2+e(p-1)\ln(2p)$.
+\end{lemma}
+\begin{proof}
+Choose a maximal set of points at pairwise angular distances
+greater than $t/p$. It is a $t/p$-net and has at most
+$1/F(t/(2p))\le (2p)^{p-1}/F(t)$ points by disjointness and
+\eqref{eq:shrink}. Draw
+$\lceil e(p-1)\ln(2p)/F(t)\rceil$ independent uniform centers.
+A given net point lies within $(1-1/p)t$ of any one center with
+probability at least $(1-1/p)^{p-1}F(t)\ge F(t)/e$.
+The expected number of missed net points is thus at most $1/F(t)$.
+Choose a realization with at most that many misses, and add the
+missed points as centers. Enlarging the radius to $t$ covers
+the sphere. The bound includes rounding.
+\end{proof}
+
+\subsection{Allowing different radii across messages}
+We next dispense with the covering density factor for
+\eqref{eq:main}. A slightly smaller initial radius leaves room in
+both budgets. Each later group of centers occupies less of the
+message alphabet because its caps are larger. The decoder knows
+which band to use from the index alone.
+
+\begin{lemma}[Scaling the band and the angle]\label{lem:scale}
+For $s\ge1$, $sb\le1$ and $st\le\pi/2$,
+\begin{equation}\label{eq:scale}
+ \Psi(st,sb)\le s\Psi(t,b).
+\end{equation}
+Put $\lambda=1-1/(12p)$ and let $\theta_0$ be the radius
+\eqref{eq:tau} for budgets $(\lambda\eps,\lambda\delta)$.
+Then $F(\theta_0)\ge e^{-1/3}F(\tau)$.
+\end{lemma}
+\begin{proof}
+The density of $|\ip{w}{X}|$ on $[0,1]$ is
+$2(1-y^2)^{(p-3)/2}/I_p$, which is nonincreasing.
+Its quantile function $k$ is convex with $k(0)=0$, so
+$k(sb)\ge sk(b)$. Use $\sin(sx)\le s\sin x$ and change
+variables in \eqref{eq:psi} to get \eqref{eq:scale}.
+
+Reducing the budgets requires the opposite comparison. Write
+$\beta=1/\lambda$ and $c=(1+2(\beta-1))^2$.
+Both band widths $r(\eps)$ and $r(\lambda\eps)$ are at most
+$1/\sqrt p$ by \eqref{eq:bandwidth}. On that interval
+$1/2\le\cos^m x\le1$. Comparing the increment of the defining
+band integral with its initial value gives
+\[
+ r(\eps)-r(\lambda\eps)\le2(\beta-1)r(\lambda\eps),
+ \qquad k(\eps)\le\sqrt c\, k(\lambda\eps),
+\]
+where the latter uses concavity of sine. We have
+$c\theta_0\le c\pi\lambda a<\pi/4$, so
+$\sin(cx)\ge\sqrt c\sin x$ for $0\le x\le\theta_0$ by the argument
+for \eqref{eq:expand}. Substituting in the integral now gives
+\[
+ \Psi(c\theta_0,\eps)\ge c\Psi(\theta_0,\lambda\eps)
+    =c\lambda\delta\ge\delta .
+\]
+For $\delta>0$ strict increase in the positive range yields
+$\tau\le c\theta_0$. For $\delta=0$ use the band widths directly.
+By \eqref{eq:shrink},
+$F(\theta_0)\ge c^{-(p-1)}F(\tau)$, and
+$(p-1)\ln c\le4(p-1)/(12p-1)<1/3$.
+\end{proof}
+
+\begin{proof}[Proof of the upper bounds in Theorem~\ref{thm:main}]
+Lemma~\ref{lem:cover} gives the deterministic per-direction bound.
+Keep $\lambda,\theta_0$ from Lemma~\ref{lem:scale} and put
+\[
+ \alpha=1+2/p,\qquad s_j=\lambda\alpha^j,\qquad
+ \theta_j=\alpha^j\theta_0 .
+\]
+Let $L$ be the first index with $s_La\ge1/4$. Since
+$\alpha^p\le e^2<16$ and $a\le1/64$, $L\ge p+1$.
+
+In group $j=0,\ldots,L-1$ draw
+$n_j=\lceil\ln(32)/F(\theta_j)\rceil$ independent uniform centers
+using public randomness, independently across groups.
+Use distinct indices for all centers. Visit groups in order, testing
+each center $w$ in group $j$ for $\ang(v,w)\le\theta_j$.
+Send the index of the first center that passes.
+Use its band rule with abstention probability $s_j\eps$.
+Since $\theta_j\le\pi s_j a<\pi/4$, \eqref{eq:scale} applied with
+$s=\alpha^j$ bounds the conditional error over the next query by
+$s_j\delta$. If every group fails, send one extra index. Its
+decoder abstains always when $\eps\ge a/2$ and always answers $+$
+otherwise. In either case the two losses are at most
+$8s_L\eps,8s_L\delta$, respectively, because the larger budget
+multiplied by $8s_L$ is at least one.
+
+Fix any direction. The failure probability in each group is
+$(1-F(\theta_j))^{n_j}\le1/32$. Let $D_0$ be the first successful
+group index, or $L$ if none succeeds. Then
+$\Pr(D_0\ge j)\le32^{-j}$ for $j\le L$. Both losses are bounded
+by their respective budgets times the \emph{same} random factor
+$Z=s_{D_0}+7s_L\ind_{\{D_0=L\}}$, including when a budget is zero.
+Summing increments of $s_j$ gives
+\begin{align*}
+ \E Z
+ &\le\lambda+\frac{2\lambda}{p}
+         \frac{1/32}{1-\alpha/32}
+          +7\lambda(\alpha/32)^L\\
+ &\le1-\frac1{12p}+\frac1{15p}+\frac7{16^{p+1}}<1 .
+\end{align*}
+The last inequality holds at $p=3$ and $p/16^{p+1}$ decreases.
+This proves the per-direction guarantee with public randomness.
+After integrating over the uniform normal, some fixed realization
+of all centers has $\E_{v\sim\sigma} Z<1$. It meets both average
+budgets at once. Separate bounds on the two expected losses alone
+would not justify such a choice.
+
+For two successive groups, \eqref{eq:expand} gives
+$F(\theta_{j+1})/F(\theta_j)\ge\alpha^{p/2}\ge\sqrt{13/3}$,
+since $\alpha^p\ge 1+2+2(p-1)/p$ by the binomial theorem.
+Each radius is below $\pi/2$, so
+$n_jF(\theta_j)\le\ln(32)+1/2$ and $F(\tau)\le1/2$.
+Counting the reserved index and all roundings gives
+\[
+ F(\tau)\left(1+\sum_{j=0}^{L-1}n_j\right)
+ \le \frac12+\frac{e^{1/3}(\ln(32)+1/2)}{1-\sqrt{3/13}}<11.152 .
+\]
+Together with \eqref{eq:rotation} this proves \eqref{eq:main}.
+\end{proof}
+
+\subsection{What a small error allowance buys}
+
+\begin{proof}[Proof of Corollary~\ref{cor:rate}]
+We establish $\tau\asymp a/\sqrt J$ with absolute constants.
+For $\delta=0$ use $r(\eps)$ and \eqref{eq:bandwidth}. If
+$\delta\ge a/2$, then $\pi\delta\le\tau\le\pi a$ and $J$ is bounded.
+
+In the remaining case $0<\delta<a/2$ we have
+\[
+ \frac{a}{2\pi\sqrt p}\le k(\eps)\le\frac{5a}{\sqrt p}
+\]
+by \eqref{eq:bandwidth} and $\sin x\ge2x/\pi$.
+Using $\sin x\le t$ over the integral in \eqref{eq:psi},
+$1-y\le e^{-y}$ and $m\ge p/3$, we obtain
+\[
+ \Psi(t,\eps)\le\frac{t}{\pi}\exp(-ca^2/t^2)
+             \qquad(0<t\le\pi/4),\qquad c=1/(24\pi^2).
+\]
+When $J<p$, take $t=c'a/\sqrt J$ with $0<c'\le1$ and
+$c/(c')^2\ge1$. The bound is at most $ae^{1-J}=\delta$.
+When $J=p$, $\tau\ge r(\eps)\ge a/(4\sqrt p)$.
+
+For the other direction, $\tau\le20\pi a/\sqrt p$ suffices.
+Otherwise, for $\tau/2\le x\le\tau$ we have
+$\sin x\ge\tau/\pi$ and $k(\eps)/\sin x\le1/2$.
+Using $\ln(1-y)\ge-2y$ for $0\le y\le1/4$ on this interval,
+\[
+ \delta=\Psi(\tau,\eps)\ge
+ \frac{\tau}{2\pi}\exp(-25\pi^2a^2/\tau^2).
+\]
+Consequently $J\le1+\ln(2\pi a/\tau)+25\pi^2a^2/\tau^2
+=O(a^2/\tau^2)$ since $a/\tau\ge1/\pi$.
+This proves the radius estimate. Use \eqref{eq:capbounds} and
+Theorem~\ref{thm:main} to conclude.
+\end{proof}

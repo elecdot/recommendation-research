@@ -1,0 +1,122 @@
+\section{One center and its abstention band}\label{sec:local}
+
+\begin{lemma}[Loss at a given angle]\label{lem:psi}
+The band rule has error \eqref{eq:psi} at $t=\ang(v,w)$.
+The error is continuous, nondecreasing in $t$, and convex in $t$
+on $[0,\pi/2]$. On this interval it vanishes precisely when
+$t\le r(b)$ and satisfies
+\begin{equation}\label{eq:crudebound}
+ t/\pi-b/2\le\Psi(t,b)\le t/\pi .
+\end{equation}
+In particular $0<\tau\le\pi(\delta+\eps/2)$ and
+$\Psi(\tau,\eps)=\delta$ under the hypotheses of
+Theorem~\ref{thm:main}.
+\end{lemma}
+
+\begin{proof}
+Project $X$ onto a two-dimensional plane containing $v,w$.
+The azimuth is uniform and independent of the projected length $R$.
+Generate $X$ by normalizing $p$ independent standard Gaussians
+$G_i$, using the first two coordinates for the plane. Since
+$G_1^2+G_2^2$ has exponential tail with rate $1/2$,
+\[
+ \Pr(R>z)=\E\exp\left(-\frac{z^2}{2(1-z^2)}
+                  \sum_{i=3}^p G_i^2\right)
+          =(1-z^2)^{m/2} \qquad(0\le z<1).
+\]
+In each of two sectors of width $t$, the two signs differ. At
+azimuth $s$ into either sector measured from the boundary for $w$,
+the rule answers exactly when $R\sin s>k(b)$. This gives
+\eqref{eq:psi}. Continuity follows by dominated convergence, and
+the integrand is nondecreasing on the first quadrant.
+
+For $t\le\pi/2$, conditional on $\ip{w}{X}$, the contribution to
+$\ip{v}{X}$ orthogonal to $w$ is symmetric about zero while
+the remaining term is $\cos t\,\ip{w}{X}$. Thus the two signs disagree
+with conditional probability at most $1/2$ almost surely.
+Abstaining on the band removes at most $b/2$ from the disagreement
+probability $t/\pi$. The radius claim follows from
+\eqref{eq:crudebound} and strict increase for $r(b)<t<\pi/2$.
+\end{proof}
+
+The band has a minimax interpretation. For a class $V$ of binary
+rules, let $\Phi_\sigma(V,\eta)$ be the smallest possible abstention
+probability of one possibly randomized predictor with error at most
+$\eta$ for each rule in $V$. This is the quantity of Zhang and
+Chaudhuri~\cite[p.~7]{zc}. Their Lemma~14 gives an upper bound of
+order $d\ln(Cd/\eta)$ for disagreement balls of radius $d$ under
+isotropic log-concave inputs, for $0<\eta<d$.
+A standard Gaussian has uniform direction and its independent radial
+part can be simulated by the predictor. Balcan, Broder and
+Zhang~\cite[Lemmas~6--7]{bbz} give related bounds on disagreements
+outside a band for uniform inputs in the unit ball.
+
+\begin{proposition}[Confidence-rated prediction on a ball]\label{prop:phi}
+For $0<t\le\pi/2$ and $V_t=\{h_v:\ang(v,w)\le t\}$, a
+disagreement ball of radius $t/\pi$,
+\[
+ \Phi_\sigma(V_t,\eta)=\min\{b\in[0,1]:\Psi(t,b)\le\eta\},
+ \qquad \eta\ge0 .
+\]
+\end{proposition}
+
+\begin{proof}
+The band rule gives the upper bound by Lemma~\ref{lem:psi}.
+For the reverse bound put a uniform prior on the normals at angle
+exactly $t$ from $w$. Write $A=\arcsin|\ip{w}{X}|$ for the absolute
+elevation of the query. Reflect a query in the southern hemisphere
+through the origin. For almost every resulting query the fraction of
+the prior disagreeing with the center is
+\begin{equation}\label{eq:latitude}
+ h(\cot t\tan A),\qquad h(z)=\Pr(Y>z),
+\end{equation}
+where $Y$ is a coordinate of a uniform point on $S^{p-2}$.
+Indeed, the two terms in the inner product, up to the choice of
+orientation of that coordinate, are $\cos t\sin A$ and
+$-\sin t\cos A\,Y$. The fraction is at most $1/2$ and decreases
+weakly with $A$. Thus the center sign minimizes conditional error
+whenever an answer is given. At fixed answer probability one should
+answer on the largest elevations. To see this even for a randomized
+rule, subtract the indicator of that upper tail from its answer
+probability function. The difference integrates to zero and has
+nonnegative product with the conditional error minus its value at
+the threshold. The band therefore minimizes the prior average
+error, which is a lower bound on the worst error.
+\end{proof}
+
+\paragraph{Cap estimates.}
+We collect elementary estimates used in both directions of the
+coding theorem. For $0\le x\le1/\sqrt p$,
+$\cos^m x\ge (1-1/(2p))^m\ge1/2$. On $[0,\pi/2]$,
+$\cos x\le e^{-x^2/2}$ by integration of $\tan x\ge x$. Hence
+\begin{align}
+ \frac1{\sqrt p}\le I_p\le\sqrt{\frac{2\pi}{p-2}}
+   \le\frac5{\sqrt p},\qquad
+ \frac b{2\sqrt p}\le r(b)\le\frac{5b}{\sqrt p}
+             \quad (0\le b\le1/8). \label{eq:bandwidth}
+\end{align}
+Indeed $b=2I_p^{-1}\int_0^{r(b)}\cos^m x\dd x$, and taking
+the upper limit $1/\sqrt p$ already gives mass at least $1/5$.
+For $0<t\le\pi/2$,
+\begin{equation}\label{eq:capbounds}
+ (t/(2\pi))^{p-1}\le F(t)\le t^{p-1}.
+\end{equation}
+The lower bound integrates over $[t/2,t]$ using $\sin x\ge t/\pi$
+and $I_p\le\pi$. The upper uses $\sin x\le x$ and
+$\sqrt p/(p-1)\le1$.
+
+Two estimates compare neighboring radii. For $0<\lambda\le1$,
+\begin{align}
+ F(\lambda t)&\ge\lambda^{p-1}F(t) &&(0<t\le\pi),\label{eq:shrink}\\
+ F(\lambda t)&\le\lambda^{p/2} F(t) &&(0<t\le\pi/4).\label{eq:expand}
+\end{align}
+For the first, use concavity of sine. For the second, integrate
+$x\cot x\ge1/2$ on the indicated range against $\dd x/x$ to obtain
+$\sin(\lambda x)\le\sqrt{\lambda}\sin x$, then change variables.
+Finally for $0<t<\pi/2$,
+\begin{equation}\label{eq:logcap}
+ \frac{F'(t)}{F(t)}\ge(m+1)\cot t .
+\end{equation}
+This follows by bounding $\cos x$ below by $\cos t$ in
+$\sin^{m+1}t=(m+1)\int_0^t\cos x\sin^m x\dd x$.
+In particular $\ln F$ is concave there, since $F''/F'=m\cot t$.

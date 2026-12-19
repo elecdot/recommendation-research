@@ -1,0 +1,258 @@
+\section{A converse for arbitrary messages}\label{sec:lower}
+
+Draw the direction uniformly and fix all random seeds.
+A message then represents a measurable region of normals with
+probability $u$. For $u>0$ write $q=1/u$. If the decoder abstains on
+a set of probability $b$, consider the cap average
+\begin{equation}\label{eq:f}
+ f(q,b)=\E\Psi(T_{t(q)},b),\qquad t(q)=F^{-1}(1/q),
+ \qquad q\ge1,\quad 0\le b\le1.
+\end{equation}
+It is nonincreasing in both variables by \eqref{eq:psi} and stochastic
+ordering of the cap angles.
+
+\begin{lemma}[One message]\label{lem:cell}
+The error probability conditional on this message is at least $f(q,b)$.
+\end{lemma}
+\begin{proof}
+Let $A$ be the region of normals, $P,N$ the positive and negative
+answer sets. Correct answers, before division by $u$, have probability
+\[
+ \int_A\int_{\Sph}
+  \bigl(\ind_P(x)+\ind_{-N}(x)\bigr)
+        \ind_{\{\ip{v}{x}\ge0\}}\dd\sigma(x)\dd\sigma(v).
+\]
+We used antipodal symmetry and ignored orthogonality, a product null
+event. Apply the spherical rearrangement inequality
+(Lemma~\ref{lem:rearrange}) separately to $(A,P)$ and $(A,-N)$.
+This can only increase the displayed probability. Both occurrences
+of $A$ become the same north cap. Undoing the reflection puts the two
+answer caps at opposite poles. Their masses sum to $1-b\le1$, so
+they have disjoint interiors.
+
+For a uniform normal in the north cap, the conditional error of a
+positive answer increases weakly with query polar angle $s$. Indeed,
+at fixed normal polar angle $t\le\pi/2$, error requires a latitude
+coordinate below $-\cot t\cot s$, a nondecreasing threshold for
+$0<s<\pi$. For a cap extending beyond the equator, subtract the
+contribution of the complementary south cap from the full-sphere
+error mass $1/2$. That contribution is nonincreasing by reflection.
+These comparisons hold almost everywhere, which suffices for the
+integrals.
+
+Consequently the error mass from the north answer cap is convex in
+its mass, as it integrates a nondecreasing function of the polar
+quantile $F(s)$. The south answer cap contributes the same function
+of its own mass. Their sum at fixed total mass is minimized by
+equal shares. This gives exactly the band rule averaged over the
+north cap of normals, proving the claim.
+\end{proof}
+
+\subsection{Why the reciprocal mass is useful}
+With messages sampled according to their probabilities, $q$ has
+mean equal to the number of positive-mass cells. To turn the cell
+bound into a lower bound on that number we need to allow both $q$
+and $b$ to vary. We first prove joint convexity for small caps and
+then extend a supporting plane to the other cells.
+
+\begin{lemma}[Convexity for small caps]\label{lem:convex}
+Let $q_0=1/F(\pi/4)$. On $[q_0,\infty)\times[0,1]$ both
+$g(q,b)=\Psi(t(q),b)$ and $f(q,b)$ are jointly convex.
+\end{lemma}
+\begin{proof}
+Since $F(T_t)/F(t)$ is uniform on $[0,1]$,
+\[
+ f(q,b)=\int_0^1 g(q/s,b)\dd s .
+\]
+It suffices to prove the assertion for $g$.
+
+Put $r=r(b)$, $k=\sin r$, $t=t(q)$ and consider
+$0<r<t<\pi/4$. Write $z=\cot t\tan r$ and let $\rho$ be
+the density of the latitude coordinate $Y$ in \eqref{eq:latitude},
+proportional to $(1-y^2)^{(m-2)/2}$ on $(-1,1)$. Differentiating
+\eqref{eq:psi} in its upper limit and removing the marginal band
+of queries at elevation $r$ as $b$ increases gives
+\[
+ \Psi_t=\frac1\pi(1-k^2/\sin^2 t)^{m/2},\qquad
+ \Psi_b=-h(z),\qquad r'=\frac{I_p}{2\cos^m r}.
+\]
+For the second identity, conditional on absolute elevation the query
+latitude is uniform, so \eqref{eq:latitude} applies with a fixed
+normal and random query as well. All these derivatives are smooth
+in the open region. In particular
+\[
+ \Psi_{bb}=\rho(z)z_b>0,\quad \Psi_{tb}=\rho(z)z_t,\quad
+ z_t=-\frac{z}{\sin t\cos t},\quad
+ z_b=\frac{zr'}{\sin r\cos r}.
+\]
+Logarithmic differentiation of $\Psi_t$ gives
+\[
+ \frac{\Psi_{tb}}{\Psi_t}=-\frac{m\sin r\cos r\,r'}{\sin^2t-k^2},
+ \qquad \frac{\Psi_{tt}}{\Psi_t}=\frac{mk^2\cot t}{\sin^2 t-k^2}.
+\]
+Multiplying the first ratio by $z_t/z_b$ and subtracting the second
+yields
+\[
+ \frac{\Psi_{tb}^2/\Psi_{bb}-\Psi_{tt}}{\Psi_t}
+   =\frac{mk^2}{\sin t\cos t}.
+\]
+As $t'=-F^2/F'$ and $t''/(t')^2=2F'/F-m\cot t$, the Schur
+complement of $g_{bb}$ in the Hessian is
+\[
+ g_{qq}-\frac{g_{qb}^2}{g_{bb}}
+ =(t')^2\Psi_t
+   \left(\frac{2F'}F-m\cot t-\frac{mk^2}{\sin t\cos t}\right)\ge0 .
+\]
+Here all cap functions are evaluated at $t$, and the inequality
+uses \eqref{eq:logcap} and $k^2\le\sin^2t\le\cos^2t$.
+
+On $t\le r$ the loss vanishes. At the interface both first
+derivatives tend to zero, even for $p=3$, since $h(z)\to0$ as
+$z\uparrow1$. On any interior line segment the derivative is
+therefore nondecreasing on each positive component and joins zero
+continuously across the zero set. This proves convexity there and
+continuity includes the boundary of the rectangle.
+\end{proof}
+
+\subsection{One supporting plane for all messages}
+
+We now show that the tangent plane at the required cap is a lower
+bound even at $q<q_0$. This step lets the encoder assign a large
+set of normals to a message with a very high abstention rate.
+
+By \eqref{eq:expand} we have
+\[
+ \E T_t=t\left(1-\int_0^1\frac{F(\lambda t)}{F(t)}\dd\lambda\right)
+ \ge\frac{p}{p+2}t\qquad(0<t\le\pi/4).
+\]
+Combining this with \eqref{eq:crudebound} gives
+\begin{equation}\label{eq:largeloss}
+ f(q_0,b)\ge 3/20-b/2,\qquad
+ t_*<\pi/4,\qquad
+ t_*\le (1+2/p)\pi(\delta+\eps/2)\le5\pi/192 .
+\end{equation}
+Indeed the loss at $\pi/4$ exceeds $\delta$ with $b=\eps$ and
+the same estimate at the feasible $t_*$ bounds its radius.
+When $\delta>0$ the cap average at $t_*$ equals $\delta$ by
+continuity and $t_*>r(\eps)$. In the positive range up to $\pi/4$
+the edge loss strictly exceeds its cap average, so the latter is
+strictly increasing in the radius.
+
+\begin{lemma}[Global support]\label{lem:support}
+Suppose $\delta>0$. Write $t=t_*$, $u=F(t)$, $q_*=1/u$ and
+$B=-f_b(q_*,\eps)$, with a right derivative at $\eps=0$.
+For every $q\ge1$ and $0\le b\le1$,
+\begin{equation}\label{eq:support}
+ f(q,b)\ge L(q,b)
+ =\delta+u\bigl(\delta-\Psi(t,\eps)\bigr)(q-q_*)-B(b-\eps).
+\end{equation}
+Both slopes are strictly negative.
+\end{lemma}
+\begin{proof}
+Differentiate $f(q,\eps)=q\int_0^{1/q}\Psi(F^{-1}(s),\eps)\dd s$
+in $q$ to obtain the first slope. In $b$ the difference quotients of
+$\Psi$ are bounded by one since the bands are nested. Hence
+\[
+ B=\E h(\cot T_t\tan r),\qquad r=r(\eps),\qquad 0<B\le1/2 .
+\]
+The formula follows from the marginal band calculation with $h=0$
+for arguments at least one, also by a right limit if $r=0$.
+The plane supports $f$ at all $q\ge q_0$ by Lemma~\ref{lem:convex}.
+
+For $1\le q<q_0$, \eqref{eq:largeloss} and monotonicity imply
+\[
+ f(q,b)\ge\max(0,3/20-b/2)\ge B(3/10-b).
+\]
+Since $L(q,b)\le L(0,b)=\Psi(t,\eps)+B(\eps-b)$, it remains to
+show $\Psi(t,\eps)/B+\eps\le3/10$. We bound the loss and marginal
+benefit of abstention with the same latitude variable.
+
+Set $z=\tan r/\tan t$ and $W=(Y-z)_+$. At the edge angle $t$
+a wrong answer requires $\tan r<C<Y\tan t$, where
+$C=\tan A$ for the absolute elevation $A$ in \eqref{eq:latitude}.
+Here $C$ is independent of the latitude coordinate $Y$ and has
+nonincreasing density $2(1+C^2)^{-p/2}/I_p$ on $[0,\infty)$.
+Bounding the density by its value at $\tan r$ gives
+\begin{equation}\label{eq:edge-tail}
+ \Psi(t,\eps)\le\frac{2\cos^p r}{I_p}\tan t\,\E W .
+\end{equation}
+For $B$ take $Y$ independent of $T_t$ and integrate first over the
+angle. We obtain
+\[
+ B=\int_{z}^1\left(1-\frac{F(\arctan(\tan r/y))}{F(t)}\right)
+           \rho(y)\dd y
+ \ \ge\ \int_z^1 \frac{y-z}{y}\rho(y)\dd y .
+\]
+Indeed, $F(s)/\tan s$ is nondecreasing up to $\pi/4$ by
+\eqref{eq:logcap} and $(m+1)\cos^2s\ge1$. The endpoint $r=0$
+gives the same inequality directly.
+
+Cauchy--Schwarz gives $(\E W)^2\le B\,\E[YW]$. Integrating the
+derivative of $(y-z)^2(1-y^2)^{m/2}$ from $z$ to $1$ and using
+the formula for $\rho$ gives
+\[
+ 2\E W=2\E[Y^2W]+m\E[YW^2]\ge p\,\E[W^3].
+\]
+Using Cauchy--Schwarz once more,
+\[
+ \frac{\E W}{B}\le z+\frac{\E[W^2]}{\E W}
+    \le z+\sqrt{\frac{\E[W^3]}{\E W}}\le z+\sqrt{2/p}.
+\]
+Now $2\cos^p r\tan r/I_p\le2r\cos^m r/I_p\le\eps$ by integration
+over the band. With \eqref{eq:edge-tail}, \eqref{eq:bandwidth}
+and \eqref{eq:largeloss} this gives
+\[
+ \frac{\Psi(t,\eps)}B+\eps\le2\eps+2\sqrt2\tan t
+ \le\frac2{64}+2\sqrt2\tan(5\pi/192)<\frac3{10}.
+\]
+This proves \eqref{eq:support} on the remaining domain.
+\end{proof}
+
+\subsection{Averaging over messages and seeds}
+
+\begin{proof}[Proof of the lower bounds in Theorem~\ref{thm:main}]
+Condition on all seeds, including private seeds. This fixes the
+encoding and decoding functions and keeps the two uniform inputs
+independent. For a uniform normal, discard zero-mass messages and
+let $q,b$ be the reciprocal cell mass and abstention probability of
+the random message. Conditional on the seeds, if the masses are
+$u_i$ then $\E[q\mid\text{seeds}]=\sum_{i:u_i>0}u_i/u_i\le M$.
+We only need the unconditional $\E b\le\eps$. For $\delta>0$,
+Lemmas~\ref{lem:cell} and~\ref{lem:support} therefore imply
+\[
+ \delta\ge\E f(q,b)\ge \E L(q,b)
+ \ge\delta+u\bigl(\delta-\Psi(t_*,\eps)\bigr)(M-q_*).
+\]
+The coefficient of $M-q_*$ is negative, so $M\ge q_*$.
+
+For $\delta=0$ let positive error budgets decrease to zero.
+The lower bound up to this point only used
+$\eps\le1/64$ and $\delta+\eps/2\le1/64$, which still hold for
+small positive error budgets even at $\eps=1/64$.
+Continuity and strict increase above $r(\eps)$ give
+$t_*\downarrow r(\eps)=\tau$.
+
+Finally set $T=T_{t_*}$. Convexity of $\Psi(\cdot,\eps)$ on
+$[0,\pi/2]$ gives $\Psi(\E T,\eps)\le\delta$, hence $\E T\le\tau$.
+Since $\ln F$ is concave and $F(T)/F(t_*)$ uniform,
+\[
+ \ln F(\tau)\ge\ln F(\E T)\ge\E\ln F(T)=\ln F(t_*)-1.
+\]
+This gives the first inequality of \eqref{eq:main}.
+\end{proof}
+
+\paragraph{A shorter route to five bits.}
+The sharper lower bound $1/F(t_*)$ uses Lemma~\ref{lem:support}.
+To obtain just the five-bit guarantee one may skip that lemma.
+Replace the reciprocal mass of every message by $Q=\max(q,q_0)$.
+Then $\E Q\le M+q_0$, and monotonicity and Lemma~\ref{lem:convex}
+give
+\[
+ \delta\ge\E f(Q,b)\ge f(\E Q,\E b)\ge f(M+q_0,\eps).
+\]
+Thus $M+q_0\ge1/F(t_*)$. The preceding log-concavity argument and
+\eqref{eq:expand} imply
+$MF(\tau)\ge 1/e-F(\tau)/F(\pi/4)
+\ge 1/e-(4\tau/\pi)^{p/2}\ge 1/e-1/64>1/4$.
+The upper bound in \eqref{eq:main} is within a factor less than
+$11.152/(1/e-1/64)<32$ of this simpler bound.

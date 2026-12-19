@@ -1,0 +1,246 @@
+\section{One-sided containers and finite point sets}\label{sec:containers}
+
+Write $H_v=\{x:\ip{v}{x}\ge0\}$. For a class $\mathcal H$ of
+measurable sets in a probability space with law $\mu$, an
+$\eta$-container family supplies for each $H\in\mathcal H$ a member $U$ with
+\[
+ H\subseteq U,\qquad \mu(U\setminus H)\le\eta .
+\]
+A bracket family supplies two members with
+$L\subseteq H\subseteq U$ and $\mu(U\setminus L)\le\eta$.
+Write $\Nout(\eta)$ and $\Nbr(\eta)$ for the minimum numbers of
+containers and bracket \emph{endpoints}, respectively, suppressing
+the class and law. Members may be arbitrary measurable sets.
+These are the counting conventions of Dutta, Ghosh and
+Moran~\cite[pp.~59:1--2]{dgm}. Every upper endpoint is a
+potential container, so $\Nbr(\eta)\ge\Nout(\eta)$.
+
+For deterministic rules required to be correct on every answered
+query, each message specifies a \emph{pair} of endpoints. Take
+$L$ to be its positive answer set and $U$ the complement of its
+negative answer set. Conversely a bracket gives such a rule by
+abstaining on $U\setminus L$. Counting pairs and counting distinct
+endpoints need not agree. Also, zero error probability alone
+allows violations on null sets.
+
+\subsection{Uniform hemispheres}
+For the class of hemispheres under $\sigma$ one has, for
+$0<\eta<1/2$,
+\begin{align}
+ \frac1{F(r(2\eta))}\le\Nout(\eta)
+       &\le\frac{D_p}{F(r(2\eta))},\label{eq:out}\\
+ \frac1{F(r(\eta))}\le\Nbr(\eta)
+       &\le\frac{2D_p}{F(r(\eta))}.\label{eq:br}
+\end{align}
+The lower bound in \eqref{eq:out} is the one-point case of
+Biton et al.~\cite[Theorem~IV.10 and proof]{capcover}. In their
+notation set the number of stored points to one, the angular
+threshold to $\pi/2$ and the conditional false-positive rate to
+$2\eta$. A negative query has probability $1/2$, so the accepted
+mass is at most $1/2+\eta$. Their state count before conversion to
+bytes gives exactly \eqref{eq:out}'s lower bound. The number of
+stored points there differs from the number of possible queries
+in the finite construction below.
+
+Here is the argument for both statements. For one container $U$
+let $A$ be the closure of the normals it serves. Every point of
+$A^{<\pi/2}$ makes an acute angle with an actual served normal,
+so it belongs to $U$. If $\sigma(A)=F(t)>0$,
+Corollary~\ref{cor:iso} gives
+\[
+ F(\min\{\pi,t+\pi/2\})\le\sigma(U)\le1/2+\eta.
+\]
+Thus $t\le r(2\eta)$, and summing over a covering family gives
+the bound. Even for almost-sure inclusion the argument works by
+using the open hemispheres of a countable dense subset of the served
+normals and taking a countable union of null exceptions.
+
+For each bracket, one of the two errors
+$\sigma(U)-1/2$ and $1/2-\sigma(L)$ is at most $\eta/2$.
+Charge the normal to this endpoint. An endpoint of mass above
+$1/2$ can serve only as an upper endpoint and one below $1/2$ only
+as a lower endpoint. For a lower endpoint use its complement and
+the reversed normal, for which the open hemisphere suffices.
+An endpoint of mass $1/2$ serves a null set of normals in either
+role by the same neighborhood argument with zero excess.
+Thus each endpoint accounts for mass at most $F(r(\eta))$.
+For the upper bounds, cover the normals by caps of radius
+$s=r(2\eta)$ or $s=r(\eta)$ using Lemma~\ref{lem:cover}.
+At each center the closed caps of radii $\pi/2\pm s$ enclose
+the represented hemispheres by the triangle inequality.
+The larger cap suffices for containers. This proves
+\eqref{eq:out}--\eqref{eq:br}. For $\eta\le1/16$ both logarithms
+are $(p-1)\log_2(\sqrt p/\eta)+O(p)$ by
+\eqref{eq:bandwidth}--\eqref{eq:capbounds}.
+
+\subsection{A finite obstruction}
+
+The finite analogue has an additional consequence for the dependence
+on dimension. Each query set below consists of distinct points with
+equal weights. Even the sets of normals used to test the bounds avoid
+every tie.
+
+\begin{theorem}[Finite halfspace containers]\label{thm:finite}
+Write $\Nout(X,\eta)$ for the container count of the traces
+$H_v\cap X$ under the uniform law on a finite set $X\subset\Sph$.
+For $p\ge3$ and $0<\eta\le1/64$ there is an antipodal $X$ with
+\begin{equation}\label{eq:finite}
+ \Nout(X,\eta)\ \ge\
+ \left(\frac{\sqrt p}{21\eta}\right)^{p-1}.
+\end{equation}
+For $p\ge16$ there also exists such a set on which at least
+$(\sqrt p/6)^{p-1}$ members are required under the following
+weaker condition. For each normal orthogonal to no point of $X$,
+some member must contain its trace and have size at most $3|X|/4$.
+\end{theorem}
+
+\begin{proof}
+We first give a discretization with parameter $0<\xi\le1/64$.
+Set $\gamma=\xi/\sqrt p$ and choose a maximal
+$\gamma/2$-separated net. Use nearest-center cells, breaking
+ties by index. These have diameter at most $\gamma$ and their
+number $K$ satisfies
+\begin{equation}\label{eq:netfinite}
+ K\le1/F(\gamma/4)\le(8\pi\sqrt p/\xi)^{p-1}.
+\end{equation}
+Let $n=\lceil K/\xi\rceil$. Multiply the cell probabilities by $n$,
+round down, and distribute the remaining units to the largest
+positive fractional parts. In each cell choose the prescribed
+number of distinct points, avoiding previously selected antipodes.
+This is possible since every cell assigned a positive count has
+positive surface measure. The total variation between the two
+distributions on cells is at most $K/(2n)$. Match their common
+mass cell by cell, then couple the residual mass arbitrarily,
+sampling points in each cell from the respective conditional laws.
+Multiply both sampled points by the same independent fair sign.
+The resulting $Y$ is uniform on the sphere and $Z$ is uniform
+on an antipodal set $X$ of $2n$ distinct points, with
+\begin{equation}\label{eq:coupling}
+ \Pr(\ang(Y,Z)>\gamma)\le\xi .
+\end{equation}
+
+The normals orthogonal to no sample point have full measure.
+Their traces have exactly $|X|/2$ elements. For any fixed
+$C\subseteq X$ let $A$ be the closure of the tie-free normals
+whose traces are contained in $C$. Suppose $\sigma(A)=F(t)>0$.
+If $Y\in A^{<\pi/2-\gamma}$ and the coupling succeeds, $Z$
+makes an acute angle with an actual normal whose trace lies in
+$C$. Thus $Z\in C$. By Corollary~\ref{cor:iso},
+\begin{equation}\label{eq:transfer}
+ F(\min\{\pi,t+\pi/2-\gamma\})\le |C|/|X|+\xi .
+\end{equation}
+This is a deterministic bound for every individual set $C$.
+There is no union of coupling failures over the family.
+
+Take $\xi=\eta$. A useful container satisfies
+$|C|/|X|\le1/2+\eta$, so $t\le\gamma+r(4\eta)
+\le21\eta/\sqrt p$ by \eqref{eq:bandwidth}.
+Now \eqref{eq:capbounds} bounds the normal mass served by
+each container, proving \eqref{eq:finite}.
+
+For the weaker condition take $\xi=1/64$. The right side of
+\eqref{eq:transfer} is at most $3/4+1/64$. Since
+$\E Y_1^2=1/p$, Markov's inequality gives
+$F(\pi/2+\arcsin(3/\sqrt p))\ge8/9$ for $p\ge16$.
+Thus $t\le\gamma+\arcsin(3/\sqrt p)\le6/\sqrt p$.
+Applying \eqref{eq:capbounds} again gives the asserted count.
+\end{proof}
+
+\begin{corollary}[Polynomially many query points]\label{cor:blocks}
+For all sufficiently large $p$ there are sets $X\subset\Sph$
+with $|X|\le p^{3/2+o(1)}$ and
+$\log_2\Nout(X,1/128)=\Omega(p\log\log p)$.
+\end{corollary}
+\begin{proof}
+Let $d=\lfloor\ln p/\ln\ln p\rfloor$ and $g=\lfloor p/d\rfloor$.
+In each of $g$ mutually orthogonal coordinate blocks of dimension
+$d$, place a copy of the set constructed with $\xi=1/64$.
+By \eqref{eq:netfinite} the log size of one block is at most
+$\frac12d\ln d+O(d)$, giving the asserted total size.
+Concatenate independent uniform unit normals from the blocks,
+fill unused coordinates with zeros, and divide by $\sqrt g$.
+The global trace has precisely the chosen local traces.
+
+For a fixed global container serving such a normal, all block
+traces must be contained and at least half the blocks have excess
+fraction at most $1/64$. In each of those blocks the preceding
+proof bounds the served mass by
+$(21/(64\sqrt d))^{d-1}$. By independence and a union bound
+over choices of blocks, the global mass served is at most
+\[
+ 2^g\left(\frac{21}{64\sqrt d}\right)^{(d-1)g/2}.
+\]
+The negative binary logarithm is $\Omega(p\log\log p)$, as claimed.
+\end{proof}
+
+\subsection{Implications for halfspace bounds}\label{sec:prior}
+
+\paragraph{Worst finite sets.}
+Braverman, Kol, Moran and Saxena~\cite[Theorem~3 and subsequent
+discussion]{bkms} gave a $(p/\eta)^{O(p)}$ container bound for
+affine halfspaces on every finite set in $\R^p$. They asked whether
+containers can match ordinary covers under symmetric difference.
+Theorem~\ref{thm:finite} rules out even $\exp(O(p))$ members at
+fixed small $\eta$. Together with their result it gives, for
+$0<\eta\le1/64$,
+\[
+ \sup_X\log_2\Nout^{\mathrm{aff}}(X,\eta)=\Theta\bigl(p\log(p/\eta)\bigr),
+ \qquad
+ \sup_X\log_2\Nbr^{\mathrm{aff}}(X,\eta)=\Theta\bigl(p\log(p/\eta)\bigr)
+\]
+for affine halfspaces on nonempty finite $X\subset\R^p$.
+For the bracket upper bound use the $\eta/2$ containers and
+their complements~\cite{bkms}. On finite sets a slight threshold
+shift realizes the complement of any closed affine halfspace trace.
+
+\paragraph{The precise conflict.}
+In the ITCS 2022 proceedings, Dutta, Ghosh and
+Moran~\cite[Theorem~3 and Corollaries~5--6, p.~59:5]{dgm} state
+$(2/\eta)^{O(p)}$ bounds on containers for finite sets, bracket
+endpoints for finite sets, and bracket endpoints for every probability
+law, respectively. Theorem~3 allows arbitrary subsets as containers,
+requires containment and charges excess against the full point count.
+The accompanying discussion fixes the tolerance and lets the dimension
+grow. Page~59:6 even gives a constant below $7.03$ in the linear
+exponent for the bracketing bound. With a dimension-independent
+constant these three estimates are contradicted by
+Theorem~\ref{thm:finite}. For the last one, take the uniform law
+on the finite set and restrict the endpoints to its support.
+
+One can isolate a failing intermediate estimate. In the
+full preprint~\cite[p.~2]{dgmfull}, a
+$\tfrac12$-heavy $\tfrac12$-Mnet supplies for every trace of size
+at least $|X|/2$ a subset of that trace of at least half its size.
+On the tie-free traces of our antipodal set each such subset has at
+least $|X|/4$ members. Its complement contains the opposite trace
+and has size at most $3|X|/4$. Thus this Mnet requires at least
+$(\sqrt p/6)^{p-1}$ members. In particular, the estimate
+$M^*(1/2)=O(2^{5p/2})$ on p.~18 of~\cite{dgmfull}, in the proof
+headed Theorem~2.5 for the statement labeled Corollary~2.5,
+cannot hold uniformly in $p$. The same obstruction applies to a
+dimension-independent reading of the base in Theorem~3.7 there.
+The proof of Mustafa and Ray~\cite[Theorem~3(a), p.~8]{mr}
+supplies an explicit absolute subset size of at least
+$\eta|X|/2$. The relative half-size requirement above uses
+$|R|/2$ for a trace $R$ with $|R|\ge\eta |X|$. These coincide
+on the half-size traces used here at $\eta=1/2$. The
+$O(\eta^{-\lfloor p/2\rfloor})$ count there gives no
+dimension-uniform control of the hidden constant. These counterexamples leave
+fixed-dimensional polynomial dependence on $1/\eta$ intact.
+
+These comparisons concern the conference paper and the only
+version on arXiv as of 19 December 2026, arXiv:2111.10048v1.
+Ghosh's publication list~\cite{ghosh} records acceptance at
+\emph{Combinatorics, Probability and Computing}. We could not verify
+a revised journal text and make no claim about that version.
+
+\paragraph{Use of the weaker condition.}
+Haghifam et al.~\cite[Lemma~4.5, Remark~4.6 and Algorithm~3]{haghifam}
+state the same bound with a universal constant. At $\eta=1/4$
+their argument uses containers retaining at most three quarters of
+the candidates. Theorem~\ref{thm:finite} rules out a family of
+$\exp(O(p))$ such sets on arbitrary finite domains even for half-size
+traces. At this tolerance~\cite{bkms} gives log family size
+$O(p\log(2p))$. Our argument leaves open which sets a particular
+protocol reaches and the optimal complexity of private testing
+or distributed learning.
