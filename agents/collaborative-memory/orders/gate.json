@@ -1,0 +1,76 @@
+{
+  "changed_targets": 164,
+  "charge": 0.0001,
+  "digests": {
+    "cautious": "fd92f2c0325f332c573e194ed1c1ddaf9459f6d53ca0f6de491960dc01735ea9",
+    "frequency": "df5d3d35c1ad167c4f8794f86a21a3e7798a3307a38f5647b7e66272816c141b",
+    "full": "e4139f0baa890c3e745d4d6eb89298d28b411a23b6da392bb5f823611999603a",
+    "me3": "65bd3fbf1cc2275d38881bb28662b0dc044f2986a3b98cdbc8608e8c77ebc646",
+    "me6": "fd92f2c0325f332c573e194ed1c1ddaf9459f6d53ca0f6de491960dc01735ea9",
+    "new_full": "2af0d3907d090b020114ff2ca512ff8535d532482e04751e7810a402668e94ac",
+    "new_me6": "89d9bb3203eb09838723621fcb5695d211c63cc2b3e99ed6c63fa5b05adb4549",
+    "point": "fd92f2c0325f332c573e194ed1c1ddaf9459f6d53ca0f6de491960dc01735ea9",
+    "projected": "c24f22846b1c8a8cb227ddd84213632b180d1ffafca0767642368abc135d8241",
+    "public": "0684eac9e2a4d7a242be19d1d2fec9e5123eb44f67068c2567dbce7a1b95d378",
+    "raw": "46b5941cf50390ed89e78713f2de77f1bd7a208ab8c663292be51f260058a222",
+    "single": "c9143877ef9b648aa8774e84c9e7a48b9c4c2ccd7cd05abec13fd99fbf268eab",
+    "training": "91cf1b4be08c65ac7582ce147e1ccac070ed17377a46bd1afbbc842060d62144",
+    "zero": "aaa68faf2105a1435d08b9b98a60adf76a9680cbb48c208d7771f980eae338bb"
+  },
+  "free": {
+    "cautious": false,
+    "point": false,
+    "statistic": 0.6227449731421162
+  },
+  "gains_1k": {
+    "frequency": {
+      "mean": -0.13396825396825396,
+      "se": 0.0806607827710494
+    },
+    "full": {
+      "mean": -0.15301587301587302,
+      "se": 0.09840836399576271
+    },
+    "me3": {
+      "mean": -0.035555555555555556,
+      "se": 0.03516462177066916
+    },
+    "me6": {
+      "mean": 0.0,
+      "se": 0.0
+    },
+    "projected": {
+      "mean": -0.01925925925925926,
+      "se": 0.04155351540278013
+    },
+    "public": {
+      "mean": -0.0038095238095238095,
+      "se": 0.01731151402614099
+    },
+    "raw": {
+      "mean": 0.06349206349206349,
+      "se": 0.06467566050679471
+    },
+    "single": {
+      "mean": -11.612063492063491,
+      "se": 2.4284808709928853
+    },
+    "training": {
+      "mean": -0.06031746031746032,
+      "se": 0.06969471134612323
+    },
+    "zero": {
+      "mean": -3.3701587301587304,
+      "se": 0.5784819866932316
+    }
+  },
+  "gates": {
+    "cautious": false,
+    "point": false,
+    "statistic": 0.2541824355241753
+  },
+  "refreshed": {
+    "me6_moment": 7.348566199993911e-13,
+    "me6_steps": 9
+  }
+}
