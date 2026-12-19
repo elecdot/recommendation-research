@@ -1,0 +1,51 @@
+{
+  "n": 2000,
+  "list_size": 315,
+  "fixed_list_action_bits": 2638,
+  "list_plus_counts": 4937,
+  "header": 28,
+  "tests": {
+    "full": {
+      "active": 663,
+      "changed": 787,
+      "raw_flips_bits": 5530,
+      "switch_bits": 3514,
+      "decisions": "e4139f0baa890c3e745d4d6eb89298d28b411a23b6da392bb5f823611999603a"
+    },
+    "frequency": {
+      "active": 315,
+      "changed": 427,
+      "raw_flips_bits": 3385,
+      "switch_bits": 2165,
+      "decisions": "df5d3d35c1ad167c4f8794f86a21a3e7798a3307a38f5647b7e66272816c141b"
+    },
+    "training": {
+      "active": 315,
+      "changed": 422,
+      "raw_flips_bits": 3353,
+      "switch_bits": 2155,
+      "decisions": "91cf1b4be08c65ac7582ce147e1ccac070ed17377a46bd1afbbc842060d62144"
+    },
+    "raw": {
+      "active": 262,
+      "changed": 320,
+      "raw_flips_bits": 2674,
+      "switch_bits": 1801,
+      "decisions": "46b5941cf50390ed89e78713f2de77f1bd7a208ab8c663292be51f260058a222"
+    },
+    "projected": {
+      "active": 141,
+      "changed": 179,
+      "raw_flips_bits": 1651,
+      "switch_bits": 1125,
+      "decisions": "c24f22846b1c8a8cb227ddd84213632b180d1ffafca0767642368abc135d8241"
+    },
+    "public": {
+      "active": 61,
+      "changed": 71,
+      "raw_flips_bits": 757,
+      "switch_bits": 558,
+      "decisions": "0684eac9e2a4d7a242be19d1d2fec9e5123eb44f67068c2567dbce7a1b95d378"
+    }
+  }
+}

@@ -1,0 +1,1426 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,hmargin=25mm,vmargin=25.5mm,headheight=14pt]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,array}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf,labelsep=quad]{caption}
+\usepackage{fancyhdr}
+\usepackage{needspace}
+\definecolor{ink}{HTML}{163B54}
+\definecolor{teal}{HTML}{00665D}
+\definecolor{muted}{HTML}{505E6A}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={Can a recommender audit its decision to forget?},
+  pdfsubject={What a ranking archive must retain to replay policy gains and a purchase test},
+  pdfauthor={Collaborative memory investigation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\newcommand{\Tset}{\mathsf{T}}
+\newcommand{\Sset}{\mathsf{S}}
+\newcommand{\Gset}{\mathsf{G}}
+\newcommand{\Eset}{\mathsf{E}}
+\newcommand{\bets}{\mathcal B}
+\newcommand{\support}{\mathcal D}
+\newcommand{\caplog}[1]{\lceil\log_2 #1\rceil}
+\newcommand{\subhead}[1]{\par\smallskip\noindent\textbf{#1}\enspace}
+\newcommand{\head}[1]{\textcolor{ink}{\textbf{#1}}}
+\newcommand{\hc}{\mathbf h}
+\newcommand{\gain}{g}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}Collaborative memory}
+\fancyhead[R]{\small\sffamily\color{muted}Auditing decisions after aggregation}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.35pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\textfloatsep}{14pt plus 3pt minus 3pt}
+\renewcommand{\arraystretch}{1.07}
+\renewcommand{\topfraction}{.87}
+\renewcommand{\bottomfraction}{.78}
+\renewcommand{\textfraction}{.12}
+\setcounter{topnumber}{3}
+\setcounter{bottomnumber}{2}
+\setcounter{totalnumber}{4}
+\raggedbottom
+\title{\color{ink}\bfseries Can a recommender audit its decision to forget?\\[2.5mm]
+\large Replaying gains and purchase decisions after individual rankings are discarded}
+\author{Collaborative memory investigation \quad$\cdot$\quad Research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A recommender must decide whether to keep selected three-way statistics
+before it sees the answers of new users. Can it later verify the decision
+from the aggregates it kept? We study two observed comparisons and a
+third to predict. A locally preregistered experiment on 5,000 SUSHI
+rankings gives little reason to buy the proposed supplement. Both purchase
+rules decline. Across 18.9 million questions on 2,000 held-out rankings,
+the supplement loses 600 hits before its charge of 1,890. Two constructed
+files with the same
+comparison Gram matrix, item position histograms and baseline accuracy
+give gains of $-6\,918$ and $+4\,806$ hits. We characterize which accuracy
+counters identify each correction and how to repurpose redundant ones.
+A synthetic pair shows that even all three-comparison tables
+can leave a conservative purchase test undetermined. For the frozen policies,
+exactly replaying this test at
+one fixed price after any continuation requires
+$94\log_2 n+O(1)$ additional bits after $n$ people, even given all such
+tables. Reporting the entire evidence curve has the same cost.
+We show that any two distinct gain histograms can be separated by
+appending the same future feedback to both. Two moments give cheaper
+bounds when an inconclusive answer is acceptable. The state lower bound
+is for exact replay of a particular test with an unknown end time.
+\end{abstract}
+
+\section{Two decisions about retention}
+
+A service can use detailed historical data to decide what to keep. After
+that choice it can discard the detailed records. Suppose it keeps a table of
+co-occurrences, computes a fallback recommendation from the table and
+declines a supplement that would alter some answers. Several months later
+the service wants to check whether the extra answers would have justified
+their cost. The service may know the accuracy of its fallback on new users
+to the last hit. Does it still have the evidence needed to evaluate the
+alternative?
+
+Consider a user who prefers one food to another in each of two pairs. A
+system predicts which of two further foods this user would prefer.
+We use complete rankings so that both answers can be evaluated on the
+same person. A historical training archive produces the rules. A separate
+evaluation archive supplies paired feedback. We ask what can be recovered
+if the individual rankings in the \emph{second} archive are then
+discarded. The distinction matters even when the same type of table is
+used in each archive.
+
+\subhead{An empirical check.}
+We froze a way to select a tenth of the possible three-way corrections,
+a price and two purchase rules before opening the final answers. The list
+beats two named competitors on the held-out file. All three lose hits
+relative to leaving the fallback alone. An exploratory comparison
+shows how much of the apparent advantage disappears when we match how
+often each competitor changes a recommendation
+(Section~\ref{sec:results}).
+
+\subhead{An audit of the gain.}
+With fixed policies, each matching of three disjoint pairs contributes
+one potentially missing integer. A simple contrast of a policy's predictions
+says whether recording its accuracy exposes that integer. We characterize
+the additional information needed to price a family of corrections
+(Section~\ref{sec:structure}). We then exhibit a pair of integer files
+compatible with the actual held-out summaries on which optimal purchase
+decisions differ. Even an estimate formed after seeing those summaries
+has worst-case absolute error at least $0.310$ hits per 1,000 requests
+(Section~\ref{sec:price}).
+
+\subhead{An audit of the evidence.}
+A purchase test can depend on how gains and losses accumulate on the
+\emph{same person}. We give pairs of files with identical total gains
+and different test decisions. One synthetic pair even matches every
+three-comparison table and the sum of squared individual gains
+(Section~\ref{sec:evidence}).
+We prove a general condition under which exact, continuing evaluation
+of a finite mixture of bets requires distinguishing all gain histograms
+(Section~\ref{sec:state}). For the frozen policies we certify the
+remaining dimension after low-order statistics are released
+(Section~\ref{sec:bits}). Finally, we compute what can be decided with
+only two moments (Section~\ref{sec:moment}).
+
+All statements about possible files are conditional on the releases
+specified in each result. The alternative files are mathematical
+witnesses. They supply no frequency estimate for such events in a
+population. Nothing here measures the causal effect of displaying a
+recommendation.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{@{}p{.44\linewidth}p{.37\linewidth}r@{}}
+\toprule
+Question after 2,000 rankings & Available information & Extra bits\\
+\midrule
+Send a final purchase decision & File available to encoder & At most 1\\
+Decide all terminal prices for $\Eset$ & Count and total $-600$ & 0\\
+Replay or continue at that total & Count and total $-600$ & 539\\
+Bound using a second moment & Count and total gain & At most 22\\
+Replay the curve or continue exactly & Count and total gain & 540\\
+Replay the curve or continue exactly & All triples and positions & 175--540\\
+\bottomrule
+\end{tabular}
+\caption{What the evaluator may still need. The final two rows report
+worst-case fixed-length costs at this file size for the specified
+policies. All triples means all three-comparison tables. Positions
+means each item's marginal rank counts. Bounding the test can leave
+the decision unresolved.}
+\label{tab:map}
+\end{table}
+
+\section{Scope relative to earlier work}
+
+\subhead{Retention in recommendation.}
+Lam, Frankowski and Riedl~\cite{lam} asked how to measure the value of
+feedback and how to discard selected data. Biega et al.~\cite{biega}
+separated average and individual utility requirements, and Leysen et
+al.~\cite{leysen} studied which inference histories suffice for a trained
+recommender. We study a different obligation after a retention decision.
+Can one recover the gain of an alternative rule, and can one reproduce the
+evidence used to authorize it? The data are stated preferences in the
+order-response tradition of Kamishima~\cite{kamishima,sushi}.
+
+\subhead{Identifiability and decisions.}
+Lu, Miklau and Immerman~\cite{lu} study database audits subject to
+retention constraints. Our fixed-file question uses the idea of
+instance-based determinacy in Koutris et al.~\cite{koutris}. Two databases
+can return the same public answers and disagree on a target. In decision
+problems, Farias, Jagabathula and Shah~\cite{farias} and Sturt~\cite{sturt}
+optimize over ranking laws compatible with choice data. Gupta~\cite{gupta}
+uses compatible populations to audit product decisions from observations
+of agents. Linear span tests for loss contrasts are also standard in
+partial monitoring, including online ranking~\cite[Definition~3]{chaudhuri}.
+Here the shared record contains exact integer counts, and the target
+can be a nonlinear function of the individual losses that those counts
+summarize.
+
+\subhead{Integer changes to a ranking file.}
+The representation of ranking data by integer histograms and the study
+of moves preserving statistics have precedents in algebraic statistics
+\cite{sturmfels}. Our parity exchanges are instances of classical
+combinatorial trades, in which two collections agree on all incidences
+up to a given order~\cite[Lemma~4]{trade}. We use adjacent pairs to keep
+every modified row transitive. What requires a separate calculation is
+the effect of these exchanges on a specified prediction rule and on
+the \emph{distribution} of its gains.
+
+\subhead{Valid tests and exact storage.}
+We use betting for bounded means~\cite{waudby}. Karampatziakis, Mineiro
+and Ramdas~\cite[Sections~4.2--4.4]{ope} maintain a lower bound on wealth in
+off-policy evaluation. Orabona and Jun~\cite{orabona} exploit the first
+two empirical moments, and Ryu and Bhatt~\cite{ryu} develop mixtures of
+lower bounds for efficient confidence sequences.
+Our two-moment calculation applies discrete convex-order
+extrema~\cite{courtois}. It gives upper and lower values for the same
+mixture over a real relaxation. Our main storage result addresses
+\emph{exactly reproducing} an existing rule. Approximating its numerical
+value or choosing a different valid test changes the task.
+
+A fixed collection of bets can be maintained using a fixed number of real
+registers. The precision of those registers matters here. We charge bits
+in the state carried between updates, allow unlimited temporary work,
+and distinguish prefixes by a common continuation, as in the
+Myhill--Nerode method~\cite{rabin,trevisan}. Finite-memory statistical
+estimation~\cite{berg} evaluates accuracy under sampling laws. We ask for
+agreement with the specified rule on every finite input. For a single product threshold, logarithms give a
+linear inequality in symbol counts. Shur and Yakary{\i}lmaz
+\cite[Eqs.~(11)--(12), Lemma~2]{shur} already use this
+reduction and irrational ratios in analyzing such languages.
+The issue here is to approach one threshold while suppressing
+all the other products along the same continuation. We give
+a condition on the smallest bet under which a \emph{binary} final
+decision separates all distinct gain histograms by continuation. We
+verify the condition and the dimension left by the public tables on
+the policies from our experiment.
+
+\section{A prospective comparison on rankings}\label{sec:design}
+
+\subsection{The question process}
+
+A row $r$ is a strict order of the ten foods indexed from 0 through 9.
+For each unordered pair $e$ let $X_e(r)$ be $+1$ if the smaller identifier
+is preferred and $-1$ otherwise. Write $Z_e=(1+X_e)/2$. Our basic public
+archive for a file of $n$ rows contains $n$ and the upper triangle of
+$H=Z^\top Z$ for the $n$ by 45 binary array $Z$. The $1\,035$ entries
+count single comparison outcomes and conjunctions of two outcomes on
+the same person. Counting which food defeats another would give just
+the diagonal of $H$.
+
+Independently of the row, choose a six-element subset of foods and
+a perfect matching of the six, both uniformly. There are
+$\binom{10}{6}\cdot15=3\,150$ such matchings. Choose one of the three
+pairs uniformly as target and reveal the preferences on the other
+two. Sort the three pairs of a matching $m$ lexicographically. For
+target $j$, the two other signs $u,v$ are in remaining pair order.
+Predict $a_{mj}(u,v)\in\{-1,1\}$ for the target. A hit gives one unit.
+Thus each row has $N=9\,450$ requests, and a decision table has
+$4N=37\,800$ signed input cells. We evaluate every request.
+
+For policies $a_0,a_1$, let $g(r)$ be total hits for $a_1$ minus total
+hits for $a_0$ on the $N$ requests for row $r$. On a file of $n$ rows
+let $S=\sum_i g(r_i)$ and $Q=\sum_i g(r_i)^2$. A charge of $c$ expected
+hits per request corresponds to $q=Nc$ per person. The file gain before
+the charge is $S/(nN)$, and net gain is $(S-nq)/(nN)$. Comparing both rules
+on the same answers is possible because the survey supplies full orders.
+The exercise assumes uniform questions and fixed answers. It gives no
+feedback for adaptive displays or changes in preferences induced by the
+recommendations.
+
+\subsection{Data access and fitting}
+
+The SUSHI survey~\cite{sushi} provides 5,000 orders of the same ten foods.
+We used no respondent attributes. After checking the documentation and
+archive integrity, we committed the protocol locally before parsing the
+responses, then committed the implementations tested on synthetic inputs.
+We permuted the body rows once. Training $\Tset$ used the first $2\,000$,
+calibration $\Sset$ the next 500, the purchase decision $\Gset$ the next
+500 and evaluation $\Eset$ the final $2\,000$. We retained duplicates.
+We locked the five lists and forecasts before opening $\Gset$, and both
+purchase decisions and refreshed comparison rules before opening
+$\Eset$. The version history in Appendix~\ref{app:replay} records these
+steps. This was a public archive with local commitments. We cannot
+establish external blinding.
+
+\subhead{The baseline $a_0$ (ME6).}
+For each six-subset separately, fit a maximum-entropy law on the $720$
+strict orders of those foods. Match the singles and pair products of all
+15 comparisons on that subset after adding one pseudo-observation
+uniformly distributed over the 720 orders. This uses only $\Tset$'s
+public archive. Overlapping pairs under a uniform ranking need their
+actual joint moments. The smoothed target is in the relative interior
+of the moment polytope. Strict concavity yields a unique distribution,
+even with redundant statistics. No consistency of the fitted laws
+across six-subsets is assumed.
+
+\subhead{Narrower and richer rules.}
+ME3 fits a maximum-entropy distribution on the eight patterns of each
+matching, using only its three singles and three pair products with one
+uniform pseudo-observation. Full chooses by empirical conditional vote
+on $\Tset$, using the same matching and observed inputs. It can also
+be implemented by adding a single all-positive count per matching
+to the public data (Section~\ref{sec:structure}).
+Full refers to this particular vote. A learner with all rankings could
+itself implement either maximum-entropy rule.
+
+For any of the three laws, form the signed joint mass, with $j$ the
+target and $k,l$ the other indices,
+\begin{equation}
+ J_j(u,v)=\E[X_j\ind\{X_k=u,X_l=v\}]
+ =\tfrac14\big(\E X_j+u\E X_jX_k+v\E X_jX_l+uv\E X_jX_kX_l\big).
+ \label{eq:mass}
+\end{equation}
+A positive mass chooses the smaller identifier, as do ties. The numerical
+cutoff in the main implementation is $J_j\ge-10^{-10}$. Adding the
+uniform pseudo-observation to Full rescales its masses by the same positive
+factor. Additional controls use the target majority alone, or
+equation~\eqref{eq:mass} with the third moment set to zero and the
+observed first two moments. The latter defines a score and need not give
+a probability distribution. We also fit ME6 and Full afresh on the
+$3\,000$ training, calibration and purchase rows together. This spends
+the extra respondents on a direct update and requires replacing the
+original archive.
+
+\subsection{Deciding what to retain}
+
+At a selected matching, replace all ME6 actions by Full. The list has
+exactly 315 entries. Denote the proposed policy using the projected list
+by $a_1$. For each matching $m$ write $d_m(r)$ for Full's hits minus
+ME6's on row $r$, divided by three. For any law the mean of $d_m$ equals
+the sum of $(a_{\rm Full}-a_0)J_j/2$ over the twelve cells, divided by
+three. This formula defines a feature even for the zero-third-moment
+score. The list's gain per request is the sum of selected $d_m$ means
+divided by $3\,150$.
+
+The primary forecaster regresses the $3\,150$ calibration means of $d_m$
+on a training-only design with seven columns. They are a constant, the
+fraction of the twelve cells changed, the training frequency of encountering
+a changed action, the training mean of $d_m$ and its means under ME6,
+ME3 and the zero-third-moment score. Frequencies average over all three
+targets. We use the minimum-norm unweighted least-squares fit, with
+relative singular-value cutoff $10^{-10}$. We make no assumption of
+independent errors across matchings. The primary list ranks by fitted
+values. Three additional lists rank by change frequency, training gain
+or raw calibration gain, and a fifth uses a public random order.
+Scores are rounded to twelve decimals, with ties resolved by the
+lexicographic order of the six-subset and then of the matching.
+
+\subhead{What is charged.}
+We chose $c=0.0001$ ($0.1$ hits per 1,000 requests) as a sensitivity
+scale for authorizing the entire list. No exchange rate between bits
+and utility is inferred. The proposed payload stores
+$\lceil\log_2\binom{3150}{315}\rceil=1\,472$ identity bits and
+$315\cdot11=3\,465$ bits for the all-positive counts, in addition to
+$1\,035\cdot11=11\,385$ public bits. The random order needs no identity
+message. All $3\,150$ separate counts would add $34\,650$ bits. For
+comparison, the training orders cost $44\,000$ bits at 22 bits each,
+all actions take $37\,800$ bits, and a refreshed public table takes
+$12\,420$ bits. These are specified encodings. In particular, the
+public table plus all counts already exceeds the row encoding.
+Selection itself sees detailed training data and uses two further
+groups before the final evaluation. This is a decision about preserving
+access to a correction, assuming temporary access for selection and
+testing. It supplies no estimate of total resource savings.
+
+\subsection{The purchase rule}\label{sec:gate}
+
+Let $U$ be the number of matching--target pairs where the proposal can
+change some action, so $|g|\le U$. The protocol chose
+$\bets=\{1/8,1/4,1/2,3/4,1\}$. Use
+\begin{equation}
+ F_b(g,q)=1+b\frac{g-q}{U+q},\qquad
+ W_n(q)=\frac15\sum_{b\in\bets}\prod_{i=1}^n F_b(g(r_i),q).
+ \label{eq:test}
+\end{equation}
+The point rule buys if $S>nq$. The cautious rule buys if
+$W_n(q)\ge20$. For this list $U=164$ and $q=189/200$. We use the same
+bound at every stage, including when the full ranking domain later
+supplies tighter limits.
+
+Conditional on training and calibration, suppose purchase rows are
+independent draws from a common law with $\E g\le q$. Every factor is
+nonnegative with mean at most one, so $\E W_n(q)\le1$ and the false-buy
+probability is at most $.05$. This guarantee concerns one frozen
+proposal, a given price and a population expectation under that sampling
+assumption. It does not apply to a fixed finite complement or to
+files selected by searching for a reversal.
+
+\section{Results on new respondents}\label{sec:results}
+
+The projected forecast of $+0.0365$ hits per 1,000 was already below
+the charge of $0.1$. The independent purchase sample gave $-0.0193$
+(SE $0.0416$). Both rules declined. The cautious statistic was $0.2542$,
+far below 20. At zero price both still declined, with statistic $0.6227$.
+No evaluation outcome was used for either decision.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule
+List & $\Tset$ & $\Sset$ & Fitted & $\Gset$ & $\Eset$ & Changes in $\Eset$\\
+\midrule
+Frequency & $+.1546$ & $-.0658$ & $-.0690$ & $-.1340$ & $-.1109$ & $185\,410$\\
+Training & $+.2077$ & $-.0434$ & $-.0126$ & $-.0603$ & $-.0949$ & $136\,576$\\
+Raw calibration & $+.1108$ & $+.4832$ & $-.0523$ & $+.0635$ & $-.0165$ & $105\,443$\\
+Public order & $+.0234$ & $-.0129$ & $-.0134$ & $-.0038$ & $-.0156$ & $20\,891$\\
+\head{Projected} & $+.1172$ & $+.0127$ & $+.0365$ & $-.0193$ & $-.0317$ & $57\,836$\\
+\bottomrule
+\end{tabular}
+\caption{Hits per 1,000 requests relative to ME6 before charge. Each
+list holds 315 matchings. The fitted column uses projected scores trained on
+$\Sset$, summed over each fixed list. $\Tset$ and $\Sset$ enter the
+design. The last column counts changed requests out of $18\,900\,000$.}
+\label{tab:forecast}
+\end{table}
+
+The proposed corrections help on $28\,618$ requests and hurt on
+$29\,218$. Among $2\,000$ respondents, 878 gain hits, $1\,015$ lose
+hits and 107 are unchanged on balance. The total loss of 600 hits
+would become $2\,490$ after the charge. None of the five lists improves
+on ME6 on this file (Table~\ref{tab:forecast}). Choosing the best 315
+matching gains \emph{after} seeing $\Eset$ would yield $+0.2280$ per
+1,000. This last number bounds performance on this file in the fixed
+menu and includes selection on evaluation noise.
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{4.4pt}
+\begin{tabular}{lrrcrr}
+\toprule
+First minus second & Gain & SE & Simultaneous interval & Helps & Hurts\\
+\midrule
+Full $-$ ME6 & $-.1768$ & $.0464$ & $[-.2992,-.0544]$ & $121\,453$ & $124\,794$\\
+ME6 $-$ ME3 & $+.0196$ & $.0176$ & $[-.0269,+.0661]$ & $33\,818$ & $33\,448$\\
+Projected $-$ ME6 & $-.0317$ & $.0208$ & $[-.0866,+.0231]$ & $28\,618$ & $29\,218$\\
+Projected $-$ Frequency & $+.0792$ & $.0287$ & $[+.0035,+.1548]$ & $75\,428$ & $73\,932$\\
+Projected $-$ Training & $+.0632$ & $.0215$ & $[+.0064,+.1200]$ & $41\,546$ & $40\,352$\\
+Cautious $-$ new ME6 & $-.0194$ & $.0865$ & $[-.2475,+.2088]$ & $132\,167$ & $132\,533$\\
+\bottomrule
+\end{tabular}
+\caption{Six prespecified contrasts on $\Eset$. Gain, standard error
+and approximate simultaneous 95\% intervals are per 1,000 requests.
+Helps and hurts are paired request counts. Only the last contrast
+deducts any purchase charge. Here the cautious rule paid zero and
+returned ME6. New ME6 uses all $3\,000$ fitting rows.}
+\label{tab:primary}
+\end{table}
+
+Table~\ref{tab:primary} gives exact file averages up to rounding. For
+inference we condition on the policies, lists and purchase decisions and
+treat the evaluation respondents as independent draws. We divide
+the sample standard deviation of paired \emph{respondent} differences
+by $\sqrt{2\,000}$ and use the normal critical value
+$\Phi^{-1}(1-.05/12)=2.6383$. All six standard errors are positive.
+The intervals use Bonferroni across the six specified contrasts. They
+omit refitting variation, dependence from survey design and changes of
+population. Treating every question as an independent trial would
+misstate precision.
+
+Full gains $0.2479$ per 1,000 on training rows and loses $0.1768$
+on evaluation rows. The latter interval lies below zero. The comparison
+between the two entropy models remains uncertain. Projected's interval
+against ME6 includes zero and lies wholly below the list price. Its two
+positive contrasts concern which list to choose if one must use a list.
+
+The experiment gives no clear advantage of the purchase rule over
+updating ME6 directly. Additional controls appear in
+Appendix~\ref{app:replay}.
+
+\subsection{An exploratory explanation for the list comparisons}
+
+The two positive contrasts allow an explanation based on intervention
+frequency. Among all $3\,150$ matchings, $2\,487$ admit no change
+from ME6 to Full. Their fitted values coincide at the cutoff. Projected
+takes 174 of these entries and only 141 active matchings. Frequency
+and Training each take 315 active matchings. Projected differs from
+ME6 in 179 signed cells, versus 427 and 422 for the two competitors.
+
+Only four active choices of Projected are outside Training. They lose
+65 hits. Training's 178 exclusive choices lose $1\,259$ hits, giving
+the observed $1\,194$-hit contrast. Against Frequency, the corresponding
+exclusive losses are 233 and $1\,729$. In both comparisons Projected
+avoids a larger loss elsewhere while its own exclusive entries have
+negative net hit counts.
+
+We chose a diagnostic after seeing $\Eset$. Retain each competitor's
+whole list but follow it only with probability $p$, otherwise using ME6.
+Set $p$ to the ratio of Projected's change count to the competitor's
+on $\Tset$, namely $58\,166/185\,292$ for Frequency and
+$58\,166/136\,611$ for Training. Compute paired expected differences
+on $\Eset$ exactly over the new randomization. The expected numbers of
+changed requests become $58\,203$ and $58\,151$. Projected's advantages
+shrink to $0.00307$ (SE $0.01585$) and $0.00867$ (SE $0.01339$)
+per 1,000. Changing fewer actions accounts for much of the observed
+advantage in this diagnostic. The comparison supplies little support
+for identifying superior interventions at comparable exposure.
+
+\input{structure}
+
+\section{Can the held-out summaries certify the purchase?}\label{sec:price}
+
+The experiment tells us the actual gain because the evaluation survey
+contains complete rankings. Suppose we retain only the number of rows,
+all $1\,035$ comparison Gram entries, the $100$ item-by-position counts
+and the exact total hit count of ME6. These determine all $37\,800$
+signed input frequencies and how often the policies disagree. We
+give the evaluator both policies, the training records and the
+price. Does this settle the file gain?
+
+\subsection{A constructive search on legal orders}
+
+Change one comparison $e$ in several rows by swapping its two foods.
+Restrict candidate rows to those in which the foods are adjacent,
+so no other sign in a row changes. Let $z_i\in\{0,1\}$ indicate a
+swap and let $\Delta_i^a$ be the change in total hits of rule $a$ in
+that row. The following homogeneous equations preserve $H$ and the
+ME6 score.
+\begin{equation}
+ \sum_i z_i X_{ie}=0,\quad
+ \sum_i z_i X_{ie} X_{if}=0\quad(f\ne e),\quad
+ \sum_i z_i \Delta_i^{a_0}=0 .
+ \label{eq:swap}
+\end{equation}
+These equations follow because the signed sum on $e$ changes by
+$-2\sum_i z_i X_{ie}$ and only products involving $e$ can change.
+To preserve positions as well, impose the first equality separately
+at each possible earlier position of the two foods. This balances
+movements of each of the two foods between neighboring ranks.
+
+We maximize or minimize $\sum_i z_i(\Delta_i^{a_1}-\Delta_i^{a_0})$
+on one comparison at a time. Continuous relaxations order the 45
+attempts in a pass. The bounds concern individual steps and cannot
+be summed as a guarantee. A mixed-integer solver proposes binary
+changes within a node budget. We round its proposals to integers and
+verify all constraints and the hit counts by exact arithmetic.
+Each accepted move must strictly improve the objective in the
+desired direction. The proof uses only the resulting feasible
+files. It does not require the search to find global extrema.
+
+\begin{table}[htbp]
+\centering\small
+\setlength{\tabcolsep}{4.3pt}
+\begin{tabular}{lrrrrr}
+\toprule
+File & Distinct orders & Swaps & Projected hits & $S$ & $W_n(q)$\\
+\midrule
+Original $\Eset$ & $1\,981$ & 0 & $12\,670\,876$ & $-600$ & $.03285$\\
+Score only, up & $1\,912$ & $3\,318$ & $12\,675\,032$ & $+3\,556$ & $408.22$\\
+Score and positions, up & $1\,909$ & $4\,322$ & $12\,676\,282$ & $+4\,806$ & $597\,292.51$\\
+Score and positions, down & $1\,916$ & $4\,530$ & $12\,664\,558$ & $-6\,918$ & $.0002395$\\
+\bottomrule
+\end{tabular}
+\caption{Constructed alternatives to the evaluation file. Every row
+of this table has $2\,000$ legal rankings, the same Gram matrix, the
+same $12\,671\,476$ ME6 hits and $57\,836$ disagreements. The last
+two alternatives also have the original item-by-position counts.
+The product statistic replays the formula on each file. The selections
+on $\Gset$ remain unchanged.}
+\label{tab:witness}
+\end{table}
+
+\subsection{What the two feasible extremes imply}
+
+Each search in Table~\ref{tab:witness} starts from the observed file.
+The positive and negative position-preserving searches use respectively
+22 and 23 accepted steps. They change $1\,840$ and $1\,854$ rankings
+at least once. Hence a large fraction of people can have altered orders
+in these examples. The files do not preserve the 45 separate ME6 hit
+totals by target. All statements below concern the particular record
+given above.
+
+\begin{proposition}[Limits at the observed record]\label{prop:limits}
+An evaluator of the specified list using that record has worst-case
+expected absolute error at least $5\,862$ hits. Choosing between
+ME6 and the paid list has worst-case regret at least $2\,916$ hits
+for a deterministic decision, and at least $2\,190.73$ in expectation
+for a randomized one. These amounts are $0.31016$, $0.15429$ and
+$0.11591$ per 1,000 requests, respectively, up to rounding.
+\end{proposition}
+\begin{proof}
+The same estimate must apply to $-6\,918$ and $+4\,806$. Half their
+separation bounds the worst expected absolute error from below by
+the triangle inequality. The charge is $nq=1\,890$ hits, so net
+gains are $-8\,808$ and $+2\,916$. Regret is measured against the
+better action on the actual file. At a common purchase probability
+$p$ the two regrets are $8\,808p$ and $2\,916(1-p)$. Their maximum
+is minimized at $p=2\,916/11\,724$ when the file is fixed before
+randomization. Restricting $p$ to zero or one gives the deterministic
+bound. These calculations are sharp for this two-file subproblem.
+\end{proof}
+
+Additional compatible files can only increase the worst-case
+requirements. This is a statement about the record's power to
+identify an empirical answer. It cannot assign a probability to the
+constructed orders. A separate population model could constrain
+which files are plausible.
+
+\section{Knowing the gain can leave the test undecided}\label{sec:evidence}
+
+Suppose the evaluator also receives all eight outcome counts at each
+matching affected by the selected list. It can reconstruct $S$ exactly
+and therefore the point decision. The product in~\eqref{eq:test}
+still depends on how the changes coincide across questions on one
+person. We describe two levels of evidence for this distinction.
+
+\subsection{Two files with the evaluation Gram matrix}
+
+Use the first twelve successful moves of the score-only search in
+Table~\ref{tab:witness} to obtain file A. Starting at A, keep
+\eqref{eq:swap} and impose, for every active matching containing $e$
+with other comparisons $f,h$,
+\[
+  \sum_i z_i X_{ie} X_{if} X_{ih}=0.
+\]
+The only third moment that can change in that matching is now fixed.
+Since $H$ is unchanged, its eight counts are fixed. For all other
+active matchings the swap has no effect. To change the dispersion of
+individual gains, maximize $\sum_i z_i(2g_i\delta_i+\delta_i^2)$
+where $\delta_i=\Delta_i^{a_1}-\Delta_i^{a_0}$ is the proposed change
+for row $i$. This is the change in $Q$ and is linear in the binary
+decisions for a given step. Seven accepted steps give file B.
+
+In both A and B the hit totals are $12\,671\,476$ for ME6 and
+$12\,674\,478$ for Projected. All $1\,128$ pattern counts for
+141 active matchings agree, as do the $57\,836$ changed requests in
+aggregate. With $S=3\,002$ both point decisions buy. But $Q$ rises
+from $156\,480$ to $190\,798$, and the product statistic falls from
+$21.5560$ to $14.1574$, across the threshold 20.
+Files A and B preserve the original Gram matrix and ME6 total.
+Their position histograms differ, and the 111 counts differ at
+$1\,027$ inactive matchings. We next remove both qualifications in a
+synthetic construction, at the cost of departing from the observed
+Gram matrix.
+
+\subsection{Two pairs that agree on \emph{every} three-comparison table}
+
+Keep the policies fixed and allow any legal rankings. Enumerating the
+$10!$ orders gives the exact set of gains
+$\support=\{-44,-43,\ldots,51\}$. For each $g\in\support$ define $r_g$
+as the lexicographically last order with that gain, writing an order as
+the sequence of food identifiers from most to least preferred.
+Appendix~\ref{app:rank} gives a reproducible enumeration and rank
+certificate.
+
+Choose four disjoint adjacent pairs of positions and independently
+switch or preserve each pair. The sixteen orders split into two files
+of eight by the parity of the number of switches. Any comparison depends
+on at most one switch. Three comparisons leave a switch unused. Flipping
+it pairs their outcomes on the two sides. Thus every three-comparison
+table agrees, including ones with shared food identifiers. The marginal
+position counts agree by the same argument. This also proves agreement of
+the total hits of \emph{every} fixed action table for our queries.
+
+Number the 15 choices of adjacent pairs from 0 by the lexicographic
+order of the two positions left unused, skipping choices for which the
+remaining positions cannot be paired consecutively. We used the following
+two constructions, selected in exploratory work.
+
+\begin{enumerate}
+\item Start at $r_1$ with choice 5. Repeat each eight-row side 136
+times and give both sides 912 additional copies of $r_8$. The two
+sides have $S=2\,944$ and statistics $18.2227$ and $22.0197$.
+\item Start at $r_{37}$ with choice 13. Repeat each side 76 times
+and give both sides $1\,239$ copies of $r_{-9}$ and 153 copies of
+$r_{-8}$. The two sides have $S=3\,889$ and even agree on
+$Q=564\,935$. Their statistics are $20.03326$ and $19.96931$.
+\end{enumerate}
+All sides have $2\,000$ rows. We checked all $\binom{45}{3}=14\,190$
+eight-cell tables on the core of each pair, and the policy scores on
+the full files. The threshold comparisons are exact rational
+inequalities (Appendix~\ref{app:replay}). Neither pair is an estimate
+of how often the two decisions would disagree under sampling. Both
+pairs witness a loss of information even when the score of any fixed
+rule can be recovered exactly.
+
+\section{How much state does a binary test require?}\label{sec:state}
+
+\subsection{One final bit, a function of price, and a continuing stream}
+
+We now fix the policies and their score function. A file is a sequence
+of legal rankings with repetitions permitted. Its histogram
+$\hc=(h_g)_{g\in\support}$ counts people by their integer gain. Denote by
+$P_n$ the summaries already available at length $n$. We allow arbitrary
+discrete summaries that can themselves be updated from the previous public
+record and the next ranking. The number of rows is always known. Define
+\[
+ D_n(P)=\max_p
+ \left|\left\{\hc(r_1,\ldots,r_n)\ \middle|\ P_n(r_1,\ldots,r_n)=p\right\}\right|.
+\]
+The conditional cost is the worst fixed number of \emph{additional} bits,
+given $P_n$, over all length-$n$ files. We allow arbitrary encoding and
+decoding functions. When studying a stream this counts the persistent
+state left after a row is processed. All information available at the
+next step must come from that state, the public record and the new row.
+There is no separate tape of past outputs. Computation, temporary storage
+and the public tables themselves are excluded from this conditional cost.
+
+An encoder with the complete file at a known terminal instant can send
+a single bit giving the purchase decision. We contrast two stronger tasks.
+The first asks for the exact \emph{numerical} statistic at every price in
+an interval of positive length. The second asks for one bit at one price,
+but the stream has no specified end. The decision at any chosen end
+concerns the product at that instant. A procedure that makes a permanent
+decision on the first threshold crossing would be a separate task.
+
+\begin{proposition}[Numerical replay]\label{pr:curve}
+For the finite mixture in~\eqref{eq:test} the numerical replay task
+costs exactly $\lceil\log_2 D_n(P)\rceil$ bits.
+\end{proposition}
+\begin{proof}
+Put $x=(U+q)^{-1}$ and $y_i=U+g_i$. Each factor is $(1-b)+b y_i x$.
+The coefficient of $x^j$ in the mixture is
+\[
+ \left(\tfrac15\sum_{b\in\bets}b^j(1-b)^{n-j}\right)
+ e_j(y_1,\ldots,y_n),
+\]
+where $e_j$ is the elementary symmetric polynomial of degree $j$.
+The multiplier is strictly positive for every $j$. Agreement throughout
+an interval gives equality of the coefficients, hence the same monic
+polynomial $\prod_i(z-y_i)$ and the same histogram. Conversely the
+histogram gives every value. At a fixed public record the required
+number of messages is precisely the number of different histograms.
+\end{proof}
+
+Equality of threshold decisions does not by itself give equality of
+polynomials. For the second task we prove a separate claim.
+
+\Needspace{17\baselineskip}
+\subsection{Separation by the smallest bet}
+
+The next argument applies to more than the five bets. Let a fixed
+finite set of scores be attainable independently at each step. Let $q$
+be fixed, let $U+q>0$ and suppose $F_b(g,q)>0$ on that set. Use a
+finite collection of distinct positive bets, with positive weights
+$w_b$ summing to one and smallest bet $b_0$. At the unknown end time,
+compare $\sum_b w_b\prod_i F_b(g_i,q)$ with a fixed threshold $K>0$.
+
+\Needspace{13\baselineskip}
+\begin{theorem}[Exact continuing decision]\label{th:stream}
+Suppose that the following two conditions hold.
+\begin{enumerate}
+\item For any common length, distinct gain histograms give distinct
+products of the $b_0$ factors.
+\item There are attainable $g_+>q>g_-$ for which
+$u=\log F_{b_0}(g_+,q)$ and $v=-\log F_{b_0}(g_-,q)$ have irrational
+ratio $u/v$. Here and below unmarked logarithms in the betting
+argument are natural.
+\end{enumerate}
+An exact one-pass procedure, correct after every finite continuation,
+must distinguish all distinct gain histograms of equal length. Its
+minimum additional persistent state after $n$ rows, conditional on
+$P_n$, is exactly $\lceil\log_2 D_n(P)\rceil$ bits.
+\end{theorem}
+\begin{proof}
+Take two equal-length prefixes with different histograms. Let $L_1<L_2$
+be the natural logarithms of their smallest-bet products. Put
+$C=\log(K/w_{b_0})$ and choose $0<2\eta<L_2-L_1$. There are arbitrarily
+long common suffixes with $a$ copies of a row yielding $g_+$ and $d$
+copies of a row yielding $g_-$ such that
+\begin{equation}
+ C-L_2+\eta < au-dv < C-L_1-\eta .
+ \label{eq:arc}
+\end{equation}
+Indeed the multiples of $u/v$ modulo one are dense even after removing any
+finite prefix. To see this, place sufficiently many multiples into equal
+subintervals of the unit interval. The difference in indices of two
+multiples in one subinterval gives a rotation by a nonzero distance
+smaller than that subinterval's length, in one direction or the other.
+Repeating this rotation from any sufficiently late starting index makes
+a full circuit with arbitrarily small gaps. Choose an open subinterval
+of the desired interval after division by $v$ and reduction modulo one.
+For large $a$ the integer $d$ can be taken nonnegative.
+
+After such a suffix the contribution of $b_0$ alone is below
+$Ke^{-\eta}$ on prefix one and above $Ke^\eta$ on prefix two.
+For any $b>b_0$ define
+\[
+ \epsilon_b=\min_{g\in\{g_+,g_-\}}
+ \left\{\frac b{b_0}\log F_{b_0}(g,q)-\log F_b(g,q)\right\}>0.
+\]
+Strict positivity follows from strict concavity in $b$ and
+$\log F_0=0$, because neither suffix score equals $q$. The logarithm
+of the suffix product at $b$ is at most
+$(b/b_0)(au-dv)-(a+d)\epsilon_b$. By~\eqref{eq:arc} the first term
+is bounded, so every larger-bet product tends to zero even after
+multiplication by its fixed prefix factor. For a sufficiently long
+common suffix the two decisions differ.
+
+Equal persistent states, including the public record, would give the
+same output under the same subsequent inputs. This proves the lower
+bound for any order-dependent state representation. For the upper
+bound use an index into the histograms possible at each public record,
+in a fixed order known to both sides. Decode the old histogram, add
+the new row's gain, update the public record and reindex. Unrestricted
+temporary work permits enumeration. The rule can always be evaluated
+from the current histogram.
+\end{proof}
+
+The same lower bound applies to zero-error randomization with worst-case
+state length. There are countably many finite streams. One can fix a
+random tape correct on all of them simultaneously if each has error
+probability zero. The source of random bits must be indexed by the round
+or its future-relevant position included in the state. The proof gives
+no useful bound on the required suffix length. It does not cover a
+preannounced fixed horizon, numerical tolerances, nonzero error, or the
+best test under a statistical size constraint.
+
+\paragraph{How special is the price?}
+For any fixed finite score set, $U>\max_g|g|$ and
+$0<b_0<1$ with all bets at most one, the two conditions in
+Theorem~\ref{th:stream} hold outside an at most countable set
+of nonnegative prices strictly between the smallest and largest
+scores. Indeed the numerators
+$U+b_0g+(1-b_0)q$ are linear polynomials with distinct roots.
+At equal length, different histograms give unequal polynomials
+after clearing denominators. Each pair thus rules out only
+finitely many prices. A rational ratio of the extreme log
+magnitudes would force a product of positive integer powers
+of the two extreme factors to be one. This too gives a
+nonzero polynomial equation since the two numerator roots
+cannot both equal $-U$. Take a countable union.
+This argument need not apply to a prescribed rational price.
+For instance at $q=0$ in our setting the two triples
+$(-43,-10,0)$ and $(-41,-16,4)$ have equal sums and both
+give $\prod_i(1\,312+g_i)=2\,167\,736\,256$. Failure of this
+sufficient condition does not settle the five-bet problem.
+
+\subsection{Checking the conditions at the specified price}\label{sec:arithmetic}
+
+Here $K=20$, $b_0=1/8$, $w_{b_0}=1/5$, $U=164$ and $q=189/200$.
+For the smallest bet,
+\begin{equation}
+ F_{1/8}(g,189/200)=\frac{263\,723+200g}{263\,912}.
+ \label{eq:factor}
+\end{equation}
+Each numerator is odd and coprime to five. Any prime greater than 95
+can divide only one of the 96 numerators because a difference is
+$200(g-g')$ with $0<|g-g'|\le95$. Remove every factor from 2 through
+95 repeatedly in each numerator. All but five retain a factor greater
+than one. The five exceptions are the gains $-40,-25,4,11,35$.
+At equal length, equality of the smallest-bet products cancels the
+common denominator and forces equality of the first 91 multiplicities
+by their exclusive primes. After cancelling those terms, the five
+remaining numerators have respective exclusive primes
+$79,89,53,67,71$. Thus all multiplicities agree.
+
+For $g_+=51$ and $g_-=-44$, a rational ratio $u/v$ would give positive
+integer powers of the two factors with product one. The numerator would
+be odd and the denominator even. This proves the second condition.
+Consequently, the binary decision at this one price under all
+continuations costs exactly as many additional bits as the numerical
+curve. This equality uses the arithmetic of the particular factors.
+Storing five floating-point products to fixed precision does not
+ensure exact decisions (Appendix~\ref{app:replay}).
+
+\section{How many histograms can share a public record?}\label{sec:bits}
+
+Let $P^{(1)}$ give $n$ and $S$. Let $P^{(3)}$ give $n$, every
+joint table of up to three comparison signs and all individual
+item-by-rank counts. It determines $S$ for fixed policies. In this
+section the only state available free of charge is the indicated
+record, or any statistic between these two in informativeness.
+
+\begin{theorem}[Additional bits for the frozen policies]\label{th:bits}
+For the two exact tasks of Section~\ref{sec:state}, the worst
+additional fixed length at $n$ is
+\[
+ 94\log_2 n+O(1)
+\]
+under either record and any record in between that can be updated
+as specified above. At $n=2\,000$ the cost is exactly 540 bits given
+$P^{(1)}$, and lies between 175 and 540 bits given $P^{(3)}$.
+\end{theorem}
+\begin{proof}
+Given $n$ and $S$, any 94 of the 96 histogram coordinates determine
+the remaining two by two linear equations on distinct scores. The
+94 stored counts sum to at most $n$, giving at most
+$\binom{n+94}{94}$ possibilities.
+
+For a lower bound even under $P^{(3)}$, take differences of histograms
+between the two eight-order sides of the adjacent exchanges in
+Section~\ref{sec:evidence}. Each difference is orthogonal both to
+the all-ones vector and to the vector of scores since total gain is
+determined. Their span has dimension at most 94.
+For each of the 96 choices of $r_g$, use all 15 choices of position
+pairs. The resulting $1\,440$ by 96 integer matrix has a $94$ by $94$
+minor of determinant $-12$ (Appendix~\ref{app:rank}). This gives 94
+independent directions.
+
+Distribute $\lfloor n/8\rfloor$ copies as evenly as possible among
+these directions. For a direction with $a_j$ copies take any number
+from zero to $a_j$ of the odd sides and use even sides for the rest.
+Use common padding for any residual rows. The records agree and the
+histograms are distinct by linear independence. This gives at least
+$\prod_{j=1}^{94}(a_j+1)$ states at one public record, establishing
+the asymptotic claim. At $n=2\,000$ the product is
+$4^{62}3^{32}$, requiring at least 175 bits.
+
+For the exact finite count given just $P^{(1)}$, shift scores by 44.
+The histogram is a partition of $S+44n$ into at most $n$ positive
+parts of size at most 95. Fill spare places with zero. Every such
+histogram can be attained by repeating legal orders. Its count is
+\begin{equation}
+  [z^{S+44n}]\,B_{n,95}(z),\qquad
+  B_{n,k}(z)=\prod_{j=1}^k\frac{1-z^{n+j}}{1-z^j}.
+  \label{eq:partitions}
+\end{equation}
+Indeed partitioning by whether a part of size $k$ is used gives
+$B_{n,k}=B_{n,k-1}+z^k B_{n-1,k}$ with both zero-index boundary
+values one. The product obeys this recursion.
+At $n=2\,000$ the largest coefficient is attained at $S=7\,000$,
+and its base-two logarithm is approximately $539.47543$. We evaluated
+all coefficients by integer polynomial multiplication and division,
+checking symmetry and their sum $\binom{2095}{95}$. Thus the worst
+conditional length for $P^{(1)}$ is 540 bits. This upper bound applies
+to the richer records too. Proposition~\ref{pr:curve} and
+Theorem~\ref{th:stream} turn these counts into the asserted costs.
+\end{proof}
+
+The theorem concerns arbitrary compatible files for the fixed policies.
+It neither establishes a lower bound of 175 bits on a particular survey
+file nor assumes that keeping $P^{(3)}$ is economical. Even the elementary
+94-count encoding, with no specialized integer partition decoder, needs
+at most 549 bits by the weak-composition count when $n=2\,000$.
+With no public information except $n$, storing the histogram gives
+$\lceil\log_2\binom{n+95}{95}\rceil$ bits, also exact in this case.
+Thus exact replay for \emph{one} fixed comparison can be inexpensive
+relative to storing thousands of separate three-way counters.
+The histogram does not support arbitrary future policies.
+
+\section{When an incomplete answer is acceptable}\label{sec:moment}
+
+\paragraph{The total alone.}
+For every nonnegative price the arithmetic--geometric mean
+inequality gives
+\[
+ W_n(q)\le \tfrac15\sum_{b\in\bets}
+      \left[1+b(S/n-q)/(U+q)\right]^n .
+\]
+Whenever $S\le nq$ this is at most one. In particular
+$S=-91$ on $\Gset$ and $S=-600$ on $\Eset$ force a decline
+at \emph{all} nonnegative prices. Given these totals, no
+extra bit is needed to report the terminal decisions.
+In contrast, conditioning only on $n=2\,000,S=-600$,
+\eqref{eq:partitions} gives a base-two logarithm of
+$538.225607\ldots$ for the number of possible histograms.
+The numerical curve and the continuing fixed-price decision
+both need exactly $539$ bits there. Further conditioning on the
+actual evaluation Gram can reduce that cost. The preceding
+ranking exchanges did not hold $S$ fixed when showing that
+the Gram alone can conceal a reversal.
+
+In fact, conditional on $n,S$ alone, each positive product
+in \eqref{eq:test} has a strictly concave logarithm in each
+individual score. Balancing any two integer scores differing
+by at least two increases all products. Moving any two
+interior scores apart at fixed sum decreases all products.
+Thus the exact maximum uses two neighboring integers or
+one repeated score. The minimum uses both endpoints with
+at most one interior score. All such histograms are feasible
+when only $n,S$ are given. At the registered price the ranges
+are $[0.118420,0.273444]$ for $\Gset$,
+$[0.008397,0.034954]$ for $\Eset$ and
+$[0.134004,204.331126]$ for either A or B, up to rounding.
+With 500 rows the first total allowing a purchase under this
+particular test is $1\,164$ (about $0.24635$ hits per thousand).
+The maxima at $1\,163$ and $1\,164$ are $19.99168$ and
+$20.09607$. At $n=2\,000$ the first total is $2\,580$.
+These are sensitivity checks for a fixed rule. They do not
+measure power under a specified sampling law.
+
+\paragraph{Adding the sum of squares.}
+A service might prefer to retain $S$ and $Q$ and decline to certify
+a purchase when these two sums leave the test uncertain. For example,
+on $2\,000$ rows with $S$ already known, a counter for $Q$ takes
+at most $\lceil\log_2(1+2\,000\cdot51^2)\rceil=23$ bits. Since $Q\equiv S\pmod 2$, retaining
+$\lfloor Q/2\rfloor$ uses at most 22. We compute
+how tightly these two moments bound the original statistic.
+
+\begin{proposition}[Simultaneous bounds from two moments]\label{prop:moments}
+Take the present integer score interval $[L,R]=[-44,51]$ and
+$U=164$. Relax the histogram to nonnegative real masses with fixed
+$n,S,Q$. There are two distributions of mass $n$, each supported on
+at most three points of that interval's integer grid, that respectively
+minimize and maximize $W_n(q)$ for every $q\ge0$ simultaneously.
+Here a product at real masses means the exponential of an integrated
+log factor. These extrema bound every integer file with those moments.
+\end{proposition}
+\begin{proof}
+We spell out the discrete third-order convex bounds
+\cite[eqs.~(1)--(2)]{courtois} for the factors in question.
+The function $f(g)=\log F_b(g,q)$ has positive third derivative on
+the whole interval for each $0<b\le1$. If $S=nL$ the only possibility
+is mass $n$ at $L$. Otherwise put
+\[
+  \rho=\frac{Q-LS}{S-nL}.
+\]
+This is the mean of the grid points weighted by $(g-L)h_g$.
+If $\rho$ falls strictly between adjacent integers $a,a+1$, put
+the total weight $S-nL$ on those points in proportions
+$a+1-\rho,\rho-a$. Divide by $a-L,a+1-L$, respectively, to recover
+masses, and assign the remaining mass to $L$. This matches $n,S,Q$.
+The mass at $L$ is nonnegative because integrating
+$(g-a)(g-a-1)$ against the original grid masses gives a nonnegative
+value which must be the same for this three-point solution.
+At an integral $\rho$ use the two-point solution on $L,\rho$,
+which also follows as a limiting case or by using a neighboring grid
+point of zero mass.
+
+The quadratic interpolating $f$ at $L,a,a+1$ is a lower bound on the
+grid. The interpolation remainder has the sign of
+$(g-L)(g-a)(g-a-1)$. A quadratic integrates identically under all
+feasible masses. The three-point solution therefore attains the
+lower bound, with the same conclusion in the degenerate cases.
+For an upper bound use $R$ and the two adjacent grid points given
+by reflection, so the remainder is nonpositive. The optimizing
+masses depend on $n,S,Q$ alone. Exponentiation and positive averaging
+preserve the bounds and their simultaneous attainment.
+\end{proof}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrrrrrr}
+\toprule
+File & $n$ & $S$ & $Q$ & Lower & $W_n(q)$ & Upper\\
+\midrule
+Purchase $\Gset$ & 500 & $-91$ & $38\,489$ & .252328 & .254182 & .255711\\
+Evaluation $\Eset$ & $2\,000$ & $-600$ & $154\,648$ & .032781 & .032846 & .032910\\
+\midrule
+Compatible A & $2\,000$ & $3\,002$ & $156\,480$ & 14.78861 & 21.55603 & 28.57216\\
+Compatible B & $2\,000$ & $3\,002$ & $190\,798$ & 9.62190 & 14.15744 & 19.30745\\
+\midrule
+Synthetic 1, even & $2\,000$ & $2\,944$ & $142\,416$ & 13.71218 & 18.22272 & 25.06103\\
+Synthetic 1, odd & $2\,000$ & $2\,944$ & $128\,272$ & 16.75349 & 22.01965 & 29.62251\\
+Synthetic 2, even & $2\,000$ & $3\,889$ & $564\,935$ & 10.90793 & 20.03326 & 28.05881\\
+Synthetic 2, odd & $2\,000$ & $3\,889$ & $564\,935$ & 10.90793 & 19.96931 & 28.05881\\
+\bottomrule
+\end{tabular}
+\caption{Bounds at the registered price. Only the first row was used
+for the actual purchase. Rows A and B share the evaluation Gram matrix.
+Within each synthetic pair all three-comparison tables match. The
+second pair also agrees on both moments. The bounds use real masses,
+which may be fractional.}
+\label{tab:bounds}
+\end{table}
+
+If the lower bound reaches 20 the exact rule buys. If the upper bound
+is below 20 it declines. Otherwise report that the two moments did not
+settle the test. Buying only in the first case retains the original
+fixed-price false-buy bound since its buy event is a subset of the
+original one. It may also forgo warranted purchases.
+Table~\ref{tab:bounds} shows where adding $Q$ matters.
+It certifies B's decline while leaving A's purchase unresolved.
+The two observed declines were already settled by $S$. In the second synthetic pair no function of the moments
+and the three-comparison tables can reproduce both decisions.
+Tightness for real masses does not imply tightness with integer
+multiplicities or given additional summaries.
+
+\section{Implications and limits}
+
+The working question is what a recommender should remember
+\emph{before} the cost of forgetting has been observed.
+We found two different failures. The selected supplement did not
+recover its cost on new respondents. If the system had kept just
+the public evaluation counts and baseline accuracy, it could not
+subsequently have certified this failure, even with the observed
+position histograms. A good fallback may therefore coexist with poor
+ability to evaluate alternatives from its logs.
+
+For a specified workload there are concrete choices. One can reuse
+redundant accuracy counters to support later comparisons. If a single
+comparison is known at logging time, each row can contribute to its
+gain histogram before the row is discarded. The histogram preserves
+all prices and permits exact continuation. Two integer sums can
+support narrower claims and a conservative decision with an explicit
+unresolved region. Each design presupposes access to the outcomes
+needed to compute its increments. A service observing only the item
+it displayed lacks the paired feedback used in this experiment.
+
+For example, consider $2\,000$ completed rankings with no other
+evaluation counters. The gains run from $-44$ to 51, so the total
+can be stored in 18 bits using its range of $190\,001$ possible values.
+Another 22 bits suffice for $Q$ using parity. Alternatively the entire histogram
+can be indexed in 554 bits given the row count alone. These numbers
+refer to the evaluation archive for one specified list. The list
+itself costs $4\,937$ additional training-archive bits in the tested
+encoding. An operator deciding what to save must specify both the
+archive and the questions that the retained information should answer.
+
+The construction with a charge of $0.1$ per 1,000, the disjoint pairs
+and the selection model are choices in one experiment. The empirical
+result gives no universal argument for ignoring three-way information.
+Nor does the state theorem say that an accurate or statistically
+powerful decision rule must store 94 counts. It characterizes the cost
+of exact agreement with one fixed rule. Even if the rule is inefficient,
+a later auditor may need to reproduce what it would have done.
+Data minimization, privacy protection, inference under selective
+exposure and statistical power each require their own assumptions.
+
+\clearpage
+\appendix
+\section{Experimental details and replay}\label{app:replay}
+
+\subsection{Data, commitments and controls}
+
+The archive is \file{sushi3-2016.zip} from Kamishima~\cite{sushi}.
+Its SHA-256 digest is
+\begin{center}
+\footnotesize\ttfamily
+4f8bbf3acd6f796cb3d0add6c73c394664982c57d3b48e75e92014e5278558a8.
+\end{center}
+We used only \file{sushi3-2016/sushi3a.5000.10.order}, with the first
+listed item most preferred. NumPy's \file{default_rng(461903)} permuted
+the $5\,000$ zero-based body positions, in the role order
+$\Tset,\Sset,\Gset,\Eset$. The public list used a separate
+\file{default_rng(461911)} permutation of the lexicographic matching
+indices. The data, policies and individual outputs are excluded from
+the distributed results. The companion repository records these
+local commitments in chronological order.
+\begin{center}
+\small
+\begin{tabular}{ll}
+\toprule
+Revision & Milestone\\
+\midrule
+\file{9df4f9e} & Filing the protocol before reading the order responses\\
+\file{e017ffb} & Two implementations and synthetic tests before fitting\\
+\file{bb2b294} & Lists and forecasts before opening $\Gset$\\
+\file{da53ec5} & Purchase decisions and refits before opening $\Eset$\\
+\file{c47b365} & Evaluation results\\
+\file{21a9c01} & Subsequent integer witnesses, replay checks and exact test\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabular}{lrrrrr}
+\toprule
+Rule & Hits per 1,000 & Gain & SE & Helps & Hurts\\
+\midrule
+ME6 & 670.4485 & 0 & 0 & 0 & 0\\
+Target majority & 658.0556 & $-12.3929$ & $1.2328$ & $1\,102\,620$ & $1\,336\,846$\\
+Zero third moment & 667.3231 & $-3.1253$ & $.2955$ & $376\,249$ & $435\,318$\\
+ME3 & 670.4289 & $-.0196$ & $.0176$ & $33\,448$ & $33\,818$\\
+Full & 670.2717 & $-.1768$ & $.0464$ & $121\,453$ & $124\,794$\\
+New ME6 & 670.4678 & $+.0194$ & $.0865$ & $132\,533$ & $132\,167$\\
+New Full & 670.3569 & $-.0915$ & $.0991$ & $166\,040$ & $167\,770$\\
+\bottomrule
+\end{tabular}
+\caption{Controls on $\Eset$. Gain and its standard error are paired
+differences from the original ME6 per 1,000 requests. The last two
+columns are numbers of requests. These descriptive summaries do not
+enlarge the prespecified family of six intervals.}
+\label{tab:other}
+\end{table}
+
+\subsection{Solvers, cross-checks and numerical precision}
+
+The main ME6 solver centers the 120 feature columns on the uniform
+order, removes exact dependencies by an eigendecomposition and whitens
+the remaining 100 coordinates. Damped Newton steps fit the distribution.
+A separate solver uses binary conjunctions and an SVD. For ME3, with the
+first two moments fixed, move along the one-dimensional parity direction
+until the products of the four probabilities in each parity class agree.
+This is the first-order condition for entropy in the interior. One
+solver bisects on log probabilities, the other on products.
+All maximum absolute fitted moment residuals are below $10^{-12}$,
+against the prespecified $10^{-6}$ tolerance.
+
+A separate implementation was written from the protocol before inspecting
+the primary implementation or the real results. Both programs recovered
+the same twelve distinct strategy specifications checked in
+\file{cross.py}, five list masks, purchase outcomes, total hit counts and
+all six primary contrasts. The two sets of projected scores differed by
+at most $4.61\cdot10^{-14}$. Two scores differed in their twelfth rounded
+decimal, making the numerical score fingerprints different. All
+$3\,150$ sorted positions agreed. The closest distinct fitted score
+was more than $6.60\cdot10^{-6}$ from the cutoff. A strict versus weak
+comparison at the exact numerical boundary $-10^{-10}$ for signed mass
+did not change any action.
+
+The initial gate implementation multiplied factors in floating point.
+A later synthetic check on $3\,000$ scores of $51$ followed by $4\,000$
+of $-44$ produced overflow and an erroneous purchase. Reversing the
+rows gave a decline. The sum is $-23\,000$, and each product is below
+one by the arithmetic--geometric mean inequality. The implementation
+was corrected after evaluation. At the registered price and bound,
+test
+\[
+ \sum_{k\in\{1,2,4,6,8\}}\prod_{g\in\support}
+ \big[263\,912+k(200g-189)\big]^{h_g}
+ \ \ge\ 100\cdot263\,912^n
+\]
+with integers. Both orders now give the same decline, with statistic
+about $4.0611\cdot10^{-13}$. The correction left the original purchase
+and evaluation results unchanged. Large-integer temporaries can be
+expensive, a cost excluded from the persistent-state theorem.
+
+\subsection{Reproduction and witness validation}
+
+Use the root locked Python 3.12.16 environment (NumPy 2.5.5,
+SciPy 1.18.1), with single-threaded numerical libraries. Place the
+source archive under \file{artifacts/collaborative-memory/orders/}
+in the repository. Run the following from
+\file{agents/collaborative-memory/orders/}. The first three calls
+output aggregate records to a separate directory and save private
+policies in the local artifacts directory.
+\begin{quote}\small
+\begin{verbatim}
+uv run --locked --offline python study.py select --out /tmp/orders-check
+uv run --locked --offline python study.py gate   --out /tmp/orders-check
+uv run --locked --offline python study.py test   --out /tmp/orders-check
+uv run --locked --offline python cross.py --released --dir /tmp/orders-check
+uv run --locked --offline python audit.py
+uv run --locked --offline python switch_code.py
+uv run --locked --offline python check_simple.py
+uv run --locked --offline python curve.py
+uv run --locked --offline python verify_curve.py --recipe direct.json
+uv run --locked --offline python verify_trades.py \
+  --mode direct-score --nodes 32 --trials 45
+uv run --locked --offline python verify_trades.py \
+  --mode direct-score-position --nodes 48
+uv run --locked --offline python verify_trades.py \
+  --mode direct-score-position --nodes 48 --direction -1
+\end{verbatim}
+\end{quote}
+The position-constrained runs use the default 45 trials. Each pass orders
+candidate comparisons by their initial continuous relaxation, then
+updates the rows after each accepted step. The relative gap setting is
+$.03$ for these direct gain searches. The constrained dispersion search
+in \file{reliability.py} uses 10 nodes per attempt and a $.05$ gap
+setting. It stops after a switch with statistic below 15 or above 25
+or exhaustion of the pass. This deliberately seeks a robust reversal
+and carries no statistical coverage claim.
+
+The independent recount checks that each row is a legal order by
+reconstructing it from the numbers of defeats, then recomputes signs
+and scores. It verifies adjacency and Gram balance of each accepted
+step, and checks the two endpoints by grouping identical orders and
+using integer multiplicities. The search code is shared. Recounting
+and the independent fitting and scoring paths provide checks on
+feasibility, not on global optimality. Solver versions could change the
+proposed witnesses. Details and exploratory computations are recorded
+in \file{independent-check.md}, \file{trade-review.md},
+\file{curve-review.md} and \file{../cross-audit.md}. The checks are
+computational and independent AI reviews. They do not constitute
+external peer review.
+
+\clearpage
+\section{A finite rank certificate}\label{app:rank}
+
+For independent scoring, enumerate every permutation of the ten
+identifiers. At each of the 179 cells where answers differ, let $e$
+be the target, $f,h$ the observed comparisons, $u,v$ the required signs
+and $s$ the projected action. Its contribution to $4g(r)$ is
+\[
+ s X_e(r)(1+uX_f(r))(1+vX_h(r)).
+\]
+Evaluate the sum or count matching cells directly. Both paths and
+the main eight-pattern lookup give identical frequencies. The two
+extreme scores $-44,51$ occur on two and three orders respectively,
+and all intervening integers occur. These frequencies refer to the
+domain of legal orders under frozen policies. They have no sampling
+interpretation for survey respondents. Table~\ref{tab:domain} gives
+all 96 counts as an enumeration check.
+
+\begin{table}[htbp]
+\centering\footnotesize
+\setlength{\tabcolsep}{3.7pt}
+\begin{tabular}{@{}*{8}{rr}@{}}
+\toprule
+$g$ & Rows & $g$ & Rows & $g$ & Rows & $g$ & Rows & $g$ & Rows & $g$ & Rows & $g$ & Rows & $g$ & Rows\\
+\midrule
+$-44$ & 2 & $-32$ & 1332 & $-20$ & 21930 & $-8$ & 104618 & $4$ & 129919 & $16$ & 39182 & $28$ & 5445 & $40$ & 325\\
+$-43$ & 5 & $-31$ & 1778 & $-19$ & 26196 & $-7$ & 112910 & $5$ & 124130 & $17$ & 33307 & $29$ & 4438 & $41$ & 235\\
+$-42$ & 7 & $-30$ & 2489 & $-18$ & 30771 & $-6$ & 119033 & $6$ & 117199 & $18$ & 28840 & $30$ & 3647 & $42$ & 186\\
+$-41$ & 36 & $-29$ & 3175 & $-17$ & 36148 & $-5$ & 125035 & $7$ & 109727 & $19$ & 24559 & $31$ & 3081 & $43$ & 133\\
+$-40$ & 71 & $-28$ & 3945 & $-16$ & 42435 & $-4$ & 130360 & $8$ & 101338 & $20$ & 21144 & $32$ & 2504 & $44$ & 104\\
+$-39$ & 89 & $-27$ & 5072 & $-15$ & 48891 & $-3$ & 136306 & $9$ & 92556 & $21$ & 17770 & $33$ & 1982 & $45$ & 62\\
+$-38$ & 169 & $-26$ & 6220 & $-14$ & 55935 & $-2$ & 139036 & $10$ & 84804 & $22$ & 15301 & $34$ & 1699 & $46$ & 35\\
+$-37$ & 245 & $-25$ & 7741 & $-13$ & 63526 & $-1$ & 140908 & $11$ & 75251 & $23$ & 12540 & $35$ & 1293 & $47$ & 19\\
+$-36$ & 314 & $-24$ & 9516 & $-12$ & 71791 & $0$ & 141250 & $12$ & 67677 & $24$ & 10789 & $36$ & 1021 & $48$ & 10\\
+$-35$ & 502 & $-23$ & 11663 & $-11$ & 79757 & $1$ & 140554 & $13$ & 59838 & $25$ & 9074 & $37$ & 782 & $49$ & 13\\
+$-34$ & 701 & $-22$ & 14659 & $-10$ & 87895 & $2$ & 138315 & $14$ & 52409 & $26$ & 7589 & $38$ & 628 & $50$ & 3\\
+$-33$ & 960 & $-21$ & 18064 & $-9$ & 96664 & $3$ & 134882 & $15$ & 45468 & $27$ & 6381 & $39$ & 459 & $51$ & 3\\
+\bottomrule
+\end{tabular}
+\caption{Each column pair gives a gain and the number of distinct
+legal orders attaining it. The counts sum to $3\,628\,800$.}
+\label{tab:domain}
+\end{table}
+
+Form rows of the matrix in Theorem~\ref{th:bits} by taking the
+even-side histogram minus the odd-side histogram. Use the last
+lexicographic representative $r_g$ of each score and number the rows
+from zero by $15(g+44)+j$, where $j$ is the pattern index in
+Section~\ref{sec:evidence}. Columns run from $-44$ through 51.
+Take the first 94 columns and the following rows in order.
+\begin{quote}\small
+\begin{verbatim}
+0 1 2 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 30 31 33 34 47 54
+105 135 136 137 140 151 162 163 180 181 321 333 334 337 338 341 362 366
+379 394 398 423 424 427 487 527 580 604 608 613 630 631 632 635 664
+681 692 696 812 813 816 817 873 877 880 902 906 975 976 977 978 981
+982 985 987 1200 1201 1202 1204 1219 1230 1233 1249 1324 1354 1365
+1366 1369 1413 1414
+\end{verbatim}
+\end{quote}
+Integer elimination gives determinant $-12$. Its residue 3 modulo 5
+alone suffices for the rank lower bound. Another check uses the
+first representatives and reduction modulo 1009 on all rows.
+For the moment bounds \file{verify_curve.py} independently enumerates
+all $\binom{96}{3}=142\,880$ three-point supports. It checks feasibility
+of each weight triple by integer arithmetic and compares the extrema of
+the five integrated log factors. A vertex cannot require more than three
+positive masses because any larger support has a nonzero null direction
+for the three moment equations. Zero weights allow smaller supports.
+
+\clearpage
+\begin{thebibliography}{99}
+\small\raggedright
+\bibitem{berg}
+T. Berg, O. Ordentlich and O. Shayevitz.
+\href{https://proceedings.mlr.press/v134/berg21a/berg21a.pdf}{Deterministic finite-memory bias estimation}.
+COLT, 2021.
+
+\bibitem{biega}
+A. J. Biega, P. Potash, H. Daum\'e III, F. Diaz and M. Finck.
+\href{https://asiabiega.github.io/papers/sigir2020-biega-data-minimization.pdf}{Operationalizing the legal principle of data minimization for personalization}.
+SIGIR, 2020.
+
+\bibitem{chaudhuri}
+S. Chaudhuri and A. Tewari.
+\href{https://arxiv.org/pdf/1410.1103\#page=4}{Online ranking with top-1 feedback}.
+AISTATS, 2015.
+
+\bibitem{courtois}
+C. Courtois, M. Denuit and S. Van Bellegem.
+\href{https://sites.uclouvain.be/IAP-Stat-Phase-V-VI/ISBApub/Actu/2004-11-WP-Courtois_Denuit_VanBellegem.pdf\#page=2}{Discrete $s$-convex extremal distributions}.
+Working paper version, 2004, p.~2, crediting Denuit and Lef\`evre (1997).
+
+\bibitem{farias}
+V. F. Farias, S. Jagabathula and D. Shah.
+\href{https://arxiv.org/pdf/0910.0063}{A non-parametric approach to modeling choice with limited data}.
+arXiv 0910.0063.
+
+\bibitem{trade}
+E. Ghorbani, S. Kamali, G. B. Khosrovshahi and D. S. Krotov.
+\href{https://arxiv.org/pdf/1810.02296\#page=6}{On the volumes and affine types of trades}.
+arXiv 1810.02296, Lemma~4.
+
+\bibitem{gupta}
+S. Gupta.
+\href{https://arxiv.org/pdf/2609.26642}{The delegation blind spot. Auditing product decisions from agent choices}.
+arXiv 2609.26642.
+
+\bibitem{kamishima}
+T. Kamishima.
+\href{https://www.kamishima.net/archive/2003-p-kdd.pdf}{Nantonac collaborative filtering. Recommendation based on order responses}.
+KDD, 2003.
+
+\bibitem{sushi}
+T. Kamishima.
+\href{https://www.kamishima.net/sushi/}{SUSHI Preference Data Sets}.
+All Data Set, \file{sushi3-2016.zip}.
+
+\bibitem{ope}
+N. Karampatziakis, P. Mineiro and A. Ramdas.
+\href{https://arxiv.org/pdf/2102.09540\#page=6}{Off-policy confidence sequences}.
+arXiv 2102.09540, Sections~4.2--4.4.
+
+\bibitem{koutris}
+P. Koutris, P. Upadhyaya, M. Balazinska, B. Howe and D. Suciu.
+\href{https://homes.cs.washington.edu/~magda/papers/koutris-pods12.pdf\#page=2}{Query-based data pricing}.
+PODS, 2012.
+
+\bibitem{lam}
+S. K. Lam, D. Frankowski and J. Riedl.
+\href{https://files.grouplens.org/papers/lam-etrics2006-security.pdf\#page=5}{Do you trust your recommendations? An exploration of security and privacy issues in recommender systems}.
+2006, pp.~5--6 of the linked manuscript.
+
+\bibitem{leysen}
+J. Leysen, M. Favier and B. Goethals.
+\href{https://arxiv.org/pdf/2508.21547}{What data is really necessary? A feasibility study of inference data minimization for recommender systems}.
+CIKM, 2025.
+
+\bibitem{lu}
+W. Lu, G. Miklau and N. Immerman.
+\href{https://people.cs.umass.edu/~miklau/assets/pubs/auditing/lu2013auditing.pdf}{Auditing a database under retention policies}.
+\emph{The VLDB Journal} 22, 203--228, 2013.
+
+\bibitem{orabona}
+F. Orabona and K.-S. Jun.
+\href{https://arxiv.org/pdf/2110.14099\#page=11}{Tight concentrations and confidence sequences from the regret of universal portfolio}.
+arXiv 2110.14099.
+
+\bibitem{rabin}
+M. O. Rabin and D. Scott.
+\href{https://www.cs.cmu.edu/~cdm/resources/RabinScott1959.pdf\#page=5}{Finite automata and their decision problems}.
+\emph{IBM Journal of Research and Development}, 1959, Theorem~2 (Nerode).
+
+\bibitem{ryu}
+J. J. Ryu and A. Bhatt.
+\href{https://arxiv.org/pdf/2207.12382}{On confidence sequences for bounded random processes via universal gambling strategies}.
+arXiv 2207.12382.
+
+\bibitem{shur}
+A. M. Shur and A. Yakary{\i}lmaz.
+\href{https://arxiv.org/abs/1405.0055}{Quantum, stochastic, and pseudo stochastic languages with few states}.
+arXiv 1405.0055.
+
+\bibitem{sturmfels}
+B. Sturmfels and V. Welker.
+\href{https://arxiv.org/pdf/1101.1597}{Commutative algebra of statistical ranking}.
+arXiv 1101.1597.
+
+\bibitem{sturt}
+B. Sturt.
+\href{https://arxiv.org/pdf/2112.05010}{The value of robust assortment optimization under ranking-based choice models}.
+arXiv 2112.05010.
+
+\bibitem{trevisan}
+L. Trevisan and R. Williams.
+\href{https://theory.stanford.edu/~trevisan/cs154-12/notestream.pdf\#page=3}{Notes on streaming algorithms}.
+Stanford CS154, 2012, Definition~5 and its state lower bound.
+
+\bibitem{waudby}
+I. Waudby-Smith and A. Ramdas.
+\href{https://arxiv.org/pdf/2010.09686}{Estimating means of bounded random variables by betting}.
+arXiv 2010.09686.
+\end{thebibliography}
+\end{document}

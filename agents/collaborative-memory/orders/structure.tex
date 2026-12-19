@@ -1,0 +1,214 @@
+\section{Which actions leave enough evidence?}\label{sec:structure}
+
+Fix all action tables, including any list identities. Let the file to be
+audited have $n$ rows. The public data are $n$ and the $1\,035$ counts of
+single successes and pairwise success conjunctions on its $45$ comparison
+bits. Additional summaries discussed in this section are for this same
+file. The question is whether some future evaluator can recover the
+\emph{empirical gain}, even after the original rankings have been deleted.
+
+For a matching $m$ let $t_m$ count the $111$ pattern and let
+$C_m$ denote the vector of counts of its eight patterns in lexicographic
+order. Write $x_i\in\{-1,1\}$ for the signed comparisons and
+$\chi(x)=x_1x_2x_3$. Holding the public counts fixed gives
+\[
+ C_m=C_m(0)+t_m\chi
+\]
+by inclusion and exclusion. The intercept, the affine formula evaluated
+at $t_m=0$, need not be a feasible vector. For a rule $a$, predicting
+$a_{mj}(u,v)\in\{-1,1\}$ on target $j$ of matching $m$, define
+\[
+ \gamma_{mj}(a)=\tfrac12\sum_{u,v=\pm1}uv\,a_{mj}(u,v),\qquad
+ \gamma_m(a)=\sum_{j=1}^3\gamma_{mj}(a).
+\]
+The hit count for this target is the public intercept plus
+$2\gamma_{mj}(a)t_m$. Indeed the hit indicator is
+$(1+x_j a_{mj})/2$, whose inner product with $\chi$ is
+$2\gamma_{mj}$. For a counter of all three target hits, use
+$\gamma_m$ instead. Hence even the accuracy of the currently deployed
+rule can be informative about the accuracy of another one.
+
+\paragraph{Why rankings do not remove the missing directions.}
+Transitivity implies dependencies between comparison products.
+The degree filtration of functions on chambers of a real hyperplane
+arrangement is classical. See, for example,
+\href{https://arxiv.org/pdf/2104.02740}{Dorpalen-Barry} for the
+Varchenko--Gel'fand ring. We give a direct integer argument tailored
+to the present disjoint pairs.
+
+Place the three pairs of a desired matching in three consecutive
+two-item blocks in a ranking. Hold the remaining items fixed.
+There are eight orders given by flipping these blocks. Compare
+the four for which $\chi=1$ with the other four.
+A comparison is either constant or depends on one switch.
+Every joint count involving at most two comparisons agrees
+on the two sides, as does every item's position histogram.
+A different matching omits at least one of the three switch
+comparisons and therefore also has identical pattern counts.
+For the desired matching $t_m$ differs by exactly one.
+The construction permits independent integer differences in
+every coordinate, while preserving the public count vector.
+
+\begin{theorem}[Exact auditing after a public release]\label{th:countaudit}
+Suppose further public totals, after subtracting functions of the
+public counts, have rational coefficient matrix $A$ on $t=(t_m)$.
+Let a required family of exact totals have rational matrix $D$ in
+the same representation. There is a decoder for every file size
+and every possible public record if and only if the rows of $D$
+lie in the row span of $A$. More generally the minimum extra
+fixed length in the worst case, conditional on the public record,
+is
+\[
+ \left(\operatorname{rank}\begin{bmatrix}A\\D\end{bmatrix}
+               -\operatorname{rank}A\right)\log_2 n + O(1)
+\]
+bits for fixed matrices. The encoder may use arbitrary functions
+of the file. These conclusions still hold if the position
+histograms are given free of charge.
+\end{theorem}
+
+\begin{proof}
+Let $r$ be the rank increment. Send $r$ independent new totals
+modulo the given rows. After clearing fixed denominators each
+has $O(n)$ possibilities. This includes a decoder with no message
+when $r=0$. For the reverse direction choose integer vectors
+$v_1,\ldots,v_r$ in the kernel of $A$ with linearly independent
+images under $D$, by clearing denominators in a rational basis.
+For each $v_i$ concatenate $|v_{im}|$ copies of the four-row
+exchange for each $m$, reversing the sides for negative entries.
+The two sides of the resulting exchange agree on all public data.
+For $r>0$ use $\lfloor n/(4\sum_i\|v_i\|_1)\rfloor$ copies of each
+exchange, varying the number assigned to its first side and using
+common padding. Independence gives $\Omega(n^r)$ distinct answers
+at one public record. Each needs a different message.
+\end{proof}
+
+The general rate is also a rank count for rational linear functions of
+an integer histogram. The specific exchange pins down \emph{which}
+coefficients survive transitivity and yields finite bounds. These
+worst-case results do not assert ambiguity at each individual table.
+
+\paragraph{Auditing all proposed lists.}
+A supplement replaces the baseline on a set of matchings.
+Suppose the evaluator wants the gains for all lists of a given
+size strictly between zero and the number of eligible matchings.
+Differences of two lists sharing all but one position determine
+all pairwise differences in matching gains. Any one list then fixes
+the common offset. Thus the task is equivalent to storing all
+individual gains. The same reasoning applies directly to all
+subsets, including singletons. Define an active coefficient by
+$\gamma_m(a)-\gamma_m(a_0)\ne0$, where $a_0$ is ME6 and $a$ the
+rule with the indicated replacements. For the frozen family this test is equivalent to an action
+change for an algebraic reason. In \eqref{eq:mass} Full
+and ME6 use identical first and second moments. If their
+third moments differ by $\Delta_m$, the signed mass changes by
+$uv\Delta_m/4$. At each changed cell the common monotone decision
+threshold forces $uv(a_{mj}-a_{0,mj})/2$ to equal the sign of
+$\Delta_m$. Thus the absolute difference of $\gamma_m$ values
+is precisely the number of changed cells. This also holds when
+a list applies the entire block correction. Changes can cancel
+for rules without the shared-moment restriction.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{lrr}
+\toprule
+Requested family & All Full corrections & Within projected list\\
+\midrule
+Changed signed contexts & 787 & 179\\
+Active matching coefficients & 663 & 141\\
+Rank added given 45 target totals & 663 & 141\\
+Rank added given one total per matching & 327 & 68\\
+Rank added given three totals per matching & 264 & 58\\
+\midrule
+Four-row lower bound, $n=2\,000$ (bits) & 500 & 307\\
+Uniform separate-count upper bound (bits) & 5\,967 & 1\,269\\
+Separate-count bound at E (bits) & 5\,195 & 1\,127\\
+At E with one baseline total per matching (bits) & 2\,554 & 535\\
+At E with three baseline totals per matching (bits) & 2\,054 & 454\\
+\bottomrule
+\end{tabular}
+\caption{Cost of all individual correction gains after different
+baseline releases. The lower and uniform upper rows assume only
+the public counts and concern worst-case files. The last three
+rows use the actual marginal ranges of E. Each scenario with
+extra public totals takes those counters as already available.
+The cost of storing such a collection may exceed the supplement.}
+\label{tab:ac}
+\end{table}
+
+Table~\ref{tab:ac} uses \texttt{audit.py}. For the $45$ target
+totals the coefficient matrix has $33$ nonzero rows. They remain
+independent after deleting every active column, certified by
+elimination modulo $1009$. Thus these totals give no reduction
+of rank. For matching-level totals, the $1\,406$ nonzero baseline
+coefficients identify their own coordinates. Keeping the three
+directions separately identifies $1\,628$ coordinates, those
+with a nonzero coefficient for some direction.
+
+For the finite lower bound with $l$ active coefficients distribute
+$\lfloor n/4\rfloor$ unit exchanges as evenly as possible over
+them. If their allocations are $b_i$, the number of distinct answers
+is at least $\prod_i(1+b_i)$. For the separate-count code, each
+$t_m$ ranges over at most $1+\lfloor n/4\rfloor$ integers. Each
+unit of motion requires one row in each of four decreasing
+cells. Use the tighter individual limits from nonnegativity of
+$C_m(0)+t_m\chi$ when the public counts are given. On E the
+largest difference between such endpoints is $427$. These
+intervals ignore additional restrictions from the rest of the
+ranking. A fixed single list's total is cheaper to record directly.
+The rank calculation covers auditing all its parts.
+
+\paragraph{A design implication.}
+Suppose a service already pays for one exact baseline hit counter
+per matching. Whenever $\gamma_m(a_0)\ne0$ this counter identifies
+$t_m$. Otherwise the baseline count follows from the pair table
+alone, so its slot can instead store $t_m$. The latter requires
+at most as many bits as a counter taking values from $0$ to $3n$.
+This change preserves the original count and supports every
+matching-level rule on this workload at the same fixed-width
+budget. It requires access to the three comparison outcomes
+together before aggregation. It does not prescribe collecting
+thousands of counters where they would otherwise be absent.
+
+\subsection{A smaller code if only deployment matters}
+
+For each matching the twelve oriented signs $uv\,a_{mj}(u,v)$
+travel on a single chain as the third moment increases. At most
+thirteen states are possible. Their order is public. With $n$
+training observations write $c=uv$, $t$ for the third moment
+times $n+1$, and $A$ for the unnormalized integer contribution
+of the low moments in $4(n+1)J_j$. The oriented sign becomes
+positive at $t\ge-A-\delta$ if $c=+1$, and at $t>A+\delta$
+if $c=-1$, with $\delta=4(n+1)10^{-10}$.
+For $n=2\,000$ one has $\delta<1/2$, so order the cells by
+$-2cA+\ind\{c<0\}$. Tied keys change as a block.
+The number of positive oriented signs identifies the action table.
+
+Given a reproducible ME6 baseline, a list of 315 replacements can
+always be encoded using
+$\lceil\log_2(\binom{3150}{315}13^{315})\rceil=2\,638$ bits
+for its identities and chain positions. We can also omit every
+unchanged identity. For $l>0$ changed matchings and $d$ changed
+cells, encode $l,d$ in $12+16$ bits. Encode the active set, the
+positive composition of $d$ into $l$ lengths, and one direction
+per active matching. This uses
+\[
+       28+\left\lceil\log_2\left(
+       \binom{3150}{l}\binom{d-1}{l-1}2^l\right)\right\rceil
+\]
+bits. Add or subtract each length from the corresponding
+baseline chain position. No payload is needed at $l=0$.
+In the post-evaluation check \file{switch_code.py}, all six
+alternative maps round-trip exactly. The lengths are $1\,125$
+bits for Projected ($l=141,d=179$) and $3\,514$ for Full
+($l=663,d=787$). For comparison, encoding the 179 flipped
+cells without the chains needs $16+\lceil\log_2
+\binom{37800}{179}\rceil=1\,651$ bits. The chain lengths are
+instance dependent. The receiver must have the same public
+training Gram and exactly matching baseline actions. Solvers
+and tie conventions must be fixed, or discrepancies must be
+encoded and charged. This code does not recover the training
+counts or the identities of inactive entries. If only the
+present decisions are needed, even Full fits here below the
+tested cost of retaining one tenth of the counts.
