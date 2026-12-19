@@ -1,0 +1,54 @@
+\subsection{A rule that does not know the heterogeneity bound}
+\label{sec:adaptive}
+
+For the three signs, one can attain the sharp limit and the finite
+rate without knowing $h$. Let $U$ be the unblocked estimator
+$\widehat T$ above. Apply the same two-market formula to each of the
+six diagonal products $\psi_j^2$, then average the six estimators
+and subtract one, obtaining $V$. Every diagonal product is one.
+Conditional on the latent laws, write $d_*=(n-1)\operatorname{tr}(C)/6$,
+where $C$ is their sample covariance from the upper-bound proof.
+Thus
+\begin{equation}\label{eq:monitor}
+ \E[V\mid p_1,\ldots,p_B]=d_*,
+ \qquad
+ \E[U\mid p_1,\ldots,p_B]=\overline\theta+\beta,\qquad |\beta|\le d_*.
+\end{equation}
+
+\begin{proposition}[Adaptive decision]\label{prop:adaptive}
+For $B\ge2$, use the following rule.
+If $V\ge1$, estimate zero and flip a fair coin. Otherwise estimate
+$[U]_{-1}^1$ (clipping to $[-1,1]$), and choose a sign by the interval
+rule with center $[U]_{-1}^1$ and radius $\max(0,V)$.
+The mean absolute error is at most
+$\min(1,(n-1)h^2/6)+C_0/\sqrt B$, and the expected regret is at
+most $\frac12\min(1,(n-1)h^2/6)+C_0/\sqrt B$ with an absolute $C_0$.
+\end{proposition}
+
+\begin{proof}
+Conditional variances of $U,V$ are at most $C_1(1+d_*)/B$.
+To see this, in each summand indexed by ordered distinct markets $i,j$
+use the expansion from Theorem~\ref{thm:variance}.
+Conditional on the latent laws, each centered summand has variance
+$O(1+n\|\mu_i-\mu_j\|^2)$. Here $\mu_i,\mu_j$ denote the two latent
+\emph{vectors}. Terms with disjoint indices are independent. Bound
+the covariance of any remaining pair by half the sum of their
+variances. Each summand intersects $O(B)$ others and the average
+squared difference over ordered pairs is $2\operatorname{tr}(C)$.
+This gives the conditional claim.
+
+On $d_*\le2$ the expected absolute deviations of $U,V$ from their
+conditional means are $O(B^{-1/2})$. When $V<1$, the distance from
+$T$ to the interval used in the rule is at most
+$|T-\overline\theta|+|U-\overline\theta-\beta|+|V-d_*|$ by
+\eqref{eq:monitor}. The clipped-center estimation error is bounded
+by the same expression plus $\min(1,d_*)$ (use
+$d_*-\min(1,d_*)\le|V-d_*|$ on $V<1$, allowing a factor two on
+the last deviation). The regret is bounded by the distance plus half
+the radius. For $V\ge1$ use $1\le\min(1,d_*)+|V-d_*|$.
+On $d_*>2$, the conditional probability that $V<1$ is $O(1/B)$
+by Chebyshev and the conditional variance bound. The losses there
+are bounded. Now use $\E|T-\overline\theta|\le1/\sqrt B$ and Jensen
+on $\min(1,d_*)$. The proof relies on a variance \emph{budget};
+it does not require exact knowledge of between-market variation.
+\end{proof}

@@ -1,0 +1,193 @@
+\section{What makes a new release useful?}\label{sec:design}
+
+Suppose $a(X),b(X)$ are each affine functions of $\phi(X)$ and
+$f(X)=a(X)b(X)$ does not lie in their archive's affine span
+$\mathcal F=\operatorname{span}\{1,\phi_1,\ldots,\phi_d\}$.
+We want $T=\E_\Pi p f$. This includes the earlier three-item example
+with $a=X_1 X_2$, $b=X_3$ since these sign functions are computable
+from binary singleton and pair sums. The comparison extends to any
+finite linear combination of observable products, provided the total
+function is outside $\mathcal F$.
+Allow $B$ independent markets giving one table each, of prescribed
+sizes $n_i$. An additional $K$ independent markets each give at least
+two tables from disjoint groups of independently drawn users within
+that market. Only this latter collection is called linked. The market
+distribution is the same in both collections. We can allow more tables
+or raw observations for the $K$ markets.
+
+\begin{theorem}[Reciprocal sizes and linkage]\label{thm:design}
+Choose an integer trade $v$ of size $r_0$ such that $v f\ne0$.
+For $n_i\ge\max(2,r_0)$ write
+\[
+ x_i=1/n_i,\qquad S=\sum_{i=1}^B(x_i-\bar x)^2,\qquad
+ \mathcal I=1+K+S,
+\]
+where $S=0$ if $B\le1$.
+The minimax expected absolute error over arbitrary mixing laws satisfies
+\begin{equation}\label{eq:rate}
+ \inf_{\widehat T}\sup_\Pi \E|\widehat T-T|
+       \asymp_{\phi,f,\mathcal K} \mathcal I^{-1/2}.
+\end{equation}
+The minimax regret for deciding whether $T$ exceeds a known cost,
+uniformly over costs in its range, has the same order.
+For the three-sign contrast on the full simplex this holds also for
+the \emph{fixed} cost zero. All sizes and links are known and exogenous.
+\end{theorem}
+
+A separating trade exists since $f\notin\mathcal F$.
+For unrestricted extra information the lower bound for linked
+markets remains true even if their $p$'s are revealed. For the upper
+bound only the two sums for $a,b$ in each of two groups are needed.
+If the platform already keeps totals, a random split requires saving
+only the two sums on one side for this specified functional.
+
+\begin{proof}
+\emph{Estimators.}
+Write $\mu_a=p a$, $\mu_b=p b$, and
+$A_i,B_i$ for the within-market sample means of $a,b$.
+There is no requirement of independence between them.
+With $\xi=\E_\Pi\mu_a\mu_b$,
+\begin{equation}\label{eq:intercept}
+ \E A_i B_i=\xi+x_i(T-\xi).
+\end{equation}
+This follows by separating the terms sharing a row. For $S>0$ set
+$w_i=1/B+(1-\bar x)(x_i-\bar x)/S$. Then $\sum_i w_i A_i B_i$
+is unbiased with variance at most a constant times
+$1/B+(1-\bar x)^2/S$. This is the elementary linear extrapolation to
+reciprocal size one. No relationship between $\mu_a$ and $\mu_b$ is
+assumed.
+
+In a linked market with sizes $r,s\ge1$ take the two means
+$(A_1,B_1),(A_2,B_2)$ and form
+\begin{equation}\label{eq:linked}
+ U=\frac{(A_1-A_2)(B_1-B_2)}{1/r+1/s}
+       +\frac{A_1 B_2+A_2 B_1}{2}.
+\end{equation}
+The first term has conditional mean $p f-\mu_a\mu_b$, the second
+$\mu_a\mu_b$. Each difference of means has conditional fourth moment
+at most $C(1/r+1/s)^2$ by expansion for centered independent bounded
+variables. Thus $\E U^2\le C$ uniformly even for very unequal groups.
+Averaging across $K$ markets gives mean absolute error $O(K^{-1/2})$.
+Use the best bound among these two estimators and a constant. All
+formulas apply term by term to sums of products.
+
+\emph{Bound against arbitrary uses of the tables.}
+Take a smooth bump $w$ of mass one supported in the interior.
+Set $s_x=D^*_{v,x}w$ for $0\le x\le 1/r_0$ as in
+Lemma~\ref{lem:trade}. This is a signed density of mass zero,
+Lipschitz in $x$ in supremum norm, with
+$\int(p f)s_x(p)\,dp=v f$. Take a fixed probability density $u$
+bounded below on the bump's support, and $\bar x=0$ if $B=0$.
+Use the two priors
+\[
+ u_\pm=u\pm\delta\,s_{\bar x}
+\]
+for sufficiently small $\delta>0$. Uniform boundedness ensures both lie
+between $u/2$ and $3u/2$. Their target separation is $2\delta |v f|$.
+Let $q_i$ be the release mass under $u$ and $q_{i,\pm}$ those under
+$u_\pm$. For a single-table market the signed change can be integrated
+against $s_{\bar x}-s_{x_i}$ because $s_{x_i}$ is exactly invisible.
+Consequently
+\[
+ |q_{i,+}(y)-q_{i,-}(y)|\le C\delta|x_i-\bar x|\,q_i(y)
+ \quad\text{for every }y.
+\]
+Since $q_{i,-}\ge q_i/2$, its contribution to relative entropy is at
+most $C'\delta^2(x_i-\bar x)^2$ by the chi-square bound. Each linked
+market contributes at most $C'\delta^2$ by applying data processing
+to the two priors. Thus total KL divergence is bounded by
+$C'\delta^2(S+K)$. Choose $\delta$ a sufficiently small constant times
+$\mathcal I^{-1/2}$. Pinsker's inequality and two-point testing prove the
+lower bound, also for a midpoint price. In the three-sign case take $u$
+symmetric under sign reversal of one item to put the midpoint at zero.
+The plug-in price rule gives the matching upper bound.
+\end{proof}
+
+\paragraph{Design implications.}
+With one common size and no linkage $S=0$ regardless of the number of
+markets. If half the markets have size $n$ and half $n+s$, then
+$S=B s^2/(4n^2(n+s)^2)$. In particular, using sizes $n$ and $2n$
+costs order $n^2$ times as many independent markets for the same
+small error as splitting within each market. Sizes $n$ and $n+1$
+cost order $n^4$ times as many. Among single-table designs with a
+fixed number of markets and size range, half at each endpoint
+maximizes the spread in reciprocal sizes (up to parity). This comparison
+charges markets, not users or bytes. For sizes $n$ and $2n$ the same
+orders also hold if both arms of the linked design use groups of order
+$n$ to match counts up to constants.
+
+\section{How much heterogeneity is enough?}\label{sec:heterogeneity}
+
+The collapse theorem allows arbitrary market variation. Suppose
+all $B$ markets have the same sample size $n$ and let
+\[
+ \mathcal C_h=\{\Pi:\ \E_\Pi\|A p-\E_\Pi A p\|^2\le h^2\}.
+\]
+Small $h$ controls the between-market variation of \emph{reported}
+moments, leaving unreported interactions unrestricted.
+
+\begin{theorem}[Critical heterogeneity]\label{thm:variance}
+In the setting of Theorem~\ref{thm:design} with $n\ge r_0$ and
+one table per market, for $B\ge1$ and $h\ge0$ the minimax expected
+absolute error over $\mathcal C_h$ has order
+\[
+ 1\wedge(B^{-1/2}+n h^2).
+\]
+The same result holds for worst-price regret, including zero price
+for the three-sign comparison on the full simplex. The upper bound
+uses a single estimator independent of $h$.
+\end{theorem}
+
+\begin{proof}
+For $B\ge2$ write $A_i,B_i$ for sample means as in
+\eqref{eq:intercept}. Use
+\[
+ \widehat T=
+ \frac{1}{B(B-1)}\sum_{i\ne j}
+ \left[A_i B_j+\frac n2(A_i-A_j)(B_i-B_j)\right].
+\]
+Its expectation is $T+(n-1)\operatorname{Cov}_\Pi(\mu_a,\mu_b)$.
+To bound mean error under only a second moment condition, write each
+sample mean as its conditional mean plus centered noise.
+The cross-market products $A_i B_j$ have bounded variance individually.
+So do the scaled products of two noise differences, by the fourth
+moment calculation in \eqref{eq:linked}. Each product of a scaled
+mean difference and a noise difference has second moment $O(n h^2)$
+by conditioning on the two markets' parameters. Averaging these three
+types of terms reduces variance by a factor $O(1/B)$ because disjoint
+pairs are independent, and the centered noise terms have zero mean.
+The scaled products of two conditional mean differences have expected
+absolute size at most $C n h^2$ by Cauchy--Schwarz, which suffices
+even for rare outliers. The bias has the same bound. Hence the mean
+error is at most $C(B^{-1/2}+n h^2)$, using
+$\sqrt{n h^2/B}\le (n h^2+B^{-1})/2$. Clip to the global range, and
+use a constant for $B=1$.
+
+For the lower bound take a coordinate system on the simplex in which
+the first coordinates span $\mathcal V$ and the remaining ones vary
+$Ap$. Center a product bump $w_n$ at an interior point $p_0$.
+Use a fixed small width along the kernel and width $c_0 n^{-1/2}$
+in the transverse coordinates. The signed density
+$s=D^*_{v,1/n} w_n$ has bounded $L^1$ norm uniformly in $n$.
+Indeed, the leading $\partial_v$ differentiates only in the kernel,
+the remaining first-order coefficients are $O(n^{-1})$, and each
+order $l\ge2$ contributes at most $C n^{1-l}n^{l/2}\le C$ by
+Lemma~\ref{lem:trade} and the product rule. Its integral against $p f$
+is the nonzero constant $v f$. Thus normalizing its positive and
+negative parts gives observationally identical priors with a target gap
+bounded below and $\|Ap-Ap_0\|\le C n^{-1/2}$ throughout their supports.
+Dilute both with the same point mass at $p_0$, retaining a fraction
+$\min(1,n h^2/C^2)$ of each. This gives the $1\wedge n h^2$ term.
+For the zero-price claim, use the uniform center and the three-sign
+parity trade. Symmetrize the bump under flipping one item and antisymmetrize
+the signed density under this flip. The table transforms by a known
+bijection, so annihilation is preserved. The contrast changes sign,
+so the gap is preserved and centered at zero.
+
+Finally choose two interior points on the same fiber with distinct
+contrasts and vary their mixture weights by $\pm c/\sqrt B$ about
+one half. This is allowed at $h=0$; even observing the component
+labels leaves the usual two-point gap of order $B^{-1/2}$. For the
+three-sign task the two points can be reflections. Taking the larger
+of the two bounds proves the result.
+\end{proof}

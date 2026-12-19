@@ -1,0 +1,363 @@
+\section{Which decisions survive at the sampling scale?}\label{sec:matrix}
+
+We now give the exact limiting decision problem when $nh_n^2$ stays
+of constant order. Its dimension depends only on the row alphabet and
+on the features. A single covariance matrix with an unknown positive
+semidefinite contribution suffices to describe the answer for
+\emph{all} finite menus with losses continuous in the mean profile law.
+A sharp distinction emerges between tables that can assess their own
+ambiguity and those that require an external bound on heterogeneity.
+
+Write
+\[
+ R p=\E_p[\phi\phi^\top],\qquad p_*=\E_\Pi p,\qquad
+ \mathcal S_t=\{C=C^\top\succeq0:\operatorname{tr} C\le t\}.
+\]
+Define possible summaries and their sets of compatible row laws by
+\begin{equation}\label{eq:fiber}
+ \mathcal Z_t=\{(Ap,Rp+C):p\in\mathcal K,\ C\in\mathcal S_t\},
+ \qquad
+ F_t(a,D)=\{p\in\mathcal K:Ap=a,\ D-Rp\in\mathcal S_t\}.
+\end{equation}
+Indeed the table average $y=Y_n/n$ satisfies
+$\E y=Ap_*$ and
+\[
+ \E y\,(\E y)^\top+n\operatorname{Cov}(y)
+     =Rp_*+(n-1)\operatorname{Cov}_{\Pi}(Ap).
+\]
+This necessary moment restriction might appear weak given access to
+the distribution of the entire table.
+
+\begin{theorem}[Limit for a shared decision]\label{thm:matrix}
+Suppose $n,B\to\infty$ at arbitrary relative rates. Use one table of
+size $n$ per market and the class $\mathcal C_{h_n}$ with
+$nh_n^2\to\tau\in(0,\infty)$. For a finite menu of actions with
+continuous losses $\ell_j(p_*)$, the limiting minimax expected loss is
+\begin{equation}\label{eq:matrix_game}
+ \max_{z\in\mathcal Z_\tau}
+ \min_{\delta\in\Delta_J}
+ \max_{p\in F_\tau(z)}\ \sum_{j=1}^J\delta_j\ell_j(p).
+\end{equation}
+For the absolute error of estimating $p_*f$ it is
+\begin{equation}\label{eq:rho}
+ \rho_\tau(f)=\frac12
+ \max_{z\in\mathcal Z_\tau,\ p,q\in F_\tau(z)}(q-p)f .
+\end{equation}
+For deciding to buy at a fixed cost $c$ it is
+\begin{equation}\label{eq:matrix_price}
+ \max_{z\in\mathcal Z_\tau,\ p,q\in F_\tau(z)}
+ H\big((c-pf)_+,(qf-c)_+\big),
+ \qquad H(u,v)=\frac{uv}{u+v},\quad H(0,0)=0.
+\end{equation}
+The worst known cost gives $\rho_\tau(f)/2$.
+These limits hold even given the exact law of a single table.
+The upper bounds also hold when $\tau=0$.
+\end{theorem}
+
+For example, the regret for choosing rule $j$ with utility $f_j$ is
+$\max_i p_* f_i-p_* f_j$. The comparator is the best single rule for
+future markets. The value of adjusting the rule to the market,
+$\E_\Pi \max_i p f_i$, generally depends on more than $p_*$. The
+theorem does not claim equivalence for arbitrary losses on $\Pi$.
+
+\paragraph{Computing the answer.}
+For a pair with $Ap=Aq$ and $M=Rq-Rp$, the smallest common trace
+budget is
+\begin{equation}\label{eq:budget}
+ \max\{\operatorname{tr} M_+,\operatorname{tr} M_-\}
+ =\tfrac12(\|M\|_*+|\operatorname{tr} M|).
+\end{equation}
+Here $M=M_+-M_-$ is the spectral decomposition into positive and
+negative parts, each positive semidefinite, and $\|\cdot\|_*$ is the
+sum of singular values. Project $M=C_p-C_q$ onto each eigenspace for
+necessity and take $C_p=M_+$, $C_q=M_-$ for sufficiency. A dual form
+makes approximate representability as a quadratic explicit. Put
+$s(H)=\max(0,\lambda_{\max}(H))-\min(0,\lambda_{\min}(H))$ and
+$H:D=\operatorname{tr}(H^\top D)$. Then
+\begin{equation}\label{eq:matrix_dual}
+ 2\rho_t(f)=\inf_{b,\ H=H^\top}
+   \left\{
+   \operatorname{osc}_{p\in\mathcal K}
+       [pf-b^\top Ap-H:Rp]+t\,s(H)
+   \right\},
+\end{equation}
+where $\operatorname{osc}$ is maximum minus minimum. To verify this,
+take the compact convex set of differences of two triples
+$(Ap,Rp+C,pf)$ with $C\in\mathcal S_t$. Its largest last coordinate
+when the first two vanish is $2\rho_t$. Evaluating the support
+function at $(-b,-H,1)$ gives the objective on the right. Conversely
+strictly separate $(0,0,2\rho_t+\epsilon)$ from this set. Its last
+coefficient is positive and can be normalized to one. Let
+$\epsilon$ decrease to zero.
+
+\subsection{Estimating a valid matrix under rare large shifts}\label{sec:clip}
+
+The empirical covariance of the hidden means need not concentrate
+uniformly after multiplication by $n$. A single matrix will nevertheless
+work simultaneously for all actions. Split the markets into
+$m=\lfloor B/2\rfloor$ independent pairs. For each pair define
+\[
+ W=\tfrac12(y_1 y_1^\top+y_2 y_2^\top)
+       +\tfrac{n-1}{2}(y_1-y_2)(y_1-y_2)^\top .
+\]
+Writing $\mu_i=Ap_i$, conditional on $p_1,p_2$ we have
+\[
+ W=R\big((p_1+p_2)/2\big)+G+Z,\qquad
+ G=\tfrac{n-1}{2}(\mu_1-\mu_2)(\mu_1-\mu_2)^\top,\qquad
+ \E[Z\mid p_1,p_2]=0.
+\]
+Moreover $G\succeq0$, $\E\operatorname{tr}G\le t_n=(n-1)h_n^2$
+and $\E\|Z\|_F^2\le C(1+nh_n^2)$. For the latter claim,
+the centered sample means have conditional second and fourth
+moments $O(1/n)$ and $O(1/n^2)$. In the difference square the scaled
+cross terms contribute at most $C n\|\mu_1-\mu_2\|^2$ conditionally,
+and the scaled noise square has bounded second moment.
+
+Use the same factor $\alpha=\min(1,\sqrt m/\|W\|_F)$ for the
+\emph{entire} matrix, with $\alpha=1$ at zero. Uniformly for bounded
+$nh_n^2$ one has $\E\|W\|_F=O(1)$, so $\E(1-\alpha)=O(m^{-1/2})$.
+Cauchy--Schwarz gives
+$\|\E\alpha Z\|_F=\|\E(1-\alpha)Z\|_F=O(m^{-1/4})$.
+Consequently
+\[
+ \E[\alpha W]=Rp_*+C_{\Pi,n}+O(m^{-1/4}),\qquad
+ C_{\Pi,n}=\E[\alpha G]\in\mathcal S_{t_n}.
+\]
+The second moment of $\alpha W$ is $O(\sqrt m)$, by comparing its
+squared norm to $\sqrt m\|W\|_F$. Average these matrices across pairs
+and the $y_i$ across markets to get $\widetilde z=(\widetilde a,\widetilde D)$.
+Its expected distance from $(Ap_*,Rp_*+C_{\Pi,n})$ is $O(B^{-1/4})$.
+
+Take $\epsilon_B=B^{-1/8}$ and form
+\[
+ \widehat F=\{p\in\mathcal K:\ \exists C\in\mathcal S_{t_n},\
+       \|(Ap,Rp+C)-\widetilde z\|\le\epsilon_B\}.
+\]
+This set contains $p_*$ with probability $1-o(1)$ by Markov's
+inequality. On the empty set use a bounded default. Otherwise minimize
+the maximum loss over this set. For estimation use the midpoint of the
+range $[L,U]$ of $pf$. For $L<c<U$ pay with probability $(U-c)/(U-L)$,
+equalizing the endpoint regrets at $H(c-L,U-c)$ \cite{stoye}.
+Use the weakly dominant action outside that interval.
+Maximizing over prices gives $(U-L)/4$.
+
+For uniformity, along any sequence of nonempty such sets there is a
+subsequence with centers converging to $z\in\mathcal Z_\tau$ by
+compactness. Every limit of feasible points belongs to $F_\tau(z)$.
+The limsup of the worst loss of any fixed action mixture is therefore
+bounded by its worst loss on $F_\tau(z)$. Apply this to a minimizing
+mixture there. The same reasoning applies to the two endpoints for the
+scalar problems, and implies existence of the maximum in
+\eqref{eq:matrix_game}. All losses used are bounded and every finite
+experiment has finitely many outcomes. This proves the upper bounds.
+
+\subsection{Exact equivalence of several interior endpoints}\label{sec:joint}
+
+Reduce to full affine span of the features. If the differences have
+rank $d'<d$, take an orthonormal basis $U$ of their span and replace
+$\phi(x)$ by $U^\top(\phi(x)-\phi(x_0))$. This preserves the table
+information and the variance budget. At equal means the original
+difference of second moments is $U$ times the reduced difference times
+$U^\top$. Compressing all the nuisance matrices to $U^\top C U$
+only reduces their traces, and lifting by $U C U^\top$ is possible.
+Thus the same tuples of laws can share a summary. The trade operators
+continue to use the original integer map. A constant table requires no
+construction. Write $d$ for the reduced dimension below.
+
+\begin{lemma}[Common exact law]\label{lem:common}
+Take any finite collection of interior points $p_0,\ldots,p_k$ in
+$\mathcal K$ with $Ap_i=a$ and $Rp_i+C_i=D$ for positive definite
+$C_i$. For all sufficiently large $n$ there exist mixing laws
+$\Pi_{i,n}$ supported on the interior such that
+\begin{equation}\label{eq:strong}
+ \E_{\Pi_{i,n}}p=p_i,\qquad
+ (n-1)\operatorname{Cov}_{\Pi_{i,n}}(Ap)=C_i,\qquad
+ Q_{n,\Pi_{i,n}}=Q_{n,\Pi_{0,n}} \quad(0\le i\le k).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+\emph{Local coordinates.}
+Let $J$ be a linear right inverse of $A$ on the mass-zero subspace
+and let $\mathcal V$ be the kernel of $A$ on that subspace. We can assume $\mathcal V\ne\{0\}$ when there are distinct
+points. Put
+\[
+ p=p_0+u+n^{-1/2}Jz,\qquad u\in\mathcal V,\qquad
+ z=\sqrt n(Ap-a).
+\]
+For $v\in\mathcal V$ let $D_{v,n}'$ be the exact operator
+$D_{v,1/n}$ of Lemma~\ref{lem:trade} in these variables.
+On compacts its coefficients, with every fixed number of derivatives,
+converge to those of
+\begin{equation}\label{eq:parabolic}
+ \mathcal L_v=\partial_v^u-\tfrac12(Rv):\nabla_z^2 .
+\end{equation}
+Indeed, write $b_x=\phi(x)-a$. The vector field $L_x$ in the
+product of the operators $I+L_x/(n-j)$ has components
+$(e_x-p_0-J b_x-u,\sqrt n\, b_x-z)$.
+For a trade of two lists, after the outer factor $n$ the single-field
+terms give $\partial_v^u+O(n^{-1/2})$ by cancellation. Terms with
+$l\ge3$ fields are $O(n^{1-l/2})$ by the product rule.
+For two fields, derivatives hitting a field coefficient cost only
+$O(\sqrt n)$ before multiplication by $O(1/n)$. The surviving
+second derivatives in $z$ have coefficient equal to the difference
+of sums of symmetrized outer products of $b_x,b_y$ over unordered
+pairs of positions in each list. Each sum is half the outer square of
+the sum minus half the sum of outer squares. The lists have equal
+sums, leaving $-Rv/2$. Linearity gives the claim.
+
+\emph{Transporting mass.}
+Choose $\kappa>0$ small enough that
+$v_i=(1+\kappa)(p_i-p_0)$ still gives interior points $p_0+v_i$
+and positive definite $\widetilde C_i=C_0-Rv_i$. Take a centered
+smooth probability bump $\zeta$ on $\mathcal V$ with support so
+small that translating it along any segment $[0,v_i]$ and adding
+$p_0$ stays in the interior. In zero kernel dimension use unit mass.
+Let $q_C$ denote a centered Gaussian density with covariance $C$.
+Use the functions
+\[
+ \lambda_i(u,z)=\zeta(u-v_i)q_{\widetilde C_i}(z),\qquad
+ w_i(u,z)=\int_0^1 \zeta(u-tv_i)q_{C_0-tRv_i}(z)\,dt .
+\]
+All covariance paths are uniformly positive definite. Differentiating
+the Gaussian Fourier transform gives
+$\partial_t q_{C_0-tRv_i}=-(Rv_i):\nabla_z^2 q_{C_0-tRv_i}/2$
+\cite{price}. Therefore the adjoint with respect to $du\,dz$ gives
+\[
+ \mathcal L_{v_i}^* w_i=\lambda_i-\lambda_0 .
+\]
+Take smooth radial cutoffs $0\le\chi_L(z)\le1$, equal to one up to
+radius $L$ and zero beyond $2L$, with uniformly bounded first two
+derivatives for $L\ge1$. Normalize $\chi_L\lambda_i$ to mass one
+as $\lambda_{i,L}$. Put
+\[
+ s_i=\frac{(D_{v_i,n}')^*(\chi_L w_i)}{\int\chi_L w_i},
+ \qquad e_i=s_i-(\lambda_{i,L}-\lambda_{0,L}),
+ \qquad s_0=e_0=0.
+\]
+For fixed $L$ and all sufficiently large $n$ the supports map into
+the interior. Each $s_i$ integrates to zero against every conditional
+table probability, including their sum, by integration by parts.
+Its first moments in $(u,z)$ are \emph{exactly} $(v_i,0)$ by
+Lemma~\ref{lem:trade}. Furthermore
+\begin{equation}\label{eq:weighted}
+ \lim_{L\to\infty}\limsup_{n\to\infty}
+ \sum_i\int(1+\|z\|^2)|e_i|\,du\,dz=0 .
+\end{equation}
+For fixed cutoff this uses coefficient convergence in
+\eqref{eq:parabolic}, including derivatives. Removing the cutoff
+uses the Gaussian tails uniformly along the paths and the product
+rule for $\nabla_z^2$. Normalization constants tend to one.
+
+\emph{Simultaneous positivity and exact moments.}
+Write $r=\sum_i |e_i|$. To the common density $\lambda_{0,L}+r$
+add a positive measure $\nu$ of mass $\kappa-\int r$ such that
+\[
+ \int(u,z)\,d\nu=-\int(u,z)r,\qquad
+ \int zz^\top\,d\nu=(1+\kappa)\frac n{n-1} C_0
+                         -\int zz^\top(\lambda_{0,L}+r).
+\]
+By \eqref{eq:weighted}, for large fixed $L$ followed by large $n$,
+the required mass is close to $\kappa$, the normalized means are
+close to zero and the normalized covariance of $z$ is close to $C_0$,
+hence positive definite. Set $u$ equal to its required mean.
+For $z$ use equal weights at its required mean plus or minus $\sqrt d$
+times each column of the required covariance square root. The resulting
+support is bounded and maps to the interior.
+Push forward the probability measures
+\[
+ \frac{(\lambda_{0,L}+r+s_i)\,du\,dz+d\nu}{1+\kappa}.
+\]
+They are positive since $\lambda_{0,L}+r+s_i=\lambda_{i,L}+r+e_i$.
+Their differences from the reference measure annihilate the exact
+table law. The first moments of $s_i$ give the prescribed barycenters
+after division by $1+\kappa$. The reference measure has the required
+covariance by construction. Equality of the table laws forces the
+remaining covariances via the displayed moment identity before
+Theorem~\ref{thm:matrix}.
+\end{proof}
+
+\paragraph{Lower bounds for Theorem~\ref{thm:matrix}.}
+Take finitely many points in any $F_\tau(a,D)$. Move all toward
+the same interior point by a proportion $\eta>0$ and replace
+$C_i=D-Rp_i$ by $(1-\eta)C_i+\gamma I$ with $0<d\gamma<\eta\tau$.
+The new points still share a summary, with positive definite matrices
+of trace strictly below $\tau$. Lemma~\ref{lem:common} supplies one
+common observable law, with each prior admissible for all large $n$.
+Every decision therefore induces the same distribution over actions
+at all these points. For a scalar use the two extreme points of the
+interval and send $\eta$ to zero. For a menu use a finite net of the
+compact fiber. Uniform continuity of the losses makes its maximum
+approximate the maximum over the fiber, uniformly in the action
+mixture. Let the approximation errors decrease to zero. This proves
+the lower bounds, without any restriction on how fast $B$ grows.
+\hfill$\square$
+
+\paragraph{Why a common law for more than two points matters.}
+Let the feature itself take values $0,\pm e_1,\ldots,\pm e_k$.
+Choose one category to stock, with hit rates $w_0,\ldots,w_k$ for zero
+and each unsigned axis. The second moment is
+$\operatorname{diag}(w_1,\ldots,w_k)$. For $\tau=s\in\{1,\ldots,k\}$
+the limiting minimax regret is $s/(1+s)$. Indeed on any feasible
+summary set $d_j=D_{jj}$ for $j>0$ and $d_0=1+s-\operatorname{tr}D$.
+Then $d\ge w$ coordinatewise and $\sum d_j=1+s$.
+Using action probabilities $d/(1+s)$ gives regret at most
+$u-u^2/(1+s)\le s/(1+s)$ for $u=\max_j w_j$. The zero category
+and each of the first $s$ axes alone with a fair sign all have mean
+zero and share $D=\operatorname{diag}(I_s,0)$, forcing the lower bound.
+Any pair of pure categories needs only budget one. At budget two,
+three simultaneous possibilities already force regret $2/3$.
+
+\subsection{When can a table assess its own uncertainty?}\label{sec:self}
+
+Call a feature map universally adaptive here if for each target
+one can attain the known-budget limits of Theorem~\ref{thm:matrix}
+along every sequence with $0<\tau<\infty$ using a procedure that is
+given neither $h_n$ nor $\tau$. We allow the procedure to know the
+target and, in the pricing problem, its cost.
+
+\begin{theorem}[Criterion for adaptation]\label{thm:self}
+Universal adaptation for all scalar linear targets holds if and
+only if
+\begin{equation}\label{eq:sphere}
+      \|\phi(x)\|^2=b_0+b^\top\phi(x)\quad(x\in\mathcal X)
+\end{equation}
+for some $b_0,b$. The same criterion holds for all binary pricing
+problems, and for all finite menus as in \eqref{eq:matrix_game}.
+It holds for any vector of binary indicators or signs, and more
+generally when the feature values lie on a common sphere.
+\end{theorem}
+
+\begin{proof}
+When \eqref{eq:sphere} holds, repeat the upper bound using $C\succeq0$
+without the trace cap. With probability tending uniformly to one,
+$p_*$ is feasible with a matrix of trace at most $t_n$.
+Every feasible point has trace within $O(\epsilon_B)$ of
+$\operatorname{tr}\widetilde D-b_0-b^\top\widetilde a$.
+Hence all limits of feasible points still satisfy the original budget
+on this event. The same compactness argument applies.
+
+Conversely if \eqref{eq:sphere} fails, choose a mass-zero direction
+$v$ with $Av=0$ and $\operatorname{tr}(Rv)>0$ by linear separation.
+We may use reduced coordinates as above, which preserve this failure.
+Scale $M=Rv$ so $\operatorname{tr}M_+=1$, and put
+$\beta=\operatorname{tr}M_-<1$. Let $H$ project onto its positive
+eigenspace and $f(x)=\phi(x)^\top H\phi(x)$. Then $vf=1$.
+Equation~\eqref{eq:matrix_dual} gives $\rho_t(f)\le t/2$.
+Choose small budgets $0<t_1<t_2$ with $t_1>\beta t_2$. Take
+$p$ interior and $q=p+\lambda v$ interior with
+$(t_1+t_2)/2<\lambda<t_2$. The matrices
+$\lambda M_++\gamma I$ at $p$ and $\lambda M_-+\gamma I$ at $q$
+are positive definite for small $\gamma>0$, with respective traces
+strictly below $t_2,t_1$. They give identical summaries.
+By Lemma~\ref{lem:common}, the two experiments can be exactly equal.
+Any one estimate has risks summing to at least $\lambda$, larger than
+$(t_1+t_2)/2$. At the common midpoint price any rule has regrets
+summing to $\lambda/2$, larger than $(t_1+t_2)/4$. Thus at least one
+budget is missed even with the exact table law. Pricing is a two-action
+menu with continuous regret losses, proving the final necessity.
+\end{proof}
+
+The condition uses the same metric as the variation budget. Arbitrary
+rescaling can change the budget. Failure is existential in the target.
+An affine utility, for instance, is directly estimable in either case.

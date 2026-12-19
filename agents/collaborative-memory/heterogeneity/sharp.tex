@@ -1,0 +1,72 @@
+\section{Exactly how little heterogeneity can erase a choice?}\label{sec:sharp}
+
+The constants can be made sharp for a decision on three binary
+responses. Use sign coordinates, and include the six features
+\[
+ \psi(X)=(X_1,X_2,X_3,X_2X_3,X_1X_3,X_1X_2).
+\]
+The data are equivalent to the binary Gram table by an invertible
+affine transformation for known $n$. We measure between-market
+variance in these \emph{sign} coordinates. Write
+$\mu=p\psi$, $\theta=p(X_1X_2X_3)$, and
+$h^2\ge\E_\Pi\|\mu-\E_\Pi\mu\|^2$. The target is $T=\E_\Pi\theta$.
+A sign $s$ shared across new markets gives hit rate $(1+sT)/2$
+by predicting $s X_1X_2$ for the third answer. It is chosen before
+seeing market-specific statistics. A wrong sign costs $|T|$ hits
+in expectation.
+
+\begin{theorem}[Sharp transition at sampling scale]\label{thm:sharp}
+Let $B,n\to\infty$ with any relative growth, and let $n h_n^2\to
+\tau\in[0,\infty]$. For a single table of $n$ people per market, the
+minimax absolute error for $T$ on the three-sign simplex converges to
+\[
+                 \min\{1,\tau/6\}.
+\]
+The minimax expected regret of choosing $s$ converges to half this
+quantity. Both lower bounds hold with the exact table law, even if
+the analyst knows $\E_\Pi\mu=0$ and all row probabilities are positive.
+\end{theorem}
+
+Thus a between-market root-mean-square displacement of the six
+reported moments on the order of their sampling standard errors
+can leave a constant ambiguity in the \emph{mean signed} comparison.
+There is no restriction here that the latent distribution be fixed
+as $n$ changes.
+
+
+\begin{proof}
+At fixed means two laws of respective interactions $\theta,\theta'$
+have second-moment difference $(\theta'-\theta)P$, where
+$P$ exchanges the two halves of $\psi$. Indeed all noncomplementary
+products are constants or observed features. The eigenvalues of $P$
+are $1,-1$ with multiplicity three each. The minimum common trace
+budget is therefore $3|\theta'-\theta|$ by \eqref{eq:budget}.
+All interactions in $[-1,1]$ occur at mean zero, so
+$\rho_\tau=\min(1,\tau/6)$ and price zero attains the worst regret.
+Equivalently $H=P/6$ gives zero approximation residual and
+$s(H)=1/3$ in \eqref{eq:matrix_dual}.
+
+For the lower bound with exact mean and positive probabilities,
+choose $0<\gamma<\min(1,\tau/6)$ and $s>\gamma$ with $6s<\tau$.
+Use $p_\pm(x)=2^{-3}(1\pm\gamma x_1 x_2 x_3)$,
+$C_\pm=sI\mp\gamma P$. These are strict interior endpoints of
+Lemma~\ref{lem:common} at mean zero. Take $\gamma$ to its limit.
+The upper bound at $\tau=0$ follows directly from
+Theorem~\ref{thm:matrix}. At infinity the zero estimate and fair coin
+suffice, and the same lower bound applies.
+\end{proof}
+
+\paragraph{A computable interval.}
+Let $\widehat T$ be the estimator of Theorem~\ref{thm:variance}
+averaged over the three complementary feature pairs. Conditional on
+the latent laws its expectation is
+\[
+ \overline\theta+\frac{n-1}3\sum_{j=1}^3 C_{j,j+3},
+\]
+where $\overline\theta$ is their mean interaction and $C$ the
+sample covariance of their six-vectors with divisor $B-1$.
+This follows from the same conditional identity as for the matrix
+$W$, averaged over all pairs of markets. Positive semidefiniteness
+bounds the absolute second term by $(n-1)\operatorname{tr}(C)/6$.
+Although this last random quantity need not concentrate,
+the data contain an estimate of it.

@@ -1,0 +1,174 @@
+\section{The single-size experiment}\label{sec:collapse}
+
+\paragraph{Model.}
+A market has a probability vector $p$ on a finite alphabet
+$\mathcal X$ of complete profiles. Its law varies from market to market:
+each time $p$ is drawn independently from the same unknown distribution
+$\Pi$. Given $p$, $n$ profiles are sampled independently with law $p$.
+The stored data are
+\begin{equation}\label{eq:exper}
+ Y_n=\sum_{i=1}^n \phi(X_i),\qquad \phi:\mathcal X\to\mathbb Z^d .
+\end{equation}
+The statistic is fixed and known. In the main application $\phi$ consists
+of every one-item frequency indicator and every product of two such
+indicators. Labels in a supervised task may be included among the binary
+questions. We study only functions whose values are defined on the
+complete profiles. Recovering effects of unobserved exposures would
+require additional assumptions.
+
+Write $A p=\sum_x p_x\phi(x)$, $\mathcal K$ for the probability simplex,
+and $Q_{n,\Pi}$ for the mixture law of $Y_n$.
+The target is $T_g(\Pi)=\int g(p)\,d\Pi(p)$ for a fixed continuous real
+function $g$ on $\mathcal K$. The main case is
+$g(p)=p f=\sum_x p_x f(x)$ for a specified utility contrast $f$.
+An example of a nonlinear target is the gain from choosing the best
+among several fixed rules separately within each market.
+All results of this section also hold for a compact convex subset
+$\mathcal K$ of the simplex with nonempty relative interior of
+\emph{full simplex dimension}. Constants can depend on the alphabet,
+function and observation design.
+
+\begin{theorem}[Collapse to the population fibers]\label{thm:collapse}
+Let $n\to\infty$ and let the number of independent markets $B=B_n$
+tend to infinity at any rate. Then
+\begin{equation}\label{eq:collapse}
+ \lim_{n\to\infty}\inf_{\widehat T}\sup_\Pi
+ \E_\Pi|\widehat T-T_g(\Pi)|
+ =\frac12\max_{p,q\in\mathcal K:\,A p=A q}|g(p)-g(q)|.
+\end{equation}
+The lower bound holds even if the \emph{exact law} $Q_{n,\Pi}$ is given
+at each $n$. For any two interior points $p,q$ in the same fiber and
+any disjoint neighborhoods of them, there are two sequences of priors
+with exactly equal observable laws for each sufficiently large $n$,
+placing probability tending to one in the respective neighborhoods.
+If $T_g$ is the benefit of paying a price, the minimax expected regret
+uniformly over known prices in the range of $g$ tends to one
+\emph{quarter} of the same maximum difference.
+\end{theorem}
+
+The two priors can depend on $n$. There is no claim that two fixed
+priors always agree at every sample size. In particular, when $\phi$
+includes all the original binary coordinates, the law of $Y_1$
+already gives every linear target. Interior here refers to probabilities
+of complete profiles, not simply positive item frequencies.
+
+\paragraph{A concrete decision.}
+Suppose a new person answers two binary questions and we choose one
+of two alternatives for a third. Write the answers as signs.
+Following the product of the two observed signs, instead of reversing
+it, changes the hit indicator by $f(X)=X_1X_2X_3$.
+The uniform laws on the two parity classes have identical population
+singles and pairs, with contrasts $1$ and $-1$. Thus the worst error
+for estimating the contrast tends to one, and the regret of selecting
+a direction tends to $1/2$, even with infinitely many equal-size tables.
+Always estimating zero and flipping a fair coin, respectively, are
+asymptotically minimax in the unrestricted class. With profiles
+bounded away from zero by $\eta<1/8$ on the three-bit cube, the
+maximum contrast gap becomes $2(1-8\eta)$ by subtracting the common
+uniform component. This is an impossibility about variation in $p$
+within the class. It need not hold under a sharp prior restriction
+to one fixed fiber.
+
+\subsection{An exact cancellation for any table size}\label{sec:trade}
+
+An integer \emph{trade} is a vector $v=a-b$ of multiplicities of two
+multisets of profiles with the same number $r$ of rows and the same
+sum of $\phi$. For instance the multisets of three-bit rows of even
+and odd parity have this property for all singleton and pair counts.
+Since the observation map is integer, Gaussian elimination over the
+rationals gives a finite collection of such trades spanning
+\[
+ \mathcal V=\{v:\ \sum_x v_x=0,\ \sum_x v_x\phi(x)=0\}.
+\]
+Indeed clear denominators in a rational kernel basis and split each
+vector into positive and negative parts.
+
+For a row $x$ write $L_x F(p)=(e_x-p)^\top\nabla F(p)$ for the
+tangent derivative towards the atom at $x$. All derivatives can be
+computed in affine coordinates of the simplex. Put
+\[
+ E_{x,j}=I+L_x/j,\qquad
+ F_z(p)=\sum_x p_x z^{\phi(x)}\quad(z>0).
+\]
+Here $j$ is the current degree, not a row index. The key identity
+is
+\begin{equation}\label{eq:lower}
+ E_{x,j} F_z^j = z^{\phi(x)} F_z^{j-1}.
+\end{equation}
+For an ordered list of the multiset $a$ let
+$U_{a,n}=E_{a_r,n-r+1}\cdots E_{a_1,n}$, for $n\ge r$.
+Then $n(U_{a,n}-U_{b,n})$ annihilates $F_z^n$ by \eqref{eq:lower}.
+It also annihilates every coefficient of this polynomial or Laurent
+polynomial, i.e.\ every table probability conditional on $p$.
+
+\begin{lemma}[Size-dependent null operator]\label{lem:trade}
+For each $v\in\mathcal V$ there is a family of differential operators
+$D_{v,x}$ indexed by $0\le x\le1/r_0$, with $r_0$ the largest
+trade size in a chosen representation of $v$, such that
+\begin{enumerate}
+ \item $D_{v,1/n}$ annihilates the table probabilities for $n\ge r_0$;
+ \item $D_{v,0}=\partial_v$ and $D_{v,x}(p f)=\sum_y v_y f(y)$ for
+ every $x$ and $f$;
+ \item coefficients are polynomial in $p$ and smooth in $x$ on
+ the indicated compact interval. Terms of differential order $l\ge1$
+ have coefficients $O(x^{l-1})$, also for any fixed number of $p$
+ derivatives. The constant order term vanishes.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For a trade, in $n(U_{a,n}-U_{b,n})$ replace $n$ by $1/x$.
+The factors have the form $I+xL_y/(1-i x)$ for
+$i=0,\ldots,r-1$. The constant products cancel before dividing by
+$x$, giving a removable singularity. The first-order expansion gives
+$\sum_i(L_{a_i}-L_{b_i})=\partial_v$. A term of order $l$
+needs at least $l$ derivative factors before composition. On an affine
+function $p f$, the product for $a$ gives exactly
+$(1-rx)p f+x\sum_i f(a_i)$ by telescoping. Take a fixed linear
+combination for general $v$.
+\end{proof}
+
+\paragraph{Proof of Theorem~\ref{thm:collapse}, lower bound.}
+Approximate maximizing $p,q$ by distinct interior points on the same
+fiber, moving both a small equal fraction towards a common interior
+point. Set $v=q-p$. Let $\zeta$ be a smooth probability bump supported
+in a small ball around zero in the tangent space. Choose its radius so
+the translated tube around the segment lies in the interior and the
+two endpoint bumps have disjoint supports. Define
+\[
+ w(u)=\int_0^1\zeta(u-p-tv)\,dt,\qquad
+ s_n=D^*_{v,1/n} w.
+\]
+The star denotes formal adjoint against affine Lebesgue measure.
+There are no boundary terms. The signed density $s_n$ has mass zero
+and integrates every conditional table probability to zero.
+It tends in $L^1$ to $-\partial_v w=\zeta(\cdot-q)-\zeta(\cdot-p)$:
+all derivatives of the fixed tube are bounded and the coefficients
+converge. Its normalized positive and negative parts are the desired
+two priors. In particular their table laws agree exactly, not just
+asymptotically. The argument also permits smooth strictly positive
+priors: use the densities
+$(\sqrt{s_n^2+\delta_n^2}\pm s_n)/\int_{\mathcal K}\sqrt{s_n^2+\delta_n^2}$
+with $\delta_n\downarrow0$. By continuity and by shrinking the fixed
+tube radius after taking the limit, the value difference approaches
+the fiber oscillation. At equal data laws at least half the difference
+is unavoidable in absolute error. At the midpoint price a wrong
+decision costs half the difference and one of the two decision error
+probabilities is at least one half.
+
+\paragraph{Upper bound.}
+For an observed table mean $y=Y_n/n$, take the midpoint of the range
+of $g$ over $\{p\in\mathcal K:\|Ap-y\|\le n^{-1/4}\}$, using any
+fixed value in the global range if this set is empty.
+Uniform concentration places the true $p$ there except with
+probability $o(1)$. By compactness the supremal width of these sets
+in $g$ is at most the fiber oscillation plus $o(1)$.
+Average the bounded midpoints over the $B$ markets. Its bias is at
+most half the oscillation plus $o(1)$, and its standard deviation
+is $O(B^{-1/2})$. With the exact table law use its expectation.
+For pricing, let $e$ be half the oscillation. Buy with probability
+$[(\widehat T+e-c)/(2e)]_0^1$ for $e>0$. The largest conditional
+regret for values within $e$ of $\widehat T$ is at most $e/2$ by
+equalizing the endpoint regrets. For an outside value add its distance
+to this interval, of expectation $o(1)$. For zero oscillation use
+the plug-in comparison. \hfill$\square$

@@ -1,0 +1,53 @@
+\section{A finite calibration point}\label{sec:four}
+
+The three-sign example admits an exact check before any limit.
+For $n=4$ there are $\binom{11}{4}=330$ unordered samples and
+329 tables. The one collision might seem harmless. It is enough to
+leave a measurable interval of possible expected values.
+
+\begin{proposition}\label{prop:four}
+With the exact law of the four-person table, the minimax absolute
+error for $\E_\Pi\theta$ on the unrestricted simplex is exactly
+$3/85$. The minimax regret of choosing the product direction is
+$3/170$.
+\end{proposition}
+
+\begin{proof}
+Let $P_+$ and $P_-$ denote the two classes of four rows of positive
+and negative product, respectively. For every nonempty subset $S$ of
+one class, form the law uniform on $S$ and give it signed weight
+$\pm(-1)^{4-|S|}|S|^4$, with the outer sign given by the class.
+Each side has mass 680. Summing table probabilities over the signed
+weights is inclusion--exclusion on the four sampled rows. Only samples
+using every row of one class survive. Those $4!$ samples give the
+same table in both classes. The normalized positive and negative parts
+therefore produce exactly the same table law, but their expected
+contrasts are $\pm24/680=\pm3/85$.
+
+For a matching estimator, write $e_j$ for elementary symmetric
+polynomials in four arguments and $s=e_1$. Consider
+\[
+ C=-s^4+8s^2 e_2-72s e_3+896e_4 .
+\]
+On the simplex $s=1$, $|C|\le1$. Choose an extremizer of minimum
+support. With the sum of any two positive coordinates fixed, $C$
+is affine in their product. Unequal positive entries would force
+this affine function to be constant, permitting removal of one entry.
+Hence the support is uniform. The four support sizes give $-1,1,-1,1$.
+The coefficient of the product of all four entries is
+$-24+96-288+896=680$. Put
+\[
+ P(p)=\theta(p)\big(\textstyle\sum_x p_x\big)^3-
+       \tfrac{3}{85}\big(C(p_{P_+})-C(p_{P_-})\big).
+\]
+Only the two all-distinct same-parity histograms collide: the kernel of
+the constant, singletons and pairs is spanned by the parity sign vector,
+and each of its two halves has size four. The corresponding coefficients
+of $P$ both vanish. Thus the degree-four coefficients divided by the
+multinomial factors give a function of the table alone, with expectation
+$P(p)$. The error is at most $3/85$ by homogeneity of $C$ and the
+bound on the sum of the fourth powers of the two class masses.
+Integrate this estimator against the exact table law.
+The interval decision rule and the two symmetric priors give the
+regret statement.
+\end{proof}

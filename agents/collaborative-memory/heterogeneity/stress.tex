@@ -1,0 +1,141 @@
+\section{What the designs change at finite sizes}\label{sec:stress}
+
+\paragraph{Exact checks.}
+The companion code enumerates the 330 four-person histograms and
+every coefficient of the estimator in Proposition~\ref{prop:four}.
+A second calculation applies the trade operator to a Dirichlet
+density with every parameter two, obtaining signed mixtures of
+Dirichlet densities. It checks every table probability with rational
+arithmetic. At $n=8$ there are 6,105 tables. Two mixtures give
+interactions $\pm 1/1589$ and total variation distance exactly zero
+at size eight, but $374636/908960437$ at size nine. These particular
+witnesses certify ambiguity, without claiming the largest possible
+gap. The code also checks every split of each paired-sign multiset
+of sizes two through seven. Conditional on the realized multiset, the
+mean of \eqref{eq:linked} over the random split equals the empirical
+row product. Separate rational calculations check both extrapolations
+at degrees three and four. Their variance constants can be large.
+
+\begin{figure}[!htbp]
+\centering
+\pgfplotsset{every axis/.append style={width=.488\linewidth,
+ height=5.65cm, tick label style={font=\scriptsize},label style={font=\small},
+ title style={font=\small\bfseries},axis line style={black!55},
+ legend style={font=\scriptsize,draw=none,fill=none,cells={anchor=west}},
+ grid=major,grid style={black!8},minor grid style={black!4}}}
+\begin{tikzpicture}
+ \begin{axis}[title={Three answers},xmin=0,xmax=1.29,
+  ymin=0,ymax=.83,xtick={0,.25,.5,.75,1,1.25},ytick={0,.2,.4,.6,.8},
+  xlabel={$d=(n-1)h^2/6$},ylabel={Regret},legend pos=north west]
+  \addplot[thick,orange!85!black,mark=triangle*] table[x=d,y=direct,col sep=comma]{grid.csv};
+  \addlegendentry{Estimated sign}
+  \addplot[thick,teal,mark=*] table[x=d,y=adapt,col sep=comma]{grid.csv};
+  \addlegendentry{Adaptive}
+  \addplot[densely dashed,ink,thick] coordinates {(0,0)(1,.5)(1.28,.5)};
+  \addlegendentry{Class limit}
+ \end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+ \begin{axis}[title={Resampled survey},xmode=log,ymode=log,
+   xmin=25,xmax=660,ymin=.085,ymax=30,
+   xtick={32,128,512},xticklabels={32,128,512},
+   ytick={.1,.5,1,5,10},yticklabels={0.1,0.5,1,5,10},
+   xlabel={Rows per market},ylabel={Mean absolute error $\times 10^3$},
+   legend style={at={(.01,.985)},anchor=north west,font=\scriptsize,draw=none,fill=white,
+     cells={anchor=west},inner sep=1pt}]
+  \addplot[thick,orange!85!black,mark=triangle*] table[x=n,y=homogeneous,col sep=comma]{survey.csv};
+  \addlegendentry{Common law}
+  \addplot[thick,teal,mark=*] table[x=n,y=linked,col sep=comma]{survey.csv};
+  \addlegendentry{Linked split}
+  \addplot[thick,ink,mark=square*,dashed] table[x=n,y=all,col sep=comma]{survey.csv};
+  \addlegendentry{All rows}
+ \end{axis}
+\end{tikzpicture}
+\caption{Left, largest mean regret on a synthetic grid at $B=512$.
+The dashed line is the minimax limit for the full class. The grid
+only goes up to $|\theta|=0.75$. Right, pricing two fixed policies on
+a uniform mixture of four empirical distributions, $B=256$. Both
+axes on the right are logarithmic.}
+\label{fig:stress}
+\end{figure}
+
+\paragraph{An adaptive decision under controlled shifts.}
+For each market take signs $r\in\{\pm1\}^3$ uniformly and a phase $a$
+equal to $-1$, $+1$, or a fresh fair sign. The row probabilities are
+\[
+ p(x)=\tfrac18\big(1+\theta\,x_1x_2x_3+\mu^\top\psi(x)\big),
+ \qquad \mu=\sqrt{d/(n-1)}\,(r,ar).
+\]
+By construction $\E U=\theta+d\,\E a$ and $\E V=d$ in
+Proposition~\ref{prop:adaptive}. We simulate $n=2048$, two market counts
+$B=64,512$, seven values of $d$ from 0 to 1.25 and seven positive
+interactions from $1/32$ to $3/4$. All row probabilities are positive.
+We use 256 replicates per setting, computing conditional expected regret
+over the final randomization. At $B=512,d=1/2$, maximum grid regrets
+are 0.375 for taking the estimated sign, 0.2505 for adaptation and
+0.2501 when replacing $V$ by the true $d$.
+Individual regret Monte Carlo standard errors are at most 0.0014
+at this market count. Maxima over the grid can be upward biased.
+Adaptation can hurt at a particular law. At $d=1/4,\theta=1/8$
+in the neutral phase, mean regret rises from zero observed to 0.0314.
+In the adverse phase it drops from 0.125 to 0.0939, still above the
+fair coin's 0.0625. The justification for the rule is its worst risk.
+
+For the adverse phase with $d=\theta=1/4$ and its reflection,
+the two normalized table vectors $Y_n/\sqrt n$ have zero mean
+and second moment $1.25 I$. They have different laws.
+Indeed $\E[Y_{n,1}Y_{n,2}Y_{n,3}/n]=-2\theta$ with signed interaction
+$\theta$ in these two cases. The same-row contribution is $\theta$,
+the two-row contribution $-3\theta$, and the distinct-row contribution
+zero. At $n=512$, $B=256$, 512 replicates for the positive case give
+mean common-law estimate $-0.00158$ and linked estimate $0.25057$,
+with Monte Carlo standard errors $0.00189,0.00154$. This tests a
+particular estimator's bias. The exact lower bound uses
+Lemma~\ref{lem:common}.
+
+\paragraph{A policy comparison with empirical profiles.}
+In a separate frozen comparison on Jester \cite{jester}, a person
+revealed two of ten common binary ratings, sampled uniformly, and
+each of two rules chose one of the remaining eight. The full empirical
+rule and the pairwise maximum-entropy rule used the same 16,384
+training profiles. Their difference in positive choices per thousand
+was $+0.594$ on the second volume and $-0.681$ on the third volume of
+the first dataset. Selection into volumes differs. These file averages
+motivate allowing the law to vary. They cannot establish a cause.
+
+For a controlled experiment we use eight common ratings across releases.
+Ratings above zero count as positive. Refit the two rules on the
+original training group, now choosing among six items. Let $f$ be
+their difference in success averaged over all 28 question pairs within
+a profile. It has degree at most three in the answers, hence at most
+two in the reported features. We check this on all 256 profiles.
+Each artificial market draws one of four empirical laws with equal
+probability, then draws people with replacement under that law.
+The sources are the remaining first-volume profiles, the second and
+third volumes, and the complete eight-question profiles of Jester
+Dataset 3. This is resampling from previously examined files. It
+provides neither new holdout evidence nor independent real markets.
+
+The true difference is $0.374$ per thousand. At 512 rows per market
+the common-law formula has expectation $18.964$ and empirical mean
+$18.677$ per thousand, with Monte Carlo standard error $0.110$.
+A linked half split gives $0.357$ with standard error $0.030$.
+It still chooses the wrong direction in $29.9\%$ of replicates.
+With all rows this fraction is $0.8\%$. One randomly sampled row per
+market gives $43.6\%$. Using exogenous sizes $n/2,3n/2$ equally often,
+with the same total number of rows, gives $50.4\%$ for the linear
+extrapolation. If each market draws from the pooled distribution,
+the common-law mean returns to $0.408$ with standard error $0.031$.
+The scripts and all settings accompany the manuscript.
+
+\paragraph{Scope.}
+A linked split can protect the evaluation of future comparisons without
+retaining person identifiers or full profiles. This requires access to
+a random split before aggregation, two sums for each relevant feature,
+and the same latent law in both parts. A time split across a changing
+market may violate this assumption. An archive with exogenous group
+sizes, a small representative raw sample, or known common response
+rates can have different guarantees. In particular, zero between-market
+variation is a special boundary for higher degrees. The proof for
+positive $\tau$ uses strict slack to move between explanations. It
+does not justify extrapolating the lower limit to $\tau=0$.

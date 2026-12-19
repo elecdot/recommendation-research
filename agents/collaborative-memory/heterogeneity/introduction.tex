@@ -1,0 +1,131 @@
+\section{A decision after the rows are gone}
+
+Consider a service choosing between two recommendation rules. Both
+observe two answers from a new person, then choose an item for them.
+Changing the rule can affect the response jointly with the two observed
+answers. Even with binary feedback, evaluating this change can require
+a third-order frequency. Many services could store this frequency
+directly if they knew the future comparison. Here the comparison can
+arise \emph{after} the individual records have been discarded.
+The analyst receives all item frequencies and all pair counts from
+each of many populations. We call a population a market. The archive
+is used to make one decision for future markets from the same source.
+
+A pair table has two kinds of information. Its mean depends only on
+one- and two-item rates. Fluctuations around the mean can expose
+three- and four-item rates. For example, the covariance of the number
+of people liking both items 1 and 2 with the number liking item 3,
+divided by the sample size, equals the triple probability minus the
+product of the two relevant rates. This is useful if we can repeat
+the experiment at a common population law. With different markets,
+variation of those rates also affects the covariance. Can a decoder
+using the \emph{entire joint law} of the tables separate the two effects?
+
+\paragraph{Main results.}
+The answer depends on the logging design and on how much the reported
+rates can vary. We work with any fixed finite alphabet and sums of
+integer features. Markets have independent latent distributions drawn
+from a common unknown law. All rows within a market are conditionally
+independent. Under unrestricted variation we show the following.
+
+\begin{itemize}
+ \item At one common group size tending to infinity,
+ Theorem~\ref{thm:collapse} gives the exact limiting worst error for
+ every continuous functional averaged over markets. It equals the
+ error one would anticipate from knowing only the population means
+ of the released features. This holds even with infinitely many
+ markets at each size. Our construction yields \emph{exact}
+ equality of all observable probabilities at finite size.
+ \item With different group sizes and optional splits within markets,
+ Theorem~\ref{thm:design} gives a sharp rate for products of reported
+ quantities. Under a size range $[n,2n]$, splitting into two linked
+ groups can save a factor of order $n^2$ in the number of markets.
+ For a row utility of minimum polynomial degree $m$ in the features,
+ the corresponding factor is $n^m$ for designs with sizes of order
+ $n$ and suitable variation (Theorem~\ref{thm:higher}).
+\end{itemize}
+
+The main positive result concerns what the archive can learn about
+\emph{its own ambiguity}. Suppose the root mean squared displacement
+of population feature means is on the scale of a sampling standard
+error. Then the full limiting problem for finite actions with losses
+depending on the mean profile law reduces to a positive semidefinite
+matrix constraint (Theorem~\ref{thm:matrix}). Every finite collection
+of strict interior explanations satisfying it can share one exact
+observable law with the prescribed first and second moments
+(Lemma~\ref{lem:common}). A procedure can dispense with a supplied
+heterogeneity bound for every decision in this class precisely when
+the row feature vectors lie on a common sphere
+(Theorem~\ref{thm:self}). This includes binary counts.
+For three binary answers the sharp regret ranges from zero to the
+cost of a fair coin, and an explicit procedure adapts using only
+a pair of scalars (Proposition~\ref{prop:adaptive}).
+
+\paragraph{What the comparison costs.}
+If any one comparison is known before logging, a running total of
+its per-row utility difference is sufficient. If individual rows can
+be retained, a single random row per market already gives a bounded
+unbiased estimate of any fixed row utility. Our design results
+compare constrained aggregate releases. They count markets at fixed
+alphabet and indicated sample sizes. They make no claim of optimal
+bit complexity, formal privacy, or a deployment advantage over either
+alternative. We study evaluation on complete profiles under specified
+question sampling. Feedback that changes with the displayed rule
+would require a separate exposure model.
+
+\subsection{Connections and distinctions}
+
+\paragraph{Aggregation and missing matches.}
+Ecological inference and statistical matching have long studied the
+loss of joint information in margins \cite{steel,moon}. In
+recommendation, Iwata and Marumo \cite{iwata} exploit additional
+information for estimating co-occurrence from aggregate data.
+Recent work on label proportions, broken samples and hidden pairs
+uses or quantifies the dependence left in the counts of a common
+population \cite{apple,bi,hang}. In particular the centered product
+estimator for a fixed population has a direct antecedent in
+\cite[Lemma 3.1]{apple}. Here even the law generating a single
+market's counts can vary freely. Lin \cite{lin} studies the laws of
+partial sums of an exchangeable sequence at \emph{all} sizes.
+For the alphabet $\{0,1,2\}$ and the sum of the entries, all sizes
+identify the mixing distribution in his setting. With one large size
+the limiting absolute error even for the mean frequency of 1 is
+$1/2$ here. A point mass at 1 and equal mass at 0 and 2 share mean 1.
+
+\paragraph{Replication.}
+Variance components in Gaussian pooling designs already explain
+the value of a second group \cite{pool}. For example if a random
+intercept has variance $A$ and noise variance is $E$, the pooled
+mean has variance $A+E/n$. Eliminating the intercept variance from
+the Gaussian Fisher information gives a weighted sum of squared
+deviations of $1/n$, and a split supplies an additional independent
+contrast. Conditional variance restrictions using group sizes
+\cite{graham} and random-group variance estimators \cite{chow}
+are also closely related. We show that a similar information scale
+bounds \emph{arbitrary} uses of exact discrete counts over the
+nonparametric class. Our higher-order estimators use classical moment
+and cumulant identities \cite{smith}.
+
+\paragraph{Exact equality and decision theory.}
+The count polynomial in this experiment satisfies the integer
+trade equations of the Gel'fand--Kapranov--Zelevinsky system
+\cite[eqs.~(5)--(7)]{mano}. Perturbing a mixing density by the
+adjoint of an annihilating differential operator is also an established
+technique \cite[Theorem~1]{le}. Our operators use the homogeneous
+equations restricted to the probability simplex. We track their
+coefficients as the group size changes. The limiting operators
+transport probability between prescribed endpoints, with a simultaneous
+change of covariance at the critical scale. We then impose exact
+annihilation at each finite size, retaining positivity for several
+prescribed alternatives. Convergence in distribution alone would
+leave open what sufficiently many markets could detect.
+
+Equivalently, for a fixed size and the exact table law, the absolute
+minimax error for a continuous $g$ averaged over markets is its
+uniform distance from the span of the conditional table probabilities.
+This follows from the dual of uniform approximation. The span contains
+the constants, so a norm-one annihilating measure has equal positive
+and negative masses $1/2$. Compare \cite{cai,poly} on duality and
+\cite{stoye} on minimax treatment choice. The challenge is computing
+the asymptotic distance and the corresponding finite-sample decision
+limits under the release and heterogeneity constraints.

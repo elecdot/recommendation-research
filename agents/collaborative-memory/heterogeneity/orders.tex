@@ -1,0 +1,185 @@
+\section{Higher-order comparisons}\label{sec:orders}
+
+Let $m\ge2$ be the least total degree of a polynomial in $\phi$ giving
+$f$ on $\mathcal X$. We require such a finite degree; this holds for
+every $f$ if $\phi$ separates the atoms. For binary item pairs,
+a product of $k$ distinct signs has degree $m=\lceil k/2\rceil$
+by grouping pairs for the upper bound and uniqueness of multilinear
+expansion for the lower bound. The valuations below concern the mean
+of a \emph{fixed} rule difference. They do not give the price of
+choosing a separate best rule in every market.
+
+\begin{theorem}[Market requirements for a fixed functional]\label{thm:higher}
+Suppose $\mathcal K$ is as in Theorem~\ref{thm:collapse} and all batches
+contain at least $n$ profiles. For sufficiently large $n$ and $B$ markets:
+\begin{enumerate}
+ \item With one table per market, the best minimax absolute error over
+ fixed exogenous choices of the sizes is of order
+ $1\wedge (n^{m-1}/\sqrt B)$. Sizes $n,2n,\ldots,mn$ allocated nearly
+ equally suffice.
+ \item With two linked tables per market, the best rate is
+ $1\wedge(n^{m/2-1}/\sqrt B)$. Varying the size of one of the two
+ batches across markets suffices. Alternatively $m$ linked tables
+ all of size $n$ suffice. The lower bound
+ also holds for any fixed bounded number of linked tables per market,
+ with constants depending on that bound.
+\end{enumerate}
+These are also the rates for minimax regret uniformly over known prices.
+The single-table lower bound applies even if sizes are chosen
+sequentially from earlier markets' observations, before seeing each
+new market.
+\end{theorem}
+
+\begin{proof}
+\emph{Unlinked upper bound.}
+For a monomial $\prod_{i=1}^l a_i(X)$ of degree $l\le m$ in
+affine observable functions, the expectation of the product of the
+$l$ sample means in a market of size $s$ is a polynomial in $1/s$
+of degree at most $l-1$. Indeed, group the row assignments by the
+partition of their coinciding indices. Each partition with $j$ parts
+gives a term proportional to $(s)_j/s^l$, where $(s)_j$ is the
+falling factorial. The value of this polynomial at one is the desired
+row expectation. Averaging over the mixing law preserves the polynomial.
+Lagrange extrapolation from the $m$ nodes $1/(in)$,
+$i=1,\ldots,m$, to one uses weights bounded by $C_m n^{m-1}$,
+since each denominator is a fixed nonzero constant times
+$n^{-(m-1)}$. Use the bounded outcomes, independence between markets,
+and a constant estimate when $B<m$.
+
+\emph{Two linked batches.}
+Use a second batch of fixed size $n$ and vary the first size $s$
+over the same $m$ nodes as above, nearly equally often. Write $A_i$
+and $B_i$ for the respective means of factor $i$. For a monomial
+of degree $l\le m$ and $S\subseteq[l]$ form
+\[
+ Z_S=\prod_{i\in S}(A_i-B_i)\prod_{i\notin S}B_i .
+\]
+Conditional on the market and second batch, the expectation over the
+first batch is a polynomial in $1/s$ of degree at most
+$(|S|-1)_+$. Extrapolate each term to $s=1$, using
+$\max(1,|S|)$ nodes. Sum these unbiased estimates. At $s=1$ the
+sum of the $Z_S$ is the product of the $A_i$ on the same row, as
+required. For $h=|S|\ge1$ the unconditional $L^2$ norm of $Z_S$
+is $O_m(n^{-h/2})$ since, conditional on the market, each difference
+has $L^{2h}$ norm $O_m(1/\sqrt n)$, and the remaining factors are
+bounded. This costs $O_m(n^{h-1} n^{-h/2}/\sqrt B)$ after extrapolation.
+The term $S=\varnothing$ costs $O(1/\sqrt B)$. The largest order is
+as claimed, and the estimator uses a common pair of tables for all
+terms. In contrast to \eqref{eq:linked}, at high order the argument
+does not promise the same rate with only two equal-sized groups.
+
+\emph{Equal linked sizes.}
+For each row monomial use the moment--cumulant formula. For each
+partition of its $l$ factors allocate separate batches to different
+parts, one batch per factor, thus at most $m$ batches. For a singleton
+part use the sample mean. For a part $J$ of size $h\ge2$ let
+$Z_{ji}$ be the sum of factor $i$ over batch $j$ divided by $\sqrt n$.
+For this part take the statistic
+\[
+ K_J=\sum_{\mathcal B\text{ partition of }J}
+   \frac{(-1)^{s-1}(s-1)!}{(h)_s}
+       \sum_{\lambda:\mathcal B\hookrightarrow[h]}
+       \prod_{C\in\mathcal B}\prod_{i\in C} Z_{\lambda(C),i},
+ \qquad s=|\mathcal B|\ \text{in each term}.
+\]
+This is the unbiased joint cumulant statistic of the standardized
+sums. The injections give independent products of the required moments
+conditional on the market. It is invariant to a common translation of
+each factor across batches. To verify this by multilinearity, replace
+one factor by a constant. For each partition of the other factors into
+$s$ parts, the $s$ ways to attach the constant to one part cancel
+putting it in its own part, since the extra injection index has $h-s$
+choices. Thus we may center by the unknown means for the second-moment
+bound. Each centered $Z_{ji}$ has bounded moments through order $2m$
+by expansion, so $K_J$ has bounded second moment. By additivity and
+scaling of cumulants, $n^{h/2-1}K_J$ estimates the row cumulant without
+bias. The product across parts is conditionally unbiased. Its root
+second moment is bounded by $C_m n^{m/2-1}$ since parts use disjoint
+batches, and the exponent is at most $m/2-1$. Sum over the finitely
+many partitions and average across markets.
+
+\emph{One hidden row direction.}
+There is a signed measure $v$ with $v f\ne0$ annihilating all
+polynomials of degree below $m$ in $\phi$. Put
+$H=\sum_x v_x z^{\phi(x)}$ and $F_p=\sum_x p_x z^{\phi(x)}$.
+We show that there exist a fixed $R$ and polynomial coefficients
+$c_{jl}(p)$ such that for every $s\ge R$
+\begin{equation}\label{eq:algebra}
+ \partial_v F_p^s =
+ \sum_{j=m}^R\frac{s}{(s)_j}\sum_l c_{jl}(p)\,
+        \partial_{u_{jl1}}\cdots\partial_{u_{jlj}}F_p^s .
+\end{equation}
+All $u$'s here are fixed differences of unit atom vectors. Coefficients
+multiply the indicated derivatives; no derivative on the right acts
+on a coefficient. This is an identity of generating polynomials, hence
+also of masses. We give the details for the finite-support boundary
+of sums, where a formal count shift need not be realizable.
+
+Fix an anchor atom $a$, subtract $\phi(a)$ and work in an integer basis
+of the lattice generated by the differences. This invertible recoding
+preserves polynomial degree. In these coordinates put
+$t_x=z^{\phi(x)-\phi(a)}$ and $H_a=\sum_x v_x t_x$.
+All terms of degree below $m$ in the Taylor expansion at the all-ones
+point vanish. In the Laurent polynomial ring $H_a$ therefore belongs
+to the $m$th power of the ideal generated by $z_i-1$: clear negative
+powers first, expand around one, then divide out the clearing monomial.
+Every $z_i-1$ is a Laurent polynomial combination of $t_x-1$ by
+lattice generation and the identities
+$uv-1=u(v-1)+(u-1)$ and $u^{-1}-1=-u^{-1}(u-1)$.
+
+In fact $H_a$ belongs to $I^m$ inside the smaller algebra generated by
+the $t_x$ with no inverses, where $I$ is generated by the $t_x-1$.
+Multiplying by a monomial $M$ in the $t_x$ clears all inverse factors
+to give $M H_a\in I^m$. Since $1-M\in I$, use
+\[
+ H_a=M H_a\sum_{j=0}^{m-1}(1-M)^j + (1-M)^m H_a.
+\]
+Undo the shift and use $t_a=1$ to pad every term to the same length
+$L$. We obtain that $H z^{(L-1)\phi(a)}$ is a linear combination of
+products of $m$ differences $(z^{\phi(x)}-z^{\phi(a)})$ and $L-m$
+atom monomials. Take a common $L$ for all anchors. Choose $R$ so
+every multiset of $R-1$ rows contains some anchor $L-1$ times.
+Expanding $H F_p^{R-1}$ by those multisets gives a polynomial
+combination of the same type with $R-m$ free atom factors.
+Replace each free factor by
+$z^{\phi(x)}=F_p+\sum_y p_y(z^{\phi(x)}-z^{\phi(y)})$.
+Finally multiply by $s F_p^{s-R}$. Each product of $j$ differences
+times $F_p^{s-j}$ is a $j$th tangent derivative of $F_p^s$ divided
+by $(s)_j$. This proves \eqref{eq:algebra}.
+
+\emph{Linked lower bound.}
+At a fixed interior law $p_0$ vary $p=p_0+t v$ over a small compact
+interval in the interior. Relative to the $s$-row law a $j$th mixed
+derivative of the raw data mass is the sum over ordered distinct
+$j$-tuples of row indices of products of centered scores $u(X)/p_X$.
+Its squared $L^2$ norm is $O_j((s)_j)$ uniformly on this interval.
+Only terms with identical sets of indices can survive in the double
+sum and each score is bounded. Conditioning on the table cannot
+increase the norm. By \eqref{eq:algebra}, the first derivative score
+in direction $v$ thus has norm $O(s^{1-m/2})$.
+Take priors concentrated respectively at $p_0\pm tv$
+with $t=c\min(1,n^{m/2-1}/\sqrt B)$.
+Integrating the square-root mass derivative bounds squared Hellinger
+distance by $C t^2 n^{2-m}$ per table. Tensorizing over a bounded
+number of batches per market and $B$ markets gives the lower bound
+by two-point testing.
+
+\emph{Unlinked lower bound.}
+Let $w$ be a smooth probability bump supported in the interior,
+$s_v=-\partial_v w$ and $u$ a fixed probability density bounded below
+on its support. Integrating \eqref{eq:algebra} by parts on the simplex
+moves every derivative onto $w$ and the fixed polynomial coefficients.
+Those products have bounded derivatives. Since $s/(s)_j=O(s^{1-m})$
+for the indicated $j$, this proves, for every outcome $y$,
+\[
+ \left|\int \Pr_p(Y_s=y)\, s_v(p)\,dp\right|
+      \le C s^{1-m}\int \Pr_p(Y_s=y)\, u(p)\,dp .
+\]
+Use priors $u\pm\delta s_v$ with
+$\delta=c\min(1,n^{m-1}/\sqrt B)$ small enough to retain at least
+half the base density. Their targets differ by $2\delta |v f|$.
+The chi-square bound gives KL at most $C\delta^2 n^{2-2m}$ per
+market regardless of its chosen size. The chain rule still applies
+when sizes depend on previous releases. Two-point testing finishes
+the proof, including the midpoint price bound.
+\end{proof}
