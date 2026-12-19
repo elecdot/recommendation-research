@@ -1,0 +1,1404 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,array}
+\usepackage{xcolor}
+\setlength{\belowcaptionskip}{1pt}
+\definecolor{ink}{HTML}{154563}
+\definecolor{teal}{HTML}{006C66}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=teal,citecolor=teal]{hyperref}
+\hypersetup{pdftitle={What Can a Recommender Forget? Exact decisions, additional bits and worst loss from one release of pairwise counts},pdfauthor={Collaborative memory investigation}}
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\F}{\mathcal{F}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\bits}[1]{\lceil\log_2 #1\rceil}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\pos}[1]{[#1]_+}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.5em}
+\title{\bfseries What Can a Recommender Forget?\\[2mm]
+\large Exact decisions, additional bits and worst loss\\from one release of pairwise counts}
+\author{Collaborative memory investigation \quad$\cdot$\quad Research draft}
+\date{19 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+An archive of binary ratings is reduced to exact pairwise counts within groups.
+A request reveals two answers and asks for a remaining item with a positive rating.
+Even an oracle knows the archive but not the sampled row identity.
+What can a decoder decide for \emph{every} compatible archive?
+We compute the request mass with a common optimal answer, the minimum
+fixed-length supplement for perfect decisions and the minimax regret with
+no supplement. All requests must refer to the same archive. Replacing
+compatible files by their convex hull preserves worst loss for every
+policy using only the release. Yet for $r$ groups of ten rows it can raise the number of
+messages needed for zero regret from $3^r$ to at least $4^r$.
+For balanced groups we bound the resulting loss gap uniformly
+over all message counts. It can stay positive per request when
+the catalogue grows exponentially with the number of groups.
+On 64 small-group releases from two fixed Jester files, no global count
+of three simultaneous positives was determined. A common optimum still
+existed on average for 95.96\% and 98.87\% of requests. The minimum extra
+lengths averaged 7.375 and 2.219 bits. With no supplement, randomized
+minimax losses averaged 17.80 and 6.37 hits per million requests.
+These are conditional results. Under the tested encoding the group
+tables themselves cost more bits than the complete rows.
+The analysis measures decisions on the archived files, with no inference
+about future respondents.
+\end{abstract}
+
+\section{From missing counts to the cost of a decision}
+
+Suppose an analyst can access a collection of pairwise tables and wants
+to know whether to pay for more information. If two ratings have been
+revealed, the score of a third item depends on a three-way count. Even
+if the score is uncertain, the winning item can be certain. If the
+winner is uncertain, the possible loss can still be small. Finally, an
+encoder that sees the original archive might settle \emph{all} choices
+with a short message. Each observation leads to a different calculation.
+
+We consider a deliberately restricted setting. We measure performance
+against a full-information rule on a fixed archive. A request samples
+a row and a pair of columns uniformly. The decoder sees the columns and
+the two answers. Even the full-information rule lacks the row identity.
+It optimizes for the subpopulation matching the request. The retained
+tables are exact integers from one partition, with no cross-partition
+linkage. We compute these guarantees before a request arrives.
+
+\paragraph{Contributions.}
+We use the same set of compatible integer histograms to compute three
+quantities. First, worst pairwise \emph{differences} characterize universal
+answers even when separate score ranges overlap. Second, counting feasible
+maps or covering partial prescriptions gives the exact fixed-length
+supplement, with an explicit role for ties. Third, a maximization over
+whole competing policies yields sharp deterministic and randomized regret
+with zero supplement. These computations exploit a product across groups
+while retaining dependencies across decisions. A construction separates
+the geometry needed for regret from that needed for communication
+(Theorem~\ref{thm:gap}). We then carry the calculations through on an
+archival workload, quantify the effect of treating cells independently
+and examine costs against immediate alternatives. We developed the exact computation
+\emph{after} the initial interval experiment. We report
+both stages and the rapid deterioration of the tested bounds for larger
+groups.
+
+\paragraph{Relation to prior work.}
+Sharp and conservative cell bounds from prescribed marginal totals are
+established tools in the study of contingency tables
+\cite[Sec.~6]{fienberg}, \cite{shuttle}. Wakefield et al.\ discuss observing all
+three two-way margins of three binary variables separately in each area
+\cite[Appendix B]{wakefield}. A fixed answer across all files consistent with an observed release
+(the fiber) is an instance of database query determinacy
+\cite[Def.~2.2]{koutris}. Certain and possible ranks under incomplete
+data have a substantial literature, including the approximate query
+bounds of Feng et al.~\cite{feng}. We specialize these ideas to comparisons
+of conditional positive counts and to simultaneous feasibility across a
+menu of inputs.
+
+The decision criteria also have direct antecedents.
+Viappiani and Boutilier's setwise minimax regret \cite[Sec.~3.1]{viappiani}
+applies when the alternatives are entire response maps and the unknown
+utility parameter is a compatible archive. A supplement selects one map
+from a prespecified list. This is related to $K$-adaptability
+\cite{hk} and to regret-based preference elicitation \cite{boutilier}.
+Kurtz~\cite[Theorem 2]{kurtz} bounds the number of policies
+for an objective concave in the uncertain parameter. Here regret
+is convex and piecewise linear in the archive, so that argument does
+not give the same bound. Randomized minimax regret when nature sees the distribution of a decision
+but cannot see its realization is studied by Mastin et al.~\cite{mastin}.
+Higbee \cite{higbee} considers minimax policy learning with joint,
+potentially nonrectangular restrictions on treatment response. Our
+uncertainty concerns an integer file with known views. Our contribution
+lies in the separation and the exact analysis of a common file across
+the entire recommendation workload. We use established minimax,
+projection, integer search and coding arguments.
+
+\section{One release and a common decision problem}\label{sec:model}
+
+\paragraph{Files and released statistics.}
+Let a file have $N$ rows in $\{0,1\}^J$, $J\ge 3$, allowing repetitions.
+The rows are partitioned into $G$ groups of public positive sizes $n_g$.
+Group $g$ releases the upper triangle of
+$M_g=\sum_{x\in g}xx^\top$, including the diagonal.
+The pooled matrix is $M=\sum_g M_g$. One group can be omitted given $M$.
+The decoder has no row identities, assignments, previous partitions,
+individual answers beyond the two request bits or additional file
+statistics. The admissible histograms are
+\[
+ \F_g=\left\{f\in\mathbb Z_{\ge0}^{2^J}:
+ \sum_x f(x)=n_g,\quad \sum_x f(x)xx^\top=M_g\right\},
+ \qquad \F=\prod_g\F_g .
+\]
+We assume a valid release. Every choice of one histogram per group
+concatenates into a compatible file. Uniform random grouping gives all
+such arrangements positive probability for a suitable file. The robust
+calculations use only compatibility, imposing no prior over files and
+no independence of columns. Even if the analyst can reproduce the
+partition algorithm, the only side information in the model is the
+release and the public problem specification.
+
+\paragraph{Workload.}
+Select one of $H=\binom J2$ unordered column pairs $a<b$ and one row
+independently and uniformly. The cell $j=(a,b,u,v)$ records the pair
+and its bits $u,v$. Write $m_j$ for its known number of matching rows.
+The action set $\A_j$ consists of the $J-2$ remaining items.
+For a file $f\in\F$ let $S_{ji}(f)$ count matches with $x_i=1$.
+Thus the probability of cell $j$ is $m_j/T$, $T=HN$, and its
+conditional reward is $S_{ji}/m_j$ if $m_j>0$. For a policy $p$ with
+$p_j$ a probability vector over $\A_j$, regret in \emph{count units}
+is
+\begin{equation}\label{eq:loss}
+ L(p,f)=\sum_j\left(\max_{i\in\A_j}S_{ji}(f)-
+                  \sum_{i\in\A_j}p_{ji} S_{ji}(f)\right).
+\end{equation}
+The hit probability lost relative to the oracle is $L/T$.
+Multiplying the summands by $m_j$ again would double count cell
+frequencies. Empty cells have all scores zero. When an exact canonical
+answer is requested, even empty cells take the smallest available
+index. In all other cases any maximizing action is admissible.
+
+For three columns $a,b,i$, abbreviate the single counts as $A,B,C$
+and their intersections as $AB,AC,BC$. If $h$ counts simultaneous
+positives, the scores of action $i$ in the four cells $00,01,10,11$ are
+\begin{equation}\label{eq:base}
+ (C-AC-BC,BC,AC,0) + h\,\sigma,\qquad \sigma=(1,-1,-1,1).
+\end{equation}
+The $111$ count suffices to fill the missing degree of freedom.
+An estimate of it may combine values drawn from incompatible files.
+A decision guarantee requires checking the relevant joint constraints.
+
+\paragraph{Information timing.}
+Both sides know the release. At ingestion an encoder sees the original
+file and may send one of $M_{\rm msg}$ messages. A decoder commits to
+a policy for each message with possible private randomization after the
+file is fixed. The optimal worst regret in count units with $m$ messages is
+\begin{equation}\label{eq:k}
+ V_m(\F)=\min_{p^1,\ldots,p^m}\,
+          \max_{f\in\F}\ \min_{1\le s\le m} L(p^s,f).
+\end{equation}
+The encoder chooses a best index for the actual file. A random choice
+of index cannot improve the minimum conditional on that file for
+a fixed codebook. Our exact computations focus on the endpoints $m=1$ and the smallest $m$
+giving zero loss. A fixed-length code with $m$ distinct messages needs
+$\bits{m}$ bits. The length is conditional on this release, and both
+sides can enumerate the codebook. This formulation leaves computation
+unpriced. If earlier data or codebook selection rules carry extra
+file-specific information they must also be counted.
+
+\section{Which calculations survive convexification?}\label{sec:geometry}
+
+A solver for linear objectives over compatible files can also optimize
+those objectives over their convex hull. It is tempting to use that
+hull for all three questions. The following separation applies even
+when the hull itself is available exactly. Its points are fractional
+histograms. A single fractional file generates all scores in
+\eqref{eq:loss}, with its own oracle. Reoptimizing the oracle at that
+point differs from averaging oracle rewards across its component
+files.
+
+\begin{theorem}\label{thm:gap}
+For every release and fixed policy $p$, the maximum of $L(p,f)$ is
+unchanged on replacing $\F$ by $\conv\F$. This also preserves the
+universal optimal actions and universal canonical answers in every cell.
+
+For each integer $r\ge2$ there is a release with $r$ groups of ten rows
+on $4r$ columns having the following properties.
+\begin{enumerate}
+\item With no supplement the optimal deterministic and randomized
+worst losses in count units are $3r$ and $2r$, respectively, on
+both sets.
+\item On $\F$ the minimum message count for zero loss is $3^r$, even
+if a specified smallest-index answer is required. On $\conv\F$ at least
+$4^r$ messages are required even if arbitrary ties are allowed.
+\item With $3^r$ messages and randomized decoding, the worst loss on
+$\conv\F$ is at least $\delta r/2$, where $\delta\in(0,3/4)$ uniquely
+solves
+\[
+ h_2(\delta)+\delta\log_2 3=2-\log_2 3
+ \qquad(\delta\simeq 0.05865).
+\]
+Here $h_2$ is binary entropy in bits. Thus convexification leaves at
+least $\delta/4$ of the original randomized worst loss at a budget
+sufficient for exact answers on the integer files.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The scores are linear in $f$ and \eqref{eq:loss} is convex in $f$
+for fixed $p$. Its value on a convex combination is at most the largest
+component value. Weak and strict pairwise score inequalities valid on
+all component files persist on the hull. This proves the first assertion,
+including canonical tie handling.
+
+For the construction, group $g$ has its own four columns $A,B,C,D$.
+All columns belonging to other groups are zero in its rows.
+Within the group $C+D=1$. In order $AB=00,01,10,11$, the total counts
+and the subcounts with $D=1$ are
+\begin{equation}\label{eq:construction}
+ \begin{array}{c|rrrr}
+ AB&00&01&10&11\\ \hline
+ \text{total}&2&2&3&3\\
+ D=1&t&2-t&3-t&1+t
+ \end{array}
+ \qquad
+ M_g\big|_{A,B,C,D}=
+ \begin{pmatrix}
+ 6&3&2&4\\3&5&2&3\\2&2&4&0\\4&3&0&6
+ \end{pmatrix}.
+\end{equation}
+The full matrix is zero outside the displayed block and is fixed
+across $t$. Conversely the zero diagonal entries outside this block
+force the other groups' columns to vanish, and $CD=0$ with $C+D$ totaling ten
+forces complementarity. The two margins $AD,BD$ and the total for $D$
+give exactly the displayed subcounts given $t$. Hence the local
+possibilities are $t=0,1,2$. The hull permits the entire interval
+$[0,2]$ independently in every group, since the convex hull of a
+finite Cartesian product equals the product of the hulls.
+One can mix independently across groups to obtain any such point.
+
+We check the entire menu. For an input from two different groups each
+candidate can have positives in only one group. Within that group at
+most one input column is active, so single and pair counts determine
+its score. For an input within one group, any other group's candidate
+contributes only in cell $00$, with known total. For a pair containing
+one of $C,D$ and one of $A,B$, observing zero on the former reveals
+that its complement is positive on all matching local rows. Compare
+that known local maximum with the known outside totals. Observing one
+makes the complement zero and excludes other groups, so the remaining
+local column from $A,B$ is always optimal. For the pair $C,D$, a single
+bit determines both within the group and the candidate scores follow
+from the margins. For $AB=00$, another group's column with six
+positives beats all local candidates, each with at most two.
+
+The remaining three cells, in order $AB=01,10,11$, admit only $C,D$
+as potential winners. Their scores sum to $2,3,3$ and all other scores
+are zero. Moving any mass from those other actions to $C$ can only
+help. The gap of $D$ over $C$ is
+\begin{equation}\label{eq:gap3}
+ d(x)=(-x,1-x,1+x),\qquad x=2t-2 .
+\end{equation}
+If $p_j$ is the probability of choosing $D$ in cell $j$ of this list,
+the regrets at $x=-2,2$ are respectively
+\[
+ 5-2p_1-3p_2+p_3,\qquad 3+2p_1+p_2-3p_3.
+\]
+Their mean is $4-p_2-p_3\ge2$. The choice $(1/2,1,1)$ attains two
+at both extremes. Convexity covers intermediate values. A deterministic
+policy attaining two would need $p_2=p_3=1$ and $p_1=1/2$.
+Since the deterministic worst loss on integer files is integral, its
+minimum is at least three, attained by $(0,1,1)$. Group maxima add
+because the three uncertain cells per group depend only on that
+group's parameter. One may choose a universal optimum everywhere
+else.
+
+At the three integer values $x=-2,0,2$ the last two signs in
+\eqref{eq:gap3} are strict and distinct as a pair. Any two different
+parameter vectors therefore force conflicting actions. Encoding one
+of the $3^r$ possible histogram vectors suffices even for the canonical rule. On
+the hull take $x\in\{-3/2,-1/2,1/2,3/2\}$. All four sign patterns
+are strict and distinct, forcing at least $4^r$ messages.
+
+For a quantitative bound, draw these four values independently and
+uniformly in the $r$ groups, denoting the vector by $X$. After receiving
+the message, draw a complete map from the decoder's action probabilities.
+Use its choices in each triple of cells to decode the corresponding
+four-symbol pattern, resolving an invalid pattern arbitrarily. An
+incorrect symbol requires at least one wrong action, costing at least
+$1/2$ count by \eqref{eq:gap3} and the cell totals. Let $e_g$ be the
+probability of a symbol error and $\bar e$ their mean. The estimated
+vector $\widehat X$ depends on $X$ only through the message and
+therefore carries at most $\log_2 M_{\rm msg}$ bits about $X$.
+Encoding each error indicator and, on an error, one of three other
+symbols gives
+\[
+ 2r-\log_2 M_{\rm msg}\ \le\ H(X\mid\widehat X)
+ \ \le\ \sum_g (h_2(e_g)+e_g\log_2 3)
+ \ \le\ r(h_2(\bar e)+\bar e\log_2 3).
+\]
+For $M_{\rm msg}=3^r$ this implies $\bar e\ge\delta$.
+The worst loss is at least the mean loss under the displayed draw,
+which is at least $r\bar e/2$.
+\end{proof}
+
+The difference in fixed lengths is at least
+$2r-\lceil r\log_2 3\rceil$ bits. Allowing the hull all unused
+codewords of the shorter fixed length still gives the asymptotic
+loss fraction in part 3. Indeed substitute
+$\log_2 M_{\rm msg}=\lceil r\log_2 3\rceil$ in the entropy bound.
+The right side of the equation defining $\delta$ becomes
+$2-\lceil r\log_2 3\rceil/r$, which converges to $2-\log_2 3$. The absolute hit probability
+gaps
+in this example are small. Dividing by $T=10r\binom{4r}{2}$ makes
+a count loss of order $r$ decay as $r^{-2}$.
+Appendix~\ref{sec:catalogue} shows that the per-request gap vanishes
+uniformly over message budgets for equal groups when $\ln J=o(G)$,
+and can stay positive when $\ln J$ is proportional to $G$.
+The convex hull
+considered here is the hull of compatible \emph{integer} files.
+Dropping integrality in a system of marginal constraints may produce
+a larger set, changing even the first assertion. The distinction for
+communication arises from the inner minimum in \eqref{eq:k}. A menu
+of policies can cover every original file with zero loss while leaving
+a mixture of them without a suitable answer.
+
+\section{Exact answers from local integer tables}\label{sec:exact}
+
+\subsection{Group enumeration and universal actions}
+
+All subsequent procedures first obtain exact local possibilities.
+We give details for small $J$. For each group the Gram matrix and size
+determine all four counts on every pair. Each possible row $x$ consumes
+one unit in one cell of every pair table. Enumerate multiplicities
+of rows as nonnegative integers. If a residual cell has only one row
+type that can supply it, that multiplicity is forced. Otherwise choose
+a row type and branch over zero through the smallest residual among
+the cells it consumes. Remove the chosen type, subtract its contribution,
+and reject negative counts or positive cells without a supplier.
+Accept only a zero residual at the end. By induction each feasible
+histogram follows a unique branch. The size constraint follows from
+any complete pair table. We retain the vector of triple counts from
+each local solution and merge identical vectors for decision queries.
+
+A safe preliminary test can reduce branching. With
+$v(x)=(1,2x_1-1,\ldots,2x_J-1)^\top$, the released statistics give
+$G_g=\sum_{x\in g}v(x)v(x)^\top$. For a row present at least once,
+\begin{equation}\label{eq:psd}
+ (w^\top v(x))^2\le w^\top G_g w\qquad\text{for every integer }w.
+\end{equation}
+A violation excludes the row. This follows by removing one copy and
+using positive semidefiniteness. Approximate regularized inversion
+only proposes $w$, and integers decide the inequality. Failure to
+find a violation leaves the row in the search. Appendix~\ref{app:checks}
+details the numerical bounds and independent checks.
+
+Let $S_{ji}^g$ be the contribution of group $g$ to $S_{ji}$.
+For any two actions define
+\begin{equation}\label{eq:Delta}
+ \Delta_{ji\ell}=\min_{f\in\F}\big(S_{ji}(f)-S_{j\ell}(f)\big)
+ =\sum_g\min_{f_g\in\F_g}\big(S^g_{ji}(f_g)-S^g_{j\ell}(f_g)\big).
+\end{equation}
+The equality uses the product across groups. Within a group it is
+essential to use one histogram for both scores.
+
+\begin{proposition}\label{prop:free}
+Action $i$ is optimal throughout $\F$ in cell $j$ if and only if
+$\Delta_{ji\ell}\ge0$ for every rival $\ell$.
+For the canonical answer, the corresponding threshold is
+$\ind\{\ell<i\}$. If $\Delta_{j\ell i}>0$ for some fixed rival $\ell$,
+action $i$ can be removed even for randomized minimax regret.
+\end{proposition}
+\begin{proof}
+The universal quantifiers over rivals and compatible files commute.
+Strictly beating an earlier rival requires at least one extra hit by
+integrality. In the final case moving any mass assigned to $i$ to
+$\ell$ improves its expected score in every file. Repeated strict
+domination terminates because the action set is finite and strict
+dominance is transitive.
+\end{proof}
+
+This criterion uses a possibly different minimizing file for each
+rival. It is stronger than comparing the minimum of one score with
+the maximum of another. It also identifies cells for which a single
+choice is available at no cost, irrespective of other cells. The
+absence of an action from all oracle maps by itself does not justify
+its removal from a minimax problem. For example, scores
+$(4,0,3)$ and $(0,4,3)$ on two possible states give the third action a
+worst loss of one, while any mixture of the two winners has worst loss
+at least two.
+
+\subsection{The whole response map and the price of a tie}
+
+For a fixed release let $\mathcal C$ be the set of attainable canonical
+maps. Let $\mathcal O(f)$ be all deterministic maps attaining the
+oracle in every cell of file $f$.
+\begin{proposition}\label{prop:code}
+The minimum number of messages for canonical answers is $|\mathcal C|$.
+With any optimal action allowed the minimum is
+\[
+ M_*=\min\{|\mathcal B|:\ \mathcal B\cap\mathcal O(f)\ne\varnothing
+                         \text{ for all }f\in\F\}.
+\]
+The corresponding minimum fixed lengths are $\bits{|\mathcal C|}$
+and $\bits{M_*}$. Randomized decoding cannot reduce either minimum.
+\end{proposition}
+\begin{proof}
+For the canonical rule different maps require different messages.
+Both sides can enumerate the attainable maps and send the rank of
+the desired map. Under arbitrary ties the list of decoded maps must
+meet each $\mathcal O(f)$, which suffices because the encoder knows
+$f$. If a message produces a randomized zero-loss policy on several
+files, every action with positive probability in a cell must be optimal
+on all those files. Choosing one such action per cell produces a
+deterministic map serving the same files. Empty cells allow every
+action in this second problem.
+\end{proof}
+
+\paragraph{Reducing to two contenders.}
+A candidate for the canonical answer must satisfy
+$-\Delta_{j\ell i}\ge \ind\{\ell<i\}$ for all $\ell$. For arbitrary
+ties the threshold is zero. These are necessary tests. They do not
+jointly witness a winner. In our exact releases, each unresolved
+cell has two survivors for the relevant objective. We verify this
+condition separately for each objective and stop if it fails.
+Canonical cells resolved by dropping the tie requirement can be
+omitted in the second problem. On the rest the two survivor sets
+agree in the observed releases. Each remaining cell uses the score
+gap of the later contender over the earlier. After choosing one
+local origin per group, the vector of $k$ gaps satisfies
+\begin{equation}\label{eq:mink}
+ d=d_0+\sum_g z_g,\qquad z_g\in Z_g .
+\end{equation}
+Each $Z_g$ is the set of whole changes induced
+by alternative local histograms through \eqref{eq:base}. Groups with
+only zero changes can be dropped. The candidate reduction concerns
+tractability. Propositions~\ref{prop:free} and~\ref{prop:code} do not
+require two survivors.
+
+\paragraph{Canonical maps.}
+For a binary answer pattern encoded as $s_j\in\{-1,+1\}$, later
+is positive. Its simultaneous feasibility is
+$s_jd_j\ge b_j=\ind\{s_j=+1\}$ for all $j$.
+Define $m_{gj}=\max_{z\in Z_g}s_jz_j$. The equivalent test chooses one
+vector from each group with nonnegative coordinate costs and upper
+budgets
+\begin{equation}\label{eq:packing}
+ \sum_g (m_{gj}-s_jz_{gj})\ \le\
+    s_jd_{0j}+\sum_g m_{gj}-b_j\qquad (1\le j\le k).
+\end{equation}
+Testing each of the $2^k$ patterns and counting the feasible ones
+gives $|\mathcal C|$. In particular, multiplying the numbers of
+individually attainable answers can overstate the number of messages.
+
+For \eqref{eq:packing}, discard choices exceeding a budget, subtract
+unavoidable coordinate minima and remove coordinates whose largest
+remaining total fits. A group offering a zero vector can use it.
+A nonnegative weighting of the budgets gives a necessary scalar
+inequality by summing the minimum weighted cost of each group.
+Reject a violation, then branch exhaustively on a remaining group
+when necessary. Each elimination preserves existence or proves
+infeasibility because all costs are nonnegative. The finite branching
+covers every surviving choice.
+
+\paragraph{Arbitrary ties.}
+On cells still lacking a universal answer, a file forces the signs of
+its \emph{nonzero} gaps and imposes no condition on its zeros. Call a
+partial sign pattern feasible when some file satisfies its strict
+requirements. This uses \eqref{eq:packing} with $b_j=1$ on the selected
+coordinates only. Feasibility is closed under deleting requirements.
+Enumerate all inclusion-maximal feasible partial patterns. Each such
+pattern is the entire list of strict signs of a witness file. Otherwise
+that list would extend it. A codebook is valid precisely when every
+maximal pattern has at least one extension in the codebook. This
+follows since every file's strict signs extend to a maximal pattern.
+
+There are at most $3^k$ partial patterns. All feasible full strict
+patterns are necessary messages. Any remaining maximal patterns
+give a finite set cover problem with $2^k$ candidate answers. One
+can branch on an uncovered pattern and try every extending answer.
+For example, for attainable gap vectors $(1,0),(0,1),(-1,-1)$ the
+only full strict pattern forces two negative answers. One further
+answer choosing both positives suffices and is necessary. The full
+strict patterns alone suffice in each of our 64 releases, as verified
+by testing partial patterns. The example explains why this is a
+property to check.
+
+\section{Worst loss without a supplement}\label{sec:game}
+
+Fix a release. Nature sees the decoder's policy and selects one file
+before any private random draws or requests. It can choose a different
+file against a different policy. Expected regret depends only on the
+marginal action probabilities in each cell. After taking universal
+optima and eliminating strictly dominated actions, suppose there are
+two actions per unresolved cell. In \eqref{eq:mink} write $p_j$ for
+the probability of taking the later one. Put
+$A(d)=\sum_j\pos{d_j}$ and
+\[
+ h(w)=w^\top d_0+\sum_g\max_{z\in Z_g}w^\top z.
+\]
+
+\begin{proposition}\label{prop:support}
+The exact worst loss for a fixed policy in this reduction is
+\[
+ U(p)=\max_d\{A(d)-p^\top d\}
+      =\max_{u\in\{0,1\}^k} h(u-p).
+\]
+The deterministic optimum minimizes $U$ over binary $p$.
+The randomized optimum minimizes it over $[0,1]^k$.
+For any mixture with weights $y_i$ on attainable files with
+gaps $d^i$, the randomized optimum is at least
+\begin{equation}\label{eq:lb}
+ \sum_i y_i A(d^i)-A\left(\sum_i y_i d^i\right).
+\end{equation}
+\end{proposition}
+\begin{proof}
+Subtract the earlier action's score from each cell of \eqref{eq:loss}.
+On any fixed file, $A(d)=\max_{u\in\{0,1\}^k}u^\top d$.
+Interchanging finite maxima over files and maps leaves the support
+of \eqref{eq:mink} in direction $u-p$, namely $h(u-p)$.
+Allowing all binary maps cannot inflate the maximum because each is
+bounded by the oracle on each file. The worst loss dominates the mean
+against any mixture. Minimizing that mean separately in every
+$p_j\in[0,1]$ yields \eqref{eq:lb}.
+\end{proof}
+
+\paragraph{Solving and certifying.}
+For deterministic policies all directions are ternary.
+Precompute $h(w)$ for $w\in\{-1,0,1\}^k$ and use ternary indexing to
+evaluate every policy against all $2^k$ competitors. The search over
+policies includes maps that are never optimal on any one archive.
+
+For randomization, accumulate attainable gap vectors and solve the
+restricted linear program
+\[
+ \min_{p,t} t,\qquad
+ 0\le p\le1,\qquad t\ge A(d^i)-p^\top d^i \quad\text{for all stored }i .
+\]
+Use Proposition~\ref{prop:support} to find a worst file by retaining
+the maximizing choice of each group in a maximizing direction. Add
+its row if it violates the bound. With exact arithmetic and exact
+separation this terminates on a finite set. Once a feasible policy's
+global upper bound equals \eqref{eq:lb} for a mixture of stored rows,
+the value is exact. A dual mixture is a mathematical certificate with
+no assumption about the frequency of the files. We check equality
+using rational arithmetic.
+
+\paragraph{Independent cell benchmark.}
+Let $-\ell_j<0<h_j$ be the attainable extrema of $d_j$. For that cell
+alone, worst loss is $\max\{\ell_j p_j,h_j(1-p_j)\}$.
+The local minimax deterministic answer is the later one if
+$h_j>\ell_j$, with the earlier chosen on a tie. Local randomized
+minimax uses $p_j=h_j/(\ell_j+h_j)$. The sums of separate minima
+are valid upper bounds obtained by allowing a different file per
+cell. Evaluating the same policies with $U$ quantifies the effect
+of requiring a common file. Minimizing $U$ then isolates the effect
+of choosing the policies jointly.
+
+\paragraph{Cost of computation.}
+Let $K$ be the total number of group options, after padding by
+duplicates for the rectangular arrays used in the implementation.
+Each support evaluation costs $O(kK)$ arithmetic operations with a
+nonempty list. The deterministic search uses
+$O(3^k kK+4^k)$ operations, including the pairwise lookups.
+The randomized separation step costs $O(2^k kK)$ per iteration, in
+addition to the linear program and exact checks. These counts
+exclude bit complexity, local enumeration, and feasibility search
+for communication. The latter may explore a product of group option counts
+$|Z_g|$ for each candidate sign pattern, and covering can require
+a further combinatorial search. Local histograms alone range over
+at most $\binom{n_g+2^J-1}{2^J-1}$ possibilities before imposing
+the counts. We make no large-catalogue runtime claim.
+
+\begin{corollary}\label{cor:price}
+Suppose the decoder may buy a complete answer once after seeing the
+release and before any requests, at a known charge $c\ge0$ in
+hits per request. No later learning is allowed. Write
+$R=V_1(\F)/T$ for randomized regret without the supplement.
+The minimum worst cost is $\min(c,R)$.
+\end{corollary}
+\begin{proof}
+For any purchase probability $a$, conditional on buying the loss is
+just $c$. Conditional on declining, the decoder uses a policy on the
+original information. The optimal worst cost is $ac+(1-a)R$ because
+the premium is the same on all files and the purchase coin is private.
+Minimization over $a$ proves the claim.
+\end{proof}
+
+The charge here is for resolving the entire file's decisions. Selecting
+information after seeing a cell, tracking feedback, or pricing each
+bit separately defines a different decision.
+
+\section{Study design and the limits of interval methods}\label{sec:study}
+
+\paragraph{Files and draws.}
+We use the ten dense questions of Jester Dataset 1
+\cite{goldberg,jester}. Volumes 2 and 3 have 23,494 and 24,904 rows
+complete on questions 5, 7, 8, 13, 15, 16, 17, 18, 19 and 20.
+We exclude rows with a missing code 99 on any of these questions,
+keep repetitions, and use a strictly positive rating as one.
+These files had been opened in earlier work. The partition experiment
+is retrospective on each fixed file. The initial interval comparisons,
+permutation seeds and encoding costs were recorded in the research
+repository before evaluating the new draws. The ten-column bounds,
+exact enumeration, map lengths, games and price examples were added
+after inspecting the initial results. There is no new holdout.
+
+For each nominal group size $b=8,16,\ldots,1024$ in powers of two,
+let $G=\lfloor N/b\rfloor$. Permute the rows uniformly and split them
+into balanced groups of sizes differing by at most one. There are
+32 independent draws per file per scale. Each decoder sees a single
+release. Standard errors (SEs) divide the sample standard deviation of
+the 32 results by $\sqrt{32}$. Paired SEs use differences on the same
+permutation. These SEs describe the randomized design on the fixed
+file. All $45N$ row and input-pair combinations have equal weight in
+the workload. The full-file oracle has hit probabilities 56.3452\%
+and 54.5443\%. The proportion of requests with a certified best
+decision can far exceed those hit probabilities.
+
+\paragraph{Bits.}
+The global Gram and sizes are common side information. The group
+payload omits one largest group $g_*$ and stores
+\[
+ B=55\sum_{g\ne g_*}\bits{(n_g+1)}
+\]
+bits in fixed-width fields. A matched sample stores the first
+$\min(N,\lfloor B/10\rfloor)$ rows of the same permutation in ten
+bits each. No membership or row identifier is required. This is a
+comparison of representation lengths. Recovering actual people,
+deploying a mobile system and charging for access to a record are
+outside the experiment.
+
+\begin{table}[htbp]
+\centering
+\caption{Fixed-width representation lengths in bits, conditional on
+the pooled matrix where needed. The final two rows show the cost of
+the assumed releases. The other rows are alternative encodings for
+different sets of queries.}
+\label{tab:cost}
+\smallskip
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Representation & Volume 2 & Volume 3\\
+\midrule
+180 fixed actions at three bits each & 540 & 540\\
+120 triple counts at 15 bits each & 1,800 & 1,800\\
+$2^{10}$ histogram counts at 15 bits each & 15,360 & 15,360\\
+All complete binary rows & 234,940 & 249,040\\
+Group matrices at $b=64$ & 140,910 & 149,380\\
+Group matrices at $b=8$ & 645,700 & 684,640\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:cost} gives several direct encodings. The answer map
+alone suffices even if the recipient discards the pooled matrix. Triple counts also permit different
+shortlists with the same two inputs. The fixed-width histogram can
+serve still other workloads. The pooled matrix itself would cost
+another 825 bits in the same encoding. None of these simple lengths
+is claimed minimal. The \emph{conditional} optimality in
+Proposition~\ref{prop:code} applies once the group data already exist.
+
+\subsection{The initial comparison}
+
+For every triple, use \eqref{eq:base} and the four fixed input cell
+counts $m_r$. Requiring the corresponding score $K_r(h)$ to be in
+$[0,m_r]$ gives an exact integer interval for $h$ on three columns because
+every admissible $h$ gives a nonnegative eight-cell table. Constraints
+from the other columns can tighten it.
+
+\begin{enumerate}
+\item \emph{Global control.} Apply these bounds on the pooled matrix.
+For a point prediction, fit maximum entropy on the $2^{10}$ patterns
+subject to the pooled single and pair frequencies by minimizing the
+log-partition dual. The largest signed feature residual is below
+$3\times10^{-8}$ in each file.
+\item \emph{Group bounds (D).} Add the individual three-column
+extrema across groups. Use the midpoint as the point estimate.
+\item \emph{Projection (P).} Intersect D with simultaneous
+randomization intervals from the three choices of which column to
+treat as the outcome. Appendix~\ref{app:projection} gives the estimator
+and proof. The point estimate averages the available role estimates
+and clips to D, falling back to the midpoint when needed.
+\item \emph{Sample (S).} Observe a uniform row sample at the same
+budget cap. Combine its exact counts with deterministic bounds for
+the residual file and a simultaneous interval for the population
+mean of each three-sign product. Recover a point estimate using
+the sample mean and known pooled pairs, clipped to the deterministic
+range. A complete sample is exact.
+\end{enumerate}
+
+Methods P and S each target simultaneous coverage of the 120 counts
+with probability at least $0.95$ over one random draw. The guarantee
+is separate for each method, file and scale. It does not authorize
+selecting among releases using the outcomes. Deterministic bounds hold
+on the entire fiber. A statistical interval can exclude compatible
+files while covering the actual fixed file with high probability.
+
+A cell is certified by score intervals if some lower endpoint reaches
+every rival upper endpoint. We check \emph{every} candidate. With
+lower bounds $(2,2)$ and upper bounds $(2,5)$, only the second
+candidate is guaranteed. Checking just the first maximum lower bound,
+as in an initial implementation, can miss it. Correcting this check
+left the reported initial certification rates unchanged in the
+512 draws and two pooled controls. For a canonical answer require a
+strict advantage over each earlier rival. The point rule chooses a
+largest estimated score, rounding in count units to seven decimals
+before resolving ties by the original question order.
+
+\begin{table}[!htbp]
+\centering
+\caption{Initial comparisons averaged over 32 partitions per row.
+The three middle columns give the percentage of request mass with some
+optimal action certified by the stated intervals. Loss is the
+\emph{realized} shortfall of the point rule on the original file, per
+million requests. The archive is also the evaluation file.
+D uses deterministic three-column bounds, P adds projection, S uses a
+sample at the same budget cap. The field is \file{advised_certified}
+in \file{summary.csv}. The canonical variant uses
+\file{smallest_certified}.}
+\label{tab:curves}
+\smallskip
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+ & & & & \multicolumn{3}{c}{Certified (\%)} & \multicolumn{2}{c}{Loss per million}\\
+\cmidrule(lr){5-7}\cmidrule(l){8-9}
+Vol. & $b$ & Bits & Rows S & D & P & S & P & S\\
+\midrule
+2 & 8    & 645,700 & 23,494 & 8.43 & 67.47 & 100.00 & 48.3 & 0.0\\
+  & 16   & 403,425 & 23,494 & 0 & 44.25 & 100.00 & 233.9 & 0.0\\
+  & 32   & 241,890 & 23,494 & 0 & 21.23 & 100.00 & 549.6 & 0.0\\
+  & 64   & 140,910 & 14,091 & 0 & 6.39 & 68.20 & 1,158.0 & 53.2\\
+  & 128  & 80,080 & 8,008 & 0 & 0.60 & 49.80 & 2,337.5 & 196.7\\
+  & 256  & 44,550 & 4,455 & 0 & 0 & 31.99 & 4,460.1 & 384.2\\
+  & 512  & 24,200 & 2,420 & 0 & 0 & 15.59 & 8,182.3 & 713.8\\
+  & 1024 & 12,705 & 1,270 & 0 & 0 & 4.50 & 16,290.3 & 1,444.9\\
+\midrule
+3 & 8    & 684,640 & 24,904 & 29.86 & 82.86 & 100.00 & 21.9 & 0.0\\
+  & 16   & 427,625 & 24,904 & 0.99 & 63.86 & 100.00 & 112.2 & 0.0\\
+  & 32   & 256,410 & 24,904 & 0 & 44.86 & 100.00 & 288.8 & 0.0\\
+  & 64   & 149,380 & 14,938 & 0 & 24.76 & 82.32 & 617.4 & 39.4\\
+  & 128  & 84,920 & 8,492 & 0 & 7.34 & 67.23 & 1,387.3 & 87.8\\
+  & 256  & 47,520 & 4,752 & 0 & 0.77 & 52.46 & 3,037.1 & 202.0\\
+  & 512  & 25,850 & 2,585 & 0 & 0.02 & 36.13 & 6,441.3 & 434.1\\
+  & 1024 & 13,915 & 1,391 & 0 & 0 & 19.58 & 13,268.7 & 1,002.9\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The pooled three-column intervals certify zero request mass in both
+files. Their point control, maximum entropy, loses 239.3 and
+50.9 hits per million. These are two evaluations of a specified rule.
+They do not characterize what every decoder could guarantee from the
+pooled matrix. Table~\ref{tab:curves} shows where more precise
+estimation helps and where it fails. At $b=8$ projection raises
+certification far above D, yet the sample budget already buys the
+whole file. At $b=64$, S certifies an extra 61.81 and 57.56 percentage
+points over P (paired SEs 0.24 and 0.47) and reduces point loss by
+1,104.8 and 578.0 per million (paired SEs 52.5 and 43.8). Loss of
+P at $b=64$ even exceeds that of the midpoint of D, which loses
+954.9 and 483.1 per million. At $b=1024$ the certificate for P
+covers zero request mass. The projected point estimates have triple
+frequency RMSEs of 0.01295 and 0.01166, versus 0.00335 and 0.00330
+from S. Under the tested encoding S has lower mean point loss than P at every
+scale on both files.
+
+P covered all 120 triple counts on each of the 512 draws. S missed
+one count on volume 3, $b=512$, replicate 6, and covered all counts
+on the other 511 draws. The missed count did not exclude the canonical
+answer from the candidate sets described below. These observations
+on repeated partitions do not prove coverage.
+
+\subsection{Using all ten columns after inspecting these results}
+
+We tried a computational intermediate step between D and enumeration.
+Retain every row surviving \eqref{eq:psd}. For a triple indicator
+$t(x)$ let $\phi(x)$ consist of the constant and the 55 known single
+and pair features. For any integer vector $a$ and positive integer $q$,
+put $e(x)=qt(x)-a^\top\phi(x)$. Then
+\[
+ a^\top\sum_{x\in g}\phi(x)+n_g\min e
+ \ \le\ q\sum_{x\in g} t(x)\
+ \le\ a^\top\sum_{x\in g}\phi(x)+n_g\max e ,
+\]
+where extrema use all surviving row types. Round inward after
+dividing by $q$ and intersect with D. A least-squares fit proposes the
+integer coefficients. This uses the released table alone. To bound
+work we omit the fit for more than 96 survivors and use D instead.
+
+At $b=8$ this deterministic procedure certifies 94.97\% and 98.34\%
+of request mass. Its midpoint loses just 0.56 and 0.42 hits per
+million on the actual files, with permutation SEs 0.21 and 0.23.
+At $b=16$ the certified fractions fall to 0 and 4.72\%, and at
+$b=32,64$ every group exceeds the fit cutoff. These are failures of
+the tested bounds and cutoff. We did not establish the corresponding
+exact frontier for those larger groups. The small-group result
+prompted us to check how much uncertainty remains after using all
+integer constraints.
+
+\section{What one small-group release actually determines}\label{sec:results}
+
+We ran the exact methods on the 64 releases with $b=8$. Each volume
+2 release has 2,936 groups, six of size nine and the rest of size
+eight. Volume 3 has 3,113 groups of eight. We solve each release
+afresh. No intersection across partitions is allowed.
+
+\begin{table}[htbp]
+\centering
+\caption{Exact results for one release at a time with $b=8$.
+Values give means over partitions with SEs in parentheses, or ranges
+where indicated. A fixed length is rounded up for each release before
+averaging. All lengths are extra bits conditional on the release.}
+\label{tab:maps}
+\smallskip
+\small
+\setlength{\tabcolsep}{5pt}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Quantity & Volume 2 & Volume 3\\
+\midrule
+Global $111$ counts fixed, out of 120 & 0 & 0\\
+Mean count width divided by $N$, times $10^3$ & 0.590 (0.011) & 0.509 (0.009)\\
+Universal optimum, request mass (\%) & 95.959 (0.128) & 98.872 (0.065)\\
+Universal canonical answer, mass (\%) & 95.685 (0.123) & 98.816 (0.059)\\
+Varying canonical cells, out of 180 & 8.188 (0.248) & 2.313 (0.130)\\
+Canonical messages, range & 32--768 & 2--16\\
+Canonical bits & 7.875 (0.214) & 2.313 (0.130)\\
+\midrule
+Cells lacking a universal optimum & 7.656 (0.256) & 2.219 (0.140)\\
+Messages for any optimum, range & 32--652 & 2--14\\
+Bits for any optimum & 7.375 (0.209) & 2.219 (0.140)\\
+Reduction from allowing ties, bits & 0.500 & 0.094\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Every triple can change.}
+We enumerated the feasible histograms of all 193,568 groups across the
+releases. In volume 2, 89,352 of 93,952 groups
+(95.10\%) have a unique histogram. In volume 3 the figure is
+95,082 of 99,616 (95.45\%). No group has more than six possible
+histograms. The release can therefore be quite revealing about the
+contents of small groups. Even so, every global triple in every
+release has at least two attainable counts. To check this it suffices
+to add each group's minimum and maximum separately for the coordinate
+in question. Different triples may need incompatible witnesses.
+
+\paragraph{Most requests have an optimal action in common.}
+Table~\ref{tab:maps} displays the contrast. For the unrestricted
+tie rule the universal mass ranges from 94.44\% to 97.29\% in
+volume 2 and from 98.20\% to 99.47\% in volume 3. Four of the 32
+volume 2 draws lie below 95\%. These are empirical frequencies of
+certified requests. They are unrelated to the 95\% confidence level
+of the interval experiment.
+
+We isolated one source of otherwise avoidable uncertainty by computing
+\emph{exact} separate score endpoints from the same enumerations.
+Comparing these endpoints as independent ranges certifies the
+canonical answer on 94.7731\% and 98.3375\% of requests. Taking
+differences within a common file by \eqref{eq:Delta} adds 0.9114
+and 0.4788 percentage points, strictly improving 28 and 23 of the
+32 draws. This effect survives perfect estimation of each score's
+individual range.
+
+\paragraph{Bits for all answers.}
+Across the 64 distinct problems only 7,975 of 14,612 candidate
+canonical sign patterns were jointly feasible. The totals add
+separate problem sizes. There is no joint code across releases.
+Whole-file compatibility reduces the number of canonical maps
+relative to multiplying the attainable counts per cell in 24 of 32
+and 5 of 32 draws. It saves at least one whole bit in only 8 and 0
+draws. In volume 2, replicate 0 admits 184 of 256 combinations, both
+requiring eight bits. Replicate 2 admits 472 of 2,048, saving two bits.
+For replicate 1, dropping the tie convention reduces the message count
+from 280 to 192 and the length from nine to eight. All of these
+lengths require the release as side information.
+
+\begin{table}[htbp]
+\centering
+\caption{Worst expected hits lost per million requests at $b=8$,
+averaged across 32 releases per volume (SE). Only rows marked
+\emph{separate files} allow nature to change the file from cell to cell.
+Rows evaluating a policy on one file always take its own worst file.}
+\label{tab:loss}
+\smallskip
+\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Policy and evaluation & Volume 2 & Volume 3\\
+\midrule
+Local deterministic, separate files & 42.83 (1.93) & 11.80 (0.75)\\
+Local deterministic, one file & 22.94 (0.98) & 9.26 (0.61)\\
+Local deterministic, best local ties on one file & 22.79 (0.98) & 9.26 (0.61)\\
+\textbf{Joint deterministic optimum} & \textbf{22.52} (0.95) & \textbf{9.26} (0.61)\\
+\midrule
+Local randomized, separate files & 28.86 (1.22) & 7.93 (0.48)\\
+Local randomized, one file & 23.60 (0.92) & 7.58 (0.43)\\
+\textbf{Joint randomized optimum} & \textbf{17.80} (0.71) & \textbf{6.37} (0.36)\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Worst loss without further information.}
+Table~\ref{tab:loss} separates changing the adversary from changing
+the policy. Keeping the local randomized probabilities but requiring
+one compatible file lowers the worst loss by 5.25 and 0.36 per
+million on average. Then choosing the probabilities jointly saves
+another 5.80 and 1.21 (paired SEs 0.40 and 0.16), strictly in 32
+and 26 of the 32 draws. Local randomization performs worse on one
+file than the local deterministic rule in 20 and 9 draws. Joint
+randomization improves on the best joint deterministic policy in
+all 64 draws. Joint deterministic optimization still helps in
+7 volume 2 draws after allowing the best choices among ties of
+the local deterministic minimax criterion.
+
+These are exact values per release up to displayed rounding. For
+example, in replicate 0 of volume 2 the deterministic optimum loses
+22 counts in the worst case and the randomized optimum loses
+$36433/2096$. Divide by $1{,}057{,}230$ to obtain rates. The analogous
+values for volume 3 are $11$ and $231/29$ over $1{,}120{,}680$.
+The very low realized losses of some point rules in Section~\ref{sec:study}
+are consistent with these worst cases. The particular original file
+need not be adversarial.
+
+\paragraph{Equal bits can have very different value.}
+Volume 2 replicates 19 and 27 both require eight bits for arbitrary
+optimal answers and both have eight unresolved cells. Their no-message
+randomized worst losses are 10.27 and 25.74 per million, the lowest
+and highest of the 32 draws. In volume 3 the 14 two-bit releases
+range from 2.36 to 10.82 per million. These are selected examples.
+A bit count alone does not determine the value of the supplement.
+
+At a charge of 20 hits per million, chosen after seeing the results,
+using the sum of local randomized bounds suggests buying the full
+supplement on 29 of 32 volume 2 releases. Evaluating that policy on
+one file suggests buying on 25. The joint randomized optimum and
+Corollary~\ref{cor:price} prescribe purchase on 9. The corresponding
+volume 3 counts are all zero. All comparisons require a strictly
+positive advantage to buy. This example concerns worst-case decisions
+with a hypothetical charge and has no measured purchase or pricing data.
+
+\section{What the results support}
+
+The required computation depends on the action under consideration.
+A decoder deciding whether to purchase perfect information can use
+a support calculation to value its fallback against a common file.
+An encoder asked to store exactly enough for perfection needs the
+feasible patterns themselves. Theorem~\ref{thm:gap} shows how convexification preserves the
+first calculation while changing the second.
+
+The experiment offers a limited reason to use this distinction in
+practice. Given an existing release, many recommendations can be
+settled even when every global triple is uncertain. Yet the specified
+group encoding is uneconomical for this workload. At the scale
+where exact analysis succeeded, the budget suffices to store every
+binary rating and the ingestion-time answer map is much smaller
+still. This observation challenges the motivation to build small-group
+tables purely to compress recommendations.
+
+Three limits matter. First, these same-file checks cannot establish
+performance under population drift, selective exposure, new users
+or future policy updates. Second, results depend on the exact set of
+visible counts and the demand model. Missing entries, noisy statistics,
+membership links, auxiliary information or adaptive requests can
+alter the admissible files or the relevant losses. Third, the
+enumerations exploit a ten-column workload and few surviving choices.
+The experiments give no evidence for a real-time large-catalogue
+algorithm. The fixed widths are analytical representation costs.
+The high prevalence of unique local histograms is a reason to avoid
+assigning a privacy guarantee to these aggregates.
+
+\appendix
+\section{Randomization intervals in the initial experiment}\label{app:projection}
+
+This appendix concerns the design distribution of a random partition
+of a fixed file. It gives no prior for the exact calculations in
+Sections~\ref{sec:exact}--\ref{sec:game}. We isolate three columns
+$A,B,C$, with $C$ as outcome, and use counts as in \eqref{eq:base}.
+Write $r$ for one of four input cells. Condition on the input counts
+$m_{gr}$ in each group and the pooled low-order table of these three columns alone. Let
+$m_r=\sum_g m_{gr}$, $a=(C-AC-BC,BC,AC,0)$,
+$K_r=a_r+\sigma_r h$ and $L_{gr}$ be the local count of positives for
+$C$ in cell $r$. For each $r$, the $K_r$ positives are uniformly
+distributed over its $m_r$ slots, independently across the four cells.
+Indeed, fixing the input-cell locations gives independent uniform
+permutations within each cell and the resulting law depends only on
+$m_{gr}$. Empty pooled cells fix $h$ by \eqref{eq:base}. We therefore
+take $m_r>0$.
+
+\paragraph{Unconditional comparison.}
+Steel, Holt and Tranmer \cite[Sec.~2.1]{steel} use variation of
+weighted group means to estimate individual-level covariance.
+For a fixed file an analogous calculation with $X=AB$ and $Z=C$
+in row notation gives, for $G\ge2$,
+\[
+ \widetilde h=N\bar X\bar Z+
+  \frac{N-1}{G-1}\sum_g n_g(\bar X_g-\bar X)(\bar Z_g-\bar Z).
+\]
+Bars denote overall and group averages. Each group is a simple
+random sample without replacement, so the expected product of the
+two centered means is
+$(N-n_g)(h/N-\bar X\bar Z)/(n_g(N-1))$ before conditioning on
+$m_{gr}$. Summing gives $\E\widetilde h=h$. Given proportional input
+counts all $\bar X_g=\bar X$ and this statistic is fixed.
+We next require unbiasedness at the realized input counts.
+
+\paragraph{Projection.}
+A statistic $T_x=\sum_{gr}x_{gr}L_{gr}$ is observable whenever in each
+group its coefficients on occupied cells extend to an affine function
+of the two input bits. Such coefficients form a subspace $\mathcal U$.
+A group with all cells occupied has the single restriction
+$\sum_r \sigma_r x_{gr}=0$, while a group with a missing cell has
+no restriction on its occupied cells. For positive constants $v_r$
+use the inner product $\langle x,y\rangle=\sum_{gr}m_{gr}v_r x_{gr}y_{gr}$
+on occupied cells and put
+\[
+ q_r=\frac{\sigma_r}{m_r v_r},\qquad
+ D=\sum_r\frac1{m_rv_r},\qquad
+ d_g=\sum_r\frac1{m_{gr}v_r},\qquad
+ \lambda=1-D\sum_g d_g^{-1}.
+\]
+Use $d_g^{-1}=0$ in an incomplete group. The projection
+$w=P_{\mathcal U}q$ has entries
+\[
+ w_{gr}=q_r-\frac{D}{d_g}\frac{\sigma_r}{m_{gr}v_r}.
+\]
+This removes the single normal direction of each full group.
+Let $P$ be the projection onto coefficients constant across groups for
+each $r$, and $R=I-P$. Direct summation gives $Pw=\lambda q$,
+$\|w\|^2=\langle w,q\rangle=\lambda D$ and
+$\|Rw\|^2=\lambda D(1-\lambda)$, so $0\le\lambda\le1$.
+
+Since $\E L_{gr}=m_{gr}K_r/m_r$ conditionally,
+$\E T_w=\lambda\sum_r q_r K_r$. For $\lambda>0$,
+\[
+ \widehat h=\frac{T_w}{\lambda D}-\frac{\sum_r q_r a_r}{D}
+\]
+is conditionally unbiased. Moreover, among affine statistics on the
+visible group counts unbiased for every admissible $h$ with at least
+two possible values, it minimizes $\|Rx\|^2$ for the specified weights.
+Indeed $T_x$ has slope $\langle x,q\rangle=1$ under unbiasedness.
+For $x\in\mathcal U$ this gives
+$\langle Rx,Rw\rangle=1-\lambda$, and Cauchy--Schwarz gives
+$\|Rx\|^2\ge (1-\lambda)/(\lambda D)$ for $0<\lambda<1$,
+with equality at $x=w/(\lambda D)$. At $\lambda=1$ the minimum is
+zero. This optimality is specific to the quadratic bound for a
+single role. Actual variance uses the generally unknown weights
+$K_r(m_r-K_r)/(m_r(m_r-1))$ for $m_r>1$, by the covariance of
+sampling without replacement. A singleton contributes zero.
+
+\paragraph{Coverage.}
+Set $v_r=\Gamma_{m_r}$ where $\Gamma_1=1$ and
+\[
+ \Gamma_m=\frac{m(m-s)}{s}\sum_{\ell=m-s}^{m-1}\ell^{-2},
+ \qquad s=\lfloor m/2\rfloor \quad(m\ge2).
+\]
+Apply Lee and Kim \cite[Theorem 1]{lee} to the exchangeable signs
+$2C-1$ within each input cell. Center the weights by their cell means.
+The conditional log moment generating function of $T_x-\E T_x$
+at argument $t$ is at most $t^2\|Rx\|^2/8$, by independence across
+input cells and the factor $1/2$ from using binary indicators.
+Chernoff's bound gives the following two-sided radius at error
+probability $\alpha$, namely
+\[
+ \sqrt{\frac{\log(2/\alpha)(1-\lambda)}{2D\lambda}} .
+\]
+The logarithm here is natural. We use $\alpha=0.05/360$ and intersect
+the three roles for each of 120 triples. Each role conditions on its
+own input counts. Unconditioning each before a union bound gives the
+simultaneous guarantee. No independence across roles or triples is needed. The implementation skips a role when
+$\lambda\le10^{-10}$. Averaging role estimates and clipping the result
+can introduce bias.
+
+For a sample of $s$ rows, let $\overline Z_s$ be the sample mean
+of $(2A-1)(2B-1)(2C-1)$ in row notation. Expanding the product gives
+the point estimate before clipping
+\[
+ \frac{N\overline Z_s+4(AB+AC+BC)-2(A+B+C)+N}{8}.
+\]
+The same theorem applied to a permutation of the $N$ signs with
+weights $1/s$ on the sample and zero elsewhere gives the count radius
+\[
+ \sqrt{\frac{\Gamma_N N(N-s)}{32s}\log(2\cdot120/0.05)}.
+\]
+Intersect with the sample's true triple counts plus the three-column
+bounds on the remaining file. Both statistical methods round inward
+to integer counts after a $10^{-6}$ outward numerical allowance and
+use the deterministic range on a conflicting intersection. The
+coverage statements concern real arithmetic. This tolerance is an
+implementation precaution without a formal floating-point guarantee.
+
+\paragraph{What an interval can encode.}
+Given lower and upper scores $l_{ji},u_{ji}$, keep in each cell all
+actions with $u_{ji}\ge\max_\ell l_{j\ell}$. If there are $c_j$
+candidates in cell $j$, a mixed-radix code uses
+$\lceil\log_2(\prod_j c_j)\rceil$ bits for any map in the product.
+For statistical intervals an encoder with the actual file can add
+a flag and fall back to the 540-bit map if necessary. The length
+then depends on the file. This is separate from the optimal fixed
+lengths for the whole integer fiber. An upper bound on a point
+choice's loss in count units on the coverage event is the sum of
+$\pos{\max_{\ell\ne i_j} u_{j\ell}-l_{ji_j}}$ over cells, where
+$i_j$ is the chosen action. The archived results include this bound,
+interval widths, frequencies of singleton intervals, RMSEs, coverage,
+the candidate code lengths and the actual hit probabilities.
+
+\subsection{When the projection slope vanishes}
+
+The distinction between a single release and its repeated sampling
+law matters even within three columns. Suppose there are at least two
+admissible $h$ values given the \emph{pooled} low-order statistics.
+The projection slope vanishes exactly when
+$m_{gr}=t_gm_r$ with $t_g=n_g/N$ for every $g,r$. Indeed
+$\lambda=0$ is equivalent to $w=0$, and the projection formula
+implies proportional counts in every group. This case rules out
+affine conditional unbiasedness. It can still allow higher degree
+statistics. Here degrees refer to polynomials in the visible
+$Y_g=(C_g,AC_g,BC_g)$, with coefficients allowed to use the conditioning
+information.
+
+\begin{proposition}\label{prop:deg}
+Assume $\lambda=0$ and write $b_r=\sigma_r(m_r-2a_r)$.
+If $G\ge2$ and the $b_r$ differ, the least degree of a conditionally
+unbiased estimator of $h$ is two. If $G\ge2$, all $b_r$ agree, some
+$m_r$ differ and some $t_g\ne1/2$, the least degree is three.
+In all other cases two admissible $h$ values induce the same
+conditional law of all $Y_g$, preventing unbiased estimation.
+\end{proposition}
+
+\begin{proof}
+With one group $Y_1$ is fixed. For $G\ge2$ each $m_r\ge2$ by
+proportionality and integer counts. Each group has
+$\E Y_g=t_g(C,AC,BC)$, independent of $h$. For a chosen group let
+$t=t_g$ and $(Z,X,W)=Y_g-\E Y_g$. Put
+$X_1=X,X_0=Z-X,W_1=W,W_0=Z-W$. For $r=(i,j)$ use
+\[
+ U_r=\frac{(m_r-1)X_iW_j}{t(1-t)},\qquad
+ \E U_r=K_r(m_r-K_r)=a_r(m_r-a_r)+b_rh-h^2 .
+\]
+The shared centered count in $X_i,W_j$ comes from cell $r$.
+Independence eliminates the cross terms, leaving that cell's
+hypergeometric variance. Subtracting two such estimates cancels
+$h^2$ and identifies $h$ when their coefficients differ.
+
+If all $b_r=2\tau$, write $x=h-\tau$. Then
+$K_r=m_r/2+\sigma_r x$. Flipping $C$ maps $x$ to $-x$ and negates
+all centered observations. Hence the first and second moments,
+including cross-group moments, agree at distinct reflected values.
+If some $t\ne1/2$ all $m_r\ge3$, since otherwise integrality and
+positive group fractions force two equal halves. Put
+\[
+ V_r=\frac{\sigma_r(m_r-2)}{1-2t}\, U_r Z,\qquad
+ \E V_r=-2x(m_r^2/4-x^2).
+\]
+In $X_iW_jZ$ only the third centered moment from $r$ remains.
+The formula follows by expanding this moment using the factorial
+moments $(K_r)_s(tm_r)_s/(m_r)_s$ for $s=1,2,3$, with $(a)_s$
+a falling factorial. If $m_r\ne m_{r'}$, then
+$\tau-2(V_r-V_{r'})/(m_r^2-m_{r'}^2)$ is unbiased.
+
+If all $t_g=1/2$ there are two equal groups. Flipping $C$ exchanges
+their visible counts because the pooled totals are fixed and the
+means are their halves. Exchangeability gives identical laws.
+If all $m_r=m_*$ then $a_{11}=0$ implies $\tau=m_*/2$.
+Both $h=0,m_*$ are feasible and each cell has constant labels, so
+the visible observations are deterministic at their common means.
+\end{proof}
+
+The classification concerns the three columns alone. In fact, none
+of the 720 file, input-pair and scale combinations in the study
+permits proportional counts, even before a permutation is drawn.
+The reduced denominator of every $m_r/N$ would have to divide
+each group length. This fails for the observed counts and lengths.
+Consequently the zero-slope cases cannot explain the realized
+differences among methods.
+
+\section{Computation, verification and replication}\label{app:checks}
+
+\paragraph{Integer checks.}
+In \eqref{eq:psd} we propose $w=Bv(x)$ with $B$ obtained by rounding
+$4096(G_g+I/64)^{-1}$ and clipping its entries to $[-2^{18},2^{18}]$.
+For the ten-column files both sides are bounded by
+$n_g(11^2 2^{18})^2<2^{58}$ for $n_g\le128$. The intermediate
+integer products and sums also fit in signed 64-bit arithmetic.
+The affine fit for the ten-column intervals uses $q=2^{20}$ and a
+pseudoinverse with relative cutoff $10^{-9}$, rounds the scaled
+coefficients and caps their magnitudes at $2^{28}$. Each feature
+dot product has at most 56 terms. For the same group-size limit,
+the total and residual bounds fit in signed 64 bits.
+
+\paragraph{Exact decisions.}
+A second local enumeration extends column bit masks with the required
+populations and intersections, ordering rows within tied prefixes.
+It checked each group's multiset of triple vectors, direct hit totals
+and attainable gap increments. A separate row-based search branches
+on suppliers of the remaining pair counts. Global dynamic programming
+over remaining budgets and a separate branch solver using integer
+witnesses agreed with the canonical feasibility calculation.
+For arbitrary ties, two checks independently found 92 minimal partial
+patterns that cannot extend to a feasible full strict pattern, 85 in
+volume 2 and seven in volume 3. All 92 were infeasible even with
+the other signs unconstrained. This establishes the extension
+property used in the observed releases, since a counterexample
+would contain a minimal one.
+
+\paragraph{Exact losses.}
+The initial randomized algorithm used 2 to 22 compatible gap vectors
+per release. Floating-point linear programming proposed active
+constraints. Solving the active equations over the rationals gave a
+policy and a mixture. For each release, the policy was in the unit
+box, the mixture was nonnegative with unit sum, and the global upper
+and mixture lower values in Proposition~\ref{prop:support} agreed
+\emph{exactly}. A separate check with both strategies rounded to
+denominator $Q=10^{12}$ gave upper and lower bounds separated by
+less than $4\cdot10^{-17}$ per request. The implementation verifies
+that the exact strategy denominators used for scaled integer
+calculations are at most $Q$ and that
+\[
+ 4Q\left(\|d_0\|_1+\sum_{g,j}\max_{z\in Z_g}|z_j|\right)<2^{63}.
+\]
+Rational elimination uses arbitrary precision. An independent
+implementation used integer simplex arithmetic and a different
+search over competing files. It reproduced the deterministic and
+rational randomized losses for every release. With $k\le11$ this
+remains a small example of the exponential search.
+
+\paragraph{Additional checks.}
+The code compares canonical feasibility against full enumeration on
+400 small synthetic instances, arbitrary ties and optimum covers
+against 250, and both strategy classes against 250 games with at
+most three uncertain cells, using exact vertex enumeration for the
+randomized values. An independent conditional calculation on 92
+three-column designs tested 2,887 pairs of parameter values and the
+unbiasedness identities on 3,989 values. Six permutations at varied
+scales were replayed by counting all eight outcomes of each triple
+for the initial interval methods. These are software and arithmetic
+checks by research agents. They do not amount to external peer review.
+
+\paragraph{Reproduction.}
+The initial design is \file{partition/plan.md}, revision \file{71c8e3b}.
+Use the code distributed with this draft under
+\file{agents/collaborative-memory/}. SHA-256 prefixes for the
+principal scripts are \file{66d2ee72ab29} (\file{evaluate.py}),
+\file{df70e2ccf56d} (\file{exact_map.py}), \file{3326b039c5b6}
+(\file{exact_weak.py}) and \file{0b5c84be64b8} (\file{minimax.py}).
+Obtain the two original archives from the Jester site \cite{jester}
+and follow \file{aggregation/panel-protocol.md} with
+\file{jester_input.py 2 3}. The reader pins both archive hashes.
+SHA-256 prefixes for the decoded arrays are \file{9dbe43dc5e6d} and
+\file{0576cb0971b2}. Generate each permutation with NumPy
+\file{default_rng([401598, volume, b, rep])}, where replicates range
+from 0 through 31. The largest groups come first.
+
+The study used the locked root project with Python 3.12.16,
+NumPy 2.5.5 and SciPy 1.18.1. With the inputs in place, run the
+following inside \file{agents/collaborative-memory/partition/}.
+The verification programs compare against the archived aggregate
+tables. Fresh outputs go to the designated temporary directory.
+\par\smallskip
+\noindent\begin{minipage}{\linewidth}
+\small
+\begin{verbatim}
+export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 OMP_NUM_THREADS=1
+dest=$(mktemp -d)
+uv run --locked python evaluate.py --out "$dest"
+uv run --locked python enhance.py --volume 2 --out "$dest"
+uv run --locked python enhance.py --volume 3 --out "$dest"
+uv run --locked python exact_map.py --out "$dest"
+uv run --locked python exact_weak.py --out "$dest"
+uv run --locked python minimax.py --out "$dest"
+uv run --locked python first_review.py --replay
+uv run --locked python exact_check.py
+uv run --locked python verify_maps.py --intervals
+uv run --locked python minimax_check.py
+uv run --locked python verify_loss.py
+uv run --locked python check_convex.py
+\end{verbatim}
+\end{minipage}
+
+\noindent
+The study exports aggregate statistics per release. Individual answers,
+memberships, group matrices and the fitted decision maps are omitted.
+
+\input{extension}
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{kurtz} J. Kurtz.
+\href{https://optimization-online.org/wp-content/uploads/2024/09/main-3.pdf}{Bounding
+the optimal number of policies for robust $K$-adaptability}.
+\bibitem{boutilier}
+C. Boutilier, R. Patrascu, P. Poupart and D. Schuurmans.
+\href{https://ijcai.org/proceedings/2005/19}{Regret-based utility
+elicitation in constraint-based decision problems}.
+\emph{IJCAI}, 929--933, 2005.
+
+\bibitem{shuttle}
+L. Buzzigoli and A. Giusti.
+\href{https://mpra.ub.uni-muenchen.de/49245/1/MPRA_paper_49245.pdf}{From
+marginals to array structure with the shuttle algorithm}.
+MPRA paper 49245, manuscript dated 2006.
+
+\bibitem{feng}
+S. Feng, B. Glavic and O. Kennedy.
+\href{https://odin.cse.buffalo.edu/papers/2023/VLDB-AUDB-Ranges.pdf}{Efficient
+approximation of certain and possible answers for ranking and window
+queries over uncertain data}.
+\emph{PVLDB} 16(6), 1346--1358, 2023.
+
+\bibitem{fienberg}
+S. E. Fienberg.
+\href{https://www.math.ucdavis.edu/~deloera/MISC/LA-BIBLIO/trunk/Fienberg/Fienberg8.pdf}{Fr\'echet
+and Bonferroni bounds for multi-way tables of counts with applications
+to disclosure limitation}.
+\href{https://www.stat.cmu.edu/tr/tr691/tr691.html}{Carnegie Mellon
+University technical report 691}.
+
+\bibitem{goldberg}
+K. Goldberg, T. Roeder, D. Gupta and C. Perkins.
+\href{https://goldberg.berkeley.edu/pubs/Eigentaste-Info-Retrieval-Journal.pdf}{Eigentaste:\ A constant time collaborative filtering algorithm}.
+\emph{Information Retrieval} 4(2), 133--151, 2001.
+
+\bibitem{jester}
+K. Goldberg and collaborators.
+\href{https://goldberg.berkeley.edu/jester-data/}{Jester Collaborative
+Filtering Dataset}. Dataset 1, files 2 and 3, University of California,
+Berkeley.
+
+\bibitem{hk}
+G. A. Hanasusanto, D. Kuhn and W. Wiesemann.
+\href{https://optimization-online.org/2014/03/4294/}{$K$-adaptability
+in two-stage robust binary programming}.
+Optimization Online, updated 2015.
+
+\bibitem{higbee}
+S. D. Higbee.
+\href{https://arxiv.org/abs/2210.04703v4}{Policy learning with new treatments}.
+arXiv 2210.04703v4, 2025.
+
+\bibitem{koutris}
+P. Koutris, P. Upadhyaya, M. Balazinska, B. Howe and D. Suciu.
+\href{https://homes.cs.washington.edu/~magda/papers/koutris-pods12.pdf}{Query-based data pricing}.
+\emph{PODS}, 2012.
+
+\bibitem{lee}
+S. Lee and I. Kim.
+\href{https://arxiv.org/pdf/2608.04900v2}{A sharper Hoeffding bound
+for weighted sums of exchangeable random variables}.
+arXiv 2608.04900v2, 2026.
+
+\bibitem{mastin}
+A. Mastin, P. Jaillet and S. Chin.
+\href{https://arxiv.org/abs/1401.7043v2}{Randomized minmax regret
+for combinatorial optimization under uncertainty}.
+arXiv 1401.7043v2, 2014.
+
+\bibitem{steel}
+D. G. Steel, D. Holt and M. Tranmer.
+\href{https://publications.gc.ca/collections/collection_2016/statcan/12-001/CS12-001-22-1-eng.pdf\#page=9}{Making
+unit-level inferences from aggregated data}.
+\emph{Survey Methodology} 22(1), 3--16, 1996.
+
+\bibitem{viappiani}
+P. Viappiani and C. Boutilier.
+\href{https://www.cs.utoronto.ca/~cebly/Papers/Viappiani_Boutilier_recsys09.pdf}{Regret-based
+optimal recommendation sets in conversational recommender systems}.
+\emph{RecSys}, 2009.
+
+\bibitem{wakefield}
+J. Wakefield, S. Haneuse, A. Dobra and E. Teeple.
+\href{https://sites.stat.washington.edu/adobra/Files/Papers/wakefield-dobra-et.pdf}{Bayes
+computation for ecological inference}.
+\emph{Statistics in Medicine}, 2011.
+\href{https://doi.org/10.1002/sim.4214}{doi:10.1002/sim.4214}.
+\end{thebibliography}
+\end{document}

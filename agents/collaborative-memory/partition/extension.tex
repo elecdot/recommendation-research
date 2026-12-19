@@ -1,0 +1,226 @@
+\section{Catalogue size and the cost of convexification}\label{sec:catalogue}
+
+For equal group sizes the gap in hits per request vanishes uniformly
+over message budgets if $\ln J=o(G)$. It can stay positive when
+$\ln J$ is proportional to $G$. A bound on the number of policies
+in robust $K$-adaptability
+(\href{https://optimization-online.org/wp-content/uploads/2024/09/main-3.pdf\#page=4}{Kurtz,
+Theorem 2}) assumes concavity in the uncertain parameter. Here the
+oracle in \eqref{eq:loss} makes regret convex and generally nonconcave.
+
+\subsection{A uniform bound for a menu of any size}
+
+Let $m_{gj}$ count rows of group $g$ matching cell $j$, known from
+the release. The bound holds separately for deterministic and
+randomized decoding.
+
+\begin{theorem}\label{thm:rounding}
+For every valid release and $m\ge1$,
+\[
+ 0\le\frac{V_m(\conv\F)-V_m(\F)}{T}
+ \le\frac{\sqrt{\ln(J-2)/2}}{T}
+      \sum_j\sqrt{\sum_g m_{gj}^2}
+ \le\sqrt{2\ln(J-2)}\,\frac{\sqrt{\sum_g n_g^2}}{N}.
+\]
+\end{theorem}
+
+\begin{proof}
+The first inequality follows by inclusion. For $J=3$ there is only
+one action. Otherwise fix any menu $\mathcal P$ of $m$ policies and
+any $f\in\conv\F$. Each component $f_g$ lies in $\conv\F_g$.
+Independently draw $Y_g\in\F_g$ with mean $f_g$. The product structure
+makes $Y=(Y_g)_g$ an admissible integer file. Let $p_Y\in\mathcal P$
+be a best policy for $Y$, breaking ties in a fixed way. Define
+$D_{ji}=S_{ji}(Y)-S_{ji}(f)$ and write $L_j$ for the summand
+of \eqref{eq:loss} in cell $j$. Then
+\begin{align*}
+ \E\big[L_j(p_Y,f)-L_j(p_Y,Y)\big]
+  &=\max_i S_{ji}(f)-\E\max_i S_{ji}(Y)
+     +\E\sum_i p_{Y,ji}D_{ji}\\
+  &\le \E\max_i D_{ji}.
+\end{align*}
+The first two terms sum to a nonpositive number by convexity. The
+remaining term is bounded pointwise before taking expectations,
+so the policy can depend on the draw. This avoids a union bound
+over the menu.
+
+For a fixed $j,i$, the independent centered group contributions to
+$D_{ji}$ have range lengths at most $m_{gj}$. By
+\href{https://userpages.cs.umbc.edu/lomonaco/f08/643/hwk643/Hoeffding.pdf\#page=10}{Hoeffding's
+lemma (1963, Lemma 2)}, for any $t>0$,
+\[
+ \E\max_i D_{ji}
+ \le t^{-1}\ln\sum_i\E e^{tD_{ji}}
+ \le \frac{\ln(J-2)}{t}+\frac{t}{8}\sum_g m_{gj}^2 .
+\]
+Taking the infimum over $t$ gives
+$\sqrt{\ln(J-2)\sum_g m_{gj}^2/2}$, including for an empty cell.
+Summing over cells and using
+\[
+ \min_{p\in\mathcal P} L(p,f)\le\E L(p_Y,f),
+ \qquad
+ \E L(p_Y,Y)\le\max_{y\in\F}\min_{p\in\mathcal P}L(p,y)
+\]
+gives the claim for a fixed menu. Maximize over $f$ and minimize
+over the menu. For each input pair the four cell counts in group
+$g$ sum to $n_g$, so their squares sum to at most $n_g^2$.
+Cauchy--Schwarz over its four cells gives at most
+$2\sqrt{\sum_g n_g^2}$ per pair in the sum of square roots.
+Finally $T=N\binom J2$.
+\end{proof}
+
+The bound requires the actual convex hull of the integer files.
+If a fractional relaxation adds points beyond this hull, the draws
+with means $f_g$ may cease to exist. The bound concerns normalized
+loss, leaving open a large difference in the resources needed to
+make loss \emph{exactly} zero.
+
+\subsection{A positive gap in hits per request}
+
+A positive fraction of all pairs will ask about the same $r$ local
+decisions. Each candidate can encode a different choice per group.
+Extra groups make the unused input columns suboptimal on these requests.
+
+\begin{theorem}\label{thm:catalogue-gap}
+For each integer $r\ge2$, put $q=2^r$. There is a release with $J=3q$
+columns and $G=9r$ groups of ten rows for which the following hold.
+\begin{enumerate}
+\item On $\F$, the minimum number of messages for perfect answers is
+$3^r$ under either tie convention. On $\conv\F$ the minima are
+$4^r$ with arbitrary optimal actions and $5^r$ for canonical answers.
+\item With no supplement the optimal worst loss is $3rq^2$ in count
+units for either decoder class on either set.
+\item At $m=3^r$, even with randomized decoding,
+\[
+ \frac{V_m(\conv\F)-V_m(\F)}{T}
+ \ge \frac{\delta q}{270(3q-1)}>\frac{\delta}{810},
+\]
+where $\delta$ is as in Theorem~\ref{thm:gap}. Using all codewords of
+the shortest fixed length for the integer files gives a limit
+inferior of at least $\delta/810$ as $r\to\infty$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Columns and groups.}
+List the first $q$ columns as $R_s$ in lexicographic order of
+$s\in\{0,1\}^r$. Next come $A_1,\ldots,A_q$ and $B_1,\ldots,B_q$.
+In each of the first $r$ groups use the local four-column table
+\eqref{eq:construction}. In group $g$, every $A_i$ copies $A$ and
+every $B_i$ copies $B$. Column $R_s$ copies $C$ if $s_g=0$ and $D$
+if $s_g=1$. The released counts force these copies to agree, since
+the number of disagreements between two columns is known. All four
+local columns occur, so each group has exactly the three possibilities
+of \eqref{eq:construction}.
+
+Take $q$ distinct binary words $w_i$ of length $2r$ with Hamming
+distance at least $d=\lceil r/5\rceil$ between any two. To see that
+enough words exist, select greedily and remove each selected word's
+ball of radius $d-1$. Each ball has at most $2^{2r h_2(1/10)}$
+elements, since $(d-1)/(2r)<1/10$. Covering the $2^{2r}$ possible
+words therefore takes at least $2^{2r(1-h_2(1/10))}>2^r$ selections.
+These are the usual greedy code and
+volume bounds
+(\href{https://www.cs.cmu.edu/~venkatg/teaching/codingtheory/notes/notes2.pdf}{Guruswami,
+2010, Lemmas 3 and 5}).
+
+For each coordinate $\ell=1,\ldots,2r$ and each $(u,v)\in\{0,1\}^2$,
+add a group of ten identical rows with
+\[
+ R_s=1\ \text{for all }s,\qquad
+ A_i=u\oplus w_{i\ell},\qquad B_i=v\oplus w_{i\ell},
+\]
+where $\oplus$ denotes addition modulo two. Each of these $8r$ groups
+is completely determined by its column totals. Write $x_g=2t_g-2$
+for the parameters of the first $r$ groups. The feasible set in these
+coordinates is $\{-2,0,2\}^r$ and its convex hull is $[-2,2]^r$.
+
+\emph{Checking the whole workload.}
+An input of two $A$ columns, two $B$ columns or two $R$ columns
+reveals equal or complementary bits in each variable group. Its event
+there is empty or specified by one bit. All scores follow from the
+margins. For inputs $A_i,R_s$, an observed zero on $R_s$ excludes the
+fixed groups. Column $R_{\bar s}$, indexed by the bitwise complement,
+hits every matching row, and the scores of all $R$ columns are known.
+They have priority in a canonical tie. An observed one on $R_s$ gives
+every available $R$ column $20r$ more hits than any $B$ column in the
+fixed groups. Indeed, at each coordinate two fixed groups match the
+$A_i$ bit, and each $B$ column hits exactly one of them. There are
+only $10r$ rows in the variable groups. The scores of all remaining
+$A$ and $R$ columns are known. The argument for $B_i,R_s$ is
+symmetric. Thus each of these inputs has a common canonical answer.
+
+Now fix any pair $A_i,B_j$. Consider its cells in order $00,01,10,11$.
+At each coordinate exactly one fixed group matches, and every $R_s$
+hits it. Each variable group has $a$ matching rows, where $a$ is
+respectively $2,2,3,3$. The best $R_s$ obtains at least $a/2$ hits
+per variable group because each bit of $s$ can be chosen independently.
+Consider a remaining $A$ column. If the observed $A_i$ bit is zero,
+the column misses all matching rows in the variable groups, losing
+at least $ar/2$ hits overall. If it is one, the column misses at
+least $10d$ hits in the fixed groups and can recover at most $ar/2$
+in the variable groups. The same holds for any remaining $B$ column.
+In order, the four losses relative to the best $R_s$ are therefore
+at least $r,r,r/2,r/2$ for every non-$R$ action.
+
+\emph{Counting messages.}
+For each $A_i,B_j$ the local gaps of $D$ over $C$ are
+$(x_g,-x_g,1-x_g,1+x_g)$. The last two cells force different actions
+for any two distinct integer parameter vectors. Sending the vector
+itself suffices. On the hull the four open intervals separated by
+$-1,0,1$ give four distinct strict patterns per coordinate. Their
+products force $4^r$ distinct messages even with arbitrary ties.
+This many suffice since a boundary point may use either adjacent
+pattern and the endpoints may use their neighboring patterns.
+
+For the canonical convention, lexicographic order chooses $C$
+at each tied coordinate independently. The four-cell patterns,
+in increasing order of $x_g$, are
+\[
+ CDDC,\qquad CDDD,\qquad CCDD,\qquad DCDD,\qquad DCCD .
+\]
+The middle one occurs only at zero. The point $-1$ uses the pattern
+to its left and $1$ the one to its right. Thus exactly $5^r$ canonical
+maps occur. Randomization at zero loss must put all its mass on
+acceptable answers, so it cannot merge conflicting requirements.
+
+\emph{No supplement.}
+Take the independent uniform endpoint prior on $x_g=\pm2$.
+For a fixed vector action the smallest possible mean losses per group
+over choices of its bit in the four respective cells are
+$1,1,1/2,1/2$, directly from the gaps. The other actions obey the
+bounds proved above. Hence the expected loss for each $A_i,B_j$
+pair is at least $3r$, also for mixtures. Conversely use $C,C,D,D$
+in the four cells at every coordinate, and common canonical answers
+elsewhere. The loss per pair and coordinate is
+\[
+ |x_g|+\pos{x_g-1}+\pos{-1-x_g}\le3.
+\]
+This proves the value on both sets.
+
+\emph{A supplement of $3^r$ messages.}
+Use the independent uniform four-symbol prior of
+Theorem~\ref{thm:gap}. For each fixed $A_i,B_j$, draw the actions
+in its last three cells from the selected policy. Read the $r$
+bits of an $R$ action and assign an arbitrary bit vector to any other
+action. Decode each coordinate's three bits to a symbol, assigning
+invalid patterns arbitrarily. Each erroneous symbol requires an
+incorrect bit. An $R$ action loses at least $1/2$ per incorrect bit
+by the gaps on the four support points. A non-$R$ action loses at
+least $r/2$ in that cell, enough for all $r$ bits. The entropy
+calculation of Theorem~\ref{thm:gap} therefore gives a mean loss of
+at least $\delta r/2$ for each input pair of this kind. They all
+use the same prior and the same message. Linearity of expectation
+allows summation over the $q^2$ pairs without any independence across
+them. Divide by $T=90r\binom{3q}{2}$ and use $V_{3^r}(\F)=0$.
+For $2^{\lceil r\log_2 3\rceil}$ messages the entropy bound uses
+$2-\lceil r\log_2 3\rceil/r$ in place of $2-\log_2 3$ and yields
+the claimed limit inferior.
+\end{proof}
+
+The bound of $\delta/810$ (about 72.41 hits per million) concerns
+an exponential catalogue with designed groups. The ten-column data
+do not measure this gap. For $r=2,3$, \file{check_convex.py} tests
+the entire menu on the integer points, breakpoints and one interior
+point per interval. It finds $25$ and $125$ canonical maps and
+matches the worst losses of $96$ and $576$ to the endpoint prior.
