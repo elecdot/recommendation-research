@@ -58,7 +58,7 @@ def read(part):
                 for j in range(sheet.nrows))
     else:
         rows = xlsx(book)
-    valid = []
+    valid, complete = [], []
     total = unmatched = 0
     for row in rows:
         if not isinstance(row[0], (int, float)):
@@ -70,12 +70,15 @@ def read(part):
         answers = r[ITEMS]
         if (answers == 99).any():
             continue
-        assert (np.abs(answers) <= 10).all()
-        valid.append(answers)
+        complete.append(answers)
+        if (np.abs(answers) <= 10).all():
+            valid.append(answers)
     panel = np.asarray(valid, dtype="<f8")
     print(part, "rows", total, "count discrepancies", unmatched, "valid", len(panel))
-    if unmatched or len(panel) < 100:
-        raise ValueError("inspect layout before analyzing this source")
+    expected = {3: (54905, 1, 54905, 54905), 4: (7699, 0, 80, 78)}
+    assert (total, unmatched, len(complete), len(panel)) == expected[part]
+    if len(complete) > len(panel):
+        np.save(ROOT / f"later-{part}-signs.npy", np.asarray(complete, dtype="<f8"))
     path = ROOT / f"later-{part}.npy"
     np.save(path, panel)
     print("array sha256", hashlib.sha256(path.read_bytes()).hexdigest())

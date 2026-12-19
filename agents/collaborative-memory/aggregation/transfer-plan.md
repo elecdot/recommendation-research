@@ -43,3 +43,7 @@ uv run --locked python transfer.py later
 ~~~
 
 [Forecasts and comparison code](transfer.py). If the published file layout differs, correct the reader separately and record the discrepancy, retaining these policy and analysis choices.
+
+## Reader amendment before calculating outcomes
+
+The archive inspection after commit 2f337f1 found one row in Dataset 3 with a stated rating count two above its numeric count. All eight requested answers are valid for that row. We use the eight answers exactly as for all other rows. Dataset 4 has only 80 of 7,699 rows complete on the eight indices, two of which include ratings outside the published range. An independent XML count confirmed 7,699 numeric rows of length 159 with no missing cell values other than the published sentinel. The eight items themselves have widely different coverage. We retain the range check, use the 78 in-range rows only as a small-sample diagnostic and also show what happens when using the signs of all 80 complete rows. No alternative question set is substituted. The original reader would have stopped below 100 rows and on a count discrepancy. The amended reader checks the exact counts above. No changes to the policies, splits or planned comparisons.
