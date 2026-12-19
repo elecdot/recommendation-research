@@ -1,0 +1,178 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\definecolor{ink}{HTML}{154563}
+\definecolor{teal}{HTML}{006C66}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=teal,citecolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\operatorname{TV}}
+\setlength{\emergencystretch}{1.5em}
+\title{\bfseries What One Common Response Rate Identifies\\[2mm]\large
+Inference from pair counts in heterogeneous populations}
+\author{Collaborative memory investigation \quad$\cdot$\quad Research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A platform wants to evaluate a rule after keeping only the sum
+of integer features in each of many heterogeneous populations.
+One binary response rate, constant across populations, suffices
+for single and pair counts to identify the entire average profile
+law. The count acts as a random group size and admits an estimator
+using typical groups. For three other binary answers and the
+payoff given by their product, storing only counts incident to
+the common question and all singles requires $B/n^6\to\infty$
+for consistency, where $B$ markets each have $n$ users.
+One more pair count changes the condition to $B/n^5\to\infty$.
+For local classes with different amounts of
+variation in each direction, we give a weighted rank test for the
+minimax rate at every polynomial sample budget. Its upper and
+lower bounds use the same finite coefficient matrix. With all pair
+means common, potentially unknown, a utility of polynomial degree
+four in the reported features has absolute minimax error of order
+$1\wedge n^{3/2}/\sqrt B$ under unrestricted mixing with common reported means.
+Yet allowing all reported means to move by only $1/n$
+can leave a constant error even given the exact single-table law.
+We derive the corresponding classification by degree and distinguish
+support, moment and exact-mean restrictions.
+\end{abstract}
+\section{Which equality does the archive rely on?}
+
+An analyst wants to know the value of a proposed recommendation
+change on a new profile. Old files contain only totals for the same
+features in different markets. The comparison can depend on
+combinations of preferences more complex than any reported feature.
+The row laws are independent draws from a common distribution over
+populations. The target averages a fixed per-row payoff, giving
+equal weight to each new market. Conditional on its market law,
+each old profile is drawn independently.
+
+There are two reasons why the word \emph{same} matters. First, a
+common population frequency can provide its own experiment.
+In a binary survey, if only one person selects an alternative,
+co-occurrence counts involving that alternative reveal all that
+person's answers. Repeating this argument across markets is valid
+when the probability of the alternative is identical in every
+market. The event may be extremely rare, but ordinary realizations
+of the same count allow polynomial extrapolation.
+Second, observing each feature to high empirical accuracy need not
+make it safe to replace a varying population frequency by a constant.
+Relaxing different equalities can change the exponent governing
+the sample size for a given decision.
+
+\paragraph{Three different models.}
+We study these distinctions with finite alphabets, arbitrary mixing
+and identical table sizes. The following assumptions are separate.
+\begin{itemize}
+ \item Section~\ref{sec:weights} gives the analyst a reference law
+ and a box of allowed directions. The widths can differ or vanish.
+ In visible directions they are at most a constant times a standard
+ error. For $B\le n^{K-1}$ and any fixed $K\ge2$, a finite matrix
+ of Taylor coefficients computes the minimax order for the requested
+ utility, and a linear system gives an estimator.
+ \item Sections~\ref{sec:pivot}--\ref{sec:four} first require a single
+ common binary rate, then hold all reported population means fixed.
+ They explain the source of the higher-order information, with
+ matching rates for a star, adaptation to the value of the
+ common rate with four other answers, and an explicit degree-four
+ estimator requiring no supplied means.
+ \item Section~\ref{sec:positive} removes knowledge of the center and
+ permits the reported means to move about their own average. A
+ different algebraic criterion gives rates at radii at least $1/n$
+ under a specified moment condition. In complete binary tables a
+ transition occurs at feature degree four. At this degree and above
+ the obstruction is exact already with an almost sure radius $1/n$.
+\end{itemize}
+All rates allow constants depending on the fixed feature system.
+Degree in the reported features is not generally degree in the original
+items. On a full binary cube with singles and pairs, a product of
+seven or eight different answers first has degree four. It can be
+the difference in hit indicators between recommending a final
+sign by the product of earlier answers and using the opposite rule.
+
+\paragraph{Relation to known results.}
+In convex mixture models the chi-square modulus characterizes linear
+functional estimation up to constants \cite{pw}. Our task is to
+evaluate such a modulus as the kernel, widths and budget change.
+The observed data take values in a lattice with a finite boundary.
+In particular, multiplying two estimated rates or shifting a count
+by one can involve configurations that are not exchangeable or even
+attainable. The weighted test builds a statistic and an adversarial
+pair of mixtures from opposite sides of the same span calculation.
+Taylor cancellations and singularity orders have precedents in
+finite mixtures \cite{ho}. Minimum distinguishing degrees govern
+sample complexity under group actions \cite{bandeira}. The polynomial
+statistics after the logarithmic change of variables are related to
+Wick polynomials \cite{wick}.
+
+Integer relations between count polynomials appear in the
+hypergeometric systems of \cite{mano}. Adjoint perturbations of mixing
+densities are developed in \cite{le}. We require a controlled change
+in a specified payoff even for approximately vanishing directions,
+which costs different amounts along different axes. The proof uses
+the same finite-support lifting idea as the companion work on
+aggregate decisions and on retained majority records. The latter
+also uses a thresholded rank calculation for a special model in
+which the selected action is visible and all lower interactions
+are constrained. Here the data contain only the sums and widths
+can be specified separately.
+
+The use of random group sizes for identification is related to
+ecological regression \cite{mc}. Centered products under common-law
+sampling also appear in learning from label proportions \cite{apple}.
+For repeated batches with lost correspondence see \cite{bi,hang}.
+The moment partition calculation is classical \cite{smith}.
+Our use of a common binary rate ensures independence of one count
+from the entire market law. The equal-rate inference concerns
+\emph{one} prescribed batch size, in contrast to identification
+from all partial sums as in \cite{lin}.
+
+\input{weights}
+\input{anchors}
+\input{four}
+\input{positive}
+\input{binary}
+\input{demonstration}
+
+\newcommand{\preprint}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\begin{thebibliography}{99}
+\small\raggedright\setlength{\itemsep}{1.5pt}
+\bibitem{pw} Y. Polyanskiy and Y. Wu. Dualizing Le Cam's method for
+functional estimation, with applications to estimating the unseens.
+\preprint{1902.05616}.
+\bibitem{ho} N. Ho and X. Nguyen. Singularity structures and impacts on
+parameter estimation in finite mixtures of distributions. \preprint{1609.02655}.
+\bibitem{bandeira} A. S. Bandeira et al.
+Estimation under group actions. Recovering orbits from invariants.
+\preprint{1712.10163}.
+\bibitem{wick} J. Lukkarinen and M. Marcozzi.
+Wick polynomials and time-evolution of cumulants. \preprint{1503.05851}.
+\bibitem{mano} S. Mano and N. Takayama. Algorithm for direct sampling
+from conditional distributions of toric models. \preprint{2110.14992}.
+\bibitem{le} D. Le, N. Bariletto, A. Rinaldo and N. Ho.
+Partial differential equation barriers to identifiability in infinite
+mixture models. \preprint{2608.08597}.
+\bibitem{mc} C. McCartan and S. Kuriwaki.
+Identification and semiparametric estimation of conditional means
+from aggregate data. \preprint{2509.20194}.
+\bibitem{apple} L. Applebaum, T. Dick, C. Gentile, H. Kaplan and
+T. Koren. Optimal learning from label proportions with general loss
+functions. \preprint{2509.15145}.
+\bibitem{bi} H. Bi, B. Schmitzer and T. D. Stier. Density estimation
+from batched broken random samples. \preprint{2602.09833}.
+\bibitem{hang} D. Hang, Y. Tang, R. Wang and X. Wang.
+Two-sample testing with hidden pairing. Calibration and detection.
+\preprint{2612.23593}.
+\bibitem{smith} K. D. Smith. A tutorial on multivariate $k$-statistics
+and their computation. \preprint{2005.08373}.
+\bibitem{lin} J. Lin. A negative answer to a problem of Aldous on
+determination of exchangeable sequences. \preprint{1507.00678}.
+\bibitem{ott} S. Ott and Y. Velenik. Asymptotics of even-even
+correlations in the Ising model. \preprint{1804.08323}.
+\end{thebibliography}
+\end{document}

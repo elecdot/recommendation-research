@@ -1,0 +1,134 @@
+\subsection{The cutoff at feature degree four}\label{sec:binary-high}
+
+For the same complete binary table, the obstruction for higher
+degrees holds in the Laurent polynomial ring itself. In particular,
+allowing a wider range of Taylor degrees cannot remove it.
+
+\begin{corollary}\label{cor:binary-high}
+On the full binary cube with every singleton and pair reported,
+the degree $D$ of \eqref{eq:positive-criterion} for a utility of
+minimum feature degree $d_f\ge2$ is
+\[
+ D=\begin{cases}
+        2,&d_f=2,\\
+        5,&d_f=3,\\
+        \infty,&d_f\ge4 .
+    \end{cases}
+\]
+In the last case, under the assumptions of Theorem~\ref{thm:positive},
+the minimax expected absolute error and the regret at the worst
+known price are both of order one for $h\ge 1/n$ and
+$1\le r\le\infty$, even with the exact law of the table.
+\end{corollary}
+
+\begin{proof}
+The first two cases follow from Lemma~\ref{lem:positive-degree}
+and Corollary~\ref{cor:positive-binary}. Use the even labels
+and $v_A$ from that corollary, writing $H_A=H_{v_A}$ and
+$H=H_\varnothing$. Keep the atom monomials $Z_x$ in the original
+lattice coordinates of Section~\ref{sec:positive}. Equal sums of
+the edge characters for equal numbers of rows still imply equal
+products of these monomials, by the affine change of features.
+Walsh inversion gives
+\[
+ Z_x=H+\sum_{A\ne\varnothing}\chi_A(x)H_A,\qquad
+ H-1\in I,\quad H_A\in I\ (A\ne\varnothing),\quad
+ H_A\in J\ (|A|\ge4).
+\]
+We will show $H_S\in IJ$ for every even $S$ of size at least eight.
+Such a label with $v_S f\ne0$ exists whenever $d_f\ge4$, since a
+character on $2j$ vertices has degree $j$. This would force a
+nonzero value on the zero class in \eqref{eq:positive-criterion}
+at every degree.
+
+\paragraph{A four-row identity.}
+Partition $S$ into four blocks $L_0,L_1,L_2,L_3$ of odd size.
+For a base row $x$ and $\epsilon\in\{-1,1\}^3$ form $x^\epsilon$
+by multiplying the signs in $L_i$ by $\epsilon_i$ for $i=1,2,3$,
+leaving all other signs fixed. If the reference sign changes,
+reverse every sign to restore it. This preserves all even
+characters. Each edge character depends on at most two of the
+three flips, so its sums over the two parity classes agree. Hence
+\[
+ \prod_{\epsilon_1\epsilon_2\epsilon_3=1} Z_{x^\epsilon}
+ -
+ \prod_{\epsilon_1\epsilon_2\epsilon_3=-1} Z_{x^\epsilon}=0 .
+\]
+This uses the binary parity move of
+\href{https://arxiv.org/pdf/math/0308280}{Develin and Sullivant,
+Section~2.1}, equivalently the four-vertex cut relation in
+\href{https://arxiv.org/pdf/math/0606683}{Sturmfels and Sullivant,
+Example~1.1 and Theorem~4.1}, applied to blocks.
+The construction by flipping three disjoint sets is also a
+minimum-volume $[2]$-trade in
+\href{https://arxiv.org/pdf/1810.02296}{Ghorbani et al., Lemma~4}.
+
+Extract the coefficient of $\chi_S(x)$ in this identity.
+The terms with a single nonempty label give $8H^3H_S$, since the
+character picks up $\epsilon_1\epsilon_2\epsilon_3$. Modulo $IJ$
+this equals $8H_S$ because $H^3-1\in I$. In every term with at
+least two nonempty labels, one label of size at least four suffices
+for membership in $IJ$. The only terms left to consider have at
+most four edge labels, whose symmetric difference must be $S$.
+This proves $H_S\in IJ$ for $|S|>8$. For $|S|=8$, the four edges
+must form a perfect matching on $S$.
+
+\paragraph{Canceling the matchings.}
+On the positive parity class the four block signs
+$1,\epsilon_1,\epsilon_2,\epsilon_3$ are the four characters of
+a group of order four. Give each matching edge the character
+obtained by multiplying the two endpoint characters. For a matching
+$P$, the coefficient of $\prod_{e\in P}H_e$ in the positive product
+is the permanent of the four edge character columns, one row per
+flip. In the negative product its coefficient is the opposite,
+since flipping $\epsilon_1$ throughout changes the sign once per
+vertex of $L_1$.
+
+The four edge characters multiply to the trivial character.
+Thus they are four equal, two pairs, or all distinct.
+The permanents in these cases are $24,-8,8$, respectively.
+Indeed, multiplying every column by one common character preserves
+the permanent. For two pairs we may therefore take two columns
+constant one and two equal to a balanced sign vector. The permanent
+is $2!2!(2-4)=-8$. With all four characters present, translating
+the row indices multiplies the columns by signs of product one,
+so the four terms in the expansion along the constant column agree.
+Removing that column and the identity
+row leaves a matrix with diagonal entries $1$ and off-diagonal
+entries $-1$, up to permutation. Its permanent is $1+3-2=2$.
+
+Average the identity over assignments of the vertices of $S$ to
+blocks of the specified sizes. By symmetry each of the $105$
+matchings receives the same coefficient. For a fixed assignment,
+the counts and sum $c$ of the positive permanents are
+\[
+\begin{array}{c|rrr|r}
+ (|L_0|,|L_1|,|L_2|,|L_3|)&
+ \text{Four equal}&\text{Two pairs}&\text{All distinct}&c\\ \hline
+ (1,1,1,5)&0&45&60&120\\
+ (1,1,3,3)&6&63&36&-72
+\end{array}
+\]
+For all distinct characters, exactly one edge is within a block.
+After choosing it, three vertices of a single block must join
+the three remaining singletons. This gives $\binom52 3!$ and
+$2\binom32 3!$ choices. Four equal characters must be nontrivial,
+as the blocks are odd. They pair whole blocks of the same size,
+possible only in the second row, with $3!$ bijections of the triples.
+Subtracting from $7\cdot5\cdot3=105$ gives the middle column.
+
+The two averaged relations are therefore
+\[
+        8H_S+\frac{2c}{105}\sum_{P}\prod_{e\in P}H_e
+                       \equiv0\pmod{IJ},\qquad c=120,-72.
+\]
+Eliminating the common sum gives $H_S\in IJ$ also for eight
+vertices. The risk conclusion follows from
+Theorem~\ref{thm:positive}.
+\end{proof}
+
+This cutoff concerns displacements of the visible means.
+In \eqref{eq:positive-criterion} the functional kills the product
+of \emph{any} hidden direction with a factor of positive order.
+The proof uses that requirement for all labels of size at least
+four, even when the utility itself is a single much larger character.

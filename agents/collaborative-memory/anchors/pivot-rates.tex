@@ -1,0 +1,394 @@
+\subsection{How much can one additional pair count save?}
+\label{sec:pivot-rates}
+
+Return to a single common rate $a=\Pr_p(A=+1)\in[\gamma,1-\gamma]$
+in Section~\ref{sec:pivot}. In a \emph{star} we receive all singles
+and just the pairs incident to $A$. This is equivalent to observing
+$J$ and the two vectors of within-group sums $S_i^+,S_i^-$.
+Consider a product of $d$ other answers, possibly multiplied by the
+pivot. Learning its mean from this release can require a large number
+of markets even though one table law identifies it. One more
+nonpivot pair can reduce this number by a factor of $n$.
+
+\begin{theorem}[Rates for a star and a star with one more edge]
+\label{thm:star}
+Let $X_1,\ldots,X_d$ be the other signs. Take either
+$\prod_i X_i$ or $A\prod_i X_i$ as the payoff. For each fixed $d$
+and sufficiently large $n$, the minimax absolute error at any
+$B\ge1$ has the following orders.
+\begin{enumerate}
+\item For a star with only $a$ common and $d\ge1$, the order is
+$1\wedge n^{3(d-1)/2}/\sqrt B$.
+\item If each $\E_p[X_i\mid A=\pm1]$ is also constant across
+markets for each group, the order for a star with $d\ge2$ is
+$1\wedge n^{(d+\lfloor d/2\rfloor-3)/2}/\sqrt B$.
+Unreported pair means are free to vary.
+\item For $d=3$ with only $a$ common, a star plus any one additional
+pair has order $1\wedge n^{5/2}/\sqrt B$. The complete pair table
+has the same order.
+\end{enumerate}
+The bounds concern the class with unknown common rates. The first
+two lower bounds still apply at any given $a$ in the displayed
+interval, taking the other common means in part 2 to be zero.
+The third lower bound applies at any prescribed $a$ as well. The same
+rates hold for decision regret at price zero.
+\end{theorem}
+
+\paragraph{Proof for the star.}
+Section~\ref{sec:pivot} proved the upper bounds. For the lower bounds
+take $r=1,2$ for parts 1 and 2 respectively, $m=\lfloor d/r\rfloor$
+and $S=\{1,\ldots,d\}$. Fix the negative group's row law to be
+uniform. For the positive group vary the conditional Walsh moments
+$\theta_C$ for $C\subseteq S$, $|C|\ge r$, in a fixed small symmetric
+box about zero. Any remaining nonconstant moments are zero.
+Walsh inversion gives strictly positive laws throughout the box.
+Put $D=\partial_{\theta_S}$ and
+\[
+ F_\theta(t)=1+\sum_{|C|\ge r}\theta_C t_C,\qquad
+ t_C=\prod_{i\in C}t_i .
+\]
+Conditional on $J=j$, the polynomial $F_\theta^j$ is the expected
+product of $1+t_i X_i$ over all positive rows and coordinates.
+Its coefficients determine the law of the positive group sums.
+Indeed a count $b$ of positive responses in coordinate $i$
+contributes $(1+t_i)^b(1-t_i)^{j-b}$. Dividing by $(1-t_i)^j$
+and changing variable to $(1+t_i)/(1-t_i)$ gives an ordinary
+generating function, in each coordinate. The transformation is
+linear and independent of $\theta$.
+
+For every $1\le l\le m$ we construct a pure order-$l$ differential
+operator $D_l$ with fixed polynomial coefficients acting only to
+the right, $D_1=D$, such that
+\begin{equation}\label{eq:star-lift}
+ D_l F_\theta^j=(j-1)_{l-1}\,D F_\theta^j.
+\end{equation}
+Expand $t_S F_\theta^{l-1}$. Each variable occurs between one
+and $l$ times in a monomial, and there are at least $d\ge rl$
+occurrences overall. List the copies of each variable consecutively
+and deal this list cyclically into $l$ boxes. Every box gets at
+least $r$ distinct variables and has no repeats. Thus the monomial
+is $t_{C_1}\cdots t_{C_l}$ with each $|C_i|\ge r$.
+Keeping its coefficient, replace this product by
+$\partial_{\theta_{C_1}}\cdots\partial_{\theta_{C_l}}$.
+Summing the replacements gives $D_l$. Applying it to $F_\theta^j$
+for $j\ge l$ gives $(j)_l F_\theta^{j-l}t_S F_\theta^{l-1}$,
+as required. At $0\le j<l$ both sides vanish.
+
+Use the expansion
+\[
+ q(j)=\left(\frac{j-na}{1-na}\right)^{m-1}
+       =\sum_{l=1}^m c_l(j-1)_{l-1},\qquad
+ L=\sum_{l=1}^m c_l D_l .
+\]
+For $m=1$ take $q\equiv1$. In all cases $c_1=q(1)=1$
+and the coefficients are bounded uniformly in
+large $n$, by finite differences at $1,\ldots,m$. In particular,
+$L1=0$ and $L\theta_S=1$. Write $Q_{\theta,j}$ for the entire
+conditional report law, including the independent negative group.
+By \eqref{eq:star-lift},
+$LQ_{\theta,j}=q(j) DQ_{\theta,j}$.
+
+Take a symmetric uniform density $g$ on the box and a smooth
+probability bump $b$ supported in its interior.
+The two priors $g\pm\delta L^*b$ dominate $g/2$ for small constant
+$\delta>0$, are normalized, and have respective targets $\pm a\delta$.
+Let $\overline Q_j=\int g Q_{\theta,j}$ and
+$\Delta_j=\int b L Q_{\theta,j}$, integrating over $\theta$.
+At $j\ge na/2$ use
+\[
+ \Delta_j=\frac{q(j)}{(j-1)_{m-1}}\int b D_m Q_{\theta,j}.
+\]
+If $r=1$ or $d=2m$, transfer all $m$ derivatives onto the bump
+and the coefficients by integration by parts. The integral is
+bounded pointwise in absolute value by $C\overline Q_j$.
+If $r=2$ and $d=2m+1$, at least one label in each term has size
+at least three. Leave its derivative on the report law and
+transfer the other $m-1$ derivatives. For this remaining label $C'$
+we have
+\[
+ \sum_y
+ \frac{(\partial_{\theta_{C'}} Q_{\theta,j}(y))^2}{Q_{\theta,j}(y)}
+ \le C j^{-1}.
+\]
+Indeed the direction polynomial of the positive group single sums
+vanishes through order two by Walsh orthogonality. Apply
+Lemma~\ref{lem:lift} with one atom factor, $s=3$, and sample size
+$j$. The independent negative group does not change this norm.
+Cauchy--Schwarz gives the same order after integration against any
+fixed bounded multiple of $g$ and changing the denominator to
+$\overline Q_j$. Thus for
+$\eta=\mathbf1\{r=2,\ d\ \text{odd}\}$ and $j\ge na/2$,
+\[
+ \sum_y \frac{\Delta_j(y)^2}{\overline Q_j(y)}
+ \le C q(j)^2 n^{-2(m-1)-\eta}.
+\]
+For $j<na/2$ transfer just $D$ to $b$, giving a constant bound
+since $q$ is uniformly bounded on $[0,n]$. This event has
+exponentially small probability. The binomial central moment bound
+gives $\E q(J)^2=O(n^{-(m-1)})$. The law of $J$ is the same under
+both priors. Their one-market chi-square divergence is therefore
+at most $C\delta^2 n^{-3(m-1)-\eta}$. Take
+$\delta=c(1\wedge n^{(3(m-1)+\eta)/2}/\sqrt B)$ for small constant
+$c$ so that the product total variation is at most $1/2$.
+Two-point testing proves the first two assertions, including
+regret at price zero.
+
+\paragraph{Adding one pair, upper bound.}
+For part 3 relabel the added edge as $23$, with sum $Y_{23}$
+over the entire market. For $0<j<n$ consider
+\[
+ V=\frac{S_1^+ Y_{23}}j,\qquad
+ W=\frac{S_1^+ S_2^- S_3^-}{j(n-j)}.
+\]
+Write $\theta_C^\pm$ for conditional group moments. The functions
+$v(j)=\E[V\mid J=j]$ and $w(j)=\E[W\mid J=j]$ satisfy
+\begin{align*}
+ v(j)&=\E_\Pi\big[\theta_{123}^+
+       +(j-1)\theta_1^+\theta_{23}^+
+       +(n-j)\theta_1^+\theta_{23}^-\big],\\
+ w(j)&=\E_\Pi\big[\theta_1^+
+       \{\theta_{23}^-+(n-j-1)\theta_2^-\theta_3^-\}\big].
+\end{align*}
+For the first equality the positive group contributes one
+same-row term per row and $j-1$ distinct-row terms per row.
+For the second, the two negative sums have the analogous expansion
+and the positive row is separate. Both functions are affine and
+\[
+              \E_\Pi\theta_{123}^+=v(1)-(n-1)w(n-1).
+\]
+Interpolate from two central windows as in Section~\ref{sec:pivot}.
+The two observations have magnitude at most $n$, the extrapolation
+weights are $O(\sqrt n)$ and the second term has an additional
+factor $n-1$. This gives the claimed upper bound after averaging,
+repeating for the negative group, combining with the estimated
+group weights and clipping. We prove the matching lower bound for
+the complete table next.
+
+\subsubsection{A rank test with only one prescribed group proportion}
+
+Here the other reported means can vary by a constant. The
+standard-error restriction in Section~\ref{sec:weights} may fail.
+Let the integer features include a binary group indicator, or
+suppose this indicator is an affine function of them. In each
+market let the positive group probability be a given $a\in(0,1)$.
+Allow arbitrary mixing over the whole fiber with that proportion.
+Use an interior reference $p^0$ there. Assume the utility is
+nonconstant on this fiber.
+
+The feature difference lattice is a direct sum of the lattice of
+within-group differences and the cyclic group generated by one
+cross-group difference $w=\phi(x_+)-\phi(x_-)$. Indeed, two
+such cross-group differences differ by a sum of within-group
+differences, and the linear part of the group indicator takes value
+one on $w$ and zero on every within-group difference. Translate one
+negative-group atom to zero. Use $w$ and an integer basis of the
+within-group difference lattice as coordinates, so the first
+coordinate of the table is $J$. Give the Taylor variable $T=z_0-1$
+of this first coordinate weight one and the remaining variables
+$U_i=z_i-1$ weight two. The weight of a monomial is the sum of the
+weights of its factors with multiplicities.
+
+Let $v_i$ be a basis of the space $\mathcal V_a$ of directions
+having mass zero separately on each group. Put $G_i=H_{v_i}/F_{p^0}$
+as in Section~\ref{sec:weights}. Each has minimum weight at least
+two since it vanishes identically at $U=0$. Define $D_a$ to be the
+least weight through which a linear functional $\Lambda$ on
+nonconstant coefficients can satisfy
+\begin{equation}\label{eq:pivot-criterion}
+ \Lambda(G_i)=v_i f,\qquad
+ \Lambda(G^\alpha)=0 \quad (|\alpha|\ge2),
+\end{equation}
+where all series are truncated through that weight. Use infinity
+if no such weight works. Changing the reference within the fiber
+preserves the criterion by the same substitution as in
+Section~\ref{sec:zero} below, since all directions preserve both
+group masses.
+
+\begin{theorem}[One known proportion]\label{thm:one-known}
+If $D_a$ is finite, the minimax expected absolute error for
+$\E_\Pi pf$ is of order
+\[
+                 1\wedge n^{D_a/2-1}/\sqrt B
+\]
+for sufficiently large $n$ and all $B\ge1$. At $D_a=\infty$ the
+error stays bounded away from zero at every polynomial budget
+$B\le n^C$ with fixed $C$. Both conclusions hold for regret at
+price $p^0 f$ as well. Constants can depend on $a$.
+\end{theorem}
+
+\begin{proof}
+For the upper bound apply \eqref{eq:jetstat} using
+\eqref{eq:pivot-criterion} with weighted truncation. The statistic
+is unbiased since the linear terms have the prescribed values
+and every higher product is killed. The coefficient of $T$ in the
+logarithm of the normalized generating function is $J-na$,
+of fixed-order moment norm $O(\sqrt n)$. Every other nonconstant
+coefficient up to the truncation is bounded by $Cn$ and has weight
+at least two. Exponentiation gives second norm at most $C n^{r/2}$
+at weight $r$. Divide by $n$, average over the markets and clip.
+A comparison with the price gives the regret bound.
+
+For the lower bound suppose separation fails through weight $r-1$,
+$r\ge2$. Put $K=\max(1,\lfloor(r-1)/2\rfloor)$. Linear dependence
+as in Section~\ref{sec:weights} gives a relation
+\[
+ P=\sum_{1\le|\alpha|\le K} c_\alpha H^\alpha F_{p^0}^{K-|\alpha|},
+ \qquad \sum_i c_{e_i}\,v_i f=1 ,
+\]
+where $P$ vanishes at all weights below $r$. Indeed the coefficient
+jet of the linear combination of $G^\alpha$ vanishes there, and
+multiplication by $F_{p^0}^K$ preserves this property. At $r=2$
+one can use a single direction of nonzero slope. With this $P$
+use the operator $\mathcal L_n$ of \eqref{eq:weights-op}.
+It differentiates along the fiber and obeys
+\[
+ \mathcal L_n F_p^n=n F_p^{n-K}P,\qquad
+ \mathcal L_n(p f)=1,\qquad \mathcal L_n1=0 .
+\]
+
+The lifting step must retain the distinction between within-group
+and unrestricted directions. In the Laurent ring let $I=(T,U)$
+and $J_0=(U)$. The ideal $I$ is generated by all differences of
+atom monomials and $J_0$ by differences from within a group.
+This follows from the lattice bases using the product and inverse
+identities for monomial differences. Clearing negative exponents
+and expanding at one yields
+\[
+                       P\in\sum_{2q+l\ge r} J_0^q I^l .
+\]
+Indeed each monomial of sufficient weight contributes with $q$
+factors from $U$ and $l$ factors from $T$. Multiplying by a
+Laurent monomial unit does not change the inclusion.
+
+To check support, fix an anchor $x_0$ and write $Z_x=z^{\phi(x)}$.
+In the algebra generated by $Z_x/Z_{x_0}$ without inverses, use
+the ideals generated by differences of those ratios, with and
+without the group restriction. Inverting the ratios gives the
+original Laurent ring and ideals. Hence multiplication by a monomial
+$M$ in the ratios gives the displayed inclusion for $P/Z_{x_0}^K$
+in the smaller algebra. Remove $M$ using
+$1=M\sum_{i=0}^{r-1}(1-M)^i+(1-M)^r$.
+The last term is already a product of $r$ unrestricted ideal
+factors. Padding by copies of the anchor and proceeding as in
+Lemma~\ref{lem:lift} now preserves each of the $q$ within-group
+differences. Expanding the free factors as $F_p$ plus a sum of
+unrestricted differences can only increase $l$. Thus
+$\mathcal L_n Q_p$ is a fixed finite sum of terms
+\[
+ \frac{n}{(n)_{q+l}} c(p)\,
+ \partial_{u_1}\cdots\partial_{u_q}
+ \partial_{s_1}\cdots\partial_{s_l}Q_p,
+ \qquad 2q+l\ge r ,
+\]
+with fixed polynomial coefficients $c(p)$, $u_i\in\mathcal V_a$,
+and $s_i$ arbitrary mass-zero directions. We view $Q_p$ as a
+polynomial in the row masses when taking these derivatives.
+
+Take the uniform density $g$ on a small symmetric box about $p^0$
+in the fiber, and a smooth probability bump $b$ supported in its
+interior. Write $\overline Q=\int g Q_p$ and
+$\Delta=\int b\mathcal L_n Q_p$. For each displayed term transfer
+the $q$ within-group derivatives to $b c(p)$ by integration by
+parts. Their result is bounded by a fixed multiple of $g$.
+For the remaining $l$ derivatives, the raw-sample score argument
+of Lemma~\ref{lem:lift} gives squared norm at most $C(n)_l$
+before the multiplier. This bound includes $l=0$. Conditioning
+on the table and applying Cauchy--Schwarz to the integral, the
+contribution of a single term to the squared norm with denominator
+$\overline Q$ is at most
+\[
+                C n^{2-2(q+l)} n^l \le C n^{2-r}.
+\]
+The finite sum satisfies the same bound up to constants.
+
+The coefficients of $\mathcal L_n$ and the required fixed-order
+derivatives of those coefficients stay bounded on the box, since
+$n/(n)_j=O(1)$ for $j\ge1$. Thus the densities
+$g\pm\delta\mathcal L_n^* b$ dominate $g/2$ for small constant
+$\delta$. Their masses are one, their targets are $p^0 f\pm\delta$
+and their observed laws are $\overline Q\pm\delta\Delta$.
+With $\delta=c(1\wedge n^{r/2-1}/\sqrt B)$ for small $c$,
+the product total variation is at most $1/2$ as in
+Section~\ref{sec:weights}. Apply two-point testing, using $r=D_a$
+in the finite case and any fixed $r>C+2$ in the infinite case.
+\end{proof}
+
+\subsubsection{The complete pair table with one fixed rate}
+
+Label the pivot by $A$ and the remaining signs by $1,\ldots,d$.
+Use the graph representation with one extra reference vertex of
+constant sign one. Label an edge set by its odd vertices after
+omitting that reference vertex. Thus singleton labels correspond
+to edges at the reference. Let $H_C$ be the high-temperature
+polynomial summing the monomials of simple graphs with label $C$
+as detailed later in Section~\ref{sec:zero}. The tilt variable $t$ for the
+pivot singleton has weight one. Give every other edge variable
+weight two. This preserves the weighted filtration above. Indeed
+in logarithmic coordinates the within-group difference vectors
+annihilate the pivot tilt. The change of basis thus maps each
+weight-two coordinate to a linear combination of weight-two
+coordinates, invertibly on this subspace. The group coordinate
+has nonzero slope on the pivot tilt and can also contain
+weight-two terms. Taking each exponential minus one or applying
+the hyperbolic tangent in each coordinate also preserves the
+weighted filtration in both directions.
+
+With $\mu=2a-1$ use the reference mass
+$2^{-(d+1)}(1+\mu A)$ on each row. In these coordinates the
+generators are
+\[
+       G_C=H_C/F,\qquad F=H_\varnothing+\mu H_A,\qquad
+       C\ne\varnothing,\{A\}.
+\]
+Here $H_A$ denotes the singleton label. Indeed the directions
+$2^{-(d+1)}\chi_C$ with the two excluded labels removed form a
+basis of $\mathcal V_a$, and common factors in the tilt cancel.
+For a target character, Walsh orthogonality demands value one
+on its generator and zero on all the other linear generators.
+
+\paragraph{Completing the proof of Theorem~\ref{thm:star}.}
+Set $d=3$ and $a=1/2$. Use variables $s_i,r_i,w_{ij}$ for
+$X_i, AX_i, X_i X_j$ respectively. Through weight five,
+\[
+        G_{123} \equiv \sum_{i=1}^3 (s_i+t r_i) w_{jk}
+                     \equiv \sum_{i=1}^3 G_i G_{jk},
+        \qquad \{j,k\}=\{1,2,3\}\setminus\{i\}.
+\]
+To get three odd nonpivot vertices with two weight-two edges,
+one edge must meet a single nonpivot vertex and the other must
+join the remaining two. The pivot edge can be used once to
+adjust the boundary. Also $H_\varnothing$ has no nonconstant
+terms below weight five. At weight six the difference contains
+only products of three weight-two variables. In the numerator of
+$G_{123}$ no edge repeats, and the only term of $H_{jk}$ with
+just one edge of weight two is $w_{jk}$. Hence neither side has a term with
+$t^2$ times two weight-two edges. Each remaining cubic monomial
+can be canceled through weight six by the corresponding product
+of three of $G_i,G_{Ai},G_{ij}$, whose respective weight-two
+parts are $s_i,r_i,w_{ij}$. For $G_{A123}$ exchange $s_i,r_i$
+and $G_i,G_{Ai}$ in the calculation. Separation fails through
+weight six for both targets. The lower bound in the proof of
+Theorem~\ref{thm:one-known} at $r=7$ gives the stated order
+$n^{5/2}/\sqrt B$ before truncation for the complete table,
+hence also for the less informative release with one extra edge.
+
+For completeness, fix any admissible $a$. In the preceding
+subtraction replace $G_iG_{jk}$ by
+$G_i(G_{jk}+\mu G_{Ajk})$. In $H_{jk}+\mu H_{Ajk}$
+the terms using one weight-two edge are precisely
+$(1+\mu t)w_{jk}$. As $F=1+\mu t+O_{\rm wt}(4)$,
+the corresponding normalized combination equals $w_{jk}$
+plus terms of weight at least four, with its weight-four
+remainder independent of $t$.
+The terms using two weight-two edges in $H_{123}$ are still
+$\sum_i(s_i+tr_i)w_{jk}$. Thus through weight six, after
+division by $F$ the same cancellation leaves only pure cubics
+in weight-two variables. Use $G_{Ai}$ instead of $G_i$
+for $G_{A123}$. The corrections and the positive reference
+law are uniformly controlled on the compact rate interval.
+\hfill$\square$
+
+For either target the condition for consistency therefore changes
+from $B/n^6\to\infty$ to $B/n^5\to\infty$. This comparison
+keeps the same restriction on the population and changes only
+the counts retained.

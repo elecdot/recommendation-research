@@ -1,0 +1,112 @@
+\section{A finite certificate for a specified model}\label{sec:demo}
+
+The weights give rates. For a specific small system, one can instead
+calculate a finite numerical upper bound without using any asymptotic
+constant. The distinction matters when the right rate still gives
+an interval too wide to act on.
+
+\paragraph{From a statistic to a bound.}
+Let $P(Y)$ be a polynomial chosen by the design, fixed before seeing
+the reports. For a polynomial in the displacement coordinates write
+$\mathcal B(\sum c_\alpha x^\alpha)=\sum|c_\alpha|h^\alpha$.
+With $p=p^0+\sum_i x_i v_i$ and $t_0=p^0 f$, calculate
+\[
+ b=\mathcal B(\E_p P(Y)-p f),\qquad
+ V=\mathcal B(\E_p(P(Y)-t_0)^2).
+\]
+These two expectations are polynomials. For a monomial $Y^\beta$
+use its exact expectation
+$\beta!\,[u^\beta]F_p(e^u)^n$, so each calculation requires only
+a finite expansion. The envelope dominates absolute value on the box.
+Consequently, for any admissible mixture, averaging $P$ over markets
+has absolute bias at most $b$ and variance at most $V/B$, including
+between-market variation. The population expectation is within
+$b+\sqrt{V/(B\alpha)}$ of this estimate with probability at least
+$1-\alpha$ by Chebyshev's inequality.
+Expected absolute error is at most $b+\sqrt{V/B}$.
+One can also use a constant midpoint of the range allowed by the
+public constraints, choosing whichever procedure has the smaller
+bound in advance. Projection of an estimate onto any known interval
+containing the target cannot increase its error.
+
+\paragraph{A three-answer example.}
+Rows are signs $X,Y,Z$, and each market supplies six sums of
+$(X,Y,Z,XY,XZ,YZ)$. Given $X=x,Y=y$, decide whether to switch
+from predicting $-xy$ to $xy$ at price $0.10$. The hidden quantity
+is $T=\E XYZ$. For $d_{xy}=1+x\E X+y\E Y+xy\E XY>0$, the
+conditional hit gain before price is
+\[
+            \frac{T+x\E YZ+y\E XZ+xy\E Z}{d_{xy}}.
+\]
+The expectations use the mean row law. In all simulated markets the
+hidden moment is 0.15. The six public moments fluctuate around
+$(0,0,0.42,0,0.08,0)$ with independent fair shifts of $\pm0.02$
+in the first five positions and no shift in the sixth. Walsh
+inversion gives the eight cell masses, which are strictly positive.
+Take $B=4096$ markets with $n=128$ rows. Use the very same reports
+with three different sets of assumptions supplied to the planner.
+In all cases it is given the above center and the hidden moment may
+vary in $[-1,1]$ subject to feasibility.
+
+The program \texttt{archive.py} works with rational coefficients,
+using logarithmic Taylor coordinates. It orders columns by the exact
+squares of the weights, greedily inserts consistent equations
+until the first conflict, and sets free coefficients to zero.
+It calculates the two envelopes with rational arithmetic and rounds
+square-root bounds outwards. The program assumes feasible tables.
+Its generic input checks concern coordinate ranges and multiplicities.
+We use order $K=2$. The following numerical bounds apply for these
+sample sizes directly. Since $B>n^{K-1}$, we make no matching
+lower-bound claim for the returned rank index in this example.
+
+\begin{center}
+\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Given width & Chosen statistic & Bias bound & MAE bound & Decided\\
+\midrule
+0.10 & Zero & 1 & 1 & 0/4\\
+0.03 & $(S_Z/128-0.42)S_{XY}$ & 0.1269 & 0.15661 & 3/4\\
+0.03, $p(YZ)=0$ exactly & $S_X S_{YZ}/128$ & 0 & 0.02751 & 4/4\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $S_U$ denotes a sum of $U$ over the rows of one market,
+and $p(YZ)$ its population moment within a market.
+Each width bounds each of the six departures in absolute value,
+apart from the stated exact constraint. With the latter constraint
+all cross-row terms in the chosen product vanish in expectation.
+
+For a simultaneous statement in each specified model, allocate error
+0.025 to $T$ and 0.025 to the six mean intervals. A sign sample mean
+with a population displacement bounded by $h_i$ is sub-Gaussian around
+its unconditional mean with variance proxy $1/n+h_i^2$ by two
+successive applications of the bounded-variable exponential inequality.
+Use radius $\sqrt{2(1/n+h_i^2)\log(12/.025)/B}$ for the empirical
+average, intersecting with the supplied limits. Use the joint intervals
+to bound the ratios, allowing the entire range if the denominator
+could vanish. This gives at least 95\% coverage simultaneously in
+the four contexts for each correctly specified model separately,
+with real arithmetic for the ratios. It does not license choosing
+a model after seeing these outputs.
+
+At $(x,y)=(-1,+1)$ the width-0.03 interval for the gain is
+approximately $[-0.523,0.149]$. The last model gives
+$[-0.384,-0.009]$, ruling out a profitable switch.
+The actual conditional gain here is $-0.19$. In this particular
+example the constant prediction $+1$ coincides with the optimal
+actions, so the extra calculation establishes a guarantee and
+does not increase the oracle hit rate. The results demonstrate how
+a known uncertainty set changes the estimator. No evidence for the
+assumed widths is extracted from the same test.
+
+\paragraph{Verification and limitations.}
+The scripts compare 96 computed rank indices to a separate elimination
+implementation and check the estimator mean, second moment and
+envelopes against 504 direct small-law calculations. Separate checks
+cover 405 rank designs, exact integrals of adjoint perturbations,
+105 matchings, 840 star forests, and the mean substitutions for
+28 free coordinates. The finite solver is combinatorial in dimension
+and Taylor order. It is intended to evaluate small mechanisms under
+declared constraints. Neither the rank nor the moment envelope by
+itself measures device costs or validates a model of missing exposure.

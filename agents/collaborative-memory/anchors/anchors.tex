@@ -1,0 +1,251 @@
+\section{What a single common response rate restores}\label{sec:pivot}
+
+A binary question with a common response rate provides a random
+local group size. This is already present in a complete table of
+binary single and pair counts. We make no small-width assumption
+on the other visible rates in this section.
+
+Suppose there are $k$ binary signs. The first sign $A$ has
+$\Pr_p(A=+1)=a$ for \emph{every} market in the support of $\Pi$,
+where $a\in[\gamma,1-\gamma]$, $\gamma>0$. Neither the analyst
+nor the release mechanism needs to know $a$. Write $X$ for
+the other $k-1$ signs. Each market has $n$ independent rows given
+$p$, and supplies the sign Gram table including singles. Let
+$J$ denote the number of positive $A$'s. The table determines
+both $J$ and
+\[
+ S_i^+=\sum_{r:A_r=+1} X_{ri}
+        =\tfrac12\sum_r(X_{ri}+A_r X_{ri}),
+ \qquad S_i^-=\sum_r X_{ri}-S_i^+.
+\]
+Thus the result only requires the counts involving $A$ and singles.
+The count $J$ is independent of the latent law since its conditional
+distribution is always $\operatorname{Bin}(n,a)$.
+
+\begin{theorem}[Implicit random group size]\label{thm:anchor}
+For every $n\ge1$ the exact law of one table identifies the entire
+mean row law $p_*=\E_\Pi p$. For fixed $k,\gamma$ and large $n$
+a row payoff involving the sign $A$ and $d\ge1$ other signs has
+an estimator with expected absolute error at most
+\begin{equation}\label{eq:pivotrate}
+ C\min\{1,n^{3(d-1)/2}/\sqrt B\}.
+\end{equation}
+The bound holds also for payoffs depending only on those other signs.
+The procedure does not need a rare group of size one to appear.
+\end{theorem}
+
+\begin{proof}
+From the exact law obtain $a=\E J/n$. On $J=1$ the single sums within
+the positive class reveal the entire profile of that one row.
+The posterior mixing law on this event is still $\Pi$. Thus the
+revealed distribution is the positive-class conditional law of
+$p_*$, since $a$ is constant. Use $n-J=1$ for the other class.
+Both events have positive probability. Their rarity makes this
+argument alone unsuitable for the sample bound.
+
+Expand the payoff in sign products separately on both classes.
+Consider a nonempty product of $l\le d$ other signs within the positive
+class. Conditional on $p,J=j$, the selected $j$ rows are independent
+with the positive conditional law. Expanding
+$\prod_{i=1}^l S_i^+$ according to equalities of row indices shows
+that its expectation is a polynomial in $j$ of degree at most $l$
+with zero constant term. A partition into $s$ parts contributes a
+multiple of $(j)_s$. The coefficients remain the same across $j$ after
+averaging over $\Pi$. Thus the conditional expectation of
+\[
+                  U_j=\frac{\prod_{i=1}^l S_i^+}{j},\qquad j>0,
+\]
+is a polynomial of degree at most $l-1$ in $j$.
+Its value at one is the conditional row moment of interest.
+
+Use half the markets to estimate $a$ by the mean of $J/n$.
+With probability at least $1-Ce^{-c B}$ the estimate $\widehat a$
+differs by at most $1/\sqrt n$ from $a$, by binomial concentration.
+With $r=l$ windows, take radii $\sqrt n/(4r)$ and centers
+\[
+             n\widehat a+\frac{2s-r-1}{2r}\sqrt n,\qquad s=1,\ldots,r .
+\] On this event and for large $n$ every
+window lies strictly between zero and $n$ and has probability bounded
+below by a constant depending on $k,\gamma$. Indeed Stirling's bounds
+give mass at least $c_{k,\gamma}/\sqrt n$ at each integer in these
+windows. With probability at least $1-C'e^{-c'B}$ the other half
+of the markets contains at least $c'' B$ counts per window. Pair
+the markets into disjoint tuples with one count from each window,
+using only the counts. For each tuple interpolate at one on its
+$l$ count values, averaging the resulting estimates across tuples.
+
+Conditional on the counts the interpolants are unbiased.
+The Lagrange weights have magnitude at most $C_l n^{(l-1)/2}$
+since the nodes are separated by at least $\sqrt n/(2r)$.
+Also $|U_j|\le n^{l-1}$. The average therefore has conditional
+standard deviation at most $C n^{3(l-1)/2}/\sqrt B$.
+Clip to the sign range and use zero if no tuple exists. Repeat
+for the negative class using $n-J$, and weight by $\widehat a$ and
+$1-\widehat a$. The weight estimation costs $O(1/\sqrt{nB})$
+in expectation. This proves \eqref{eq:pivotrate}, with a constant
+rule for small $B$.
+\end{proof}
+
+The sample bound uses a specified pivot. With the exact law and
+$n\ge2$ one can check each proposed pivot for constancy using
+\[
+       \frac{\E[J(J-1)]}{n(n-1)}-(\E J/n)^2
+                    =\operatorname{Var}_\Pi\Pr_p(A=+1).
+\]
+A small observed estimate of this number need not imply equality.
+For instance take a fair market type $s=\pm1$, set
+$\Pr_p(A=+1)=1/2+s\epsilon$ with $0<\epsilon<1/2$, and
+independently in that market take a fair sign $X_1$ and $X_2=sX_1$.
+At $n=2$, $J=1$ occurs with the same probability under either type.
+Naively combining the two one-person conditional laws gives zero
+for the product contrast $AX_1X_2$, whose true mean is $2\epsilon$.
+The width results below quantify how far this can go for a related
+experiment. The aim in this section is a \emph{linear} row utility. Conditioning
+on one positive user need not determine how the optimal rule varies
+between markets.
+
+\paragraph{An improvement when conditional single rates also agree.}
+If all $p$ have the same singles and pairs, every conditional mean
+$\mu_i=\E_p[X_i\mid A=+1]$ is constant across markets. Then the
+standard deviation order for a centered product of $l\ge2$ signs can
+be reduced to
+\[
+                    O\big(n^{(l+\lfloor l/2\rfloor-3)/2}/\sqrt B\big).
+\]
+Indeed use the product of within-class sums of $X_i-\mu_i$.
+Any assignment with a singleton part has conditional expectation
+zero, so the polynomial degree after division by $j$ is at most
+$\lfloor l/2\rfloor-1$. On the central count windows each centered
+sum has bounded $2l$-th norm after division by $\sqrt n$, uniformly
+by bounded independent sampling. After dividing their product by
+$j\asymp n$ this gives $L^2$ norm $O(n^{l/2-1})$. Use
+$\lfloor l/2\rfloor$ windows and multiply by the Lagrange weights.
+
+To avoid knowing the common means, reserve a fixed fraction of
+markets as auxiliaries. In each main product, replace every
+$\mu_i$ by an independent auxiliary estimate $S_i^+/J$ on a
+different market from a central window, never reusing a market
+within or across tuples. Counts alone suffice for allocation and
+still permit order $B$ tuples by changing the fixed constant.
+Given all counts, these estimates are unbiased for $\mu_i$ and
+their $2l$-th centered norms are $O(n^{-1/2})$. The product thus
+retains its conditional expectation and the same second-moment
+order. To recover a raw product, expand around the means. Use
+separate auxiliary markets for the multipliers outside each centered
+product. The centered linear terms have mean zero, and the constant
+terms cost $O(B^{-1/2})$. This proves the same bound for the raw
+moment of degree $l\ge2$. Apply sign-range clipping to the final raw
+moment. A centered product can have magnitude up to $2^l$.
+
+The pivot upper bound need not be the best use of a richer table.
+With the product $Y_{ij}$ of two nonpivot signs summed over rows
+also available, write $Y_A$ for the sum of the pivot signs.
+For independent markets $b,c$ form
+\[
+             Y_{ij,b}\big(Y_{A,b}-(1-1/n)Y_{A,c}\big)/n .
+\]
+The expectation is the three-sign moment because the common pivot
+rate makes the distinct-row and cross-market terms cancel.
+The bracket has second norm $O(\sqrt n)$ and $|Y_{ij,b}/n|\le1$.
+Disjoint pairs give upper error $O(1\wedge\sqrt{n/B})$ here.
+
+\input{pivot-rates}
+\input{pivot-four}
+
+\section{At a fixed common mean}\label{sec:zero}
+
+When all market feature means are exactly the same and supplied to
+the analyst, take $p^0$ on that fiber with positive probability on the entire
+alphabet. First remove any atoms forced to have probability zero by
+the mean constraints, then take a basis of $\ker A$ within the mass-zero space as the active directions in
+\eqref{eq:box}, all with fixed positive widths. One can take widths
+large enough for the full fiber. In the next statement assume $f$
+is nonconstant on the fiber. Let $D_0$ be the first Taylor degree
+admitting a linear functional with
+\begin{equation}\label{eq:zero-criterion}
+ \Lambda[g_i]_{D_0}=v_i f,\qquad
+ \Lambda[g^\alpha]_{D_0}=0\quad(2\le|\alpha|\le D_0).
+\end{equation}
+Use $D_0=\infty$ if no such degree exists. Changing the interior
+reference within the fiber leaves this test unchanged. Indeed
+the generators become $g_i/(1+\sum_j b_jg_j)$, differing by
+products of at least two generators in the finite jet space,
+and the inverse substitution has the same form.
+
+\begin{corollary}\label{cor:zero}
+For finite $D_0$ and sufficiently large $n$, the minimax expected
+absolute error for arbitrary $B$ is of order
+$1\wedge(n^{D_0/2-1}/\sqrt B)$. This is also the order of the regret
+at price $p^0f$ or the worst known price. When $D_0=\infty$ the
+error is bounded away from zero at every polynomial market count
+$B\le n^C$ with constants allowed to depend on $C$.
+\end{corollary}
+
+\begin{proof}
+For finite $D_0$ use \eqref{eq:jetstat} with $K=D_0$ and
+\eqref{eq:zero-criterion}. It is unbiased and has the stated
+variance bound for every $B$. Failure at degree $D_0-1$ gives a
+representation of the last axis by profile columns there.
+Pad this relation to degree $D_0$ using noise columns only at
+$D_0$. Its profile weights are bounded below, and the weight of the
+noise columns is $n^{D_0/2-1}/\sqrt B$. Since a noise column is
+necessary by \eqref{eq:zero-criterion}, the lower proof of
+Theorem~\ref{thm:weights} works at every $B$ with this relation.
+If $D_0=\infty$ choose any fixed $K>C+1$ and use the profile-only
+relation through degree $K$ in Theorem~\ref{thm:weights}.
+\end{proof}
+
+\paragraph{Consequences for binary pair tables.}
+At a fixed common table represent the signs as pair products on
+one extra vertex of constant sign one. A character on $2m$ vertices
+is the product of $2m-1$ signs after choosing one vertex to be the
+reference. This reorientation is reversible on profiles and
+preserves every observable sign moment of degree at most two up to
+permutation. One of the $2m-1$ resulting signs
+can be used as the pivot, since the reference law has full
+support. Take one of the $2m-1$ signs as pivot and $l=2m-2$ in the
+improved bound of Section~\ref{sec:pivot}. For a payoff of minimum
+feature degree $m\ge2$, each of its Walsh terms can be treated
+separately. Hence
+\begin{equation}\label{eq:degree-band}
+                         m\le D_0\le 3m-4 .
+\end{equation}
+Indeed higher-degree Taylor coefficients cannot be needed in view
+of the sample upper bound and Corollary~\ref{cor:zero} at large
+polynomial $B$. For the first inequality take a direction annihilating
+all feature polynomials below degree $m$ with nonzero utility.
+Its linear jet vanishes below that order. For $m=2,3$ the actual
+values are $D_0=m$ since any product of two hidden generators
+already starts at order four. This last conclusion uses the known
+common mean and cannot simply be extended to small displacements.
+
+\paragraph{An extra order can be necessary.}
+For seven binary signs with common uniform singles and pairs,
+the product of all signs has $D_0=5$ even though its minimum
+feature degree is four. Use the complete graph on eight vertices
+including the reference. Tilt a uniform row by
+$\prod_{ij}(1+t_{ij}x_ix_j)$ and write
+$H_A=\sum_{\partial G=A} t^G$ over simple subgraphs with odd vertex
+set $A$. This is the same jet calculation, since the corresponding
+exponential parameters are $\operatorname{arctanh}t_{ij}$ and the
+common normalizer cancels. The hidden generators are
+$H_A/H_\varnothing$ for even $|A|\ge4$. Let $S$ be all eight vertices.
+
+At degree four the target $H_S/H_\varnothing$ is the sum of
+perfect matchings. Summing products of the two generators for
+all ordered four-four splits of $S$ counts each matching six times.
+This proves $D_0>4$. Through degree five, only products of two
+hidden generators can contribute to the target parity after
+projecting onto graphs of boundary $S$. Their labels must be the
+two halves of a four-four split. Average over permutations of
+$S$. The only two simple graph types needed are a matching and
+a three-leaf star together with two isolated edges. The target has
+coefficient one on each. The split sum has coefficients six and
+fourteen respectively. To check the second count, color the star
+edges red or blue. If all three have the same color there is a
+unique color choice for the remaining edges. With one red or one
+blue star edge there are six choices each. Factors of the inverse
+normalizer change neither count, since its nonconstant terms have
+order at least three. Thus the target lies outside the nuisance
+span at degree five. No other linear generator has boundary $S$.
+This proves the claim.

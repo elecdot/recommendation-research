@@ -1,0 +1,362 @@
+\subsection{Four other signs when the common rate approaches one half}
+\label{sec:pivot-four}
+
+An exactly fair pivot can make one payoff easier to estimate and
+another harder. We give a uniform bound that resolves the transition
+even for rates varying with $n$ and $B$. It also shows how to exploit
+the pivot without knowing its rate.
+
+Use five signs $A,X_1,\ldots,X_4$ and the complete table of singles
+and pairs. The only population constraint is that the specified
+pivot satisfies $\Pr_p(A=+1)=a$ in every market.
+Fix $0<\gamma\le 1/2$ and write
+\[
+ \mu=2a-1\in I_\gamma=[2\gamma-1,1-2\gamma],\qquad
+ P=X_1X_2X_3X_4,\qquad C_\mu=(A-\mu)P.
+\]
+The product $P$ uses four answers and has minimum degree two
+in the reported features. For a payoff $f$, write
+$T_f=\E_\Pi pf$ and let $R_\mu(f)$ be the minimax expected absolute
+error for $T_f$ over all mixing laws at the specified $\mu$. Put
+\[
+ S=1\wedge\frac{n^3}{\sqrt B},\qquad
+ H_\mu=1\wedge\frac{n^4}{\sqrt{B(1+n\mu^2)}}.
+\]
+
+\begin{theorem}[A uniform rate and adaptation to the pivot]
+\label{thm:pivot-four}
+For sufficiently large $n$, all $B\ge1$, $\mu\in I_\gamma$
+and $u,v\in\mathbb R$,
+\begin{equation}\label{eq:pivot-four}
+ R_\mu(uP+vAP)\asymp |v|S+|u+\mu v|H_\mu .
+\end{equation}
+The constants depend at most on $\gamma$. The lower bound holds
+even given $\mu$. A single procedure given $u,v,\gamma$ attains
+the upper bound simultaneously at every true $\mu$ without being
+given $\mu$. The same conclusions hold for minimax expected regret
+at price zero.
+\end{theorem}
+
+For a prescribed proportion and a nonzero payoff, the three
+possibilities in the weighted rank test of
+Theorem~\ref{thm:one-known} are
+\[
+ D_a=\begin{cases}
+       8 & u+\mu v=0,\\
+       9 & u+\mu v\ne0,\ \mu\ne0,\\
+       10 & u\ne0,\ \mu=0 .
+      \end{cases}
+\]
+In particular $C_\mu$ is the direction of weight eight.
+For the payoff $P$, consistency is equivalent to
+$B(1+n\mu^2)/n^8\to\infty$. For $AP$ the corresponding condition
+is $S+|\mu|H_\mu\to0$. Taking the worst proportion in a fixed
+interval $I_\gamma$ of positive length gives orders
+$1\wedge n^4/\sqrt B$ for $P$ and $1\wedge n^{7/2}/\sqrt B$ for
+$AP$. If $\gamma=1/2$, the second order reduces to $S$.
+
+\subsubsection{An exact rank certificate for the whole interval}
+
+The function \texttt{uniform\_ranks} in
+\texttt{check\_star\_audit.py} verifies the finite calculation
+below using only integers. Let $e$ run over the fifteen reported
+sign characters $\chi_e$. Work in exponential coordinates $s_e$
+with weight one at $A$ and weight two elsewhere. For any character
+label $C$ define
+\[
+ N_C(s)=2^{-5}\sum_x\chi_C(x)
+                 \exp\left(\sum_e s_e\chi_e(x)\right),\qquad
+ F_\mu=N_\varnothing+\mu N_{\{A\}} .
+\]
+Thus $F_\mu$ corresponds to the reference row law
+$p^0_\mu(x)=2^{-5}(1+\mu A(x))$. The fiber directions are
+$2^{-5}\chi_C$ for $C\notin\{\varnothing,\{A\}\}$. Their normalized
+generators are $N_C/F_\mu$. These coordinates preserve the weight
+filtration as in Section~\ref{sec:pivot-rates}.
+
+At weight cutoff $R$, let $L=\lfloor R/2\rfloor$. Multiply all
+columns by the same unit $F_\mu^L$. Enumerate the multisets of
+$1\le j\le L$ allowed labels and form the columns of derivatives
+at the origin through weight $R$ of
+\begin{equation}\label{eq:pivot-four-columns}
+             N_{C_1}\cdots N_{C_j}F_\mu^{L-j}.
+\end{equation}
+A derivative of $N_C$ is one if the multiset of edges specified
+by the derivative has boundary $C$, and zero otherwise. This
+follows by taking the uniform average of the product of their
+characters with $\chi_C$. In particular repeated edges are allowed.
+Multivariate product rules now give integer polynomials in $\mu$.
+
+Keep only columns whose combined boundary contains all four
+nonpivot vertices. Every monomial of such a column has that
+nonpivot boundary since $F_\mu$ can change only the pivot label.
+The discarded columns have disjoint support. Within this sector
+write $z_R,w_R$ for the single-label columns of $P,AP$. All
+remaining columns have at least two labels and are called nuisance
+columns.
+
+Average over all 24 permutations of the four nonpivot vertices.
+The two targets are invariant and the nuisance family is closed
+under the group. Consequently every relation expressing a target
+combination by nuisance columns survives projection. Conversely,
+a relation among projected columns lifts by replacing each
+nuisance column by the average of all its permutation images.
+On each orbit of monomials the sum of derivatives gives the
+projected coordinate up to a fixed nonzero scaling. Use this
+sum, discard identically zero rows, and remove duplicate columns
+only when they agree as polynomials in $\mu$. Denote the
+compressed nuisance matrix by $M_R$ and retain the notation
+$z_R,w_R$ for the projected targets. Write
+$D_R^{\rm all}=[M_R,z_R,w_R]$ for the resulting matrix.
+
+With $h=\mu^2-1$, the following ranks and designated minors
+certify the needed relations. The dimensions include both targets.
+\begin{center}
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$R$ & Dimensions & Rank upper bounds & Designated minors\\
+\midrule
+7 & $12\times16$ & $\operatorname{rank}D_7^{\rm all}\le11$
+ & order 11 in $M_7$ equals $2$\\
+8 & $31\times40$ & $\operatorname{rank}M_8\le26$
+ & order 26 in $M_8$ equals $1536$\\
+  & & $\operatorname{rank}D_8^{\rm all}\le27$
+ & bordering with $z_8,w_8$ separately\\
+  & & & gives $-9216\mu h,\ 9216h$\\
+9 & $50\times58$ & $\operatorname{rank}M_9\le40$
+ & order 42 equals $-1528823808\,\mu h^4$\\
+10 & $107\times151$ & $\operatorname{rank}M_{10}\le87$
+ & order 89 is nonzero at $\mu=0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both bordered minors at weight eight use the same extra row.
+The last two minors include both target columns. At zero the
+order-89 determinant is $-8470099685326704036789878784$ and
+\begin{equation}\label{eq:pivot-four-zero}
+ \operatorname{rank}M_9=40,\quad
+ \operatorname{rank}[M_9,z_9]=40,\quad
+ \operatorname{rank}D_9^{\rm all}=41 .
+\end{equation}
+
+For clarity, the following procedure verifies the certificate by
+polynomial identities. Take the rows and columns of the designated
+minors from elimination pivots at $\mu=0$, except at weight nine
+where the selection uses $\mu=2$. Hold these choices fixed when
+evaluating the determinants. The following conventions specify
+the choices and signs.
+
+\begin{itemize}
+\item Index labels by the sum of their vertex codes
+$1,2,4,8,16$ for $A,X_1,\ldots,X_4$, respectively. Sort allowed
+labels first by the lowest weight in $N_C$, then by index.
+Visit sorted multisets in lexicographic order, a prefix preceding
+its extensions. Keep the first representative of a duplicate and
+append $z_R,w_R$ last, in that order.
+\item Order variables by singletons, pivot pairs, then nonpivot
+pairs, lexicographically within each group. Encode a derivative
+by $\sum_{i=0}^{14}16^i\beta_i$ for its edge multiplicities
+$\beta_i$. Use the least code in each orbit. Process columns
+in order, reducing by earlier pivots, choosing the least
+remaining nonzero row code as pivot. Use the selected rows
+and columns in pivot order.
+\end{itemize}
+
+Every nuisance column has degree at
+most $L-2$ in $\mu$ and each target has degree at most $L-1$.
+At weight seven, all order-12 minors have degree at most 14.
+At weight eight, the order-27 nuisance minors and order-28 full
+minors have degrees at most 54 and 58. At weight nine the
+order-41 nuisance minors have degree at most 82 and the designated
+order-42 minor has degree at most 86. At weight ten all order-88
+nuisance minors have degree at most 264. Use respectively
+$15,59,87,265$ consecutive integers starting at zero. At each
+node verify the rank upper bounds by integer elimination and
+evaluate the designated polynomial determinants by fraction-free
+elimination. The rank checks give simultaneous vanishing of
+every relevant larger minor at all nodes, hence identically by
+the degree bounds. The same argument verifies the displayed
+polynomial formulas. Only the value at zero is needed for the
+order-89 determinant. Nodes outside the probability range are
+used solely to verify polynomial identities.
+
+\subsubsection{Uniform separation and lower bounds}
+
+\begin{proof}[Proof of Theorem~\ref{thm:pivot-four}]
+First give the estimator the true $\mu$. At weight eight the
+26 selected nuisance columns and $w_8$ span the full column
+space. The ratio of the two bordered determinants gives the
+coefficient of $w_8$ in $z_8$, namely $-\mu$. Hence
+\begin{equation}\label{eq:pivot-eight}
+                     z_8+\mu w_8\in\operatorname{im}M_8.
+\end{equation}
+The inverse of the bordered matrix for $w_8$ is bounded on
+$I_\gamma$. Its last row, extended by zero on unselected rows,
+annihilates all nuisance columns and takes the values
+$(-\mu,1)$ on the two targets. This separates $C_\mu$.
+
+At weight nine and $\mu\ne0$, the order-42 minor supplies a
+functional separating $P$ with norm $O(1/|\mu|)$ by the adjugate
+formula. Its 40 nuisance columns span the nuisance space. At
+weight ten the order-89 minor supplies a bounded functional for
+$P$ throughout a fixed neighborhood of zero. Here the nuisance
+rank bound of 87 ensures that the selected nuisance columns
+again suffice. In all cases composing with projection, clearing
+the denominator, and changing coordinates incurs bounded factors
+uniformly on $I_\gamma$. These constructions and the rank
+obstructions at weights seven, eight and nine give the asserted
+three cases for $D_a$.
+
+For a functional of norm $L_*$ at cutoff $D$, the sample average
+from \eqref{eq:jetstat} has error at most
+$C L_* n^{D/2-1}/\sqrt B$ by the weight bound in
+Theorem~\ref{thm:one-known}. Use weight eight for $C_\mu$.
+For $P$ use weight nine when $|\mu|\ge n^{-1/2}$ and weight
+ten otherwise. The two possible bounds before clipping are
+$O(n^{7/2}/(|\mu|\sqrt B))$ and $O(n^4/\sqrt B)$, respectively.
+Clip the two estimates separately to $[-2,2]$
+and $[-1,1]$, respectively. This yields orders $S$ and $H_\mu$
+and hence the desired upper bound by the identity
+$uP+vAP=(u+\mu v)P+v C_\mu$.
+
+\paragraph{The first lower bound.}
+At weight seven the constant order-11 minor expresses $w_7$
+in nuisance columns with uniformly bounded coefficients.
+After lifting the relation by permutation averaging, its only
+linear label is $AP$. Use the lower bound construction in
+Theorem~\ref{thm:one-known} with first possible weight eight.
+The slope of the perturbation for our payoff is $v$, so the
+two-point argument yields $c|v|S$. In both lower bounds the
+directions preserving group masses are the same at every $\mu$
+and each reference row probability is at least $\gamma/16$.
+The interior box and the smooth bump can thus be chosen uniformly.
+
+\paragraph{One perturbation for the second lower bound.}
+The bound must retain the extra cancellation at $\mu=0$.
+Choose $c^0$ with $M_9(0)c^0=z_9(0)$ using
+\eqref{eq:pivot-four-zero}. At weights eight and nine we have
+the same $L=4$ in \eqref{eq:pivot-four-columns}. Restore the
+common multiset indices at both cutoffs, including zero and
+duplicate columns. A coefficient on a deleted duplicate can be
+assigned to any one representative. Projection to weight eight
+then gives $M_8(0)c^0=z_8(0)$.
+
+Let $J_8(\mu)$ solve on the 26 selected rows and columns of
+$M_8$, assigning zero to unselected coordinates of the solution.
+It is a right inverse on the image of $M_8$ and is polynomial in
+$\mu$ because its determinant denominator is constant. Define
+\[
+ c(\mu)=c^0+J_8(\mu)
+       \big[z_8(\mu)+\mu w_8(\mu)-M_8(\mu)c^0\big].
+\]
+By \eqref{eq:pivot-eight} this gives exact cancellation through
+weight eight and retains $c(0)=c^0$. Lift the averaged columns
+using all 24 permutations. Return to the untruncated expression
+in \eqref{eq:pivot-four-columns} for the combination of the
+two linear columns with coefficients $1,\mu$ minus the nuisance
+combination with coefficients $c(\mu)$. In Laurent coordinates
+this is a linear combination $\mathcal P_\mu$ of products of
+four atom monomials. Its coefficients are polynomial in $\mu$.
+Writing
+\[
+               \mathcal P_\mu=\mathcal P_0+\mu\mathcal R_\mu ,
+\]
+the first term has minimum weight at least ten.
+Each coefficient of the polynomial $\mathcal R_\mu$ in $\mu$
+has minimum weight at least nine, by cancellation through weight
+eight for the whole interval, or equivalently by the polynomial
+identity above.
+
+Apply \eqref{eq:weights-op} with $K=4$ to the full relation at
+the actual $\mu$. This gives a single perturbation with target
+slope $u+\mu v$. In its report difference, both parts of the
+decomposition multiply the same $nF_p^{n-4}$ and are integrated
+over the same box at that $\mu$. The weighted lifting bound in
+Theorem~\ref{thm:one-known} applies separately at weights ten
+and nine, since the lattice and within-group directions are
+independent of the proportion. The finitely many coefficients
+of $\mathcal R_\mu$ give a uniform bound. Thus for the integrated
+report difference $\Delta$ before scaling, with reference
+mixture $\overline Q$ as in that proof,
+\[
+             \sum_y\frac{\Delta(y)^2}{\overline Q(y)}
+                  \le C(n^{-8}+\mu^2 n^{-7}).
+\]
+Here the square of a sum is bounded by twice the sum of squares.
+Scale the adjoint perturbation by $cH_\mu$ for small fixed $c$.
+The resulting densities remain nonnegative and the $B$-market
+total variation is at most $1/2$. This proves a lower bound
+$c'|u+\mu v|H_\mu$. Taking the larger of the two lower bounds
+controls their sum up to a constant. Both pairs of targets are
+symmetric about zero, giving the regret bounds at price zero
+as well.
+
+\paragraph{Adaptation to an unknown common rate.}
+For $B=1$ use zero. Otherwise average the pivot signs over the
+first $\lfloor B/2\rfloor$ markets and clip their mean $b$ to
+$[2\gamma-1,1-2\gamma]$. The pivot counts have the same binomial
+law in every market, giving $\E|b-\mu|\le C/\sqrt{nB}$.
+On the remaining markets use the estimators constructed at $b$,
+with the same cutoff choices and clipping. In particular the
+centered component uses the functional for $(A-b)P$. We check
+their errors against $T_P$ and $T_{C_\mu}$.
+
+On $|b-\mu|\le n^{-1/2}$, condition on $b$ and write $L_b$
+for the chosen functional norm at cutoff $D$. The weight-one
+coefficient of the logarithm of the normalized table series
+is $Y_A-nb$, with fixed-order moment norm $O(\sqrt n)$.
+All remaining nonconstant coefficients through the cutoff
+are $O(n)$. The same exponentiation bound gives conditional
+standard deviation at most $C L_b n^{D/2-1}/\sqrt B$ before
+clipping.
+
+To bound the bias, keep both conditional row laws of each true
+market fixed and write $p_t$ for the row law obtained by giving
+$A$ mean $t$. Denote its exponential generating function by
+$M_{p_t}$ and that of the reference $p_b^0$ by $F_b$.
+The statistic before clipping is unbiased at $t=b$ for the
+payoff used at $b$. Along the segment from $b$ to $\mu$,
+\[
+ \frac1n\frac{d}{dt}\left(\frac{M_{p_t}}{F_b}\right)^n
+ =\left(\frac{M_{p_t}}{F_b}\right)^{n-1}
+      \frac{\partial_t M_{p_t}}{F_b}.
+\]
+The last factor has minimum weight one and bounded coefficients.
+In the logarithm of the first factor, the weight-one coefficient
+is bounded by $n|t-b|\le\sqrt n$ in magnitude, and the others
+are $O(n)$. Hence the derivative after division by $n$ is
+$O(n^{(D-1)/2})$ through weight $D$. The conditional absolute
+bias is at most
+\[
+             C\big(L_b n^{(D-1)/2}+1\big)|b-\mu|.
+\]
+The last term accounts for changing the group weights and the
+centering in the desired payoff. This argument holds the entire
+functional fixed along the segment.
+
+Before integrating in $b$, use the following deterministic
+bounds on the indicated event. For weight eight and weight ten,
+$L_b\le C$. The weight-ten branch also has $1+n\mu^2\le5$.
+On the weight-nine branch
+\[
+            L_b\le C/|b|\le 3C/(|\mu|+n^{-1/2}).
+\]
+These bounds and $\E|b-\mu|\le C/\sqrt{nB}$ give the desired
+rates after clipping. The complementary event has probability
+$O(1/\sqrt B)$ by Markov's inequality, which suffices for the
+two bounded estimates. Write them as $\widehat P\in[-1,1]$ and
+$\widehat C\in[-2,2]$. Their combination satisfies
+\begin{align*}
+ &(u+bv)\widehat P+v\widehat C-(u+\mu v)T_P-vT_{C_\mu}\\
+ &\qquad=(u+\mu v)(\widehat P-T_P)
+        +v(\widehat C-T_{C_\mu})+v(b-\mu)\widehat P .
+\end{align*}
+The final term costs at most $C|v|/\sqrt{nB}$ in expectation,
+including when $u+\mu v=0$. This proves \eqref{eq:pivot-four}.
+Comparing the estimate to zero incurs regret bounded by its absolute
+error.
+\end{proof}
+
+The procedure uses a specified pivot with an exactly common
+rate. Deciding from finite data whether that premise is valid
+requires a separate analysis.

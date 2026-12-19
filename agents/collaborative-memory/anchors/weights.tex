@@ -1,0 +1,259 @@
+\section{An algorithm for different amounts of prior information}
+\label{sec:weights}
+
+Knowing one population frequency, knowing all of them, and knowing
+that each can drift by a different small amount are different
+experiments. We give a finite algorithm for the minimax order at
+any polynomial number of markets in the local model below. Its inputs are the features,
+the requested payoff and the permitted directions and sizes of
+population changes. It requires a specified reference and a bound on each visible
+displacement. The linear system can be large. Section~\ref{sec:pivot}
+considers how to use a single fixed response rate even when all the
+other rates may change freely.
+
+\paragraph{Model.}
+Each independent market draws a row law $p$ on a fixed finite
+alphabet $\mathcal X$ from a common unknown distribution $\Pi$.
+Conditional on it the market supplies the sum $Y$ of
+$\phi(X)\in\mathbb Z^d$ over $n$ independent rows. There are $B$
+markets, all of this size. The variance and bias of an estimator
+are measured across these independent markets and their samples.
+Fix a known interior law $p^0$, and linearly independent real
+mass-zero directions $v_1,\ldots,v_l$. Allow any mixing law supported on
+\begin{equation}\label{eq:box}
+ p=p^0+\sum_i x_i v_i,\qquad |x_i|\le h_i,\qquad p\ge0 .
+\end{equation}
+Write $Ap=\sum_y p_y\phi(y)$ and use widths $0\le h_i\le C$ satisfying
+\[
+                      h_i\|Av_i\|\le C/\sqrt n .
+\]
+Thus for a direction with $Av_i=0$ its width may stay fixed.
+A zero width specifies an exact constraint. The widths are known
+and can vary arbitrarily with $n,B$. The target is $T=\E_\Pi pf$,
+for a fixed real utility $f$ on the alphabet. Put $a_i=v_i f$.
+All implicit constants may depend on the fixed model, $C$ and the
+chosen truncation order, not on the widths, $B$ or $n$.
+
+\paragraph{Constructing the matrix.}
+Choose an integer $K\ge2$. Write
+\[
+ F_p(z)=\sum_y p_y z^{\phi(y)},\qquad
+ H_i(z)=\sum_y v_i(y)z^{\phi(y)},\qquad
+ g_i=H_i/F_{p^0}.
+\]
+All expressions are analytic near $\mathbf1$. Use the nonconstant
+Taylor coefficients in $z-\mathbf1$ through total degree $K$, written
+$[\,\cdot\,]_K$. They are also called the Taylor jet, with the
+constant removed. Let $e_\beta$ denote a unit vector for the coefficient
+indexed by $\beta$. Append one last entry, for the target.
+Form the following finite list of weighted columns.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Index & Column & Weight\\
+\midrule
+$1\le|\alpha|\le K$ in $l$ variables &
+$\displaystyle U_\alpha=\big([g^\alpha]_K,\ a_\alpha\big)$ &
+$\displaystyle s_\alpha=n^{|\alpha|-1}\prod_i h_i^{\alpha_i}$\\[2mm]
+$1\le|\beta|\le K$ in $d$ variables &
+$N_\beta=(e_\beta,0)$ &
+$\displaystyle t_\beta=n^{|\beta|/2-1}/\sqrt B$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $a_\alpha=a_i$ for $\alpha$ the $i$th unit vector and
+zero otherwise. Skip zero-weight columns.
+Insert columns in decreasing order of weight until their real
+linear span contains $e_*=(0,\ldots,0,1)$. Call the last weight
+$R_K$, or set $R_K=0$ if this never happens. Equal-weight ordering
+does not change the answer. The columns themselves are fixed.
+
+\begin{theorem}[Finite weighted rank test]\label{thm:weights}
+For all sufficiently large $n$ and $1\le B\le n^{K-1}$ the minimax
+mean absolute error for $T$ is of order $R_K$. The same rate holds
+for minimax expected regret of deciding if $T$ exceeds a known price,
+taking the worst price. The lower bound already holds at the fixed
+price $p^0 f$. The upper bound holds for every $B$.
+When $R_K=0$ the target is known.
+\end{theorem}
+
+Every column has a statistical role. Powers of changes in a single
+market's law create possible bias when the market distribution is
+unknown. Estimating each Taylor coefficient of a normalized table
+costs sampling error. Keeping a term is useful only when its
+information about the target can be separated from these two sources
+of uncertainty. The rule gives an estimator as well as a bound.
+
+\subsection{Estimation by a Taylor coefficient}
+
+Because $e_*$ lies outside the span of columns of weight
+\emph{strictly greater} than $R_K$, a linear functional $\Lambda$ on
+the coefficient coordinates matches the last entry of every such
+column. Indeed, projection discarding the last coordinate is
+injective on this span. There are only finitely many subsets of
+columns, so a bounded choice can be fixed for each possible subset.
+At one table compute
+\begin{equation}\label{eq:jetstat}
+ T_0(Y)=p^0 f+\frac1n\Lambda
+                       \left[z^Y/F_{p^0}^n\right]_K.
+\end{equation}
+The expected ratio inside the functional given $p$ is
+$(1+\sum_i x_i g_i)^n$, so the linear terms should contribute
+$\sum_i a_i x_i$ and all other terms should vanish. Every $g_i$
+has zero constant, so only $|\alpha|\le K$ can enter. The absolute
+bias is bounded by
+\[
+ \sum_{1\le|\alpha|\le K}\frac{(n)_{|\alpha|}}{n\,\alpha!}
+       \prod_i h_i^{\alpha_i}
+       \left|\Lambda[g^\alpha]_K-a_\alpha\right|
+       \le C_K R_K ,
+\]
+where $(n)_j$ is a falling factorial.
+
+The logarithm of the ratio in \eqref{eq:jetstat} has linear part
+$Y-nAp^0$ and all higher coefficients through degree $K$ bounded
+by $C_K n$. The linear part has $2K$-th norm at most $C_K\sqrt n$,
+uniformly in $p$ in \eqref{eq:box}. Its conditional mean has that
+bound by the width assumption. For the centered row sum expand the
+even moment and omit singleton indices. Exponentiating this finite
+series, each order-$j$ coefficient has second moment at most
+$C_K n^j$ by H\"older. The functional has zero weight on every
+coordinate with $t_\beta>R_K$. Thus averaging \eqref{eq:jetstat}
+over $B$ markets costs at most $C_K R_K$ in root mean squared
+fluctuation. This includes the randomness of $p$. Comparison with a
+price costs at most the absolute error. If no positive-weight span
+can contain $e_*$, then every active direction has $a_i=0$ since all
+the noise columns are available for finite $B$.
+
+\subsection{Why nonlinear decoders cannot improve the order}
+
+We need a fact about the exact table distribution at the edge of its
+support. Recode the features by translating one atom to zero and using
+an integer basis of the lattice of differences. This is reversible
+given $n$. Equivalently one works on the torus of this lattice.
+All changes of Taylor coordinates preserve the degree filtration.
+In particular, the span of all noise columns of degrees at least $j$
+is unchanged under the induced invertible change of basis.
+If the original coordinates were redundant, one may restrict the
+series to lattice coordinates first. The discarded directions only
+supply redundant coefficients. To see this explicitly, in logarithmic
+coordinates all the profile polynomials depend on a linear subspace
+of dimension equal to the rank of the differences after cancelling
+the common monomial. Restriction and linear extension on this
+subspace preserve the first nonzero degree.
+
+\begin{lemma}[From a vanished Taylor jet to a likelihood bound]
+\label{lem:lift}
+Let $P$ be a fixed linear combination of products of $K$ atom
+monomials $z^{\phi(x)}$. Suppose it vanishes at $\mathbf1$ to order
+at least $s\ge1$. For $p$ bounded away from zero let $Q_p$ be
+the table law. Write $D_p(y)$ for the coefficient at $z^y$ of
+$n F_p^{n-K}P$. Then on the attainable support, for sufficiently
+large $n$,
+\[
+             \sum_y D_p(y)^2/Q_p(y)\le C n^{2-s}.
+\]
+\end{lemma}
+
+\begin{proof}
+We give the lifting argument to ensure coverage of rare outcomes.
+Put $Z_x=z^{\phi(x)}$. For each anchor atom $a$, the shifted
+$P/Z_a^K$ belongs to the algebra generated by $Z_x/Z_a$ without
+inverses. Its vanishing implies membership in the $s$th power of
+the ideal generated by $Z_x/Z_a-1$ in the full Laurent ring.
+Indeed clear negative exponents and expand at $\mathbf1$. The
+lattice basis gives each coordinate $z_i$ as a product of integer
+powers of the ratios, and the identities for differences of products
+and inverses express $z_i-1$ in the stated ideal.
+Clear the inverse factors in the representation of the power by
+a monomial $M$ in these ratios. Writing $H=P/Z_a^K$ we have
+\[
+ H=MH\sum_{j=0}^{s-1}(1-M)^j+(1-M)^s H .
+\]
+This proves the same ideal membership without inverses since $1-M$
+is in the ideal there. Padding by copies of $Z_a/Z_a$ gives, for some
+common $L\ge K$, a representation of $P Z_a^{L-K}$ by products of
+$s$ atom differences and $L-s$ atom monomials. For sufficiently
+large fixed $J$, every monomial term in $F_p^{J-K}$ contains at
+least $L-K$ copies of some anchor. Hence $P F_p^{J-K}$ is a sum
+of products of $s$ differences and $J-s$ free monomials with fixed
+polynomial coefficients in $p$. Expand every free factor as
+$Z_x=F_p+\sum_y p_y(Z_x-Z_y)$.
+
+After multiplication by $n F_p^{n-J}$, each resulting term has
+the form $n/(n)_j$ times a mixed derivative of $F_p^n$ along $j$
+fixed mass-zero directions, with $s\le j\le J$. Polynomial
+coefficients multiply these terms from the left. For the raw ordered
+sample, each derivative divided by its likelihood is a sum over
+distinct ordered row indices of products of the centered scores
+$u(X_i)/p_{X_i}$. In the second moment only equal sets of indices
+survive. It is therefore $O_j((n)_j)$ uniformly on the compact
+interior region. Conditioning on $Y$ cannot increase that norm.
+After the derivative multipliers and the finite sum, the squared
+norm is at most $C n^{2-s}$.
+\end{proof}
+
+\paragraph{Proof of Theorem~\ref{thm:weights}, lower bound.}
+Assume $R_K>0$. Choose a representation
+\[
+ e_*=\sum_\alpha c_\alpha U_\alpha+\sum_\beta d_\beta N_\beta
+\]
+using columns of weight at least $R_K$, with bounded coefficients
+as before. Write $s$ for the smallest degree of a used noise column
+with nonzero coefficient, or $K+1$ if none. Then
+\[
+ P=\sum_\alpha c_\alpha H^\alpha F_{p^0}^{K-|\alpha|}
+\]
+vanishes to order at least $s$. Also $\sum_\alpha c_\alpha a_\alpha=1$.
+On the active coordinate subspace $h_i>0$, consider the differential
+operator
+\begin{equation}\label{eq:weights-op}
+ \mathcal L_n=\sum_{\alpha,\lambda:\ |\lambda|\le K-|\alpha|}
+ \frac{n}{(n)_{|\alpha+\lambda|}}c_\alpha
+ \binom{K-|\alpha|}{|\lambda|}\frac{|\lambda|!}{\lambda!}
+ (-x)^\lambda\partial_x^{\alpha+\lambda}.
+\end{equation}
+Here derivatives act only to their right and $\alpha$ indexes the
+used profile columns. Since $F_{p^0}=F_p-\sum_i x_i H_i$,
+\[
+         \mathcal L_n F_p^n=nF_p^{n-K}P,\qquad
+         \mathcal L_n(p f)=1,\qquad \mathcal L_n 1=0 .
+\]
+All three identities are exact. No inversion of the aggregate
+experiment has been presumed.
+
+Take a smooth product probability bump $b$ in a box of widths
+$\epsilon h_i$ about zero in active coordinates. Take a symmetric
+product probability density $b_0$ uniform on a box twice as wide.
+Choose the fixed $\epsilon>0$ small enough that both supports stay
+in a compact interior region. Relative to $b_0$ the absolute value
+of the adjoint $\mathcal L_n^* b$ is at most
+\[
+ C\sum_{\alpha:\,c_\alpha\ne0}
+           n^{1-|\alpha|}\prod_i h_i^{-\alpha_i}
+       \le C'/R_K .
+\]
+Indeed the extra $\lambda$ derivatives in a term are paid for by
+the coefficients $x^\lambda$ under the change $x_i=h_i y_i$.
+This is why the test permits arbitrarily unequal widths.
+For $\delta=c R_K$ with small fixed $c$, the two mixing densities
+$b_0\pm\delta\mathcal L_n^* b$ are normalized and at least $b_0/2$.
+Their targets are $p^0 f\pm\delta$ by symmetry and integration by
+parts.
+
+Let $Q_0$ be the mixture of $Q_p$ under $b_0$. The two released laws
+are $Q_0\pm\delta\Delta$, with
+$\Delta(y)=\int b(x)D_p(y)\,dx$ by integration by parts. By
+Cauchy--Schwarz and Lemma~\ref{lem:lift},
+\[
+ \sum_y\frac{\Delta(y)^2}{Q_0(y)}
+ \le\int \frac{b(x)^2}{b_0(x)}
+       \sum_y\frac{D_p(y)^2}{Q_p(y)}\,dx
+ \le C n^{2-s}.
+\]
+If $s\le K$, $R_K\le n^{s/2-1}/\sqrt B$ by the used noise column.
+Otherwise $R_K$ is bounded by a constant since a linear profile
+column must be used, and $B\le n^{K-1}$ gives the same inequality
+up to constants. The product laws have total variation at most
+$1/2$ by the chi-square product formula and sufficiently small $c$.
+Two-point testing proves the lower bounds. \hfill$\square$

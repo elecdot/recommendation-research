@@ -1,0 +1,102 @@
+\subsection{Seven or more answers with an unknown common mean}
+\label{sec:four}
+
+The fifth-order cost just found holds for every degree-four utility
+and extends to an unknown common pair table.
+
+\begin{theorem}\label{thm:four}
+Use complete binary singles and pairs and a fixed utility of minimum
+feature degree four. For every fixed common feature mean with a
+full-support representative, $D_0=5$. Over all common means, even
+when the analyst is not given the mean and boundary laws are
+allowed, the minimax absolute error has order
+$1\wedge n^{3/2}/\sqrt B$ for sufficiently large $n$.
+\end{theorem}
+
+\begin{proof}
+Take an eight-vertex character on $S$ as above, and keep just these
+vertices, reorienting at one of them. Write $Y_e$ for the sum of
+the sign-edge feature $e$, and $a_e$ for its common mean.
+For a vector $b$ of 28 candidate means put
+\[
+ F_b=H_\varnothing+\sum_e b_e H_e,\qquad
+ W_Y=\prod_e(1+t_e)^{(n+Y_e)/2}(1-t_e)^{(n-Y_e)/2}.
+\]
+The constant term of $F_b$ is one. It is used only as a formal
+series, so no positivity assumption on its implied row masses is
+necessary. With $\theta_A=p\chi_A$,
+\[
+ \E_p W_Y=\left(F_a+\sum_{|A|\ge4}\theta_A H_A\right)^n .
+\]
+Here and below the labels are even. These identities follow from
+the high-temperature expansion of binary sign products
+\cite[\S2.1.2]{ott}.
+
+For an even set $A$ let $M_A$ take the average coefficient over its
+perfect matchings. Let $T_S$ take the average coefficient over a
+three-leaf star plus two isolated edges on $S$. Define
+\[
+ L_b=\frac{7M_S-3T_S}{4}
+       -\frac1{28}\sum_e b_e M_{S\setminus e}
+       +\frac1{140}\sum_e\sum_{\substack{g\subset S\setminus e\\|g|=2}}
+                       b_e b_g M_{S\setminus(e\cup g)}.
+\]
+For every pair of hidden labels $A,C$ we obtain the two identities
+\begin{equation}\label{eq:four}
+        L_b(H_A F_b)=\mathbf1\{A=S\},\qquad L_b(H_A H_C)=0 .
+\end{equation}
+For the second identity only the first term in $L_b$ can see a
+product of degree at least four. It requires complementary four-sets.
+By permutation symmetry its value vanishes on each, since the sum
+over ordered splits gives $7\cdot6-3\cdot14=0$ before division by four.
+For $H_S F_b$ the coefficient on each indicated eight-vertex forest
+is one, as only the empty subgraph has empty boundary in a forest.
+For $H_{S\setminus e}F_b$ the first term can use only $b_e$.
+The two ends of $e$ are connected in the forest with probabilities
+$4/28$ and $8/28$ respectively, by counting unordered pairs in the same
+component. Exactly then a unique path gives boundary $e$.
+The contribution $b_e/28$ cancels the second term. For a four-set
+the first term gives zero by boundary. A fixed edge in a six-vertex
+matching occurs with probability $1/5$, so the second term contributes
+$-b_e b_g/140$ per admissible ordered pair. The last term cancels these
+contributions.
+
+Use the single-table statistic
+\[
+                    V_b=\frac1n L_b(W_Y F_b^{2-n}-F_b^2).
+\]
+At $b=a$ it is unbiased for $\theta_S$ by \eqref{eq:four}. Three
+hidden factors already have degree six. This is exactly a degree-five
+separating functional after multiplying the normalized jets by
+$F_b^2$. The change from an interior reference to the possibly signed
+reference preserves the test by the finite substitution preceding
+Corollary~\ref{cor:zero}. At degree four $H_S F_b$ still coincides
+with the sum of the ordered split products divided by six. No
+outside vertices can participate with only four edges.
+Thus $D_0=5$ whenever the utility has a nonzero coefficient on any
+eight-vertex character, with no terms of higher degree. Lower degrees
+are estimated separately. For four- and six-vertex labels use, for
+example, $M_A(W_Y F_b^{1-n}-F_b)/n$. Products of two hidden factors
+have too high a degree to enter. Singles and pairs are immediate.
+
+For unknown mean use $\widehat a$ estimated from half the markets
+before computing the statistics on the others. For each fixed $r$
+the $L^r$ error of $\widehat a$ is $O_r((nB)^{-1/2})$ by conditioning
+on the latent laws, since all rows then have the same feature
+means. Use a default for fewer than two markets. At every
+$b=(1-s)a+s\widehat a$, $0\le s\le1$, the linear coefficients
+in the logarithm of $W_Y F_b^{2-n}$ are $Y-(n-2)b$, with
+$L^r$ norm $O_r(\sqrt n)$ uniformly. All higher coefficients up
+to degree five are $O(n)$. Consequently $V_a$ has second norm
+$O(n^{3/2})$. Its formula differentiated in $b_e$ contributes an
+additional term with factor $(2-n)H_e/F_b$, of positive order in
+$t$. Hence the $L^2$ norm of each derivative at the indicated $b$
+is $O(n^2)$, including the derivative of $L_b$. This follows by the
+same exponentiation bound as for \eqref{eq:jetstat}, keeping at most
+four further degrees when this factor is present. Cauchy--Schwarz
+and integration on the segment bound the expected substitution
+error by $O(n^{3/2}/\sqrt B)$. Lower-degree terms obey smaller
+bounds by the same argument. Averaging at the true reference
+costs $O(n^{3/2}/\sqrt B)$ in standard deviation. Clipping gives
+the upper bound, and any full-support fiber gives the lower one.
+\end{proof}
