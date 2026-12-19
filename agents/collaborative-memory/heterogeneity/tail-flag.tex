@@ -1,0 +1,186 @@
+\section{One additional flag changes what can be certified}
+\label{sec:flag}
+
+The restriction to \emph{these} two summaries is substantive.
+For a concrete illustration let each market draw the balanced
+profile law $p_1(x)=(1+\chi(x))/8$ with probability $\lambda$
+and $p_{-1}(x)=(1-\chi(x))/8$ otherwise. Here
+$0<\lambda<1$ is unknown. The gain is $T=2\lambda-1$.
+The two counters alone force every uniformly honest interval
+with vanishing error to cover any fixed compact subinterval
+of $(-1,1)$ with probability tending to one, by
+Theorem~\ref{thm:tail-optimal}.
+
+While still receiving market reports, keep one further flag
+\[
+       F=\bigvee_{b=1}^B
+             \big[(D_{+,b}\ne0)\ \land\ (D_{-,b}\ne0)\big].
+\]
+The conjunction is within the same market. It tests being nonzero,
+not crossing the large threshold $k$.
+The two original counters are unchanged.
+
+\begin{proposition}[A single extra predicate]\label{prop:flag}
+There is an interval based on $C_+,C_-,F$ with finite-sample
+coverage at least $1-\alpha$ for every mixture. For
+$\alpha_B=\min(\alpha,1/B)$ it shrinks to $2\lambda-1$
+at every source above as $n,B\to\infty$.
+\end{proposition}
+\begin{proof}
+Use the individual event $J=\{D_+\ne0,\ D_-\ne0\}$ and
+the two events $E_\pm=\{|D_\pm|\ge k\}\cup J$.
+Write $q_n$ for the balanced walk probability at $n$
+in Proposition~\ref{prop:hull}, and put $u=\min(q_n,1/4)>0$.
+For each direction,
+\begin{equation}\label{eq:flag}
+          \Pr(E_\pm\mid p,H_\pm=j)\ge u j/n
+\end{equation}
+at each conditional outcome of positive probability.
+For $0<j<n$, conditional on the positions of the $j$ nonzero
+rows, the two sums are independent. Their nonzero summands
+are on disjoint row sets of sizes $j,n-j$. In any positive
+number of iid sign draws the probability of a zero sum
+is at most $1/2$, by the central binomial formula.
+Consequently $J$ has probability at least $1/4$.
+At $j=n$ use the balanced lower bound, and at $j=0$ use zero.
+Thus $\Pr(E_\pm)\ge u(1\pm T)/2$.
+
+If $F=1$ return $[-1,1]$. Otherwise intersect $[-1,1]$ with
+\[
+       [\,1-2u_{\alpha/2}(C_-)/u,\quad
+               2u_{\alpha/2}(C_+)/u-1\,].
+\]
+Return the full interval on conflict. The two hypothetical totals
+of the $E_\pm$ events are binomial marginally and equal the two
+stored counts on $F=0$. Coverage follows by applying the two
+unconditional binomial bounds to those hypothetical totals.
+Conditioning a binomial law on $F=0$ would not justify the test.
+
+On the balanced endpoint mixture, $F$ is always zero. The two
+tail probabilities are $\lambda q_n,(1-\lambda)q_n$ respectively.
+By the normal approximation for the balanced walk,
+$q_n\to0$ and $q_n\gg\sqrt{\log B/B}$ at the threshold
+in \eqref{eq:two}, with the ratio diverging.
+Hence $u=q_n$ eventually, and the two scaled upper limits
+converge to $\lambda,1-\lambda$ by the same concentration
+as in Theorem~\ref{thm:support}. This proves the result.
+\end{proof}
+
+\begin{proposition}[Finite separation at a known test price]\label{prop:flagfinite}
+Take $n=32,B=1024,k=10$ and $\lambda=3/4$.
+Every procedure observing only $C_+,C_-$ that certifies $T>0$
+with probability at most $0.05$ whenever $T\le0$ certifies it
+with probability below $0.052$ at this source.
+The flag procedure, using the two one-sided tests in
+\eqref{eq:flag} at $0.025$ each, certifies it with probability
+above $0.99492$. The upper bound for two counters still
+holds when validity is required only for mixtures with
+$\mathbb E_\Pi\mu(p)=0$ and $\sqrt n\|\mu(p)\|\le2$.
+\end{proposition}
+
+\begin{proof}
+For short write $q=q_{32}=236618693/2147483648$,
+$u_+=3q/4$, $u_-=q/4$. On the positive source the probabilities
+of the two events are $u_+,u_-$ and their intersection is empty.
+For an opposite source use a mixture with weights $l,x,y$.
+The first component is the balanced $p_\theta$ at $\theta=-1/4$.
+For the other two components with parity $s=+1,-1$ respectively
+use a fair mixture over $\xi=\pm1$ of the row laws
+\[
+          p_s(r)(1+\xi r_1/4).
+\]
+Each market uses one fixed value of $\xi$. Its first and fourth
+feature means are $\xi/4,s\xi/4$ and the other four means vanish.
+The displayed restrictions are met. Only the tail in direction $s$
+can fire and its probability $v$ is the absolute tail of a length-32
+sign sum with mean $1/4$ per sign.
+
+For the balanced interior component write $s_+,s_-$ for the two
+tail probabilities. Set
+\[
+ l=\frac{v-q}{v-s_+-s_-},\quad
+ x=\frac{u_+-l s_+}{v},\quad y=\frac{u_--l s_-}{v}.
+\]
+The resulting law has exactly the same marginal probabilities
+$u_+,u_-$. Direct substitution gives $(l,x,y)$ approximately
+$(0.819318,0.179083,0.001599)$, summing to one before rounding.
+Its gain $-l/4+x-y$ lies between $-0.02735$ and $-0.02734$.
+The intersection now has probability
+\[
+       h=l\sum_{j=0}^{32}
+       \binom{32}{j}(3/8)^j(5/8)^{32-j}q_j q_{32-j}.
+\]
+Indeed given the nonzero locations the two walks are balanced
+and independent. The same formula without the last $q$ factor,
+or with just that factor, gives $s_+,s_-$ after omitting $l$.
+
+Let $\rho,\rho'$ be the single-pair correlations in the two
+sources. With $w=u_+u_-(1-u_+)(1-u_-)$ they are
+$-u_+u_-/\sqrt w$ and $(h-u_+u_-)/\sqrt w$.
+The orthogonal expansion in Lemma~\ref{lem:bin-cross} gives,
+for the laws $Q,Q'$ of the two counts and $R=\max(|\rho|,|\rho'|)$,
+\[
+   4\TV(Q,Q')^2\le\sum_{j=1}^B(\rho^j-{\rho'}^j)^2
+       \le(\rho-\rho')^2\,\frac{1+R^2}{(1-R^2)^3}.
+\]
+The right-hand side is rational and less than $4(0.001322)^2$.
+The upper bound follows by transferring size from $Q'$ to $Q$.
+For the flag procedure the binomial lower-tail critical count
+at probability $q/2$ is $42$. On the positive source the
+probability of a positive verdict is at least
+\[
+ \Pr\{\Bin(B,u_-)\le42\}-
+ \Pr\{\Bin(B,u_+)\le42\}>0.99492 .
+\]
+All inequalities are checked with rational arithmetic by
+\file{flag.py}. Here conflict means that both direct price
+tests fire. Testing a single price can differ from asking for
+the sign of an inverted interval that is reset upon emptiness.
+\end{proof}
+
+The flag adds information to prescribed counters. This need not cost
+a whole extra physical bit under joint coding. If $F=0$, the
+exceedances are disjoint so $C_++C_-\le B$. If $F=1$ there
+are at most $(B+1)^2$ pairs. The total number of states is at most
+$(B+1)^2+(B+1)(B+2)/2$, fitting 21 bits at $B=1024$.
+Two separate counters would already use 22 bits.
+For $n=32,k=10$ this state count is attained. With $F=1$,
+per-market values $(D_+,D_-)\in\{1,11\}^2$ realize all four
+event patterns. With $F=0$ use $(0,0),(10,0),(0,10)$.
+The unused rows can be padded in cancelling pairs.
+Packing just the original counts also needs 21 bits here.
+If the sole task is the flag rule's decisions, every
+$F=1$ record can instead use one common abstention symbol.
+Then the number of states is at most $1+(B+1)(B+2)/2$,
+fitting 20 bits.
+One could instead count the events $E_\pm$ directly when that
+is the intended task. The flag is fragile to even one market
+that exhibits both nonzero sums. The example places no lower
+bound on the length of an arbitrary code chosen for this task.
+
+\paragraph{Changing the original counters instead.}
+If this family is known to be important at design time,
+one can instead use $k=1$ in the original two counters.
+For an even $n$ the balanced nonzero probability at an even
+$j$ is $q_j(1)=1-2^{-j}\binom{j}{j/2}$ and
+\[
+ q_{j+2}(1)-q_j(1)=2^{-j}\binom{j}{j/2}/(j+2).
+\]
+The increments decrease. Odd $j$ have nonzero probability one.
+Hence the lower envelope is the line from $(0,0)$ to
+$(n,q_n(1))$. For odd $n$, the line to $n+1$ still gives
+a valid lower bound through $n$. Its value at $n$ tends
+to one. On any mixture of markets with $\theta\in\{-1,1\}$
+the active direction has nonzero probability at least $q_n(1)$
+and the inactive one vanishes, even with biased signs. Thus
+the modified interval at level $\alpha_B$ shrinks to the mean
+on that class as $n,B\to\infty$. In the finite example at
+$n=32,B=1024$ and level $0.05$, the two direct tests at price zero
+using nonzero counts and this envelope have critical count $408$.
+Their probability of failing to certify the right sign at
+$\lambda=3/4$ is below $1.41\cdot10^{-40}$ by adding the two
+binomial error probabilities, with no flag required.
+This comparison scopes the flag result to its specified initial
+counters. Conversely when both conditional variances stay bounded
+away from zero, both nonzero rates can tend to one and the
+modified interval can be uninformative.

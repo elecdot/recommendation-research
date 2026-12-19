@@ -1,0 +1,175 @@
+\section{An adverse check on survey answers}\label{sec:ratings}
+
+We test the practical reach of the certificates on a previously
+opened file of Jester ratings \cite{jester}. This is a development
+exercise. The design in \file{tail-development.md} was recorded
+as \file{b3d98f6} before measuring these procedures on the file,
+after earlier studies had used it. No new holdout is claimed.
+Random groups of respondents do not reproduce the heterogeneous
+populations in our lower bound. The purpose is to see whether
+enough usable evidence survives this compression on a small
+collection of real answers.
+
+\paragraph{Design.}
+Use the $24\,953$ respondents who completed ten common rating
+questions in volume 1 of Jester Dataset 1. A rating above zero
+counts as positive. Use $16\,384$ for learning and $8\,569$ for
+evaluation. For each of the 120 three-column subsets, present
+the signs on the first two columns and predict the third.
+All triples and evaluation rows have equal weight. The global
+task chooses one of the two parity rules per triple. The
+conditional task chooses the sign separately for each input in
+each triple. Fee is zero. Both tasks use the same fitting file
+and decision rule on unresolved inputs. This fallback is the
+maximum-entropy distribution on the $2^{10}$ patterns matching
+all training single and pair averages. For the global task it
+uses the sign of the fitted triple moment. For the conditional
+task it uses the implied conditional majority, with ties positive.
+
+For each $n\in\{2,4,8,16,32,64\}$ use 16 random partitions into
+$B=16\,384/n$ groups. We compare the following interval procedures
+before scoring their decisions on the separate evaluation rows.
+All receive the same pooled counts.
+\begin{enumerate}
+ \item Pooled counts alone, using nonnegativity of each of the eight
+ three-sign probabilities to bound $T$ from six mean intervals.
+ \item The two tail counts \eqref{eq:two} and interval \eqref{eq:conf}
+ intersected with the pooled bound.
+ \item An improved envelope using the same two counts.
+ When $k=n$, the balanced probability $2(r/2)^n$ is convex.
+ Otherwise elevate the polynomial in Proposition~\ref{prop:hull}
+ to degree $1024$. The coefficient at count $i$ becomes the
+ expectation of $q_H$ when sampling $n$ of $1024$ positions
+ without replacement from $i$ positives. This follows by
+ conditioning on the number of positives in $1024$ Bernoulli trials.
+ Apply the same convex envelope to the elevated coefficients.
+ \item Two square sums. The conditional expectation of
+ $D_\pm^2/n$ is $r_\pm+(n-1)m_\pm^2\ge r_\pm$. Use the binary
+ relative-entropy upper bound on the mean of $D_\pm^2/n^2$.
+ A variable in $[0,1]$ has exponential moment at most that of
+ a Bernoulli variable of the same mean by convexity, so the
+ corresponding Chernoff bound applies.
+ \item Group ranges. Using exact local counts, nonnegativity of
+ each group's eight cells gives the range of its empirical
+ interaction. Average both endpoints separately and apply
+ one-sided Hoeffding bounds with range length two. For $n=2$
+ the unordered two rows are determined by the group Gram.
+\end{enumerate}
+
+All methods use pooled feasibility. For each method and partition
+separately use $0.025$ for the 55 pooled means and $0.025$ for the
+240 one-sided product bounds by a union bound. We also report the
+version for a single external triple, dividing the same budgets
+over its six means and two bounds. These are nominal 95\%
+certificates under iid market sampling. They give no simultaneous
+guarantee after searching for a method or a partition. For a
+context we require the denominator in \eqref{eq:gain} to be
+bounded away from zero. Unresolved cases and conflicts use the
+fallback. We evaluate each point prediction individually, including
+decisions whose sign could not be certified.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{@{}rrrrrrrrrr@{}}
+\toprule
+& &\multicolumn{3}{c}{Global signs out of 120}
+&\multicolumn{5}{c}{Conditional mass certified (\%)}\\
+\cmidrule(lr){3-5}\cmidrule(lr){6-10}
+$n$&$k$ & Improved & Square & Groups &
+Pooled & Tail & Improved & Square & Groups\\
+\midrule
+2 & 2 & 46.750 &16.75&77.00 &1.83&19.74&46.93&42.80&51.08\\
+4 & 4 & 0.375  &0&29.94 &.36&1.19&23.91&19.30&38.48\\
+8 & 5 & 0.188  &0&0     &0&.58&4.28&1.68&17.71\\
+16& 7 & 0.063  &0&0     &0&.36&.83&0&2.54\\
+32&10 & 0      &0&0     &0&.04&.11&0&.33\\
+64&13 & 0      &0&0     &0&0&0&0&0\\
+\bottomrule
+\end{tabular}
+\caption{Jester development results, simultaneous over triples
+for a given method and partition. Each row averages 16 partitions.
+The pooled and original tail methods certify zero global signs
+throughout. Conditional mass uses the empirical frequencies on
+the evaluation file. The decisions already chosen by the fallback
+agree with every certified conditional action.}
+\label{tab:ratings}
+\end{table}
+
+\paragraph{Results.}
+The original envelope often has $L(n/2)=0$ at small $n$,
+so it can never settle a global sign in those cases.
+The improved bound helps mainly at small sizes
+(Table~\ref{tab:ratings}). With the per-triple error allocation
+it certifies 73.5 of 120 global signs on average at $n=2$,
+covering $55.24\%$ of conditional requests. Even then,
+\emph{none} of the interval methods changes a single conditional
+action at any size or partition under either error allocation.
+Thus confirming some decisions yields exactly zero improvement
+in conditional hits. In the global task, the improved method
+at $n=2$ gives $+0.019$ hits per 1,000 with the full-family
+allocation, and $+0.150$ for an external triple. Under the
+latter allocation it sometimes also favors a sign opposite
+to the evaluation file's majority.
+
+The fallback hits $624\,108$ of $1\,028\,280$ conditional requests.
+Using raw training triple counts hits $624\,662$ ($+0.539$ per
+1,000). Even the best rule on this evaluation file given just
+these inputs, chosen retrospectively, hits $625\,106$ ($+0.971$).
+The analogous global counts are $543\,602$, $544\,688$ and
+$544\,771$. This narrow opportunity and the sequence of random
+groups help explain why a general worst-case guarantee is
+insufficient for a useful intervention.
+
+\paragraph{Direct point controls.}
+We also retained the scheduled homogeneous-population update
+based on the product of three centered group sums. Conditional
+on the fixed fitting file, averaging over the random partition
+gives an unbiased estimate of the file's centered third moment
+after dividing the sum of such products by
+\[
+      N\frac{(N-n)(N-2n)}{(N-1)(N-2)},\qquad N=16\,384.
+\]
+The identity follows by expanding equal, partially equal and
+distinct row indices. Use the pooled means and pairs to restore
+the uncentered moment. Its conditional gains per 1,000 fall from
+$+0.404$ at $n=2$ to $-48.317$ at $64$. This procedure uses
+single-column group totals and ignores group-specific pair counts.
+
+In an exploratory check added after evaluation we used the latter
+information too. For each complementary pair of signs $u,v$,
+estimate its full-file cross moment by
+\[
+ \bar u\bar v + \frac{N-1}{N-n}
+    \frac1N\sum_b (S_{u,b}-n\bar u)(S_{v,b}-n\bar v)
+\]
+and average the three estimates. Two distinct rows land in the
+same group with probability $(n-1)/(N-1)$, which proves the
+identity in expectation under random partitioning. We also tried
+the binary-indicator version followed by conversion to sign
+moments, and the midpoint of the averaged group ranges.
+For $n=8$ the three conditional gains were $+0.365,-0.042,+0.476$
+per 1,000, respectively. At $n=64$ they were
+$-0.593,-4.334,-0.643$. These are competitive alternatives to
+using certificates alone. Their effectiveness can reverse with
+group size. None of these point controls guarantees the sign of
+a population improvement under arbitrary market mixing.
+
+\paragraph{Accounting.}
+The pooled table takes 825 bits. The two counts for each of 120
+triples add 3,360 bits at $n=2$, decreasing to 2,160 at $64$.
+The full set of triple counts adds just 1,800 bits and could be
+computed directly before the rows are lost. The local range
+midpoint also fits in 1,800 bits since its two feasible positive
+parity counts differ by a multiple of four in each group.
+These figures exclude working space and computation.
+No empirical result here supports replacing direct counts by
+these certificates when full rows and the objective are both
+available at logging time.
+
+\begingroup\raggedright
+The input checksum, rating positions, seeds, full scale sweep
+and working precision are recorded in \file{tail-development.md},
+\file{tail_development.py}, \file{development.csv} and
+\file{development-repeats.csv}. The independent implementation
+\file{check_development.py} recomputes the results using a separate
+table representation and reports the post hoc controls.\par\endgroup

@@ -1,0 +1,145 @@
+\section{Opposite decisions hidden from empirical moments}\label{sec:matching}
+
+We now construct the two sources in Theorem~\ref{thm:separate}.
+Their individual table laws are statistically distinguishable.
+The loss of information comes from replacing the list of tables
+by sums of powers and cross-products. It persists with exact
+integers, even for very slowly growing numbers of tables.
+
+\subsection{A signed family at the sampling scale}
+
+Let $P$ be the permutation matrix exchanging the first three and
+last three coordinates of $\psi$. For $\sigma\in\{-1,+1\}$,
+$0<t<c<1$, and a vector $z\in\mathbb R^6$, set
+\begin{equation}\label{eq:latent}
+ p_{n,z,\sigma}(x)=\frac18\left(1+\sigma t\chi(x)
+                     +n^{-1/2}z^\top\psi(x)\right).
+\end{equation}
+For $z$ in a fixed compact set the eight masses are strictly
+positive for all sufficiently large $n$. Sign-character
+orthogonality gives $p\psi=z/\sqrt n$ and $p\chi=\sigma t$.
+Under this row law,
+\[
+            Y_n/\sqrt n\ \Longrightarrow\
+            z+\mathcal N(0,I+\sigma tP).
+\]
+Indeed the noncomplementary products of distinct features are
+coordinates of $\psi$ and complementary products equal $\chi$.
+The row covariance converges to $I+\sigma tP$. The bounded-row
+central limit theorem and bounded exponential moments of the
+centered normalized sums imply convergence of every fixed moment.
+These conclusions also hold along bounded sequences $z_n\to z$.
+
+\begin{lemma}[Exact matching at each sufficiently large size]\label{lem:match}
+For either $\sigma$ and fixed $m\ge1$ one can mix finitely many
+laws \eqref{eq:latent} to make every moment through degree $2m$
+of $Y_n/\sqrt n$ agree \emph{exactly} with the corresponding
+moment of $\mathcal N(0,(1+c)I)$. The finite list of $z$'s can
+be held fixed for all sufficiently large $n$. The weights can
+depend on $n$.
+\end{lemma}
+
+\begin{proof}
+Let $V(z)$ be the vector of all nonconstant moments through
+degree $2m$ of $z+\mathcal N(0,I+\sigma tP)$ and $b$ the target
+vector. Each coordinate is $z^\alpha$ plus a polynomial of
+strictly smaller degree. Hence no affine functional vanishes on
+the whole image except the zero functional.
+With $Z\sim\mathcal N(0,cI-\sigma tP)$ independent of the other
+Gaussian, $\mathbb E V(Z)=b$. This Gaussian has full support.
+The point $b$ belongs to the closed convex hull of the image.
+If it lay on its boundary, a supporting affine functional would
+give a nonnegative polynomial of mean zero under $Z$. It would
+vanish identically, a contradiction.
+
+Choose a small ball about $b$ inside that closed hull. Approximate
+the $2\dim(b)$ endpoints of its coordinate diameters by finite
+convex combinations of $V(z)$ closely enough that the resulting
+polytope still contains a ball about $b$. For example, in every
+unit direction an original endpoint has projection at least the
+radius divided by $\sqrt{\dim(b)}$ above the center. Approximation
+to less than half this amount preserves a positive margin.
+For the finite set of $z$'s used in these combinations, replace
+$V(z)$ by the moment vector of $Y_n/\sqrt n$. The vectors converge,
+so this polytope still contains the target $b$ for every sufficiently
+large $n$. Take convex weights giving $b$.
+\end{proof}
+
+This use of finite quadrature is related to
+\cite{bt,wu-yang,kotekal}. The interior margin permits the
+change from a limiting Gaussian kernel to the actual multinomial
+one, avoiding a residual moment mismatch that could be exposed
+by very large $B$.
+
+Draw a market from its mixing law, then draw one row.
+In the two mixtures the
+mean row laws are $(1+\sigma t\chi)/8$ by first-moment matching.
+The normalized table covariance is $(1+c)I$ for each sign. In
+particular, the between-market covariance satisfies
+\begin{equation}\label{eq:covrel}
+  (n-1)\operatorname{Cov}_\Pi(p\psi)=cI-\sigma tP,\qquad
+  (n-1)\operatorname{tr}\operatorname{Cov}_\Pi(p\psi)=6c .
+\end{equation}
+This follows by conditioning the second moment of $Y_n$ on the
+market. All market laws have the same interaction within each
+mixture. The latent shifts are bounded by a constant times
+$n^{-1/2}$. The constant can depend on $m,t,c$.
+
+\subsection{From matching to total variation}
+
+Use the affine integer count representation of the table.
+With $b_i=(1-X_i)/2$, store the sums of the three $b_i$ and
+the three $b_i b_j$ for $i<j$. Translate them by subtracting
+$\lfloor n/2\rfloor$ in the first coordinates and
+$\lfloor n/4\rfloor$ in the last coordinates. Write $L_n$
+for the resulting integer vector, $N=\lfloor\sqrt n\rfloor$.
+A fixed affine change of variables with $n$ known sends $Y_n$
+to $L_n$ and back. Consequently the joint observation of all
+empirical monomials in $Y_n$ through degree $m$ is equivalent
+to that of the sums of all nonconstant binomial-basis monomials
+\[
+      W_\alpha(L_n)=\prod_{i=1}^6 \binom{L_{n,i}}{\alpha_i},
+           \qquad 1\le|\alpha|\le m .
+\]
+
+We check the hypotheses of the lattice comparison,
+Lemma~\ref{lem:poly} below. First every component in either mixture
+dominates a fixed fraction of the uniform law on the cube
+$\{0,\ldots,N-1\}^6$ in $L_n$ coordinates.
+For any value in this cube, the three single and three pair counts
+differ from their expectations by $O(\sqrt n)$.
+Choose any integer all-positive count for $b_1,b_2,b_3$ within
+$\sqrt n$ of its expectation. By inclusion and exclusion this
+gives eight integer cell sizes, each within $O(\sqrt n)$ of
+its expectation. Since each row probability has a fixed positive
+lower bound, all sizes are feasible for large $n$. Each individual
+histogram has probability at least $c_1 n^{-7/2}$ by Stirling's
+bounds for the multinomial. In the entropy term, $n$ times the
+relative entropy from the empirical vector to the component
+law is bounded by $n$ times its chi-square divergence, which
+is $O(1)$. Summing over at least $\sqrt n$ disjoint choices for
+the last count gives probability at least $c_2 N^{-6}$.
+
+By Lemma~\ref{lem:match}, the scaled variables
+$N^{-|\alpha|} W_\alpha(L_n)$ have identical means and covariance
+for the two mixtures. Their covariance eigenvalues stay bounded
+and bounded away from zero. Indeed these covariances agree
+exactly with those computed by substituting the common Gaussian
+for $Y_n/\sqrt n$. In the limit the polynomials become all
+nonconstant monomials, divided by the multi-index factorials,
+in an invertible linear transformation of that Gaussian.
+No nonzero linear combination is constant. Third absolute moments
+are uniformly bounded by the fixed support of $z$ and the
+bounded-row exponential moment estimates.
+
+Lemma~\ref{lem:poly} now bounds the total variation distance
+between the two observations by $O(B^{-1/(\ell+2)})$,
+where $\ell=\binom{6+m}{6}-1$. This bound is deliberately
+conservative in $m$. The sum of the two testing errors is at
+least one minus the total variation distance, including for
+randomized tests. A fair coin attains worst error $1/2$.
+The two means have opposite signs and gap $2t$, so the
+worst expected absolute estimation error over this pair
+is at least $t(1-o(1))$. This follows by integrating the sum
+of the absolute errors over the common probability mass.
+At price zero the minimum worst expected regret tends to $t/2$.

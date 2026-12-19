@@ -1,0 +1,80 @@
+\subsection{Allowing a nonzero center when the pooled means are retained}
+\label{sec:nonzero}
+
+The condition that the two signed contrasts have small means can
+be restrictive. Here is a different release when pooled means are
+already available. It uses the first market as a temporary reference.
+The lower bound for the two \emph{original} counters does not
+apply to these modified observations.
+
+Consider any fixed scalar row feature $W\in[-1,1]$ with each
+market average $\bar W$ available. Write $m_p=pW$,
+$V_p=\Var_p W$, and $R=\E_\Pi p W^2$. Use the first market
+average $a$ as the reference. Count on the remaining $B-1$
+markets the event
+\[
+             \sqrt n|\bar W-a|\ge w .
+\]
+The reference can be discarded after processing. Retain the
+sum of all market averages and this one count. For $B\ge2$
+let $\hat m$ be the grand average, $\hat u$ the
+$1-\delta/2$ one-sided binomial upper limit from this count,
+and $e_B=\sqrt{2\log(4/\delta)/B}$. Put
+\[
+  Q(v)=\left[2\overline\Phi(w/\sqrt v)
+                  -\frac{4}{\sqrt{nv}}\right]_+,\qquad 0<v\le1.
+\]
+Then with probability at least $1-\delta$, uniformly over
+the mixing law,
+\begin{equation}\label{eq:center}
+ R\le
+ (|\hat m|+e_B)^2+\frac{w^2}{n}+4\hat u+
+ \inf_{0<v\le 1}\left[v+(1-v)\min\{1,\hat u/Q(v)\}\right].
+\end{equation}
+Use value one for the minimum when $Q(v)=0$.
+
+Indeed, condition on the reference, and write $\pi$ for the fresh
+market event probability. For any $p$ with $V_p\ge v$, the
+event has probability at least $Q(v)$ by Berry--Esseen.
+For the normal approximation a centered interval maximizes mass
+at given length. The third absolute central moment is at most
+$2V_p$, and an absolute Berry--Esseen constant of one suffices
+\cite{berry}. Thus $\Pr_\Pi(V_p\ge v)\le\pi/Q(v)$ whenever
+$Q(v)>0$. This bounds $\E_\Pi V_p$ by the infimum with $\pi$
+in place of $\hat u$. Also
+\[
+ \Var_\Pi m_p\le\E_\Pi(m_p-a)^2
+       \le \E[(\bar W-a)^2\mid a]\le w^2/n+4\pi .
+\]
+Use $R=\E_\Pi V_p+\Var_\Pi m_p+(\E_\Pi m_p)^2$.
+Hoeffding for the grand average and conditional binomial
+coverage for $\pi$ suffice by a union bound, without sample
+independence between the two bounds.
+
+If $\sqrt n|m_p-m_n|\le C$ and $|pW^2-R_n|\le\Delta_n\to0$
+almost surely for deterministic $m_n,R_n$, the right hand side
+of \eqref{eq:center}, clipped at one, converges in probability
+to $R$ in the sense of vanishing difference, at
+$\delta=\min(0.025,1/B)$. To see this, take any subsequence
+along which $m_n\to m_0$, $R_n\to R_0$. The grand mean
+converges to $m_0$, and the reference satisfies
+$\sqrt n|a-m_n|=O_{\mathbb P}(1)$. The variances converge
+uniformly to $V_0=R_0-m_0^2$. For any fixed $v>V_0$, the
+conditional Bernstein argument of \eqref{eq:upperprob} with
+variance bounded by $(V_0+v)/2$ and bounded shift on
+arbitrarily high probability reference events gives
+$\pi=o_{\mathbb P}(Q(v))$. The binomial error is also
+$o_{\mathbb P}(Q(v))$. Let $v$ decrease to $V_0$.
+If $V_0=1$, clipping suffices. Coverage gives the other
+inequality in probability, proving the claim by compactness.
+
+Applying this result to both $W_+$ and $W_-$ and using
+$\E_\Pi pW_\pm^2=(1\pm T)/2$ gives shrinking two-sided
+intervals for an almost common interaction at arbitrary
+common centers with bounded local shifts. The centers and
+the common interaction need not be known. The normal
+approximation correction can make \eqref{eq:center} vacuous
+at moderate sizes. In fact, for $n\le811$ it makes $Q(v)$
+zero throughout, since $2\overline\Phi(1.6)<4/\sqrt{811}$.
+The finite examples and the respondent
+study use the original counts, without this modification.

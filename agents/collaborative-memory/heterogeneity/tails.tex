@@ -1,0 +1,186 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,microtype,xcolor}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{164765}
+\definecolor{teal}{HTML}{00665D}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=teal,citecolor=teal,
+ pdftitle={Two Tail Counts Can Beat Every Fixed Order of Empirical Moments}]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\preprint}[1]{\href{https://arxiv.org/abs/#1}{arXiv:#1}}
+\newcommand{\file}[1]{\texttt{\detokenize{#1}}}
+\setlength{\emergencystretch}{1.6em}
+\title{\bfseries Two Tail Counts Can Beat Every Fixed Order\\of Empirical Moments\\[2mm]
+\large A separation for recommendation from aggregate data}
+\author{Collaborative memory investigation \quad$\cdot$\quad Research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A service receives single and pair counts in each of $B$ markets
+of $n$ people. It must discard the individual tables while
+preserving a decision about a third-order interaction.
+For each fixed $m$ we construct two sequences of sources
+indexed by $n$ with opposite optimal recommendations.
+The joint law of all empirical moments of the tables through degree
+$m$ has vanishing total variation distance between the sources,
+even at exact integer precision. Yet two counts of threshold
+exceedances distinguish them consistently. The proof uses exact
+matching through degree $2m$ at finite $n$ and lattice smoothing
+for arbitrary relative growth of $n,B$. On other sources the two
+counts fail and second moments succeed. Combining the summaries
+gives vanishing worst regret on the union of two classes where
+neither alone suffices.
+
+The counts also give finite-sample confidence intervals for
+the average gain under arbitrary mixing. At sources with bounded
+local shifts and persistent mass near the interaction extremes,
+the interval converges to the support range. With only those
+counts, every uniformly valid interval with vanishing error
+must asymptotically cover every fixed compact subinterval of
+its interior.
+One extra flag can reduce the limiting width from two to zero.
+On a ratings file the intervals can confirm some actions but
+change none of a pairwise model's conditional predictions.
+When the task is known before aggregation, counting the
+interaction directly can cost less.
+\end{abstract}
+
+\section{A choice after the records have been aggregated}
+
+A new user has answered two binary questions. Two simple rules
+predict the third response. One predicts a positive response if
+the known answers agree. The other uses the opposite convention.
+Which should we deploy? A platform storing a complete preference
+profile can score both rules. A platform storing only pairwise
+counts can describe how often the first two responses agree, but
+the gain from acting on that agreement depends on the third
+response as well.
+
+Suppose the platform receives a separate pair table from each of
+many markets. Even if the pooled table is uninformative, differences
+between markets' tables may be useful. We ask what the platform
+must retain when these tables too are about to be discarded.
+A natural strategy is to compute low-order moments of all their
+entries. We exhibit a situation in which keeping two threshold
+counts succeeds where this strategy fails at \emph{every fixed
+degree}. The proof cannot stop at matching population moments.
+The sample versions fluctuate, have integer support, and may
+preserve information even in very small differences.
+
+\paragraph{Observation model.}
+Independently for each of $B$ markets draw a distribution $p$
+on three signs from an unknown mixing law $\Pi$. Conditional on
+$p$, draw $n$ iid user profiles $X=(X_1,X_2,X_3)$.
+All sizes are fixed externally. Each market supplies only
+\[
+ Y_n=\sum_{i=1}^n\psi(X_i),\qquad
+ \psi(X)=(X_1,X_2,X_3,X_2X_3,X_1X_3,X_1X_2).
+\]
+Given $n$, the six sign totals are an invertible transformation of
+the binary singles and pair counts. Write
+\[
+ \chi(X)=X_1X_2X_3,\quad \theta(p)=p\chi,\quad
+ \mu(p)=p\psi,\quad p_*=\mathbb E_\Pi p,\quad T=p_*\chi .
+\]
+The gain in hit probability from using $X_1X_2$ in place of
+$-X_1X_2$ is $T$, since the difference of the two hit indicators
+equals $\chi(X)$. The comparator knows the population and selects
+one of the two rules for a new independent market with the same
+mixing law. Each market receives equal weight. At price zero
+a wrong global decision costs $|T|$ in hit probability.
+Section~\ref{sec:context} also treats a different action in each
+input context.
+
+Let the degree-$m$ archive be the \emph{entire} vector
+\[
+    A_m=\left(\sum_{b=1}^B Y_{n,b}^\alpha\right)_{1\le|\alpha|\le m}.
+\]
+Market order is immaterial and $n,B$ are known.
+The competing archive stores
+\begin{equation}\label{eq:two}
+ C_\pm=\sum_{b=1}^B
+ \ind\{|Y_{n,b,1}\pm Y_{n,b,4}|\ge 2k\},
+ \qquad
+ k=\min\left(n,\left\lceil\sqrt n\,
+    \max\{1.6,(\log(1+\min(n,B)))^{1/4}\}\right\rceil\right).
+\end{equation}
+These are two integers in $[0,B]$. Both archives can be
+computed in one pass over the market tables with $n,B$ supplied.
+We charge retained information, excluding temporary computation.
+
+\begin{theorem}[Two counters and arbitrary processing of moments]
+\label{thm:separate}
+Fix $0<t<c<1$ and an integer $m\ge1$. There exist two sequences
+of mixing laws $\Pi_{n,\sigma}$, $\sigma=\pm1$, with
+$\theta(p)=\sigma t$ almost surely,
+$\mathbb E\mu(p)=0$, $\sqrt n\|\mu(p)\|\le C_{m,t,c}$
+and $(n-1)\operatorname{tr}\operatorname{Cov}_\Pi(\mu)=6c$
+for all sufficiently large $n$. The two sequences can be
+chosen independently of $B$. As $n,B\to\infty$ at any relative rates,
+\begin{enumerate}
+\item The two distributions of $A_m$ have total variation distance
+tending to zero. No forced binary sign decision from $A_m$, even with knowledge of
+both possible sources, has limiting worst error below $1/2$.
+\item A decision from $(C_-,C_+)$ alone has probability tending
+to one of certifying the correct sign in both sources. It need
+not know $m,t,c$ or the bound on the shifts. For any mixing law
+at any $n,B$ the probability of certifying an incorrect sign
+is at most a specified level $\alpha$, with an inconclusive
+answer permitted.
+\end{enumerate}
+\end{theorem}
+
+For the second part use level $\min(\alpha,1/B)$ in the interval below. The first part
+also applies to every statistic obtained by arbitrary joint
+processing of market-permutation-invariant polynomials of total
+degree at most $m$. Indeed an orbit sum is proportional to a
+sum over distinct indices of products $\prod_j Y_{b_j}^{\alpha_j}$.
+Expand the product of the corresponding power sums and recursively
+subtract terms in which indices coincide, merging exponents.
+This uses only $A_m$ and $B$.
+
+The quantifiers are important. The difficult sources may depend
+on $m$, and each source may change with $n$. The theorem does not
+exhibit a single pair fooling every degree. It gives no prohibition
+on growing degrees, nonlinear preprocessing within a market, or
+keeping individual tables. Nor can the same two bounded-shift sources
+with constant interactions of opposite signs fool all fixed degrees.
+To see this, pass to a subsequence along which the bounded shifts
+of $D_+/\sqrt n$ converge in law on each side. The limits are bounded
+location mixtures of Gaussians with variances $(1\pm t)/2$.
+Indistinguishability at every order forces all their moments to
+match, by uniform integrability and concentration of each empirical
+moment. But the log moment generating functions at $u$ grow as
+$(1\pm t)u^2/4+O(|u|)$, contradicting equality.
+The theorem also does not assert that two
+counters are minimal. The counts cost at most
+$2\lceil\log_2(B+1)\rceil$ bits. Any bit coded specifically
+for the final decision could be cheaper. The scientific question
+is which function of a market should be aggregated.
+
+\input{tail-power}
+\input{tail-optimal}
+\input{tail-center}
+\input{tail-flag}
+\input{tail}
+\input{tail-reverse}
+\input{tail-finite}
+\input{tail-panel}
+\input{tail-prior}
+\appendix
+\input{moment-lattice}
+\input{tail-references}
+\end{document}

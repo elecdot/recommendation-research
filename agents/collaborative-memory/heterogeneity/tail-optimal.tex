@@ -1,0 +1,134 @@
+\subsection{How far can any honest interval shrink?}\label{sec:tail-optimal}
+
+The two counters lose the pairing between the plus and minus
+events in each market. Their joint distribution still depends on
+that pairing through the correlation of the two indicators. The
+following bound controls this dependence uniformly in the number
+of markets.
+
+\begin{lemma}[Two binomial totals]\label{lem:bin-cross}
+Let $(A_i,H_i)$, $1\le i\le B$, be iid pairs of indicators with
+marginal probabilities $p,q\in(0,1)$ and correlation $\rho$.
+Let $Q$ be the law of the two totals and
+$Q_0=\Bin(B,p)\otimes\Bin(B,q)$. Then
+\[
+  4\TV(Q,Q_0)^2\ \le\ \chi^2(Q\Vert Q_0)
+      =\sum_{j=1}^B\rho^{2j}.
+\]
+\end{lemma}
+
+\begin{proof}
+This is the binary case of the broken sample second moment
+formula \cite[Theorem~1 and Remark~1]{jiao}. Indeed a random
+permutation of one list leaves just the two totals as sufficient
+statistics, and the one-pair likelihood ratio operator has singular
+values $1,|\rho|$. Here is a direct proof using Krawtchouk polynomials.
+Write $A_i'=(A_i-p)/\sqrt{p(1-p)}$ and define $H_i'$ analogously.
+For $0\le j\le B$ put
+\[
+ K_j=\binom Bj^{-1/2}\sum_{|I|=j}\prod_{i\in I} A_i',
+ \qquad
+ M_j=\binom Bj^{-1/2}\sum_{|I|=j}\prod_{i\in I} H_i'.
+\]
+Each family depends only on its own total. Centering and
+independence across pairs imply orthonormality within each family,
+so the $B+1$ functions form a basis for the corresponding binomial
+law. Under $Q$, $\E K_j M_l=\ind\{j=l\}\rho^j$, since only
+identical index sets contribute. These are the coefficients of
+$dQ/dQ_0$ in the product basis under $Q_0$. Remove the constant
+term and apply Parseval's identity, then Cauchy--Schwarz.
+\end{proof}
+
+\begin{theorem}[Sharp limiting range from the two totals]\label{thm:tail-optimal}
+Consider any source sequence satisfying Theorem~\ref{thm:support}
+with $a<b$. For every fixed $t\in(a,b)$ there are alternative
+mixing laws with gains tending to $t$ whose laws of $(C_-,C_+)$
+have vanishing total variation distance from the actual ones.
+The alternatives may depend on $n,B$. Consequently, if an interval
+$J$ based only on these totals has coverage at least $1-\delta_{n,B}$
+for $T$ under every mixing law, then at the actual source,
+for every $0<\epsilon<(b-a)/2$,
+\[
+ \Pr\{[a+\epsilon,b-\epsilon]\subseteq J\}
+     \ \ge\ 1-2\delta_{n,B}-o(1).
+\]
+In particular, for vanishing error levels the limiting width
+$b-a$ achieved in Theorem~\ref{thm:support} cannot be reduced
+by a fixed positive amount with nonvanishing probability.
+\end{theorem}
+
+\begin{proof}
+Let $R_+=(1+b)/2$, $R_-=(1-a)/2$. Both are positive.
+The tail bounds in Theorem~\ref{thm:support} give
+\[
+  w^{-2}\log\pi_\pm\ \longrightarrow\ -1/(2R_\pm).
+\]
+Indeed use \eqref{eq:upperprob} at $R_\pm$ and the balanced
+Berry--Esseen lower bound on the positive mass with rate at least
+$v$, then let $v\uparrow R_\pm$. For the single row law
+$p_t(x)=(1+t\chi(x))/8$, denote the two tail probabilities by
+$s_\pm$. Its two rates $(1\pm t)/2$ are strictly below the
+corresponding $R_\pm$, so $s_\pm=o(\pi_\pm)$.
+
+Mix $p_t$ with two deterministic market laws, one having
+$U=V=1$ on every row and the other $U=1,V=-1$ on every row.
+These laws trigger just the plus event or just the minus event,
+respectively. Give $p_t$ weight $\lambda$ and the other two
+laws weights $\lambda_\pm$, where
+\[
+ \lambda=\frac{1-\pi_+-\pi_-}{1-s_+-s_-},
+ \qquad \lambda_\pm=\pi_\pm-\lambda s_\pm .
+\]
+All weights are eventually nonnegative, sum to one and give
+exactly the two desired marginal probabilities. As $\lambda\to1$,
+the gain $\lambda t+\lambda_+-\lambda_-$ tends to $t$.
+
+It remains to compare the joint laws of the totals. Let $h$
+denote the probability that both events occur in one market.
+On that event
+\[
+  \max\left(\left|\sum_i U_i\right|,\left|\sum_i V_i\right|\right)
+       = |D_+|+|D_-|\ \ge\ 2k .
+\]
+At the actual source the two conditional row means of $U,V$
+are $m_++m_-$ and $m_+-m_-$, hence uniformly $O(n^{-1/2})$.
+Conditional Hoeffding bounds yield
+$h\le 4\exp(-(2+o(1))w^2)$. The same bound holds under the
+alternative, since only $p_t$ contributes to the intersection.
+As $\max(R_+,R_-)\ge1/2$, we have
+$\max(\pi_+,\pi_-)\ge\exp(-(1+o(1))w^2)$. In both experiments
+\[
+ \frac{h}{\sqrt{\pi_+\pi_-}}
+ \ \le\ \sqrt{\frac{h}{\max(\pi_+,\pi_-)}}\ \longrightarrow\ 0
+\]
+by $h\le\min(\pi_+,\pi_-)$. Both marginals vanish, hence so do
+the two correlations. Lemma~\ref{lem:bin-cross} compares each
+law of the totals to the same product law with error tending to
+zero, since $\sum_{j=1}^B\rho^{2j}\le\rho^2/(1-\rho^2)$ for
+$|\rho|<1$. This argument permits any relative growth of $n,B$.
+
+Use alternatives for $t=a+\epsilon/2$ and $t=b-\epsilon/2$.
+For each, transfer coverage of its own gain to the actual law by
+the total variation bound. This also allows external randomization.
+With probability at least $1-2\delta_{n,B}-o(1)$ both gains belong
+to $J$. Eventually they bracket $[a+\epsilon,b-\epsilon]$.
+\end{proof}
+
+\paragraph{Scope of the lower bound.}
+The deterministic markets are allowed by unrestricted coverage.
+If $-1<a<b<1$, the alternatives can even have $\mu(p)=0$ in
+every market. Replace the two deterministic laws by $p_1,p_{-1}$.
+Each triggers only its corresponding event, with probability
+$q_n=\Pr\{|2\Bin(n,1/2)-n|\ge k\}$. Since $R_\pm<1$,
+$\pi_\pm=o(q_n)$ by the same tail comparison. Now use
+\[
+ \lambda=\frac{q_n-\pi_+-\pi_-}{q_n-s_+-s_-},
+ \qquad \lambda_\pm=\frac{\pi_\pm-\lambda s_\pm}{q_n}.
+\]
+Again $\lambda\to1$, and the proof is unchanged. Thus the lower
+bound still holds within the class $\mu(p)=0$ almost surely if
+the actual endpoints are interior. A common interaction or other support
+restrictions can exclude these alternatives. The proof uses only
+the two totals at a single threshold. Access to the number of
+joint exceedances, to additional thresholds, or to other table
+statistics changes the experiment.

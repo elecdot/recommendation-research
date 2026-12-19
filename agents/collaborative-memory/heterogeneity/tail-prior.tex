@@ -1,0 +1,81 @@
+\section{Prior work and interpretation}
+
+\paragraph{Which tail event.}
+For a binary prediction $U$ and label $V$, the disagreement
+probability is $(1-\theta)/2$. The difference of the positive
+prediction and label proportions in one group is $D_-/n$.
+Yu et al.~\cite[Section 6.2, Figure 1]{yu} studied this event
+in a model with conditional iid rows. Under matched positive
+rates for predictions and labels within a component, their
+probability of a small discrepancy is the complement of the
+balanced tail in Proposition~\ref{prop:hull}. Apply the same
+argument to $-U$ for the other direction. Our contribution
+does not depend on priority for using this statistic.
+In particular, even under balance the probability is nonlinear
+in a component's disagreement rate. At $k=n=2$ the tail is
+$r^2/2$. Equal mixing of $r=0$ and $r=1$ gives $1/4$,
+whereas inserting their mean gives $1/8$.
+We use a worst-case calculation permitting arbitrary imbalance
+and mixing, and study what the two retained counts can certify.
+Inverting a region for observed probabilities over mixing laws
+is related to empirical Bayes inference \cite{ig}.
+For the underlying lost associations see also the broken sample
+problem \cite{jiao} and pairwise testing with hidden correspondence
+\cite{hang}.
+
+\paragraph{Why higher fluctuations help.}
+For additive Gaussian noise, Matias \cite[Section 3]{matias}
+extracts a common variance from the growth of the log Laplace
+transform under restrictions on the signal. Kotekal \cite{kotekal}
+studies variance with a bounded unknown mean vector, including
+an estimator using extremes and more precise estimation using
+cumulants of growing order. Finite quadrature and Gaussian
+moment matching are important in this literature
+\cite{bt,wu-yang,kotekal}. A continuous Gaussian analogue
+suggests our construction, yet by itself gives no comparison
+at integer precision or at very high replication. Here the
+unknown variance of a contrast is linked to a row utility.
+The reported interval concerns the mean under unrestricted mixing,
+with a sharper limit and a matching lower bound on its width at
+the specified sources.
+
+\paragraph{Joint laws of many polynomial statistics.}
+Hsieh et al.~\cite[Theorems 1.2 and 5.1]{hsieh} bound total
+variation for joint processing of low-degree symmetric
+polynomials against a standard Gaussian null under Gaussian
+noise and a condition on a higher-degree likelihood projection.
+Our two distributions consist of blocks of integer totals.
+The order of the matching is fixed as $B$ grows and no artificial
+noise is applied. Appendix~\ref{sec:ll} uses the established
+Weyl estimates \cite{tz,ppw} and removal of a small bad component,
+a technique also used for continuous sums in \cite[Section 2]{bcg}.
+In particular the results impose no restriction on possible
+algorithms processing the empirical moment vector. They are
+information bounds for that observation. They do not address
+computational hardness for users of the individual tables.
+
+\paragraph{What to retain.}
+If the objective is known while user rows are still available, a
+direct counter is an essential benchmark. If each incoming market
+has already aggregated the users, a fixed list of empirical
+moments can miss precisely the information needed for a common
+choice. Nonlinear summaries can help on a source where uncertainty
+is small in the relevant direction. The reversed example shows
+why dropping the moments can itself be costly. Both the task and
+the feedback model matter. With selective exposure, dependent
+markets or endogenous group sizes the stated probability
+guarantees require a separate argument.
+
+\paragraph{What can be reproduced.}
+The supplement includes the two counts and the exact comparisons in
+\file{tail.py}, a four-context rule in \file{context_tail.py},
+and exact moment calculations in \file{tail_loss.py}.
+In the synthetic examples the binomial comparisons use rational
+bounds, with an exact fallback for unresolved decision thresholds.
+The survey development check uses floating-point inversion of
+the binomial CDF, numerical interpolation and outward slack.
+Reported decimals are for display. Independent checks use
+dynamic ternary convolution, enumeration of two-point supports,
+and rational covariance calculations. \file{check_lattice_review.py}
+checks finite-difference identities and cube embeddings.
+The proofs are analytic. Finite checks do not certify the limits.

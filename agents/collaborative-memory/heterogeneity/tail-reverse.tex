@@ -1,0 +1,125 @@
+\section{When the moment archive is better}\label{sec:reverse}
+
+The common-sign condition in the positive result carries information.
+If some markets favor reversing the rule and others favor keeping it,
+the largest variances in the two directions need not tell the analyst
+how common those markets are.
+
+\begin{theorem}[A separation in the opposite direction]\label{thm:reverse}
+Restrict every market law to
+$p_\theta(x)=(1+\theta\chi(x))/8$ with $-1\le\theta\le1$.
+Thus all six reported population means vanish in \emph{every}
+market. Over arbitrary mixtures in this class, the minimax expected
+regret at price zero based only on the two counts
+\eqref{eq:two} tends to $1/2$ as $n,B\to\infty$. The conclusion
+also holds if the pair of exceedance bits in \emph{each} market
+is given. From $A_2$ the regret is $O(1/\sqrt B)$ uniformly
+in $n$ on this same class.
+\end{theorem}
+
+\begin{proof}
+Let $g(\theta)$ denote the probability of the plus event minus
+that of the minus event within one market. Replacing $X_1$ by
+$-X_1$ exchanges the two events and sends $\theta$ to $-\theta$.
+The function $g$ is odd, whereas the sum of the probabilities
+and their intersection probability are even. For any
+$0<b<a<1$, the ratio $g(b)/g(a)$ tends to zero and both terms
+are eventually positive. In fact the two row variables are
+centered with variances $(1\pm\theta)/2$, so the two probabilities
+are $2\overline\Phi\big(w/\sqrt{(1\pm\theta)/2}\big)+O(n^{-1/2})$
+at each fixed interior $\theta$.
+The larger variance dominates at our slowly growing threshold.
+
+Fix $0<\eta<1/2$, set $v=1-2\eta$ and
+$\xi=v g(b)/g(a)$. Compare
+\[
+ \Pi_1=\eta\delta_a+\eta\delta_{-a}+v\delta_b,\qquad
+ \Pi_2=(\eta+\xi)\delta_a+(\eta-\xi)\delta_{-a}+v\delta_{-b}.
+\]
+These are valid mixing laws on $\theta$ for large $n,B$.
+The two mixtures have the same mean of $g$ and the same law of
+$|\theta|$. The two marginal event probabilities and their
+intersection thus match exactly. Independence across markets
+gives identical laws of all $B$ pairs of bits. The gains are
+$vb$ and $2a\xi-vb\to-vb$. Equalizing regrets forces limiting
+worst regret at least $vb/2$. Take $a,b$ near one and $\eta$
+near zero. A fair coin always has regret at most $1/2$.
+
+In contrast, conditional on the market,
+$\E(Y_{n,1}Y_{n,4}/n\mid p_\theta)=\theta$. This statistic has
+uniformly bounded second moment by Cauchy--Schwarz and the
+bounded fourth moments of the normalized centered sign sums.
+Average it over the $B$ markets and use the estimated sign.
+Expected regret is bounded by the expected absolute estimation
+error, which is $O(1/\sqrt B)$.
+\end{proof}
+
+\paragraph{How to combine the archives.}
+Any baseline decision using public moments can be overridden only
+when the test of the requested sign is conclusive.
+For either fixed price-zero action, a correct override cannot
+increase regret and an incorrect one costs at most one.
+Thus expected regret increases by at most $\alpha$ at every
+mixing law, with no independence needed between baseline and
+certificate. For example, for a sequence of levels
+$\alpha_B=\min(0.05,1/B)$ this keeps the $A_2$ rate in
+Theorem~\ref{thm:reverse} and is consistent on both sources
+in Theorem~\ref{thm:separate}. For any fixed $m\ge2$ the
+combined record $A_m,C_-,C_+$ can therefore solve both types
+of problems with vanishing regret, while neither component alone
+has that guarantee. This also yields a uniform separation on a union of classes.
+
+\begin{corollary}[Uniform adaptation on a union]
+\label{cor:combine}
+Fix $m\ge2$, $0<t<c<1$ and $R\ge C_{m,t,c}$ as in
+Theorem~\ref{thm:separate}. Take the union of the following two
+classes, with the supremum taken separately at each $(n,B)$.
+\begin{enumerate}
+\item For a common sign $\sigma$, every market satisfies
+$\sigma\theta(p)\ge t$ and $\sqrt n\|\mu(p)\|\le R$ almost surely.
+\item Every market has $\mu(p)=0$ almost surely.
+\end{enumerate}
+On this union the price-zero minimax regret based only on
+the two counts tends to $1/2$. With $A_m$ alone its limit
+inferior is at least $t/2$. With $A_2$ and the two counts
+it tends to zero.
+\end{corollary}
+\begin{proof}
+In the second class, Walsh inversion gives $p=p_\theta$.
+The lower bounds follow from Theorems~\ref{thm:reverse}
+and~\ref{thm:separate}. Use the moment rule in the proof
+of Theorem~\ref{thm:reverse} and override only on a conclusive
+certificate. In the second class its regret is
+$O(B^{-1/2}+\alpha_B)$. In the first, say $\sigma=+1$,
+$r_-\le (1-t)/2$ uniformly. Choose
+$(1-t)/2<v<1/2$ in \eqref{eq:hullsep}. The upper bound
+\eqref{eq:upperprob} with $r_*=(1-t)/2$ and the binomial
+interval error are uniformly of smaller order than $L(n/2)$.
+Thus the lower endpoint is positive with probability tending
+uniformly to one, except on a coverage failure. The negative
+case uses the other counter.
+\end{proof}
+
+Both components are needed if the only alternatives are to
+drop one of them entirely or retain both. The argument permits
+other designs, including storing one action if the decision can
+already be made at compression.
+
+The same argument preserves the limiting minimax bound in the
+companion study \cite{companion} for the entire class with a
+variance budget. In that model if
+$n h_n^2\to\tau>0$ and
+$\mathbb E\|\mu(p)-\mathbb E\mu(p)\|^2\le h_n^2$,
+the optimal limiting price-zero regret for this sign decision is
+$\tfrac12\min(1,\tau/6)$. A rule attaining the bound uses
+$A_2$ and can also be combined with the certificates.
+In particular, at the same matrix summary
+$(\mathbb E Y_n/n,\operatorname{Cov}(Y_n/\sqrt n))
+=(0,(1+c)I)$ as in Lemma~\ref{lem:match}, the common-law
+construction in \cite{companion} also gives a \emph{different}
+pair of mixtures with opposite mean gains and identical
+\emph{entire} table laws, for $0<t<c$ and large $n$.
+The latter pair does not satisfy the conditions ensuring
+successful certification on both sides. The minimax bound
+describes the worst mixtures sharing a summary. Individual
+table laws can admit more informative conclusions.

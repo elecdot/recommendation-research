@@ -1,0 +1,232 @@
+\section{Finite calculations and conditional decisions}\label{sec:context}
+
+\subsection{Four market types in each of two sources}
+
+The moment-matched construction is an existence argument.
+For an explicit calculation choose $d>0$, set $t=(n-1)d^2$
+and assume $2d<1-t$. At sign $\sigma=\pm1$ draw a triple of
+signs $z$ uniformly from the four with product $-\sigma$.
+Use the market law
+\begin{equation}\label{eq:example}
+ p(x)=\tfrac18\left(1+\sigma t\chi(x)
+                +d\sum_{i=1}^3 z_i(x_i-\sigma x_i\chi(x))\right).
+\end{equation}
+In the less frequent parity class $z^\top x$ is either $3$ or
+$-1$, so all masses are strictly positive. In this construction
+\[
+ \theta(p)=\sigma t,\quad
+ \mu(p)=(dz,-\sigma dz),\quad
+ \E\mu(p)=0,\quad
+ \operatorname{Cov}(Y_n/\sqrt n)=(1+t)I .
+\]
+Indeed $\E zz^\top=I$ and the shift covariance term
+$t(I-\sigma P)$ cancels the off-diagonal within-row moment.
+Even the six separate marginal distributions of the sign
+totals coincide between sources. Each is the same fair mixture
+of sums with row means $+d$ and $-d$.
+The equality of population moments here is through degree two.
+We do not use these specific four types as the solution of the
+higher-order matching problem in Section~\ref{sec:matching}.
+
+Figure~\ref{fig:tails} illustrates one mechanism. Keeping the first
+two population moments alone discards the distinction between
+a mixture of two concentrated components and one spread-out law.
+
+\input{tail-figure}
+
+\paragraph{Exact binomial calculations.}
+For $\sigma=+1$ the less frequent tail is the one for $D_-$
+in the examples below. Its nonzero rate is $(1-t)/2$,
+with mean $+d$ or $-d$ giving identical absolute tails.
+For $D_+$ the rate is $(1+t)/2$ and the mean is zero.
+For $\sigma=-1$ exchange the roles. At rate $r$ and mean $a$,
+the probability at $D=j$ is the coefficient at degree $n+j$ of
+\[
+            \left(\tfrac{r-a}2+(1-r)x+\tfrac{r+a}2 x^2\right)^n .
+\]
+Thus we can compute the two binomial parameters exactly.
+For the direct tests of sign at total level $0.05$ let $l$ be
+the largest integer with
+$\Pr(\Bin(B,L(n/2))\le l)\le0.025$, taking $-1$ when no
+nonnegative integer works.
+If the two tail probabilities are $\pi_{\rm lo},\pi_{\rm hi}$,
+the chance of a correct certificate, counting an abstention
+as unsuccessful, lies between
+\begin{equation}\label{eq:power-diff}
+ \Pr(\Bin(B,\pi_{\rm lo})\le l)
+      -\Pr(\Bin(B,\pi_{\rm hi})\le l)
+ \quad\text{and}\quad
+ \Pr(\Bin(B,\pi_{\rm lo})\le l).
+\end{equation}
+This accounts for possible conflicts without treating the two
+counts as independent. The file \file{tail.csv} includes all
+25 settings explored. They were chosen analytically for inspection
+and include alternative thresholds. Each test is calibrated for
+one prespecified threshold. Picking a successful threshold
+after seeing realized markets is not covered.
+
+\begin{table}[t]
+\centering\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+$n$ & $d$ & $t$ & $k$ & $L(n/2)$ & $\pi_{\rm lo}$ &
+$B=512$ & $B=1024$\\
+\midrule
+101 & $1/20$ & $1/4$ &17 & .015893 & .030960 & .000015 & $<.000001$\\
+321 & $1/20$ & $4/5$ &29 & .021782 & .014430 & .138538 & .383621\\
+811 & $1/30$ & $9/10$ &46 & .022235 & .002367 & .992034 & .9999997\\
+\bottomrule
+\end{tabular}
+\caption{Exact input laws, rounded tail probabilities and the lower
+endpoint of \eqref{eq:power-diff} at the common threshold rule
+\eqref{eq:two}. No training set or empirical respondent data enter
+these numbers. The first row's upper endpoint at $B=1024$ is
+also below $10^{-6}$.}
+\label{tab:examples}
+\end{table}
+
+For $n=811,B=512$ the cutoff is four. In either source the
+probability of certifying the right sign exceeds $0.9920$.
+At $B=128$ the cutoff is $-1$, so the same rule never decides.
+For $n=101,k=17$ the true smaller tail probability exceeds
+the null lower bound, so the probability of a correct
+certificate actually tends to zero if this $n,k$ stay fixed.
+The asymptotic theorem requires $n$ to grow as well.
+In the middle example using $k=32$ instead gives a lower
+bound about $0.457$ at $B=512$. The choice of threshold matters.
+
+\paragraph{A check on an imperfect alternative.}
+At fixed $n$, replacing each table by a vector of sums of its
+entries and their distinct quadratic monomials, then pooling
+across markets, gives $A_2$. The two sources in \eqref{eq:example}
+share the same expectation of this archive but may still be
+distinguished using its fluctuations. For the three displayed
+$n$, these $27$-dimensional summands have positive definite
+covariances $\Sigma_+,\Sigma_-$ as verified by exact elimination.
+Their lattice supports coincide since all row probabilities
+are positive. For fixed $n$, use a basis of their common
+difference lattice. Characteristic-function inversion gives
+the usual lattice normal approximation in total variation
+against the corresponding discretized Gaussian. Indeed on the
+fundamental frequency cube the modulus is below one off any
+neighborhood of the origin, and the same central expansion and
+tail truncation as in Appendix~\ref{sec:ll} apply. Thus as $B$
+grows, the optimal equal-prior error converges to that for
+centered normal vectors with these covariances.
+
+With $A^2=\sqrt{\det\Sigma_+\det\Sigma_-}/
+\det((\Sigma_++\Sigma_-)/2)$, the squared Gaussian affinity,
+Cauchy--Schwarz bounds this limiting error below by
+$(1-\sqrt{1-A^2})/2$. Exact moments follow by summing over
+partitions of up to four indices into equal-row blocks,
+each partition with $s$ blocks weighted by $(n)_s$. Within a
+block multiply the corresponding signs before taking expectation.
+The resulting lower bounds are $0.27448478$, $0.00074208$
+and $0.00000686$ rounded down, respectively. These weak bounds
+on a different limit are not finite-$B$ comparisons with
+Table~\ref{tab:examples}. The proof of error tending to $1/2$
+uses the separate exact degree-$2m$ construction.
+
+\subsection{Decide separately after two answers}
+
+Can we certify the value of changing the prediction in each
+context? Retain the six pooled sums in addition to the two tail
+counts. Write $\mu_*=\E_\Pi\mu(p)$ and let $\widehat\mu$ be
+the pooled averages. For $x,y\in\{-1,+1\}$ the population gain
+from switching from $-xy$ to $xy$ conditional on the first
+two signs is
+\begin{equation}\label{eq:gain}
+ G_{xy}=
+ \frac{T+xy\mu_{*,3}+x\mu_{*,4}+y\mu_{*,5}}
+      {1+x\mu_{*,1}+y\mu_{*,2}+xy\mu_{*,6}} .
+\end{equation}
+The denominator is four times the probability of the context.
+The formula follows by expanding the indicator of the first
+two signs. If the denominator might be zero, return the
+whole gain interval $[-1,1]$.
+
+Use half the error budget for a confidence interval for $T$.
+For example, fix a hurdle $b\in[0,1)$ in advance, use one-sided
+tests at $b$ and $-b$ with error $\alpha/4$ each, certifying
+$T>b$ or $T<-b$. Return $[b,1]$ or $[-1,-b]$ in those cases
+and $[-1,1]$ if neither holds. If both fire, mark every
+context unresolved. The other half of the error
+budget covers the six pooled averages with simultaneous radius
+\[
+             w=\sqrt{2\log(24/\alpha)/B}.
+\]
+Each market average lies in $[-1,1]$ and the markets are
+independent, so a union of bounded-sample inequalities suffices
+regardless of heterogeneity. Substitute bounds in
+\eqref{eq:gain}, using the four endpoint ratios if the denominator
+interval is strictly positive and intersecting with $[-1,1]$.
+Return the full interval upon a conflict. With probability at
+least $1-\alpha$ this covers the four gains simultaneously
+where defined. Thus a later choice of context or fee does not
+invalidate these same four intervals. An interval above the fee
+certifies switching, one below certifies keeping the old rule.
+
+\begin{proposition}[A finite pre-feedback decision]\label{prop:cells}
+Use \eqref{eq:example} with $n=811,d=1/30,B=4096$ and threshold
+$46$. At $\alpha=0.05$, $b=1/4$ and fee $1/20$ per request,
+the procedure with radius $0.055$ certifies the correct action
+in \emph{all four} contexts with probability greater than
+$0.9943$ for either sign.
+\end{proposition}
+\begin{proof}
+The price tests on $T$ reduce to a cutoff of $20$ in the
+respective tail count, with
+$L(3n/8)=0.0082402262\ldots$. The two possible laws give
+probability at least $0.99891927$ for the right directional
+event and less than $10^{-150}$ for its conflicting event, by
+the same binomial computation as in \eqref{eq:power-diff}.
+The error budget for the means is respected since
+$12\exp(-B\cdot0.055^2/2)<0.025$.
+In these two sources the actual average sign errors are
+much smaller. Each coordinate is sub-Gaussian about zero
+with proxy $1/n+d^2$ per market, first conditioning on its
+market law and then using the two equiprobable conditional
+means $\pm d$. Consequently
+\[
+       \Pr(\|\widehat\mu\|_\infty>0.003)
+            \le 12\exp\left(-\frac{B\cdot 0.003^2}{2(1/n+d^2)}\right)
+            <0.004617 .
+\]
+On the good events the gain has the certified sign and
+absolute value at least
+$(1/4-3\cdot0.058)/(1+3\cdot0.058)=38/587>1/20$.
+The union bound proves the assertion.
+\end{proof}
+
+For the moment-matched sources of Theorem~\ref{thm:separate},
+each input context has probability $1/4$ and all four gains
+in \eqref{eq:gain} equal $\sigma t$. Even seeing the new
+context adds no distinguishing information to $A_m$.
+At any fixed fee $0\le a<t$, choosing between the rules from
+$A_m$ has limiting minimax regret over the two sources
+$(t^2-a^2)/(2t)$. Indeed the probabilities of switching can
+differ by at most the vanishing total variation distance.
+Equalizing regrets $(1-p)(t-a)$ and $p(t+a)$ by a constant
+probability $p$ attains the limit. By contrast, the interval
+\eqref{eq:conf} and the six pooled averages, splitting
+$\min(0.05,1/B)$ equally between those two analyses,
+certify the correct decisions with probability tending to one
+in both sources. This assertion uses the full interval and
+vanishing numerical error. The finite implementation with a
+fixed hurdle and a mean radius rounded up to multiples of
+$0.001$ targets the displayed example. When using a dyadic
+approximation of the full interval, its precision should
+also increase with $B$.
+
+\paragraph{Storage and timing.}
+For $4096$ tables of size $811$, the two counts require $26$
+bits in the specified separate-counter code. The six pooled
+sign totals have $nB+1$ possibilities each, costing $132$
+bits together. If the source could observe complete rows
+with this task already specified, the six totals and the
+parity total would cost $154$ bits, fewer than $158$.
+For the global decision alone at $B=512$ the two counts
+use $20$ bits. The direct positive parity count would use
+$19$. We study what remains possible \emph{after} the association
+of the three signs has been removed. This is not a prescription
+to discard a cheaper sufficient statistic.

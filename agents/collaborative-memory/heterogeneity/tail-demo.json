@@ -1,0 +1,417 @@
+{
+  "direction": {
+    "n": 811,
+    "markets": 4096,
+    "threshold": 46,
+    "retained_sign_totals": {
+      "X": -5814,
+      "Y": -4492,
+      "Z": -1602,
+      "YZ": -698,
+      "XZ": 484,
+      "XY": -1498
+    },
+    "minus_count": 6,
+    "plus_count": 407,
+    "simultaneous_level": 0.95,
+    "price_per_1000": 50.0,
+    "cells": [
+      {
+        "x": -1,
+        "y": -1,
+        "old": -1,
+        "candidate": 1,
+        "context_lower_per_1000": 209.412,
+        "hit_gain_per_1000": [
+          188.69,
+          1000.0
+        ],
+        "net_gain_per_1000": [
+          138.69,
+          950.0
+        ],
+        "action": "switch"
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "old": 1,
+        "candidate": -1,
+        "context_lower_per_1000": 208.962,
+        "hit_gain_per_1000": [
+          190.059,
+          1000.0
+        ],
+        "net_gain_per_1000": [
+          140.059,
+          950.0
+        ],
+        "action": "switch"
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "old": 1,
+        "candidate": -1,
+        "context_lower_per_1000": 208.763,
+        "hit_gain_per_1000": [
+          189.578,
+          1000.0
+        ],
+        "net_gain_per_1000": [
+          139.578,
+          950.0
+        ],
+        "action": "switch"
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "old": -1,
+        "candidate": 1,
+        "context_lower_per_1000": 207.861,
+        "hit_gain_per_1000": [
+          189.587,
+          1000.0
+        ],
+        "net_gain_per_1000": [
+          139.587,
+          950.0
+        ],
+        "action": "switch"
+      }
+    ]
+  },
+  "opposite": {
+    "n": 811,
+    "markets": 4096,
+    "threshold": 46,
+    "retained_sign_totals": {
+      "X": 2078,
+      "Y": -2084,
+      "Z": -2934,
+      "YZ": -2382,
+      "XZ": 2124,
+      "XY": -3942
+    },
+    "minus_count": 427,
+    "plus_count": 6,
+    "simultaneous_level": 0.95,
+    "price_per_1000": 50.0,
+    "cells": [
+      {
+        "x": -1,
+        "y": -1,
+        "old": -1,
+        "candidate": 1,
+        "context_lower_per_1000": 208.453,
+        "hit_gain_per_1000": [
+          -1000.0,
+          -190.363
+        ],
+        "net_gain_per_1000": [
+          -1050.0,
+          -240.363
+        ],
+        "action": "stay"
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "old": 1,
+        "candidate": -1,
+        "context_lower_per_1000": 208.733,
+        "hit_gain_per_1000": [
+          -1000.0,
+          -187.566
+        ],
+        "net_gain_per_1000": [
+          -1050.0,
+          -237.566
+        ],
+        "action": "stay"
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "old": 1,
+        "candidate": -1,
+        "context_lower_per_1000": 209.359,
+        "hit_gain_per_1000": [
+          -1000.0,
+          -189.487
+        ],
+        "net_gain_per_1000": [
+          -1050.0,
+          -239.487
+        ],
+        "action": "stay"
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "old": -1,
+        "candidate": 1,
+        "context_lower_per_1000": 208.452,
+        "hit_gain_per_1000": [
+          -1000.0,
+          -190.497
+        ],
+        "net_gain_per_1000": [
+          -1050.0,
+          -240.497
+        ],
+        "action": "stay"
+      }
+    ]
+  },
+  "popular": {
+    "n": 811,
+    "markets": 4096,
+    "threshold": 46,
+    "retained_sign_totals": {
+      "X": -1916,
+      "Y": 832,
+      "Z": 2159020,
+      "YZ": -688,
+      "XZ": -1984,
+      "XY": -644
+    },
+    "minus_count": 68,
+    "plus_count": 122,
+    "simultaneous_level": 0.95,
+    "price_per_1000": 50.0,
+    "cells": [
+      {
+        "x": -1,
+        "y": -1,
+        "old": -1,
+        "candidate": 1,
+        "context_lower_per_1000": 208.783,
+        "hit_gain_per_1000": [
+          424.028,
+          1000.0
+        ],
+        "net_gain_per_1000": [
+          374.028,
+          950.0
+        ],
+        "action": "switch"
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "old": 1,
+        "candidate": -1,
+        "context_lower_per_1000": 209.005,
+        "hit_gain_per_1000": [
+          -965.327,
+          -251.24
+        ],
+        "net_gain_per_1000": [
+          -1015.327,
+          -301.24
+        ],
+        "action": "stay"
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "old": 1,
+        "candidate": -1,
+        "context_lower_per_1000": 208.591,
+        "hit_gain_per_1000": [
+          -966.306,
+          -250.926
+        ],
+        "net_gain_per_1000": [
+          -1016.306,
+          -300.926
+        ],
+        "action": "stay"
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "old": -1,
+        "candidate": 1,
+        "context_lower_per_1000": 208.619,
+        "hit_gain_per_1000": [
+          422.884,
+          1000.0
+        ],
+        "net_gain_per_1000": [
+          372.884,
+          950.0
+        ],
+        "action": "switch"
+      }
+    ]
+  },
+  "partial": {
+    "n": 811,
+    "markets": 4096,
+    "threshold": 46,
+    "retained_sign_totals": {
+      "X": 536,
+      "Y": -1444,
+      "Z": 1163576,
+      "YZ": -1584,
+      "XZ": -196,
+      "XY": -1236
+    },
+    "minus_count": 38,
+    "plus_count": 159,
+    "simultaneous_level": 0.95,
+    "price_per_1000": 50.0,
+    "cells": [
+      {
+        "x": -1,
+        "y": -1,
+        "old": -1,
+        "candidate": 1,
+        "context_lower_per_1000": 208.725,
+        "hit_gain_per_1000": [
+          286.097,
+          993.281
+        ],
+        "net_gain_per_1000": [
+          236.097,
+          943.281
+        ],
+        "action": "switch"
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "old": 1,
+        "candidate": -1,
+        "context_lower_per_1000": 208.694,
+        "hit_gain_per_1000": [
+          -440.119,
+          154.072
+        ],
+        "net_gain_per_1000": [
+          -490.119,
+          104.072
+        ],
+        "action": "unresolved"
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "old": 1,
+        "candidate": -1,
+        "context_lower_per_1000": 208.992,
+        "hit_gain_per_1000": [
+          -440.491,
+          152.853
+        ],
+        "net_gain_per_1000": [
+          -490.491,
+          102.853
+        ],
+        "action": "unresolved"
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "old": -1,
+        "candidate": 1,
+        "context_lower_per_1000": 208.588,
+        "hit_gain_per_1000": [
+          285.311,
+          992.648
+        ],
+        "net_gain_per_1000": [
+          235.311,
+          942.648
+        ],
+        "action": "switch"
+      }
+    ]
+  },
+  "weak": {
+    "n": 101,
+    "markets": 1024,
+    "threshold": 17,
+    "retained_sign_totals": {
+      "X": 218,
+      "Y": -270,
+      "Z": 130,
+      "YZ": -312,
+      "XZ": -144,
+      "XY": -180
+    },
+    "minus_count": 27,
+    "plus_count": 45,
+    "simultaneous_level": 0.95,
+    "price_per_1000": 50.0,
+    "cells": [
+      {
+        "x": -1,
+        "y": -1,
+        "old": -1,
+        "candidate": 1,
+        "context_lower_per_1000": 167.19,
+        "hit_gain_per_1000": [
+          -1000.0,
+          1000.0
+        ],
+        "net_gain_per_1000": [
+          -1050.0,
+          950.0
+        ],
+        "action": "unresolved"
+      },
+      {
+        "x": -1,
+        "y": 1,
+        "old": 1,
+        "candidate": -1,
+        "context_lower_per_1000": 166.755,
+        "hit_gain_per_1000": [
+          -1000.0,
+          1000.0
+        ],
+        "net_gain_per_1000": [
+          -1050.0,
+          950.0
+        ],
+        "action": "unresolved"
+      },
+      {
+        "x": 1,
+        "y": -1,
+        "old": 1,
+        "candidate": -1,
+        "context_lower_per_1000": 169.114,
+        "hit_gain_per_1000": [
+          -1000.0,
+          1000.0
+        ],
+        "net_gain_per_1000": [
+          -1050.0,
+          950.0
+        ],
+        "action": "unresolved"
+      },
+      {
+        "x": 1,
+        "y": 1,
+        "old": -1,
+        "candidate": 1,
+        "context_lower_per_1000": 166.939,
+        "hit_gain_per_1000": [
+          -1000.0,
+          1000.0
+        ],
+        "net_gain_per_1000": [
+          -1050.0,
+          950.0
+        ],
+        "action": "unresolved"
+      }
+    ]
+  }
+}

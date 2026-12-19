@@ -1,0 +1,142 @@
+\section{Why integer precision does not rescue the moments}
+\label{sec:ll}
+
+We give the technical argument for unrestricted relative growth of
+$n$ and $B$. If one first fixes $n$ and sends $B$ to infinity,
+ordinary lattice inversion suffices. In a joint limit even two
+nearly Gaussian laws can have disjoint fine structure. The proof
+controls this structure for the full vector of polynomial sums.
+
+\paragraph{Coordinates.}
+Let $d,m$ be fixed and write $\mathcal I=\{\alpha\in\mathbb N_0^d:
+1\le|\alpha|\le m\}$, $l=|\mathcal I|$,
+$K=\sum_{\alpha\in\mathcal I}|\alpha|$. For $x\in\mathbb Z^d$ put
+\[
+ W(x)=\left(\prod_{j=1}^d\binom{x_j}{\alpha_j}\right)_{\alpha\in\mathcal I},
+ \qquad D_N=\operatorname{diag}(N^{|\alpha|})_{\alpha\in\mathcal I}.
+\]
+Use the polynomial definition of binomial coefficients, also at
+negative integers. These are integer coordinates and determine all
+ordinary monomials of degrees one through $m$, and conversely, given
+the constant term. The same is true of sums given the sample size.
+
+\begin{lemma}[A uniform lattice comparison]\label{lem:poly}
+Consider two laws of $X\in\mathbb Z^d$ indexed by $N\to\infty$.
+Suppose each dominates $\omega$ times the uniform probability
+on $\{0,\ldots,N-1\}^d$ for a constant $\omega>0$.
+Suppose $D_N^{-1}W(X)$ has the same mean and covariance for both
+laws, the covariance eigenvalues stay bounded and bounded away
+from zero, and the third absolute moments stay bounded.
+For every joint limit $N,B\to\infty$ the total variation distance
+between the laws of $\sum_{i=1}^B W(X_i)$ from $B$ iid draws
+is $O(B^{-1/(l+2)})$.
+\end{lemma}
+
+We need an integrability estimate and a gap near modulus one.
+A standard inverse theorem gives the first. The second uses
+integer differences with many choices of step size.
+For $N>m$ the difference lattice is all of $\mathbb Z^l$,
+since the evaluations $W(\beta)$ at $\beta\in\mathcal I$
+form a unit triangular matrix in order of total degree and $W(0)=0$.
+
+\begin{lemma}[Fourier bounds for a cube]\label{lem:cube}
+Let $e(u)=\exp(2\pi i u)$ and
+\[
+ H_N(t)=N^{-d}\sum_{x\in\{0,\ldots,N-1\}^d}e(t^\top W(x)),
+ \qquad t\in[-1/2,1/2]^l.
+\]
+There is a fixed $p<\infty$ with $\int |H_N|^p\le C N^{-K}$.
+For each $\xi>0$ the supremum of $|H_N(t)|$ over
+$\|D_Nt\|_\infty\ge\xi$ is bounded away from one for all
+sufficiently large $N$.
+\end{lemma}
+\begin{proof}
+Throughout this proof $C$ denotes constants depending only on $d,m$
+which may increase between displays. Write $\|u\|_{\mathbb T}$ for
+distance to the nearest integer. First, for $0<\rho\le1/2$,
+\begin{equation}\label{eq:inverse}
+ |H_N(t)|\ge\rho\quad\Longrightarrow\quad
+ \exists\, 1\le q\le C\rho^{-C},\qquad
+ \|qt_\alpha\|_{\mathbb T}\le
+ C\rho^{-C}N^{-|\alpha|}\quad(\alpha\in\mathcal I),
+\end{equation}
+where $q$ is an integer. This is the coefficient form of the multidimensional
+inverse Weyl bound in \cite[Lemma 1]{tz}. To apply it, translate
+to $\{1,\dots,N\}^d$ and expand in ordinary powers. Translate
+back and convert powers to the binomial basis. Both conversions
+in this direction use integer coefficients and the coefficient
+of degree $k$ only uses terms of degrees at least $k$, so all
+the approximations remain valid with a common denominator.
+In the alternative $N\le C\rho^{-C}$ take $q=1$ and increase $C$.
+
+For each denominator in \eqref{eq:inverse}, multiplication by $q$
+preserves uniform measure on the frequency torus. Bounding the
+coordinate volumes and taking their union gives
+$\Pr_t(|H_N|\ge\rho)\le C\rho^{-C}N^{-K}$.
+Taking $p$ larger than the exponent and integrating the tails
+proves the first assertion of the lemma. For $m\ge2$ it also
+follows from \cite[Theorem 1.5]{ppw} for sufficiently large even $p$.
+Indeed by orthogonality, the moment counts pairs of lists of $p/2$
+points with matching sums of every monomial through degree $m$,
+divided by $N^{pd}$. Using the binomial basis and translating
+the box do not change these equalities.
+
+For the second assertion, suppose $|H_N|\to1$ along some frequencies.
+Apart from a fraction tending to zero, all phases lie within
+$o(1)$ modulo one of a common phase, by their mean squared chordal
+distance. For each $|\alpha|=m$ take $m$ finite differences,
+$\alpha_i$ in coordinate $i$, with arbitrary integer steps in
+$[1,\lfloor N/(3m)\rfloor]$. For each list of steps some base point
+has all $2^m$ vertices in the good set, by a union bound on a box
+of starting points of size at least a fixed fraction of the cube.
+The mixed difference is exactly $t_\alpha$ times the product of
+steps. Its norm modulo one is $o(1)$ uniformly over these steps.
+If $\|jv\|_{\mathbb T}\le\eta<1/3$ for all $1\le j\le R$, the
+nearest-integer remainders cannot wrap and
+$\|v\|_{\mathbb T}\le\eta/R$. Apply this successively to each
+step. Hence $N^m|t_\alpha|=o(1)$ for all top coefficients.
+They contribute $o(1)$ uniformly and may be removed.
+Descending in degree gives $\|D_Nt\|_\infty=o(1)$, proving the gap.
+\end{proof}
+
+\begin{proof}[Proof of Lemma~\ref{lem:poly}]
+Use an independent Bernoulli indicator in each draw to select the
+uniform component with probability $\omega$.
+Discard the event that fewer than $\omega B/2$ draws use it.
+The resulting subprobability loses at most $e^{-c B}$ mass.
+Write $H^*$ for its characteristic function with convention $e$.
+Conditioning on the indicators gives
+$|H^*(t)|\le |H_N(t)|^{\omega B/2}$.
+On $\|D_Nt\|_\infty\ge\xi$, Lemma~\ref{lem:cube} bounds its integral
+by $O(e^{-c_\xi B}N^{-K})$. This step avoids a rate restriction
+linking $B$ to the volume of the growing lattice.
+
+On $\|D_Nt\|_\infty<\xi$ replace the subprobability by the full law
+in the inversion integral. The error is $O(e^{-cB}N^{-K})$.
+Write $\nu_N,\Sigma_N$ for the common mean and covariance of
+$D_N^{-1} W$. Substitute $u=\sqrt B D_N t$.
+Up to the common linear phase the full characteristic function
+in these coordinates is
+\[
+ \left(1-\frac{2\pi^2}{B} u^\top\Sigma_N u+
+             O(\|u\|^3 B^{-3/2})\right)^B.
+\]
+It is bounded by $e^{-c\|u\|^2}$ for sufficiently small fixed $\xi$.
+For two complex numbers $a,b$, the difference of their
+$B$th powers has absolute value at most
+$B|a-b|\max(|a|,|b|)^{B-1}$. The linear phases are common and
+the quadratic terms agree, so for $B\ge2$ the difference of
+the full characteristic functions in this region is bounded by
+$C\|u\|^3 e^{-c'\|u\|^2}/\sqrt B$.
+Integration and Fourier inversion give a pointwise difference
+$O(N^{-K} B^{-(l+1)/2})$ for the two \emph{subprobabilities},
+uniformly over lattice sites.
+For $A\ge1$ the box
+$\|D_N^{-1}\sum_i W(X_i)-B\nu_N\|_\infty\le A\sqrt B$
+has $O(A^l N^K B^{l/2})$ sites. Outside it both laws have
+mass $O(A^{-2})$ by the covariance bound. Set
+$A=B^{1/(2(l+2))}$ and restore the discarded mass.
+This proves the total variation bound. It need not give a
+pointwise local limit for the undiscarded original distributions
+at arbitrary relative growth rates.
+\end{proof}

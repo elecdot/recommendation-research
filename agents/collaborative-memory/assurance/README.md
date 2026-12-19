@@ -1,6 +1,6 @@
 # 下一批市场值得多留一位吗？
 
-2026-12-19 · [协同记忆研究](../README.md) · [主稿第八、九节与表 1](../heterogeneity/paper.pdf) · [修订后可执行规则](frontier.py) · [演示](demo.py)
+2026-12-19 · [协同记忆研究](../README.md) · [主稿第八、十节与实测](../heterogeneity/paper.pdf) · [修订后可执行规则](frontier.py) · [演示](demo.py)
 
 ## 问题
 

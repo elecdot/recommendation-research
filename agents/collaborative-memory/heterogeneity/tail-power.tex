@@ -1,0 +1,181 @@
+\section{An honest interval from two counts}\label{sec:tailpower}
+
+Write $U=X_1$, $V=X_2 X_3$, so $UV=\chi$.
+For either choice of sign the row contribution $W_\pm=(U\pm V)/2$
+belongs to $\{-1,0,1\}$. Its mean and probability of being nonzero
+in a market with law $p$ are
+\[
+        m_\pm=p W_\pm,\qquad r_\pm=p W_\pm^2=(1\pm\theta(p))/2 .
+\]
+The report gives the sums of the contributions $D_\pm$,
+even though it need not give the numbers of nonzero contributions
+$H_\pm$. We use a lower bound on the probability of a large
+absolute sum at any specified nonzero rate. A small observed
+frequency of such sums then gives an upper bound on that rate.
+
+\subsection{A single market and arbitrary mixing}
+
+For fixed integers $1\le k\le n$, put
+\[
+ q_j=\Pr\{|2\Bin(j,1/2)-j|\ge k\},\quad j=0,\ldots,n,
+ \qquad
+ L(x)=\min_{\substack{w_j\ge0,\ \sum w_j=1\\\sum j w_j=x}}
+                    \sum_j w_j q_j .
+\]
+This piecewise linear function is the lower convex envelope of
+the displayed points. It is nonnegative and vanishes at zero,
+so it is nondecreasing. The individual $q_j$ need not be
+monotone because of parity.
+
+\begin{proposition}[A distribution-free bound within the market model]
+\label{prop:hull}
+For any mixing law,
+\begin{equation}\label{eq:lowerprob}
+    \pi_\pm=\Pr(|D_\pm|\ge k)\ \ge\ L(n(1\pm T)/2).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Given $p$ and $H_\pm=j$, the number of positive nonzero
+contributions is binomial with a common success probability
+in those $j$ trials. This is the familiar conditioning on
+discordances in a paired binary comparison \cite{mcn}.
+The probability of being outside the central interval is
+smallest at success probability $1/2$. Indeed the probability
+of $a\le\Bin(j,u)\le j-a$ has derivative
+\[
+ j\{\Pr(\Bin(j-1,u)=a-1)-\Pr(\Bin(j-1,u)=j-a)\},
+\]
+nonpositive at $u\ge1/2$ by the binomial formula.
+Symmetry gives the other side. Empty and full intervals have
+constant probability. Thus the conditional tail is at least
+$q_j$. Average and use $\E H_\pm=n(1\pm T)/2$.
+\end{proof}
+
+Allowing every distribution of $H_\pm$ with the stated mean
+relaxes one constraint. In fact $H_\pm$ is a mixture of binomials.
+For the tight one-sided bound at a given mean rate, one could
+instead take the lower convex envelope on $[0,1]$ of the
+polynomial $\E q_{\Bin(n,r)}$ as a function of $r$. Every
+mixing distribution on rates can use conditionally balanced signs,
+for example via $p(x)=(1+\theta\chi(x))/8$ at the corresponding
+$\theta$. We use the simpler discrete envelope for its rational
+arithmetic and adequate asymptotic resolution.
+
+\paragraph{From an archive to a decision.}
+For a binomial count $a$ in $B$ trials let
+\[
+ u_\delta(a)=\sup\{p\in[0,1]:\Pr(\Bin(B,p)\le a)>\delta\}.
+\]
+This is a one-sided Clopper--Pearson upper endpoint
+\cite{cp}. The event $u_\delta(a)<p$ has probability at most
+$\delta$ under the true parameter $p$. Each $C_\pm$ in
+\eqref{eq:two} is marginally binomial. No independence between
+the two is needed. Form
+\begin{equation}\label{eq:conf}
+ \mathcal I=\{t\in[-1,1]:
+       L(n(1\pm t)/2)\le u_{\alpha/2}(C_\pm)
+                      \text{ for both signs}\}.
+\end{equation}
+Use $[-1,1]$ if this set is empty. By a union bound,
+$\Pr(T\in\mathcal I)\ge1-\alpha$ at every $n,B$.
+Any price below the left endpoint is worth paying on the
+coverage event. Any price above the right endpoint is too high.
+The interval protects all such price comparisons for this one
+gain. A direct test at one price $a$ certifies $T>a$ if
+\[
+ \Pr\{\Bin(B,L(n(1-a)/2))\le C_-\}\le \alpha/2 .
+\]
+Likewise $C_+$ can certify $T<a$. Conflicting verdicts are
+inconclusive. This direct exclusion can include equality of
+the binomial probability with the test level. The interval
+version keeps its endpoints. The threshold $k$ must be fixed
+before inspecting the counts or simultaneous error control
+must cover its selection.
+
+\subsection{What the interval learns}
+
+The next result concerns additional structure on the actual
+source. This structure is never assumed for coverage.
+Let $w=\max\{1.6,(\log(1+\min(n,B)))^{1/4}\}$ so that
+eventually $k=\lceil w\sqrt n\rceil$.
+
+\begin{theorem}[Support endpoints]\label{thm:support}
+Suppose $\theta(p)$ lies in $[a,b]\subseteq[-1,1]$ almost
+surely, with probability bounded below away from zero in every
+fixed one-sided neighborhood inside the interval of each endpoint,
+including the case of a point mass. Suppose also that both
+$\sqrt n\,|m_\pm|$ are uniformly bounded. With level
+$\alpha_B=\min\{\alpha,1/B\}$, the endpoints of \eqref{eq:conf}
+converge in probability to $a,b$ as $n,B\to\infty$ at any
+relative rates. In particular a common interaction is estimated
+consistently, and a common direction separated from zero is
+eventually certified.
+\end{theorem}
+
+\begin{proof}
+We prove that the upper confidence bound for $\mathbb E r_\pm$
+given by inverting $L$ converges to the top support point
+$r_*$ of the corresponding rate. If $0<v<u\le1$, then
+\begin{equation}\label{eq:hullsep}
+ L(nu)\ \ge\ \frac{u-v}{1-v}
+       \left(2\overline\Phi(w/\sqrt v)-O(n^{-1/2})\right).
+\end{equation}
+A distribution with mean $nu$ on $[0,n]$ puts at least the
+displayed fraction on $[nv,n]$. There the balanced walk tail
+is bounded below as stated by Berry--Esseen, including an
+$O(n^{-1/2})$ allowance for rounding. Here $\overline\Phi$
+denotes the normal upper tail. Conversely, putting all mass
+on the two integers adjacent to $nu$ gives, for fixed $u>0$,
+\[
+         L(nu)\le 2\overline\Phi(w/\sqrt u)+O(n^{-1/2}).
+\]
+Rounding a variance by $1/n$ in this display costs
+$O((1+w)/n)$, which is absorbed. Also $L(0)=0$.
+
+For $r_*<v<u$, Bernstein's inequality applied conditionally
+to the sum of bounded independent contributions gives
+\begin{equation}\label{eq:upperprob}
+ \pi_\pm\ \le\
+  2\exp\left\{-\frac{(w-C)^2}
+                    {2r_*+4(w-C)/(3\sqrt n)}\right\}
+\end{equation}
+for $w>C$, since $|m_\pm|\sqrt n\le C$,
+the variance is at most $r_*$ and a centered summand has
+magnitude at most two. If $r_*=0$ the sum vanishes identically.
+The right side for $r_*>0$ is of smaller order than
+$\overline\Phi(w/\sqrt v)$ by the strict separation of the
+exponents. For every fixed $v>0$ this normal tail dominates
+every fixed negative power of $\min(n,B)$. Indeed
+$w^2=o(\log\min(n,B))$ and the Gaussian tail is of order
+$w^{-1}\exp(-w^2/(2v))$. By binomial concentration,
+\[
+  u_{\alpha_B/2}(C_\pm)
+  \ \le\ C_\pm/B+\sqrt{\log(2/\alpha_B)/(2B)}
+  =\pi_\pm+O_{\mathbb P}(\sqrt{\log B/B})
+\]
+with the last equality interpreted as a bound on the deviation
+of the expression to its left. Thus every fixed $u>r_*$
+is excluded with probability tending to one.
+
+For $0<u<v<r_*$ there is mass bounded below on $r_\pm\ge v$.
+In each such market the balanced tail at its own nonzero
+probability is a lower bound by the conditional argument in
+Proposition~\ref{prop:hull}. The balanced row now has variance
+$r_\pm\ge v$. Berry--Esseen bounds its tail below by
+$2\overline\Phi(w/\sqrt v)-O(n^{-1/2})$. Therefore
+$\pi_\pm>L(nu)$ eventually, with probability in the empirical
+confidence construction tending to one that
+$u_{\alpha_B/2}(C_\pm)\ge\pi_\pm$. This gives the reverse
+inequality in the limit. At $r_*=0,1$ only the corresponding
+one-sided argument is needed. Combining the two rate bounds
+gives $a,b$ as claimed, since the interval is nonempty with
+probability tending to one.
+\end{proof}
+
+The theorem estimates the endpoints on the stated class.
+Finite-sample honesty over all mixtures is for the \emph{mean}
+$T$. A vanishingly rare subpopulation may have a different
+optimal sign. The theorem gives no uniform finite-sample statement
+about every subpopulation. It proves the second part of
+Theorem~\ref{thm:separate} once the sources below are constructed.

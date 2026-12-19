@@ -1,0 +1,272 @@
+\section{When the full table law settles a decision}
+\label{sec:pointwise}
+
+The optimization over $(a,D)$ in Theorem~\ref{thm:matrix} gives the
+limiting worst risk. How much can a particular summary tell us
+about the need for more evidence? We exhibit two table laws with
+the same first two moments. One admits opposite optimal recommendations.
+The other settles the decision. In the latter case a procedure using
+only the old tables can certify the right direction with probability
+tending to one, however slowly the number of markets grows.
+
+\subsection{Two laws with the same matrix}
+
+Return to the shared direction in Section~\ref{sec:sharp}. Write
+$\chi(x)=x_1x_2x_3$, $p_u(x)=(1+u\chi(x))/8$, and let $P$ exchange
+the two halves of $\psi$. The target is $T=p_*\chi$. Fix
+$0<t<s$ with $t+s<1$ and take $h_n^2=6s/(n-1)$. For a given table
+law $Q$, consider the values of $T$ over all mixing laws in
+$\mathcal C_{h_n}$ that give exactly $Q$.
+
+\begin{proposition}[Different answers at the same summary]
+\label{prop:same-summary}
+For every sufficiently large $n$ there are two table laws with
+$(a,D)=(0,(1+s)I+tP)$ in \eqref{eq:fiber}. For the first law
+the possible values include $t$ and $(t-s)/2$. For the second
+they include $t$ and are all within $\sqrt{6s/(n-1)}$ of $t$,
+even if the restriction to $\mathcal C_{h_n}$ is lifted for this
+last bound.
+\end{proposition}
+
+\begin{proof}
+We have $Ap_u=0$ and $Rp_u=I+uP$. The residual
+$D-Rp_u=sI+(t-u)P$ has trace $6s$ and is positive definite
+for $|t-u|<s$. Both stated values satisfy this strict inequality.
+Apply Lemma~\ref{lem:common} to obtain the first law.
+
+For the second take a uniform index $J\in\{1,\ldots,6\}$ and an
+independent fair sign $\eta$ in each market. Use the twelve row laws
+\begin{equation}\label{eq:twelve}
+ p(x)=\tfrac18\big(1+t\chi(x)+\eta d_n\psi_J(x)\big),
+ \qquad d_n=\sqrt{6s/(n-1)}.
+\end{equation}
+They are strictly positive for large $n$. Orthogonality of the sign
+products gives $p_*=p_t$ and $Ap=\eta d_ne_J$, so
+$(n-1)\operatorname{Cov}_\Pi(Ap)=sI$. This gives the same summary.
+
+The event $Y_n=n\psi(x)$ requires every row to equal $x$, since
+the three singleton sums are extreme. For the average row law $q$
+of any mixture giving this table law $Q$, Jensen's inequality yields
+\[
+ q(x)\le Q\{Y_n=n\psi(x)\}^{1/n}
+       =(\E_\Pi p(x)^n)^{1/n}\le p_t(x)+d_n/8 .
+\]
+Sum over each of the two four-element parity classes and use their
+total mass one to obtain $|q\chi-t|\le d_n$.
+\end{proof}
+
+The proof uses events whose probabilities can be exponentially small.
+We next give a way to certify the sign without waiting for a single
+such event.
+
+\subsection{A bound from the shape of the fluctuations}
+
+For additive Gaussian noise, growth of the log Laplace transform has
+been used to estimate the unknown variance by
+\href{https://cmatias.perso.math.cnrs.fr/Docs/psns5.pdf\#page=6}{Matias (2002)}.
+For variance under bounded mean shifts, see also
+\href{https://papers.nips.cc/paper_files/paper/2024/file/a7667ee5d545a43d2f0fda98863c260e-Paper-Conference.pdf}{Kotekal (2024)}.
+Here the noise comes from bounded rows with distribution depending
+on the latent market. We seek coverage under arbitrary mixing, and
+shrinkage at a more restricted collection of sources.
+
+Use the general finite alphabet and table in \eqref{eq:exper}.
+Write $y=Y_n/n$ and retain $A,R,p_*$ as in Section~\ref{sec:matrix}.
+Take $B\ge2$ independent markets of size $n\ge1$. Use the first
+$B-b$ markets to form their average $\widehat a$ of $y$, where
+$b=\lfloor B/2\rfloor$. Overbars below average over the remaining
+$b$ markets only.
+
+Fix a list of $N\ge1$ pairs $(v,\lambda)$ with $v\in\mathbb R^d$
+and $\lambda>0$ before seeing the data. Take $L>0$ with
+$|v^\top\phi|\le L$ for the given direction. For error probability
+$0<\alpha<1$ put
+\[
+ r=\sqrt{\frac{\log(2N/\alpha)}{2b}},\quad
+ H=\max\left\{1,\frac{\exp(L^2\lambda^2)}{2\sqrt r}\right\},
+ \quad F_{v,\lambda}(y)=\min\{H,\cosh(\lambda\sqrt n\,v^\top(y-\widehat a))\}.
+\]
+The two exponentials in the hyperbolic cosine protect against shifts
+of either sign. In the logarithm of their expectation a bounded shift
+on the sampling scale costs order $\lambda$, while the within-market
+variance enters at order $\lambda^2$. Clipping controls the cost of
+estimating the expectation.
+
+\begin{theorem}[Directional second moments]\label{thm:cosh}
+For every mixing law, with probability at least $1-\alpha$ we have
+simultaneously for all pairs on the list
+\begin{equation}\label{eq:cosh}
+\begin{split}
+ v^\top(Rp_*)v \ \le\ \mathcal U_{v,\lambda}
+  ={}& \overline{(v^\top y)^2}+L^2r\\
+   &+\frac{2}{\lambda^2}
+       \log\left(\overline{F_{v,\lambda}}+Hr+
+                              \frac{e^{2L^2\lambda^2}}{4H}\right)
+        +\frac{2L^3\lambda}{3\sqrt n}.
+\end{split}
+\end{equation}
+Suppose further that there are deterministic $a_n,R_n$ and a fixed
+$C<\infty$ such that on the support of the true mixing law
+\begin{equation}\label{eq:bounded-source}
+ \sqrt n\|Ap-a_n\|\le C,\qquad
+ \|Rp-R_n\|_F\le\Delta_n,\qquad \Delta_n\to0 .
+\end{equation}
+The procedure need not know these quantities. For a fixed finite
+list of directions with fixed bounds $L$, take $\alpha=B^{-1/2}$
+and, for $b\ge2$, set
+\begin{equation}\label{eq:cosh-scale}
+ \lambda=\min\left\{n^{1/4},
+                \frac{\sqrt{\log b}}{4\max(1,L)}\right\}.
+\end{equation}
+As $n,B\to\infty$ at arbitrary relative rates, simultaneously
+over the list,
+\[
+ \mathcal U_{v,\lambda}-v^\top(Rp_*)v
+   =O_{\mathbb P}\big(\Delta_n+n^{-1/4}+(\log B)^{-1/2}\big).
+\]
+\end{theorem}
+
+\begin{proof}
+Fix the first part of the sample and a direction. In a new market
+with row law $p$, let
+\[
+ W=v^\top\phi(X),\quad \sigma_p^2=\operatorname{Var}_p W,\quad
+ \epsilon=\sqrt n\,v^\top(y-Ap),\quad z=\lambda\sqrt n\,v^\top(Ap-\widehat a).
+\]
+The third derivative of the log moment generating function of $W$
+is its third central moment under exponential tilting. Its absolute
+value is at most $2L$ times the tilted variance, hence at most
+$2L^3$. Expand at zero, evaluate at $\pm\lambda/\sqrt n$ and sum
+over the $n$ independent rows to get
+\begin{equation}\label{eq:cosh-mgf}
+ \left|\log\E_p e^{\pm\lambda\epsilon}
+          -\tfrac12\lambda^2\sigma_p^2\right|
+       \le L^3\lambda^3/(3\sqrt n).
+\end{equation}
+
+The shift $z$ can be arbitrarily large across problem sizes.
+Use weights $w_\pm=e^{\pm z}/(2\cosh z)$ summing to one. Since
+$\cosh z\ge1$ and $x\mapsto\min(H,x)$ is nondecreasing and concave,
+\[
+ F_{v,\lambda}(y)\ \ge\
+       \sum_{\pm}w_\pm\min\{H,e^{\pm\lambda\epsilon}\}.
+\]
+The bound $(x-H)_+\le x^2/(4H)$ and Hoeffding's lemma
+$\E_p e^{\pm2\lambda\epsilon}\le e^{2L^2\lambda^2}$ control the
+loss from clipping separately for each sign. Thus
+\[
+ \E_p F_{v,\lambda}+\frac{e^{2L^2\lambda^2}}{4H}
+    \ \ge\ \exp\left(\tfrac12\lambda^2\sigma_p^2
+                          -L^3\lambda^3/(3\sqrt n)\right).
+\]
+Average over the new market and use Jensen's inequality on the right.
+This bounds $\E_\Pi\sigma_p^2$. For the remaining part use
+\[
+ v^\top(Rp_*)v=\E_\Pi\sigma_p^2+\E_\Pi[(v^\top Ap)^2],
+ \qquad
+ \E_\Pi[(v^\top Ap)^2]\le\E[(v^\top y)^2].
+\]
+Conditional on the first part, Hoeffding's inequality gives
+\[
+ \E(F_{v,\lambda}\mid\widehat a)\le\overline{F_{v,\lambda}}+Hr,
+ \qquad
+ \E[(v^\top y)^2]\le\overline{(v^\top y)^2}+L^2r,
+\]
+each with failure probability at most $\alpha/(2N)$. A union bound
+over the list proves \eqref{eq:cosh}. This charges each scale tested
+on the same data, allowing the analyst to take the smallest upper
+bound for a given direction. The chosen $H$ minimizes
+$Hr+e^{2L^2\lambda^2}/(4H)$ over $H\ge1$.
+
+For the second claim, \eqref{eq:bounded-source} and the conditional
+second moment bound for $y-Ap$ give
+$\sqrt n\|\widehat a-a_n\|=O_{\mathbb P}(1)$. Uniformly over the
+support we have
+\[
+ |z|=O_{\mathbb P}(\lambda),\qquad
+ \sigma_p^2=\sigma_n^2+O(\Delta_n+n^{-1/2}),\qquad
+ \sigma_n^2=v^\top(R_n-a_na_n^\top)v .
+\]
+Bound $F_{v,\lambda}$ above by the unclipped hyperbolic cosine and
+apply \eqref{eq:cosh-mgf} to both exponentials. It follows that
+\[
+ \log\E(F_{v,\lambda}\mid\widehat a)
+ \le O_{\mathbb P}(\lambda)
+       +\tfrac12\lambda^2\big(\sigma_n^2+O(\Delta_n+n^{-1/2})\big)
+       +L^3\lambda^3/(3\sqrt n).
+\]
+The reverse tail of the same concentration inequality bounds
+$\overline{F_{v,\lambda}}$ by this conditional expectation plus $Hr$
+with probability tending to one. The expectation is at least one,
+and $Hr+e^{2L^2\lambda^2}/(4H)=o(1)$ since
+$e^{L^2\lambda^2}\le b^{1/16}$. Also
+$\overline{(v^\top y)^2}=(v^\top a_n)^2+
+O_{\mathbb P}(n^{-1/2}+r)$ by boundedness and concentration.
+Substitution gives an upper error of order
+$O_{\mathbb P}(\Delta_n+\lambda^{-1}+\lambda/\sqrt n+r)$.
+On the coverage event the error is nonnegative. Use
+\eqref{eq:cosh-scale} to conclude.
+\end{proof}
+
+\paragraph{From directions to utilities.}
+Under the sphere condition \eqref{eq:sphere}, the same construction
+gives shrinking intervals for every fixed quadratic utility in the
+reported features under \eqref{eq:bounded-source}.
+Use every $e_i$ and both $(e_i\pm e_j)/\sqrt2$ for each $i<j$.
+Give the directional bounds half the error budget. For the other
+half require each coordinate of $Aq$ to lie within
+$\|\phi_i\|_\infty\sqrt{2\log(4d/\alpha)/b}$ of $\bar y_i$.
+Take the range of the utility over all row laws $q$ satisfying these
+constraints and \eqref{eq:cosh} with $q$ replacing $p_*$ on the left.
+Use the full utility range if the set is empty. These are linear
+constraints on a compact simplex and the data take finitely many
+values. The intervals are measurable and cover simultaneously by
+the union bound. The trace of $Rq$ is an affine function of $Aq$,
+so subtracting all other diagonal upper bounds from the trace
+gives a lower bound for each diagonal entry. The sum and difference
+directions then bound every off-diagonal entry from both sides.
+This proves shrinkage at the stated order, since multiplying
+$\alpha$ by a fixed constant leaves the proof unchanged.
+
+\begin{corollary}[Strict improvement for a sequence of populations]
+\label{cor:instance}
+In the shared three-sign decision there is a rule whose expected
+regret exceeds that of Proposition~\ref{prop:adaptive} by at most
+$B^{-1/2}$ at every mixing law. On \eqref{eq:twelve} its regret
+tends to zero, while that of Proposition~\ref{prop:adaptive} tends
+to $t(1-t/s)/2>0$.
+\end{corollary}
+
+\begin{proof}
+Take $v_\pm=(e_1\pm e_4)/\sqrt2$. Then
+$(v_\pm^\top\psi)^2=1\pm\chi$. Use Theorem~\ref{thm:cosh}
+with $L=\sqrt2$, $N=2$, $\alpha=B^{-1/2}$ and the indicated scales.
+If $b<2$ use the original rule. Otherwise form
+\[
+ [1-\mathcal U_{v_-,\lambda},\ \mathcal U_{v_+,\lambda}-1].
+\]
+Use the indicated sign if this interval is nonempty and lies
+strictly on one side of zero. In every other case use the original
+rule on all $B$ markets. The change can increase regret only if the
+interval misses $T$, and then by at most one. This conclusion
+allows both rules to use the same observations.
+
+In \eqref{eq:twelve}, $Ap=\eta d_ne_J$ and $Rp=Rp_t+O(d_n)$
+uniformly, so both endpoints converge in probability to $t>0$.
+For the original rule the sample covariance of $\sqrt{n-1}\,Ap$
+converges to $sI$ since these vectors are bounded and have that
+covariance. By \eqref{eq:monitor} and the conditional variance bounds
+in Proposition~\ref{prop:adaptive}, $(U,V)\to(t,s)$ in probability.
+The limiting probability of choosing the negative sign is
+$(s-t)/(2s)$, at cost $t$ each time.
+\end{proof}
+
+The pointwise gain can take many markets to appear. The bound in
+\eqref{eq:cosh} can exceed the entire possible range of the target.
+For $t=1/4$, $s=3/8$ and $n=145$, the extreme-event argument gives
+$T\in[1/8,3/8]$ with the exact law of \eqref{eq:twelve}.
+The companion program \texttt{check\_pointwise.py} checks this example
+with rational arithmetic. It also evaluates the one-market clipping
+inequality numerically at $64\,800$ combinations of ternary law, size,
+center, scale and cap. These checks leave the power at a given sample
+size as a separate question.
