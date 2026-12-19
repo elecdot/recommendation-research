@@ -12,6 +12,12 @@
 
 单人组可能极少出现。实际估计用典型的组大小。在给定 $J$ 后把多项和相乘，区分这些项来自同一行还是不同行，得到低次多项式。只用中心附近、宽度约为 $\sqrt n$ 的窗口就能外推到一行。[原理与估计量](anchors.tex) · [匹配下界](pivot-rates.tex)
 
+## 不知道谁稳定，能否自行确认？
+
+[自认证判据和例子](levels.md) · [证明](finite-levels.tex) · [独立审阅](levels-review.md)。固定 $n,d\ge2$，考虑只保留星形表。给定模型可生成的 $J$ 的精确边际分布，先由阶乘矩找出响应率的有限支持，再对支持点的胜算和倒数分别作带平坦导数要求的 Hermite 插值。这两步能判断，是否对**每一个**具有该边际的联合报告律，都可以从该报告律恢复整个平均行分布。失败意味着至少存在一份不够用的联合律。某份具体联合律仍可能够用。
+
+若支持有 $L\ge2$ 个互异内点，$n\ge Ld$ 总够。更少时，$d$ 偶数必然不够，奇数有特殊例外。一个或两个市场的有限计数不能直接代替边际概率律。要求对所有混合都有至少 $1-\alpha$ 的覆盖时，估计全部其他题的乘积或再乘 $A$ 的收益，在每个给定边际内取最坏期望区间长度。通过判据时，其最优阶为 $B^{-1/4}$，未通过则为常数。直接提供且信任正确的响应率列表，在通过时可达 $B^{-1/2}$。常数可以依赖该边际，不能直接用于 $n$ 同时增大的问题。双人市场另有只累计两个量的简单有限样本办法。
+
 ## 更值得留哪一项？
 
 当其他回答为 $X_1,\dots,X_d$ 时，取 $f=\prod_i X_i$ 或 $A\prod_i X_i$。称上述只保留与 $A$ 相连的对和所有单项的发布为星形表。把误差一律与 1 取小。
@@ -60,7 +66,7 @@ $$
 export UV_CACHE_DIR=/tmp/lightgcn-uv-cache OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 export MKL_NUM_THREADS=1 PYTHONDONTWRITEBYTECODE=1
 cd agents/collaborative-memory/anchors
-for check in check_archive check_rank_review check_positive check_pivot_review check_final check_star_audit; do
+for check in check_archive check_rank_review check_positive check_pivot_review check_final check_star_audit check_levels verify_levels; do
     uv run --locked --offline python -W error "$check.py"
 done
 mkdir -p /tmp/cm-anchors

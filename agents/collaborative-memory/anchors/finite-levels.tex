@@ -1,0 +1,331 @@
+\subsection{When the pivot count itself certifies recovery}
+\label{sec:levels}
+
+Can a platform tell from the released counts whether it has enough
+information, without imposing a common rate? Return to the star of
+Section~\ref{sec:pivot-rates} with exactly $d\ge2$ other signs. Let
+$a=\Pr_p(A=+1)$ now vary arbitrarily across markets. We restrict to marginals of
+$J$ attainable under this model. We call such a marginal \emph{sufficient for recovery} if, for every joint law of the
+star report with that marginal, all its generating mixtures agree
+on $p_*$. The marginal certifies that the rest of the report suffices.
+Recovery itself uses the joint law. Failure leaves at least one
+ambiguous report law with that marginal. A particular report can
+contain more information.
+
+\begin{theorem}[A marginal certificate]\label{thm:levels}
+Let $n\ge2$. From the exact law of $J$ compute
+\[
+ m_k=\frac{\E(J)_k}{(n)_k}=\E_\Pi a^k,\quad 0\le k\le n,\qquad
+ H_l=(m_{i+j})_{0\le i,j\le l}.
+\]
+The marginal is sufficient for recovery exactly under the following
+two conditions.
+\begin{enumerate}
+\item Some $H_l$ with $l\le\lfloor n/2\rfloor$ is singular.
+For the first such index $L$, take the monic polynomial
+whose ascending coefficients span $\ker H_L$.
+Its roots $a_1,\ldots,a_L$ must all be interior to $[0,1]$.
+\item Put $x_i=a_i/(1-a_i)$. For each of the two lists of nodes
+$(x_i)_i$ and $(1/x_i)_i$, there is a polynomial $Q$ of degree
+at most $n-1$ satisfying at every node $x$ of that list
+\begin{equation}\label{eq:flat-hermite}
+ Q(x)=(1+x)^{n-1},\qquad Q^{(r)}(x)=0\quad(1\le r<d).
+\end{equation}
+Different lists can use different polynomials.
+\end{enumerate}
+For $L\ge2$ interior rates of positive weight, $n\ge Ld$
+always suffices. For $2\le n<Ld$ it fails for generic such rates
+(outside a proper algebraic subset), and for \emph{all} of them
+when $d$ is even. These failures hold even if the rates and
+weights are given. The positive conclusions apply to any larger
+release containing the star. The converse concerns the star alone.
+\end{theorem}
+
+\begin{proof}
+The first step is the classical moment argument for a binomial
+mixture. Compare
+\href{https://arxiv.org/pdf/1607.00071v2\#page=6}{Vandermeulen
+and Scott, Theorem 4.3} on determination from grouped samples.
+A polynomial in the kernel has expected square zero. Thus every
+representation of the marginal uses only its zeros. Conversely a
+measure on $L$ distinct nodes makes the first $L$ moment matrices
+$H_0,\ldots,H_{L-1}$ positive definite and $H_L$ singular when
+available. The kernel is then one-dimensional, and the weights
+follow by Vandermonde inversion. This argument allows arbitrary
+competing mixtures.
+
+First fix a finite representation of the marginal on distinct
+interior nodes, with positive weights $w_i$. Write
+$\theta_C=\E_p[\prod_{k\in C}X_k\mid A=+1]$. For a nonempty
+set $C$ let $M_{C,l}(\theta)$ be the sum, over partitions of
+$C$ into $l$ parts, of the product of the corresponding moments.
+In particular $M_{C,1}=\theta_C$. Then
+\[
+ \E\bigg[\prod_{k\in C}S_k^+\ \bigg|\ p,J=j\bigg]
+   =\sum_{l=1}^{|C|}(j)_l M_{C,l}(\theta).
+\]
+For coefficients $c_j$, $1\le j\le n$, set $c_0=0$ and
+$P(x)=\sum_{j=1}^n\binom nj c_j x^j$. If
+$b_j(a)=\binom nj a^j(1-a)^{n-j}$, the coefficient of $M_{C,l}$
+in the conditional expectation given $p$ of
+$c_J\prod_{k\in C}S_k^+$ is
+\begin{equation}\label{eq:level-coeff}
+ H^{[l]}(a)=\sum_{j=1}^n c_j b_j(a)(j)_l
+            =(1-a)^n x^l P^{(l)}(x),\qquad x=\frac{a}{1-a}.
+\end{equation}
+For the underlying confluent Vandermonde calculation see
+\href{https://dimabatenkov.info/pdf/batenkov2011accuracy.pdf\#page=6}{Batenkov
+and Yomdin, Eqs.~(2.3)--(2.4)}. Taking $P'=Q$ as in
+\eqref{eq:flat-hermite} makes the coefficients $a,0,\ldots,0$
+at each rate. Thus one list of weights recovers every
+$\E_\Pi[a\theta_C]$. Using $n-J$ and $S^-$ exchanges the two
+groups and inverts the odds. Together these moments, the known
+group probabilities and Walsh inversion recover $p_*$.
+
+\paragraph{Necessity even for nonlinear decoders.}
+Fix the negative conditional law to be uniform, and vary the
+positive conditional law in a small box of Walsh moments around
+zero. For each $l=1,\ldots,d$ choose one partition of $[d]$
+into $l$ parts. Let $D_l$ differentiate once with respect to
+the moment of each part and evaluate at zero. These linear
+functionals on polynomials of degree at most $n$ are finite
+signed measures on the box by tensor-product interpolation on
+$n+1$ symmetric nodes per coordinate. They have mass zero,
+and $D_l\theta_{[d]}=\mathbf1\{l=1\}$. As in the proof of
+Theorem~\ref{thm:star}, for the conditional report given $J=j$
+the positive sum law is encoded by
+$(1+\sum_{C\ne\varnothing}\theta_C t_C)^j$.
+Applying $D_l$ gives $(j)_l t_{[d]}$.
+Hence the signed conditional report vectors at a fixed $j$
+are all multiples by $(j)_l$ of a single vector independent
+of the rate and $l$. The negative sums are independent and
+have fixed conditional law.
+
+If no positive-side polynomial exists, the linear system
+$H^{[l]}(a_i)=a_i\mathbf1\{l=1\}$ has no solution.
+There are numbers $v_{il}$ with
+\[
+ \sum_{i,l}v_{il} b_j(a_i)(j)_l=0\quad(1\le j\le n),
+ \qquad \sum_i a_i v_{i1}\ne0.
+\]
+At each level perturb a uniform law on the interpolation grid
+by $\pm\delta\sum_l v_{il}D_l/w_i$ for small common $\delta>0$.
+Both mixtures are probabilities, have the prescribed positive
+weights, and yield exactly the same report. Their positive
+joint moments differ, proving necessity. Exchange the sides
+for the other polynomial. An endpoint $a=1$ in any representation
+already prevents sufficiency. At that level alone use
+$D_2-(n-1)D_1$, which annihilates the report at $j=n$ and
+changes the moment. Similarly $a=0$ uses the negative group.
+
+\paragraph{How many rows?}
+For $L=1$ a constant $Q$ works. For $L\ge2$, $Q$ is nonconstant
+and $Q'$ must be divisible by $\prod_i(x-x_i)^{d-1}$. This requires
+$n\ge L(d-1)+2$. If $d$ is even, order the nodes. On each of the
+$L-1$ successive intervals there is a point with $Q'>0$,
+since the prescribed values strictly increase. The divisor changes
+sign from interval to interval. The remaining polynomial factor
+therefore has at least $L-2$ zeros, which gives $n\ge Ld$.
+In either parity existence implies $n\ge2L$. Every feasible
+marginal has a finite representation by Carath\'eodory's theorem
+applied to the compact moment curve. If this
+representation passes the tests, its size therefore permits the
+first step, which rules out any other representation. Otherwise
+the preceding perturbations exhibit ambiguity. This proves the
+equivalence without assuming any finite support bound.
+
+Hermite interpolation on $L$ nodes yields degree at most $Ld-1$,
+so $n\ge Ld$ suffices. To check generic necessity, let $F$
+be the unique interpolant of degree below $Ld$ in
+\eqref{eq:flat-hermite}. Its coefficient of $x^{Ld-1}$ is
+\[
+ \sum_i (1+x_i)^{n-1} R_i,\qquad
+ R_i=[u^{d-1}]\prod_{k\ne i}(x_i-x_k+u)^{-d}.
+\]
+Indeed divide $F$ by $\prod_i(x-x_i)^d$ and compare the coefficient
+of $1/x$ at infinity in its partial fractions. The same formula
+applied to the constant one gives $\sum_i R_i=0$.
+Hold the other nodes fixed and take $x_2=x_1+\epsilon$.
+Then $R_2$ has nonzero leading term of order
+$\epsilon^{1-2d}$ and $R_i$ for $i>2$ stay bounded.
+Subtracting $(1+x_1)^{n-1}$ from all prescribed values leaves
+a nonzero term of order $\epsilon^{2-2d}$.
+The displayed rational function is therefore generically nonzero,
+as required.
+\end{proof}
+
+\paragraph{An exceptional configuration.}
+Take $L=d=3$ and $n=8<9$, with odds $1/u,1,u$ for $u>1$.
+The reciprocal list is the same up to order. The required
+derivative is a constant times $\prod_i(x-x_i)^2$.
+Matching the two successive increases in prescribed values
+requires equality of
+\[
+ u^5\frac{7+7u+2u^2}{7u^2+7u+2}
+ \quad\text{and}\quad
+ \frac{(1+u)^7-2^7}{2^7-(1+1/u)^7}.
+\]
+The first ratio follows by integrating the derivative
+on the right interval and dividing by its integral on the left.
+The first ratio is larger at $u=2$ and smaller at $u=5$.
+Thus some interior choice passes both tests. The restriction
+$n\ge2$ also matters. At $n=1$ the single sums reveal the row
+itself. With only one other sign the means of the four cells
+of the pair already determine the entire mean law at every $n$.
+
+\subsubsection{The cost of certifying a rate model from the data}
+
+Identification from an exact law does not by itself give a useful
+finite-market interval. We quantify one price of requiring a valid
+assessment \emph{without assuming that the proposed rates are exact}.
+Hold $n,d\ge2$ fixed and let $B$ grow.
+Take $f=\prod_{i=1}^d X_i$ or $A\prod_{i=1}^d X_i$ and fix
+$0<\alpha<1/2$. An interval $I_B$ formed from $B$ independent
+star reports is honest if it covers $\E_\Pi pf$ with probability
+at least $1-\alpha$ for \emph{every} mixing law $\Pi$.
+It receives no rate list or marginal law as input.
+
+\begin{proposition}[Cost of verifying sufficiency]\label{prop:levels}
+For the star alone and each feasible marginal $\nu$ of $J$,
+\[
+ \inf_{I_B\ \mathrm{honest}}\ \sup_{\Pi:\,\mathcal L_\Pi(J)=\nu}
+        \E_\Pi |I_B|
+ \asymp_{\nu,n,d,\alpha}
+ \begin{cases}
+ B^{-1/4} & \nu\text{ is sufficient for recovery},\\
+ 1        & \text{otherwise}.
+ \end{cases}
+\]
+One procedure achieves these orders simultaneously. If the
+correct rate list in the first case is supplied and trusted,
+requiring coverage only on those levels gives order $B^{-1/2}$.
+\end{proposition}
+
+\begin{proof}
+Consider first $T=\E_\Pi[a\theta_{[d]}]$, with the product
+taken as zero at $a=0$. Propose any $l$ distinct interior rates
+with $2l\le n$ passing both tests in \eqref{eq:flat-hermite}.
+Let $\Delta$ be their monic root polynomial. Compute the $c_j$
+from the positive-side degree-below-$ld$ Hermite interpolant.
+If $ld>n$ and the test passes, uniqueness implies this
+interpolant has degree at most $n-1$.
+The residual polynomials
+$E_k(a)=H^{[k]}(a)-a\mathbf1\{k=1\}$ are all divisible by
+$\Delta$. Since products of moments have magnitude at most one,
+\[
+ \left|\E[c_J\textstyle\prod_i S_i^+]-T\right|
+ \le K\sqrt{\E_\Pi\Delta(a)^2},\qquad
+ K=\sum_{k=1}^d
+ \left\{\begin{matrix}d\\k\end{matrix}\right\}
+       \|E_k/\Delta\|_1 .
+\]
+The braces count partitions and the norm sums absolute monomial
+coefficients. The bound holds also at either endpoint by the
+polynomial form. For $R_j=\sum_{k=0}^{2l}[a^k]\Delta(a)^2
+\,(j)_k/(n)_k$, the expectation of $R_J$ equals
+$\E_\Pi\Delta(a)^2$.
+
+Retain the empirical means $\hat b_j,\hat u_j$ of
+$\mathbf1\{J=j\}$ and $\mathbf1\{J=j\}\prod_i(S_i^+/n)$
+for $0\le j\le n$. With probability at least $1-\alpha$
+all coordinate errors are at most
+$e=\sqrt{2\log(4(n+1)/\alpha)/B}$ by Hoeffding's inequality.
+For every proposal simultaneously this gives
+\begin{equation}\label{eq:level-certificate}
+ \left|T-n^d\sum_j c_j\hat u_j\right|
+ \le n^d e\sum_j|c_j|
+    +K\sqrt{\left(\sum_j R_j\hat b_j+e\sum_j|R_j|\right)_+}.
+\end{equation}
+Use the same construction on the negative group, with $\alpha/2$
+on each side instead of $\alpha$. Combine by addition or
+subtraction for the desired $f$. Intersect the resulting intervals
+over all proposals with $[-1,1]$, replacing an empty intersection
+by a singleton. The sample space is finite, so measurability
+is automatic. For every sufficient marginal the true list is
+included. For that list $\E_\Pi\Delta(a)^2=0$, and the empirical
+error for $R_J$ has expected absolute value $O(B^{-1/2})$.
+Jensen's inequality gives the claimed expected length, regardless
+of whether the coverage event holds. For an insufficient marginal
+the two exactly indistinguishable laws already constructed differ
+in both payoffs, so the expected length under at least one is
+bounded below by a positive constant by simultaneous containment
+with probability at least $1-2\alpha$.
+
+For coverage alone one may use any data-dependent subcollection
+of proposals. For sufficient laws with $Ld\le n$ the fourth-root
+rate follows even from the finite grid $1/B,\ldots,(B-1)/B$
+of rates, using all lists with $ld\le n$. Indeed the true list
+can be approximated to $1/B$ per node. Its coefficients stay
+bounded by continuity at distinct nodes, and the squared
+polynomial then has expectation $O(B^{-2})$. The direct bound
+can be conservative and grid enumeration expensive.
+
+For the converse take the finite Walsh moment grid used to realize
+$D_1,D_2$ at one
+positive-weight rate $a$ and a uniform positive-group grid prior
+$G$. Keep the negative group uniform in every market.
+Use $D_1,D_2$ from the proof of Theorem~\ref{thm:levels} and put
+\[
+ V=-\frac{D_2+(1-na)D_1}{a(1-a)}.
+\]
+In place of this level use equal weights on $a+b$ and $a-b$,
+with respective conditional priors
+$G+\delta(\pm D_1+bV)$, for fixed small $\delta>0$ and small
+$b>0$. All masses remain positive. The first derivative of the
+report law in $b$ vanishes. Indeed, for each $j$ the derivative
+acting on the conditional report vector is proportional to
+$b_j'(a)D_1+b_j(a)V$, which gives zero by
+$D_2=(j-1)D_1$ on that vector and
+$b_j'(a)/b_j(a)=(j-na)/(a(1-a))$. Other levels stay fixed.
+The null report has positive mass on every possible outcome,
+so the single-market chi-square divergence is $O(b^4)$.
+Yet the target increases by exactly
+$w\delta b\,a(n-1)/(1-a)$ for level weight $w$.
+Take $b=c B^{-1/4}$ with $c>0$ small. The product total
+variation stays below $(1-2\alpha)/2$. Under the original
+law, the interval must contain both target values with
+probability at least $(1-2\alpha)/2$ by coverage and change
+of measure. This proves the lower bound.
+
+When the supplied levels are trusted the true bias is zero,
+so only the first term of \eqref{eq:level-certificate} is needed. For a matching lower bound vary a
+positive conditional moment of order $d$ at one level about
+the uniform row law by $c/\sqrt B$, keeping the other moments
+fixed. The payoff changes by a constant times $c/\sqrt B$ and
+the report probabilities are polynomials with strictly positive
+baseline on their support. The single-market chi-square divergence
+is $O(c^2/B)$, so the same testing argument applies.
+\end{proof}
+
+The general aim of bias-aware inference is related to the work of
+\href{https://arxiv.org/abs/1902.02774}{Ignatiadis and Wager}
+on empirical Bayes inference. Here coverage holds at every finite $B$
+for every mixing law. The estimand is a linear row payoff. The fourth-root cost comes from splitting just one
+response-rate level in a way coupled to the hidden row law.
+No uniformity as rates merge or $n$ increases is claimed.
+
+\paragraph{A two-counter version at $n=2$.}
+For any fixed row payoff $|f|\le1$, record the frequency $\hat q$
+of $J=1$ and the average $\bar D$ of the following variable across
+all $B$ markets. On $J=1$ take $D$ equal to the sum of the two
+users' payoffs, since both rows are then known from the star.
+Otherwise take $D=0$. Writing $q=\Pr(J=1)$ and $f_\pm$ for the
+conditional row expectations in a given market, we have
+\[
+ \E[D\mid p]-pf=(1-2a)\{a f_+-(1-a)f_-\},\qquad
+ |\E D-\E_\Pi pf|\le\sqrt{\E(1-2a)^2}=\sqrt{1-2q}.
+\]
+This uses no restriction on the rates. The bias inequality is
+attained for a constant $a$ and $f_\pm=\pm1$. By two Hoeffding
+bounds the interval about $\bar D$ with radius
+\[
+ 2\sqrt{\frac{2\log(4/\alpha)}{B}}
+   +\sqrt{\left(1-2\hat q+
+       2\sqrt{\frac{\log(2/\alpha)}{2B}}\right)_+}
+\]
+covers $\E_\Pi pf$ with probability at least $1-\alpha$.
+For $B=4096$, $\hat q=1/2$ and $\alpha=0.05$ this radius is
+about $0.299$. Comparing the endpoints with a fee allows an
+inconclusive answer. This simple interval targets rates near
+one half. At another constant rate the general certificate can
+shrink even when this simpler one does not.
