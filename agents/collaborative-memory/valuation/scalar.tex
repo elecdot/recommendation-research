@@ -1,0 +1,274 @@
+\section{A market whose useful interaction is missing}\label{sec:model}
+
+Take $k\ge5$, fixed, and $0<a<1$. Each market has a parameter
+$\theta\in[-a,a]$. Conditional on $\theta$, profiles $X\in\{-1,1\}^k$
+are independent with
+\begin{equation}\label{eq:law}
+ P_\theta(x)=2^{-k}\left(1+\theta\prod_{i=1}^k x_i\right).
+\end{equation}
+The first $k-1$ observed choices of a new user are independent fair signs.
+The system recommends one of two alternatives for $X_k$. Following
+the product of the observed signs has success probability $(1+\theta)/2$,
+and reversing it has success probability $(1-\theta)/2$.
+Knowing which rule to use is worth $|\theta|/2$ over a fair fallback.
+A single bit of additional state can specify that rule. Only the
+\emph{value} of the decision, in probability of success, is being priced.
+
+The observable archive from a market with $n$ profiles is
+\[
+ Y_n=\sum_{i=1}^n \psi(X_i),\qquad
+ \psi(x)=(x_j,\ x_j x_l: 1\le j<l\le k),
+\]
+where all $k$ single coordinates precede the pairs. This has the same
+information as the full empirical Gram matrix of binary item responses
+including its diagonal, or a table of counts for all pairs of alternatives.
+Every population marginal involving fewer than $k$ attributes is exactly
+the same throughout \eqref{eq:law}. Empirical tables still fluctuate.
+In particular, the law of $Y_n$ depends on $\theta$.
+
+We observe $B$ independent markets, each with a fresh draw of $\theta$
+from an unknown symmetric distribution $\nu$ on $[-a,a]$, followed by
+its $n$ profiles. Only the table is retained. The new market is independent
+with the same mixing distribution. Symmetry makes the expected reward of
+either fixed direction $1/2$. The quantity of interest is
+\begin{equation}\label{eq:v}
+ V(\nu)=\int |\theta|/2\,d\nu(\theta).
+\end{equation}
+For example, a platform must decide whether to pay $c$ per recommendation
+to obtain the useful direction for each new market. A learner can use
+the archive to choose whether to pay before the new response. We first
+consider access to the optimal direction and no new-market signal before
+purchase. Later we bound how much this changes if a table is available
+and the direction itself must be learned.
+
+Let $\mathcal R_{n,B}$ be the minimax expected absolute error of estimating
+$V$ from the archived tables. Also let $\mathcal D_{n,B}$ be the minimax
+expected regret, uniformly over $\nu$ and prices $c\in[0,a/2]$,
+of a randomized buy/skip rule that sees $c$. A wrong decision costs
+$|V(\nu)-c|$. Define
+\[
+ m=\lceil k/2\rceil,\qquad \rho=m-2\ge1,\qquad
+ e_j=\inf_{\deg p\le j}\sup_{|\theta|\le a}
+               \big|\,|\theta|/2-p(\theta)\big|.
+\]
+Symmetrizing shows $e_{2j}=e_{2j+1}$. All logarithms are natural.
+
+\begin{theorem}[Risk for every market and archive size]\label{thm:uniform}
+For $n,B\ge1$ put
+\[
+ J_*=\max\left(\{0\}\cup\{j\in\{1,\ldots,n\}:
+                               j\log(en/j)\le\log B\}\right).
+\]
+Then, with constants depending only on $k,a$,
+\[
+ \mathcal R_{n,B}\asymp\mathcal D_{n,B}\asymp (1+J_*)^{-1}.
+\]
+Consequently for $n\to\infty$, consistent estimation uniformly over these
+markets is possible if and only if $\log B/\log n\to\infty$.
+For fixed $n$ there is an irreducible error even with the exact law of
+the table. This last statement is about the ideal direction in
+\eqref{eq:v}. Section~\ref{sec:bit} studies the different value of
+a direction learned on the same sample.
+\end{theorem}
+
+\begin{theorem}[Between transitions]\label{thm:steps}
+For an even integer $j\ge0$ suppose $n\to\infty$,
+$B n^{-(j+2)\rho}\to0$ and, if $j>0$, $B n^{-j\rho}\to\infty$. Then
+\[
+ \mathcal R_{n,B}\longrightarrow e_j,\qquad
+ \mathcal D_{n,B}\longrightarrow e_j/2 .
+\]
+In particular, a polynomial number of markets can recover only finitely
+many even moments. In the first interval $e_0=a/4$. In the second,
+$e_2=a/16$, attained by $\theta^2/(2a)+a/16$.
+\end{theorem}
+
+These results concern an unknown distribution of strengths.
+If all markets have the same known magnitude, the value is already
+known. If they share one unknown signed coefficient, pooling evidence
+about its sign is a different estimation problem. Neither assumption is
+made here. The rate bound also applies, up to constants, to estimation
+and pricing over all distributions on $[-a,a]$ for the same fixed
+fair fallback because the lower bounds use symmetric distributions and the
+estimators below do not require symmetry.
+
+\subsection{The usable information in an archive}
+
+Write $M_j(\nu)=\int\theta^j\,d\nu$. The observable single and pair
+sums include the sums of $m$ signs $Z_1,\ldots,Z_m$, formed by multiplying
+coordinates within each part of a partition of $[k]$ into pairs and at most
+one singleton. A row of these signs again has density
+$1+\theta\prod_l Z_l$ relative to independent fair signs.
+For column $l$ let
+$K_{j,l}=\sum_{|A|=j}\prod_{i\in A}Z_{il}$, with $A\subseteq[n]$.
+Given its count of plus signs $C_l$, this is the coefficient
+of $z^j$ in $(1+z)^{C_l}(1-z)^{n-C_l}$. For $1\le j\le n$,
+\begin{equation}\label{eq:momest}
+ T_j=\binom nj^{-1}\prod_{l=1}^m K_{j,l},\qquad
+ \E_\theta T_j=\theta^j,\qquad
+ \E_\theta T_j^2\le C_k^j\binom nj^{m-2}.
+\end{equation}
+Indeed the only nonzero terms in the product expectation use the
+same subset of rows in every column. For the second moment apply
+H\"older over columns. Within each column there are independent fair
+signs and $\E K_{j,l}^2=\binom nj$. The degree-$j$ hypercontractive
+inequality $\|K_{j,l}\|_{2m}\le(2m-1)^{j/2}\|K_{j,l}\|_2$ yields the
+bound. One can also see an exponential-in-$j$ bound by expanding
+the $2m$th moment. There are at most $mj$ distinct row indices in
+any surviving term. If $mj\le n$, use
+$\binom{n}{mj}\binom{mj}j^{2m}\le (e n/(mj))^{mj} (em)^{2mj}$
+choices, allowing overcounting via extra indices. This is bounded by
+$C_m^j\binom nj^m$. If $mj>n$, use $\binom nj\le(em)^j$.
+
+The converse applies to all the table entries together.
+Write $p_{n,\theta}$ for the table mass and $p_{n,\nu}$ for its mixture.
+For a signed mass $s$ write $\|s\|_p^2=\sum_y s(y)^2/p(y)$ when $p$
+is a mass function. This weighted norm will be used only in the
+next lemma and its proof.
+
+\begin{lemma}[Repeated derivatives of a count experiment]\label{lem:deriv}
+For $1\le j\le n$,
+\begin{equation}\label{eq:deriv}
+ \left\|\frac{\partial_\theta^j p_{n,\theta}}{j!}\right\|_{p_{n,\theta}}
+ \le \left[C_{k,a}(j/n)^{\rho/2}\right]^j.
+\end{equation}
+Thus if $\nu_+,\nu_-$ match through degree $j-1$, and
+$\widetilde\nu_\pm=(1-\delta)\nu_\pm+\delta\,U[-a,a]$ with
+$0<\delta<1$, then for $H^2(p,q)=\sum_y(\sqrt{p(y)}-\sqrt{q(y)})^2$,
+\begin{equation}\label{eq:mixture}
+ H^2(p_{n,\widetilde\nu_+},p_{n,\widetilde\nu_-})
+ \le \frac{j^2}{\delta}\left[C'_{k,a}(j/n)^\rho\right]^j.
+\end{equation}
+When $j>n$, matching through degree $n$ gives exactly equal table laws.
+\end{lemma}
+
+\begin{proof}
+We show below in Lemma~\ref{lem:local} that
+$\|\partial_\theta p_{s,\theta}\|_{p_{s,\theta}}\le C s^{-\rho/2}$
+uniformly for $|\theta|\le a$. Split the $n$ profiles into $j$ blocks
+of sizes $s_i\in\{\lfloor n/j\rfloor,\lceil n/j\rceil\}$. Convolution
+is denoted by $*$. By linearity of the one-row mass in $\theta$,
+\[
+ \frac{\partial_\theta^j p_{n,\theta}}{j!}
+  =\frac{\binom nj}{\prod_i s_i}
+     \mathop{\scalebox{1.6}{$\ast$}}_{i=1}^j \partial_\theta p_{s_i,\theta}.
+\]
+Indeed both sides select $j$ differentiated one-row laws and convolve
+with $n-j$ undifferentiated ones. Projection from independent block
+tables to their sum cannot increase the weighted norm, by conditional
+expectation of the signed likelihood ratio. Thus the norm on the right
+is at most $\binom nj\prod_i(C s_i^{-1-\rho/2})$, giving
+\eqref{eq:deriv} since $s_i\ge n/(2j)$.
+
+Expand the mass through degree $j-1$ at zero. The polynomial cancels
+on integrating against $\nu_+-\nu_-$. In integral form the remaining
+difference is $\int_{-a}^a w(t)(\partial_t^j p_{n,t}/j!)\,dt$ with
+$|w(t)|\le2j a^{j-1}$, by the Taylor remainder, also valid for negative
+$\theta$. The denominator of the squared Hellinger difference at $y$
+is at least $\delta(2a)^{-1}\int_{-a}^a p_{n,t}(y)\,dt$.
+Weighted Cauchy--Schwarz inside the integral and \eqref{eq:deriv} give
+\eqref{eq:mixture} after absorbing constants into $C'_{k,a}$. The
+last assertion follows directly from the degree of the table mass.
+\end{proof}
+
+\subsection{Optimal approximation and pricing}\label{sec:approx}
+
+Two classical approximation facts are useful. First, $e_j\asymp_a
+1/(1+j)$ by Bernstein's theorem for the absolute value
+\cite{cailow}. A minimizing polynomial has power coefficients bounded
+by $C_a^{j+1}$. On the rescaled unit interval its Chebyshev coefficients
+are bounded by twice its uniform norm, and the recurrence for Chebyshev
+polynomials and rescaling back give the claim. Second, there exist two
+symmetric probability measures agreeing through degree $j$ with values
+differing by $2e_j$. By uniform approximation duality,
+a norm-one signed functional attaining the distance annihilates the
+polynomials through degree $j$. Its positive and negative parts each
+have mass $1/2$, by the constant constraint. Normalize these parts
+and symmetrize, which leaves the target unchanged.
+
+For the upper bound, apply the polynomial to moments estimated by
+averaging \eqref{eq:momest} across markets, with the zeroth moment set to
+one. If $p_j$ is the polynomial and $x$ this estimate of $\int p_j\,d\nu$,
+\begin{equation}\label{eq:price_error}
+ \E\left|x-\int p_j\,d\nu\right|
+ \ \le\ B^{-1/2}\exp\{C_{k,a}j\log(en/j)\},\qquad j\ge1 .
+\end{equation}
+For fixed degree the same argument gives the sharper
+$O_{k,a,j}(B^{-1/2}n^{j\rho/2})$.
+For pricing, buy with probability
+$\left[(x+e_j-c)/(2e_j)\right]_0^1$, where brackets denote clipping.
+If the polynomial expectation were known exactly, the possible values
+would lie within $e_j$ of it. The probability above equalizes the two
+endpoint regrets for prices inside that interval, giving worst regret
+at most $e_j/2$. For an inaccurate estimate, project the true value onto
+$[x-e_j,x+e_j]$. The rule's regret is one-Lipschitz in the value, so the
+extra expected regret is bounded by \eqref{eq:price_error}.
+
+For the lower bounds take the two measures from duality and, where
+needed, contaminate both with the same small uniform component as in
+Lemma~\ref{lem:deriv}. If their values differ by $2b$ and their joint
+data laws have total variation distance $v$, then the absolute-error
+risk is at least $b(1-v)$. At the midpoint price a wrong choice costs
+$b$, hence the pricing risk is at least $b(1-v)/2$. Both bounds follow
+by integrating on the common part of the two laws.
+
+\paragraph{Proof of Theorem~\ref{thm:steps}.}
+Use the degree-$j$ upper bounds above or the constant approximant at
+zero degree. For the lower bounds the symmetric measures from duality
+also match moment $j+1$. Take the order $j+2$ in Lemma~\ref{lem:deriv}
+and send $\delta$ to zero slowly enough that
+$B n^{-(j+2)\rho}/\delta\to0$. The product laws have vanishing total
+variation, since squared Hellinger distance is subadditive over independent
+products. The two values differ by $2(1-\delta)e_j$. The formula for
+$e_2$ follows from the three alternating errors at $0,a/2,a$ on the
+positive half-interval, since even quadratics are linear in $\theta^2$.
+\hfill$\square$
+
+\paragraph{Proof of Theorem~\ref{thm:uniform}.}
+Set $F(j)=j\log(en/j)$. If $J_*$ is large, use degree
+$\lfloor c_0 J_*\rfloor$ for small enough fixed $c_0$.
+As $F(c_0 J_*)\le c_0(1+\log(1/c_0))F(J_*)$, the stochastic term
+in \eqref{eq:price_error} is at most $B^{-1/4}$, absorbed into the
+order $1/(1+J_*)$. For bounded $J_*$ use the constant approximant.
+
+For the converse, if $J_*+1$ is at least a fixed small fraction of $n$,
+use the degree-$n$ dual pair, which gives identical records. Otherwise
+let $j=L(J_*+1)$ for a large fixed integer $L$. Choose that small
+fraction after $L$ so $j/n$ is as small as needed. Use the degree-$(j-1)$
+dual pair with $\delta=1/2$. In this regime
+$\log B<F(J_*+1)$, and
+\[
+ \log B+2\log j +\log 2+j\log C'_{k,a}-\rho j\log(n/j)
+ \le -\log 4.
+\]
+Indeed, divide by $j$, use $F(J_*+1)/j=(1+\log L+\log(n/j))/L$,
+choose $1/L<\rho/2$, then make $\log(n/j)$ sufficiently large.
+Thus the product Hellinger distance is at most $1/2$, while the value
+gap is $e_{j-1}\gtrsim 1/(1+J_*)$. This proves both risk bounds.
+\hfill$\square$
+
+\begin{corollary}[Leading constant between the polynomial and exponential scales]
+\label{cor:sharp}
+Suppose $\log B/\log n\to\infty$ and $\log B=o(n)$. Let $J$ solve
+$\rho J\log(n/J)=\log B$ on $(0,n/e)$. With $\mathfrak b$ the Bernstein
+constant for uniform approximation of $|x|$ on $[-1,1]$,
+\[
+ \mathcal R_{n,B}\sim \frac{a\mathfrak b}{2J},\qquad
+ \mathcal D_{n,B}\sim \frac{a\mathfrak b}{4J}.
+\]
+\end{corollary}
+\begin{proof}
+Here $J\to\infty$ and $J/n\to0$. Choose $\epsilon\downarrow0$ with
+$\epsilon\log(n/J)\to\infty$. In the upper bound use
+$j=\lfloor(1-\epsilon)J\rfloor$. Keeping the binomial coefficient
+in \eqref{eq:momest} gives the stochastic bound
+$B^{-1/2}\exp(O(j)) (n/j)^{\rho j/2}$ since $j=o(n)$.
+Its log is at most $-\Omega(\epsilon J\log(n/J))$, so it is $o(1/J)$.
+For the converse use $j=\lceil(1+\epsilon)J\rceil$, the degree-$(j-1)$
+dual pair, and $\delta=1/j$ in \eqref{eq:mixture}. The log of the
+product squared Hellinger upper bound is again at most
+$-\Omega(\epsilon J\log(n/J))$. In both inequalities the loss from
+changing $\log(n/J)$ to $\log(n/j)$ is $O(j)$ and rounding is in
+the favorable direction. Now $j e_j\to a\mathfrak b/2$ by Bernstein's
+theorem \cite{cailow}.
+\end{proof}

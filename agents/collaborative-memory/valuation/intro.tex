@@ -1,0 +1,183 @@
+\section{The decision that outlives the data}
+
+A service has kept every pair of item counts for each of its past markets.
+Individual histories are gone. Before commissioning a richer model in a new
+market, it wants to know how much performance was left on the table.
+Can the history it kept tell it the value of the history it discarded?
+
+The distinction is consequential even with an exceedingly small model.
+Suppose the next suggestion depends on which of two directions a user
+takes after answering four questions. In one population of markets the
+right direction raises the chance of a hit by $18.75$ percentage points
+in every market. In a second, it is useless in three quarters of markets
+and worth $37.5$ points in the rest. The direction is independently
+random in either case. Both populations fit a model with \emph{the same}
+one-, two-, three- and four-way response marginals. If a direction costs
+$14.0625$ points, the two populations call for opposite decisions.
+We will show that the full collection of archived pair counts becomes
+indistinguishable between these populations even with $n^3$ markets of
+$n$ users each. Adding a single bit to every table suffices to learn
+the price consistently in this regime. The bit can be the recommendation
+rule that would have been used with the full data.
+
+This is a controlled statistical example. The numerical stakes above are
+specified by the model. The motivation
+has precedents on both sides of the decision. Pennock et al.\
+\cite[\S5]{pd} proposed using value of information to compress collaborative
+recommendation data. The AdKDD data-sharing challenge
+\cite[\S3.1]{adkdd} actually supplied 171 paired feature tables,
+19 single-feature tables and a separate sample. Those tables involved
+labels, suppression and noise. We study a simpler, exact observation
+contract to isolate what aggregation itself can do. In particular,
+aggregate counts are not a privacy guarantee.
+
+\paragraph{Questions and contributions.}
+We vary three quantities independently, namely the size $n$ of a homogeneous
+market, the number $B$ of independent markets, and in a separate
+identification problem the number $L$ of linked tables from one market.
+The unknown law across markets, the ability to request a richer decision,
+and the absence of archived evaluations of that decision are essential.
+\begin{itemize}
+\item \textbf{Estimation and pricing.} For interaction order $k\ge5$,
+set $\rho=\lceil k/2\rceil-2$. Each successive even mixing moment becomes
+observable on a new scale, $B\asymp n^{j\rho}$ for moment $j$.
+We give rates at all sizes, sharp transition experiments for the two
+risks, and a case in which deciding whether to buy reaches its next
+risk plateau before absolute estimation does. A criterion determines
+whether the estimation plateau starts at finite noise. The current table can
+be shown to the buyer before paying.
+\item \textbf{Decision records.} For even $n$, the gain of the full-sample
+majority rule can be estimated without bias from its orientation bit,
+the table and a tie convention. We give a matching lower bound for
+every local one-bit mechanism that must also act, including the price
+of allowing a small loss in the deployed action. A second bit or a
+shared accumulator changes the answer.
+\item \textbf{Choosing the archive.} One local bit must both serve
+the current decision and teach the platform whether to commission the
+next one. We give matching regret bounds. At fixed $k\ge5$ a free
+table presented \emph{before} this choice can improve the rate, even
+though its expected advantage for selecting a sign vanishes.
+\item \textbf{Coupled choices.} When an improvement can be used in at
+most $h$ of $2^p$ contexts, the expected value of \emph{one specified}
+nontrivial budget identifies a sharp boundary of the experiment.
+For unrestricted mixing laws it is identifiable precisely when the
+entire mixing law is, even though the value without a cap is identifiable
+from one table per market with access to every size law.
+The exact threshold can be exponentially large in $p$. The ambiguity
+in normalized payoff need not be large. We bound that ambiguity as well.
+\end{itemize}
+
+\begin{table}[!htbp]
+\centering
+\small
+\begin{tabular}{@{}p{.51\linewidth}p{.32\linewidth}l@{}}
+\toprule
+Protocol & Minimax risk & Result\\
+\midrule
+$B$ archived pair tables, oracle value &
+$\asymp (1+J_*)^{-1}$ & Thm.~\ref{thm:uniform}\\
+Same, plus current table before purchase &
+$\asymp (1+J_*)^{-1}$ & Thm.~\ref{thm:online}\\
+One bit also deploying the trained direction &
+$\asymp 1\wedge \sqrt{n^\rho/B}$ & Thm.~\ref{thm:bit}\\
+Two bits, one reserved for deployment &
+$\asymp B^{-1/2}$ & Thm.~\ref{thm:bit}\\
+\midrule
+Order one bit before today's table &
+$\asymp B^{2/3}\wedge\sqrt{B n^\rho}$ & Thm.~\ref{thm:adapt}\\
+Order one bit after today's table &
+$\asymp B^{2/3}\wedge\sqrt{B n^{\rho/2}}$ & Thm.~\ref{thm:timing}\\
+\bottomrule
+\end{tabular}
+\caption{First four rows, expected absolute error. $J_*$ is defined in
+Theorem~\ref{thm:uniform}. Last two, cumulative regret at fixed interior
+price. Proposition~\ref{prop:late} keeps a free direction in both.
+The comparison of timings covers $B\le n^{3\rho/2+2}$.
+Results involving the trained direction use even $n$.}
+\end{table}
+
+\paragraph{An explicit pair of hard populations.}
+The opening example takes $k=5$, $a=3/4$ in \eqref{eq:law}.
+The two symmetric laws on $\theta$ have magnitudes $a/2$ everywhere
+and $a$ with probability $1/4$ (zero otherwise). Both have second
+moment $a^2/4$, and first differ at their fourth moment.
+Lemma~\ref{lem:local} gives squared Hellinger distance $O(n^{-4})$
+per market and hence $o(1)$ for $n^3$ markets together.
+Their value gap $a/8$ attains the full two-moment ambiguity.
+The sample sizes here are asymptotic. Small tables can behave very
+differently, as the exact enumeration in Section~\ref{sec:checks} shows.
+
+\subsection{Related work and the source of difficulty}
+
+\paragraph{Populations and moments.}
+If the product of the signs on each training row were observed, the
+statistic in a market would be a binomial count. Learning a distribution
+of coin biases from finite binomial mixtures is well studied
+\cite{tian,vinayak}. Even exact binomial probabilities determine only
+finitely many moments. Our buyer sees every single and pair count,
+but no count of the full product. For disjoint groups of columns, the
+elementary symmetric functions below are Krawtchouk polynomials
+\cite{griffiths,diaconis}. They give estimators directly.
+Lower bounds for that subexperiment would not bound a learner using
+all overlapping counts.
+
+Cai and Low \cite{cailow} established sharp estimation results for
+average absolute means in a Gaussian model using polynomial
+approximation, matching prior moments and Hermite polynomials.
+Polyanskiy and Wu \cite{pw} relate minimax functional estimation
+to moduli of continuity. For lower bounds at growing moment orders
+we need a bound on the \emph{whole} count distribution.
+We first control its single-parameter score, then allocate independent
+blocks to derivatives before projecting back to the sum, in the spirit
+of convolution smoothing \cite[Lemma 4.3]{roos}. This yields a weighted
+second-moment bound uniform through the maximum degree observable
+in a finite table.
+
+\paragraph{Noise and decisions.}
+In low signal-to-noise Gaussian mixtures, Katsevich and Bandeira
+\cite[Theorem 2.1]{kb} isolate the leading unmatched moment in the
+likelihood. Duval \cite{duval} shows information loss from large
+sampling intervals for compound Poisson processes. Here the leading
+Gaussian law of the counts is the same for every parameter. The
+order-$j$ effect appears through a degree-$j\lceil k/2\rceil$ polynomial
+of the count fluctuations, with the constant depending on all the
+overlapping ways to cover the interaction. On the decision side,
+we use the classical randomization for an interval of possible payoffs
+\cite{stoye}, and adapt the modulus for Gaussian minimax regret
+\cite{yata}. We compare deciding and reporting in the experiment
+created by the archive.
+
+\paragraph{Paying for information.}
+The two rates in Section~\ref{sec:sequential} have strong precedents.
+A star feedback graph gives the same cubic crossover up to logarithmic
+factors \cite[Corollaries 5.1--5.2]{kc}. Stochastic feedback graphs
+\cite{edge} can also interpolate between weak and strong observability.
+In costly bandits the observations themselves can be purchased
+\cite{tucker,schur,gong}. In our model the learner designs the message
+from the local rows. The same message must support the current action.
+The lower bound limits the extra information any such mechanism can
+extract at a given cost in lost hits. In Section~\ref{sec:timing}
+the table also acts as a context. We derive a margin bound
+(cf.\ \cite[\S3.2]{pr}) from its lattice distribution and must
+control information on the particular tables selected for purchase.
+Lee and Kosorok \cite[Theorem~2]{lk} separate acquisition timings
+when a surrogate arrives after the action and spending reveals the
+primary outcome. Our table precedes the final recommendation,
+affects its free value, and can change whether a direction is purchased.
+The subsequent outcome is never observed.
+
+\paragraph{Partial sums and projections.}
+The question of identifying an exchangeable sequence from the
+one-dimensional laws of all partial sums goes back to Aldous.
+Evans and Zhou \cite{ez} give a positive result for countable nonnegative
+mixtures. Lin \cite[\S2.3]{lin} constructs a four-valued counterexample
+via generating functions and a sharp projection criterion
+\cite{cw}. Differential operators based on missing polynomial directions
+also appear in projection-based price recovery \cite{lim}. We use these
+tools with multiple linked tables. The extra step is to show that
+\emph{every} missing polynomial relation can change a specified slot
+value, even with a bounded number of additional raw records. To count
+the required linked tables we apply the invariant-cone rank bound of
+Blomenhofer and Casarotti \cite{bc}. Our cone is related to marginal
+exponential families \cite{mort}. Up to signs in the choice arguments,
+it sums over hidden choices in a fully connected binary pair model.

@@ -1,0 +1,255 @@
+\section{A shared budget can destroy identification}\label{sec:snapshots}
+
+Large amounts of data can overcome poor conditioning for the single
+coefficient above. A constrained menu gives a different obstruction.
+Even learning each context's value distribution exactly can leave the
+value of \emph{jointly} rationing a resource unidentified.
+
+\paragraph{Model.}
+Let $W\in\{0,1\}^p$ be an observed context, uniform on $M=2^p$ values.
+A market has a vector $\vartheta\in[-a,a]^M$ drawn from an arbitrary
+law $\pi$ on the cube. Conditional on $W=w$, the $k$ choices have law
+\eqref{eq:law} with parameter $\vartheta_w$. Each row contains the
+$p$ context bits and $k$ choice bits. All market laws are strictly
+positive, the context frequencies are identical, and every population
+moment of order below $k$ is the same across markets.
+The default rule predicts the \emph{negative} of the product of the
+$k-1$ visible signs. A correction switches to the positive product for
+a specified context, giving conditional gain $\vartheta_w$.
+A specialist with access to the market law may choose up to $h$
+contexts to correct. Its value over the default under uniform requests
+is
+\begin{equation}\label{eq:budget}
+ g_h(\vartheta)=\frac1M\sum_{l=1}^h(\vartheta_{(l)})_+,\qquad
+ \vartheta_{(1)}\ge\cdots\ge\vartheta_{(M)},\quad
+ g_0=0.
+\end{equation}
+A slot buys one exception at an address. The rest of the rule stays
+fixed. Each address costs $p$ bits if coded literally.
+The model is also a decision about which distinct user groups can receive
+specialized estimates. The specialist's value is attainable in the limit
+of unlimited raw profiles within a market, since the finite context-specific
+product means can be estimated consistently.
+
+\paragraph{Archive experiment.}
+A market contributes at most $L$ tables, each computed on a separate
+iid batch from the same market. Each table counts every singleton and
+every pair among all $d=p+k$ binary columns. Consecutive cumulative
+snapshots are equivalent by differencing. We grant the analyst the
+\emph{exact joint law of the tables for every vector of batch sizes}.
+Different size experiments draw fresh markets from $\pi$.
+In particular, having the laws for all sizes does not give arbitrarily
+many linked snapshots of one market. Conditioning, across markets, on
+the number of profiles is legitimate only because the designs are fixed
+or exogenous.
+
+\begin{theorem}[The value of a slot]\label{thm:slot}
+There is an integer $L_*(p,k)$ with the following properties.
+\begin{enumerate}
+\item With even one table per market, the archive experiment identifies
+the law of each $\vartheta_w$ and hence $\E_\pi g_M$.
+\item Each value $\E_\pi g_h$ for $1\le h<M$, and each marginal value
+$\E_\pi(g_h-g_{h-1})$ for $1\le h\le M$, is identifiable if and only if
+$L\ge L_*$. This is also exactly the condition for identifying the
+entire mixing distribution $\pi$.
+\item For fixed $k$ and $p\to\infty$,
+\begin{equation}\label{eq:rank}
+ L_*=(1+o(1))\,\frac{2^p}{1+(p+k)+\binom{p+k}{2}}.
+\end{equation}
+\item Below the threshold, even appending a fixed finite number $r$ of
+complete independent profiles per market fails to identify any of the
+values in part 2. For each such target the indistinguishable priors
+may have smooth densities bounded away from zero on the cube.
+\end{enumerate}
+The conclusions are exact identification statements. They do not
+give a dimension-free gap or a sample size for stable recovery.
+\end{theorem}
+
+\subsection{Generating functions of the tables}
+
+For $x\in\{-1,1\}^k$ write $y=(x+1)/2$ and let $F(w,y)$ stack all
+$d+\binom d2$ binary singletons and products, including the context
+coordinates and cross terms. The one-row generating polynomial is
+\[
+ A_0(z)+h(z)^\top\vartheta,\qquad
+ h_w(z)=\frac1{M2^k}\sum_{x}
+          \left(\prod_j x_j\right)z^{F(w,(x+1)/2)} ,
+\]
+where $A_0$ is the known generating polynomial for the uniform law.
+The subscript $w$ indexes coordinates of the vector polynomial $h$.
+Conditional independence makes the joint generating polynomial for
+batch sizes $b_1,\ldots,b_L$ equal to
+\begin{equation}\label{eq:archive}
+ \E_\pi\prod_{l=1}^L
+       (A_0(z_l)+h(z_l)^\top\vartheta)^{b_l}.
+\end{equation}
+Dropping a table corresponds to exponent zero. For fixed positive
+arguments, binomial inversion therefore gives every joint moment of
+the $L$ linear forms $h(z_l)^\top\vartheta$. Equivalently, by polarization
+we know all moments in the directions
+\[
+ \mathcal U_L=\left\{\sum_{l=1}^L s_l h(z_l):
+                          s_l\in\mathbb R,\ z_l>0\right\}.
+\]
+The equivalence is two-sided, since equality of generating polynomials
+on a positive open set means equality of every coefficient. Compact
+support makes these one-dimensional moments determinate.
+One can also identify the individual marginals directly. Condition on
+all $b$ rows having context $w$, an event visible in the singleton counts
+of $W$ with probability $M^{-b}$ independent of $\vartheta$.
+The product over rows of all $k$ response signs is determined by the
+column counts. Its conditional expectation averaged over markets equals
+$\E_\pi\vartheta_w^b$. This argument illustrates how poorly conditioned
+identification alone can be.
+
+Define $L_*$ as the first $L$ for which no nonzero homogeneous polynomial
+vanishes on $\mathcal U_L$. Equivalently, the polynomial map
+$(s_l,z_l)\mapsto\sum_l s_l h(z_l)$ has Jacobian of full row rank
+somewhere. Indeed, full rank implies an open image locally, and the
+converse follows by the characteristic-zero Jacobian criterion for
+algebraic independence. All rank checks can use positive real points:
+a real polynomial minor nonzero anywhere over the complex numbers
+cannot vanish on the positive orthant. Homogeneous relations suffice
+since the image is a cone.
+
+When $L\ge L_*$ every homogeneous moment polynomial of the latent law is
+determined by its values on $\mathcal U_L$. Compact support then gives
+$\pi$ by polynomial approximation. This is the compact-support projection
+principle of Cuesta-Albertos, Fraiman and Ransford \cite{cw}.
+For statistical interpretation, one can consistently estimate any
+continuous target by acquiring independent markets at suitably chosen
+sizes. At each fixed polynomial degree a finite number of directions
+suffices by finite-dimensional span. Invert \eqref{eq:archive} at those
+directions using empirical probabilities. Increase the degree and
+replication counts by a diagonal sequence. No numerical stability of
+this inversion is claimed.
+
+\subsection{Which functionals detect missing directions?}
+
+Suppose $L<L_*$. Take a nonzero homogeneous polynomial $R$ vanishing on
+$\mathcal U_L$ and put $P=R^{r+1}$. Let $D$ denote differentiation in
+the latent variable $\vartheta$. For a smooth bump $\varphi$ supported
+in the interior of the cube the signed density $P(D)\varphi$ integrates
+to zero. It is invisible to \eqref{eq:archive}, even multiplied by an
+arbitrary polynomial in $\vartheta$ of degree $\le r$.
+Indeed, integrate by parts. If up to $r$ derivatives hit that polynomial,
+the remaining symbol is a derivative of $P$ of order at most $r$.
+This vanishes on the entire span of the $h(z_l)$ because a factor $R$
+survives. The chain rule gives zero on every polynomial in those $L$
+linear forms. The probabilities of all outcomes of $r$ additional
+profiles have degree at most $r$. The same proof permits arbitrary
+postprocessing of those profiles and the tables.
+
+The sharp projection criterion alone would prove failure to identify
+the joint law. To prove failure for the \emph{particular values} in
+\eqref{eq:budget}, the point is that no nonzero constant-coefficient
+differential operator can annihilate these functions locally near the
+origin. In distributions, writing $\partial_i$ for distinct context
+coordinates and $D_{\bf 1}=\sum_i\partial_i$, one has
+\begin{align}
+ D_{\bf 1}\partial_1\cdots\partial_M\, (M g_h)
+    &=(-1)^{M-h}\binom{M-2}{h-1}\delta_0,\qquad 1\le h<M ,
+       \label{eq:delta}\\
+ D_{\bf 1}\partial_1\cdots\partial_M\, M(g_h-g_{h-1})
+    &=(-1)^{M-h}\binom{M-1}{h-1}\delta_0,\qquad 1\le h\le M .
+       \label{eq:delta2}
+\end{align}
+For verification, write $M g_h$ as the integral from zero to infinity of
+$\min(h,\sum_i\mathbf1\{\vartheta_i>u\})$. The unique multilinear
+expansion in these indicators has coefficient on their full product
+$\sum_{j=0}^M(-1)^{M-j}\binom Mj\min(h,j)$.
+For a marginal slot replace the minimum by $\mathbf1\{j\ge h\}$.
+Pascal's identity gives the displayed coefficients. Mixed differentiation
+kills every lower product and converts the full product into the measure
+$\int_0^\infty\delta_{u{\bf1}}\,du$. Its derivative along $\bf1$
+is the point mass at zero. The integrations are local on compactly
+supported tests. For $g_M$ itself the mixed coefficient is zero when
+$M>1$, exactly where this argument must stop.
+
+If $P(D)$ killed a target above in a neighborhood of zero, commuting
+the operators in \eqref{eq:delta} or \eqref{eq:delta2} would imply
+$P(D)\delta_0=0$ there. A nonzero polynomial in derivatives of a
+point mass cannot vanish, as is seen by testing a suitable monomial
+times a cutoff. Hence we can choose $\varphi$ for which the signed
+density changes the target integral. In fact a common $\varphi$ works
+for the finite list, by avoiding a finite union of proper linear subspaces.
+Add and subtract a sufficiently small positive multiple of
+$P(D)\varphi$ from the uniform density. Both laws are strictly positive,
+agree on all the observations, and give different values. This proves
+the lower direction including part 4.
+
+\subsection{How many snapshots?}
+
+Take the complex algebraic closure of the cone of single directions
+$s h(z)$, of dimension $D_0$. This is an irreducible affine cone, as
+the closure of a polynomial image of an irreducible space. It is invariant
+under the following two families of linear maps.
+\begin{enumerate}
+\item multiply coordinate $w$ by $\prod_i t_i^{w_i}$ for nonzero $t_i$,
+by varying the singleton parameters for the context.
+\item permute $w$ by any bit flip, since complementing a context bit
+sends every binary monomial of degree at most two to an integer linear
+combination of such monomials and a constant. The transformed generating
+arguments are Laurent monomials and a common scalar absorbs the constant.
+\end{enumerate}
+The generated group acts irreducibly on the ambient vector space.
+Indeed a diagonal member with distinct eigenvalues forces any invariant
+subspace to be a coordinate subspace, and bit flips act transitively.
+Thus Theorem 1.1 of Blomenhofer and Casarotti \cite{bc} applies to the
+generic rank of this cone. The closure of the $L$-fold sum is precisely
+the affine secant used in that theorem. Consequently
+\begin{equation}\label{eq:sec}
+ \lceil M/D_0\rceil\ \le L_*\le M/D_0+D_0.
+\end{equation}
+In particular the threshold exists.
+
+For clarity one can bound $D_0$ without a rank computation. Set the
+arguments for cross terms and choice pairs to one and take the choice
+singletons different from one. Then $h_w$ is a nonzero common constant
+times a product of the context singleton and pair variables evaluated
+at $w$. The logarithmic derivatives including the global scaling give
+linearly independent columns after row scaling, since they are the constant,
+singletons and pairs of the context bits. Parameter counting and this
+submodel give
+\[
+ 1+p+\binom p2 \le D_0\le 1+d+\binom d2 .
+\]
+Together with \eqref{eq:sec} this proves \eqref{eq:rank}.
+
+In fact $D_0=1+d+\binom d2$ for $p\ge4k$.
+Choose $k$ disjoint four-subsets $J_j$ of context coordinates.
+Set the context--choice arguments to $-1$ on the incidence pairs
+$i\in J_j$ and $+1$ elsewhere. Set the choice singletons to $\xi$,
+all remaining arguments to one, and take $\xi\to0$ through nonzero
+values. Write $\chi_j(w)=(-1)^{\sum_{i\in J_j}w_i}$.
+The generating sum factors over choices with factors
+$\xi\chi_j(w)-1$. After dividing each row by its nonzero direction
+coordinate, the added logarithmic derivatives for choice $j$ and its
+context products are $b_j$ and $w_i b_j$, where
+$b_j=\xi\chi_j(w)/(\xi\chi_j(w)-1)$. Those of choice pairs are
+$b_j b_l$. Scale the former columns by $1/\xi$ and the latter by
+$1/\xi^2$. The limiting columns together span distinct Walsh characters:
+weights at most two, the four-sets and their distance-one neighbors,
+and unions of two different four-sets. Their number is exactly the
+number of columns. Hence a full parameter minor is nonzero. Evaluation
+at negative arguments is solely a polynomial rank witness.
+
+\paragraph{An implication for action.}
+For any $h<M$ with $h\ge1$, take two indistinguishable priors as above.
+At the midpoint price for access to $h$ exception slots, the best
+pre-market decisions differ. With only these archives, even infinitely
+many older markets leave worst expected regret at least one quarter of
+the value gap. There is no corresponding obstacle to pricing the whole
+menu at $h=M$ with access to all size laws.
+The same separation persists for large new markets if the analyst
+first sees a single new pooled pair table. Revealing the raw records
+would make the $h$-slot rule attainable in the limit. Without them,
+the new table is asymptotically uninformative about $\vartheta$:
+its feature means and covariances are common for $k\ge5$, and the
+finite-dimensional full-lattice local limit argument in
+Lemma~\ref{lem:local} gives uniform total variation convergence to a
+common discretized Gaussian on this compact parameter set. Thus even
+allowing the purchase decision to depend on that table changes either
+prior's payoff by $o(1)$. Here the comparison with no purchase uses
+the stipulated default. A system free to apply arbitrary corrections
+without paying would face a different problem.

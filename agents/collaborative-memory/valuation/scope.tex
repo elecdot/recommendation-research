@@ -1,0 +1,172 @@
+\subsection{Exact identification, precision, and alternative archives}\label{sec:approxid}
+
+\paragraph{Finite and countable types.}
+The obstruction requires a rich class of possible mixtures.
+Even one table with all size laws suffices if both priors are supported
+on countable sets, consistent with Evans and Zhou \cite{ez}.
+Indeed $h_w(z)$ are linearly independent polynomials since by varying the
+context singleton parameters alone with the remaining parameters as in
+the dimension argument one obtains distinct monomials.
+For the countable union of the supports, almost every positive $z$
+therefore makes the map $\vartheta\mapsto h(z)^\top\vartheta$
+injective on that union. Equality of that projection implies equality
+of the two atomic laws. This is an identification statement, without
+uniform separation of projected atoms. Finite priors approximate smooth
+ones weakly, so no fixed finite collection of finite-size probability
+measurements at positive tolerance can uniformly distinguish those
+approximations merely on the basis of atomicity.
+
+\paragraph{An upper bound on the ambiguity.}
+The threshold of Theorem~\ref{thm:slot} is exact and exponential in
+the context length $p$. This does not force a large ambiguity in the
+normalized payoff. We record a converse to such an interpretation.
+
+\begin{proposition}\label{prop:approxid}
+For any two priors giving the same archive laws for $L\ge1$ and all
+sizes, uniformly in $1\le h\le M$,
+\[
+ |\E_{\pi_1}g_h-\E_{\pi_2}g_h|\le C a\,\min\{1/L,1/(1+p)\}.
+\]
+\end{proposition}
+
+\begin{proof}
+First, the joint laws on any $j\le L$ context coordinates agree,
+by conditioning $j$ batches on being pure in those contexts and
+varying their sizes. Write
+$F_\vartheta(u)=M^{-1}\sum_w \mathbf1\{\vartheta_w>u\}$.
+Then $g_h=\int_0^a \min(F_\vartheta(u),h/M)\,du$.
+The first $L$ moments of $F_\vartheta(u)$ agree. On $[0,1]$ the function
+$x\mapsto\min(x,\beta)$ admits a degree-$s$ polynomial with uniform
+error at most $C/s$ and sum of absolute power coefficients at most
+$C_0^s$, uniformly in $\beta\in[0,1]$. Indeed, under $x=(1+\cos t)/2$
+the derivative of the even periodic function has uniformly bounded
+variation. Integrating by parts twice gives cosine coefficients
+$O(j^{-2})$ for $j\ge1$. Truncate and use the Chebyshev recurrence.
+This proves the first bound.
+
+For the second bound it suffices to use a single table. The archive
+gives, for every integer $b\ge1$, the polynomial
+\[
+ \E_\pi\left(\sum_w \vartheta_w\,z^{F_{\rm ctx}(w)}\right)^b
+\]
+by the context-only specialization of $h(z)$ above.
+Here $F_{\rm ctx}$ contains all context singles and pairs.
+Suppose $j$ context words have linearly independent augmented vectors
+$(1,2w-\mathbf1)$ and the span of these vectors contains no other
+sign vector with first coordinate one. The joint law of the $j$
+corresponding parameters is then identified. Indeed any multiset
+of the words with positive integer multiplicities gives a unique
+exponent in the displayed polynomial given $b$. If any other multiset
+had the same exponent, the Gram matrices of their augmented vectors
+would agree. The new words must belong to the same span and hence to
+the old list. Linear independence fixes their multiplicities. Reading
+the coefficient and dividing by its multinomial factor yields the desired
+mixed moment. The same reasoning applies to sublists.
+
+Here is a direct probability bound for these two properties
+(cf.\ the random sign span result of Odlyzko \cite{odlyzko}).
+Draw $j$ independent uniform context words. With $q=\lfloor p/2\rfloor$,
+their first $q$ sign columns already have row rank $j$ except with
+probability at most $2^{j-q}$. Expose the rows successively. An
+$i$-dimensional subspace contains at most $2^i$ sign vectors, by
+projection onto pivot coordinates. On success fix $j$ pivot columns.
+There are at most $2^j$ possible coefficient vectors producing signs
+on these columns. A vector producing an augmented sign row must have
+coefficient sum one. Unless it selects one of the given rows it has
+at least two nonzero entries. In every fresh column its sum is a sign
+with probability at most ${3}/{4}$. Condition on all terms except two
+nonzero ones and observe that their four outcomes contain at least
+three distinct sums. Thus failure probability is at most
+$2^{j-q}+2^j(3/4)^{p-q}$.
+
+The $j$th moment of $F_\vartheta(u)$ is an average over precisely
+these random words. Its discrepancy is bounded by the failure
+probability. Apply the same polynomial approximation with
+$s=\lfloor c p\rfloor$ for sufficiently small constant $c>0$. The
+coefficient growth times the maximum failure probability through
+order $s$ is exponentially small in $p$. The approximation error is
+$O(1/p)$, giving the claim after integration and enlarging the constant
+for bounded $p$.
+\end{proof}
+
+\paragraph{What a targeted audit could change.}
+With fewer than $L_*$ tables, a fixed number of raw profiles per market
+does not restore exact identification, even with all batch sizes and
+infinitely many markets. In contrast, a growing number $s$ of raw
+profiles in each of a growing number $B_0$ of independent markets
+suffices for consistent estimation even with no tables. An explicit
+estimator in each such market is
+\[
+ \widehat\vartheta_w=\frac{M}{s}\sum_{i=1}^s
+       \mathbf1\{W_i=w\}\prod_{j=1}^k X_{ij}.
+\]
+Clip to $[-a,a]$. Before clipping this is unbiased with variance at
+most $M/s$. The maximum in \eqref{eq:budget} is $1/M$-Lipschitz
+in the $\ell_1$ norm. Thus the sample average of the plug-in values
+across the $B_0$ audited markets has expected absolute error at most
+$\sqrt{M/s}+a/(2\sqrt{B_0})$. For fixed $p$, an arbitrarily small
+but growing fraction in absolute number of markets and users per market
+can suffice. We make no optimality claim about the audit allocation.
+If the query and target functional are already known during ingestion,
+one can also evaluate and retain a dedicated statistic. The impossibility
+is about learning from the specified historical archive.
+
+\paragraph{Combining the two precision bounds.}
+For completeness one can strengthen Proposition~\ref{prop:approxid}
+to $C a/((1+p)L)$, as follows. Work at a fixed level $u$, let
+$x=F_\vartheta(u)$ and $q=\lfloor c_0 p\rfloor$. Write $P_j$ for the
+average product of the exceedance indicators on $j$ independent
+uniform addresses, counting bad tuples as zero. For $j\le q$ we have
+$\|x^j-P_j\|_\infty\le e^{-c_1 p}$ by the sign-span argument,
+for small fixed $c_0$ and large $p$. Take $P_0=1,P_1=x$.
+Products of at most $L$ such $P_j$ have identifiable integrals because
+each good tuple uses coefficients from one table, and
+\eqref{eq:archive} gives the joint coefficients with one table per
+tuple. Polynomial approximation on the compact cube first gives the
+joint distribution for their union and hence all indicator probabilities,
+including in the presence of atoms.
+
+For $|t|\le c_2p$ and $c_2$ sufficiently small define
+\[
+ A_1=\sum_{j=0}^q (it)^jP_j/j!,\qquad
+ A_j=(it)^j(x^j-P_j)/j!\ (2\le j\le q),\qquad
+ A_j=(it)^j x^j/j!\ (j>q).
+\]
+Their sum is $e^{itx}$. A product of these factors of total index at most
+$L$ has identifiable integral. For $j\ge2$ the weighted sum
+$\eta=\sum 2^j\|A_j\|_\infty$ is at most $e^{-c_3p}$, by bounding the
+low orders by $e^{-c_1p}e^{2|t|}$ and the remaining exponential series
+by its factorial tail. Also $\|A_1\|_\infty\le1+\eta$.
+For $L\ge2$ put $l=\lfloor L/2\rfloor$. Expand
+$(\sum A_j)^l$ and keep total index at most $L$. The error is bounded
+by $2^{-L}l\eta(2+3\eta)^{l-1}$, since a discarded term has at least
+one factor with index at least two. This is $O(1/(pL))$.
+Thus expectations of $e^{i\pi r x}$ for integer
+$0\le r\le c_2 p l/\pi$ are identifiable to this accuracy using
+$t=\pi r/l$. The even two-periodic extension of
+$\min(x,h/M)$ on $[0,1]$ has cosine coefficients bounded by
+$C/(1+r^2)$ by piecewise integration. Truncate at the displayed
+frequency and integrate over $u$. For bounded $p$ or $L=1$ use
+Proposition~\ref{prop:approxid}.
+
+\paragraph{A qualification for a single slot.}
+For fixed $k,L,r$ and growing $p$, the ambiguity of a single
+\emph{marginal} slot can nevertheless be of the same order as its
+entire attainable range $a/M$. Choose a fixed $q$ large enough that
+$2^q>L[1+(q+k)+\binom{q+k}2]$. Use two indistinguishable laws in
+$q$ context bits differing on every marginal slot, scaled into
+$[-a/4,a/4]^{2^q}$. Embed them in a $q$-dimensional subcube of the
+larger address set by setting the other $p-q$ address bits to zero.
+The direction $h(z)$ on this subcube is just the smaller direction
+times $2^q/M$. Common independent parameters outside the subcube
+contribute a common constant conditional on them. This preserves the
+archive equality including the $r$ extra profiles, by the same degree
+argument. To study marginal slot $h$, choose $j\in[1,2^q]$ with
+$0\le h-j\le M-2^q$, put $h-j$ outside coordinates above $a/2$,
+and all remaining ones below $-a/2$. The value difference becomes
+$2^q/M$ times that at marginal slot $j$ in the smaller experiment.
+The minimum of the finitely many positive absolute gaps is positive.
+One may use smooth densities on the outer intervals and add a common
+uniform component. This gives order $a/M$ for the worst marginal gap
+with constants allowed to depend on $k,L,r$. No useful numerical lower
+constant is asserted.

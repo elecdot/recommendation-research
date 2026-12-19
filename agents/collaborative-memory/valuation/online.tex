@@ -1,0 +1,121 @@
+\section{A decision after seeing the current table}\label{sec:online}
+
+An archive can seem unnecessarily restrictive if the buyer can see a
+current market's co-occurrences before paying. Suppose the buyer also
+observes an independent $Y=Y_n$ for the new market. Given $Y=y$,
+the best free action uses the sign of the posterior mean of $\theta$.
+The conditional value of obtaining the optimal direction is
+\[
+ W_\nu(y)=\tfrac12\big(\E_\nu[|\theta|\mid y]-|\E_\nu[\theta\mid y]|\big).
+\]
+We study (i) estimating this quantity in expected absolute error before
+the target response and (ii) choosing among buying at price $c$ and
+deploying either free direction. The comparator knows $\nu$, receives
+the same table and chooses the best conditional action. The fresh
+prefix is uniform and independent of the parameter. It cannot improve
+these risks. This section uses the original symmetric mixing class.
+
+\begin{theorem}\label{thm:online}
+The two risks retain the orders of Theorem~\ref{thm:uniform}, including
+the $1/n$ floor. They also have exactly the same limiting risks as the
+respective original tasks in Theorems~\ref{thm:steps} and
+\ref{thm:critical}.
+\end{theorem}
+
+\begin{proof}
+First, the Fisher bound and the fundamental theorem of calculus give
+$\|p_{n,\theta}-p_{n,0}\|_1\le C n^{-\rho/2}|\theta|$. Subtracting
+the constant mass $p_{n,0}$ in the integrals for each centered
+posterior mean yields
+\begin{equation}\label{eq:currentloss}
+ \E_\nu|W_\nu(Y)-V(\nu)|+
+        \E_\nu|\E_\nu[\theta\mid Y]|
+ \le C n^{-\rho/2}M_2(\nu).
+\end{equation}
+For instance, integrate $(|\theta|-\E|\theta|)(p_{n,\theta}-p_{n,0})$
+and use $(\E|\theta|)^2\le M_2$. Thus when computing limiting risks up
+to $o(1)$ we may replace the conditional value by $V$. The conditional
+advantage of choosing the better free sign is also $o(1)$ on average.
+Replacing $Y$ by a simulated $p_{n,0}$ table costs $o(1)$ in total
+variation uniformly. These substitutions work in either direction,
+establishing the assertions about the exact limits.
+
+\paragraph{Uniform upper bound, including very many markets.}
+For $n=1$ a constant upper bound suffices. For $n\ge2$ write
+$p_0=p_{n,0}$, $p'_0=\partial_\theta p_{n,\theta}|_0$.
+The second derivative bound in Lemma~\ref{lem:deriv} gives
+$\|p_{n,\theta}-p_0-\theta p'_0\|_1\le C\theta^2 n^{-\rho}$.
+Measure utility relative to a fair coin. The three unnormalized
+expected gains at each table are, by symmetry of the prior,
+\[
+ \int (|\theta|/2-c)p_{n,\theta}\,d\nu
+      =(V-c)p_0+O_{\ell_1}(n^{-\rho}),\qquad
+ \pm\tfrac12\int\theta p_{n,\theta}\,d\nu
+      =\pm\tfrac12 M_2 p'_0+O_{\ell_1}(n^{-\rho}).
+\]
+Use the value estimate of Theorem~\ref{thm:uniform} and the clipped
+second moment estimate \eqref{eq:momest}. Choose the largest estimated
+gain. Regret is at most twice the sum of their integrated absolute
+errors, which is
+\[
+ O\big((1+J_*)^{-1}+
+ n^{-\rho/2}\min(1,n^\rho/\sqrt B)+n^{-\rho}\big)
+ =O\big((1+J_*)^{-1}\big).
+\]
+For the last step, if $J_*<4\rho$ the claim is immediate. Otherwise
+$B\ge (en/J_*)^{J_*}$ implies
+$n^{\rho/2}/\sqrt B\le J_*^{\rho/2}e^{-J_*/2}$.
+To estimate $W_\nu$ use the first approximation with $c=0$ minus the
+absolute free gain, divided by $p_0$ and clipped to $[0,a/2]$.
+The same bound applies since $\|p_{n,\nu}-p_0\|_1=O(n^{-\rho})$.
+
+\paragraph{Uniform lower bound.}
+For large $J_*$ the $o(1)$ approximation in \eqref{eq:currentloss}
+needs sharpening. Here is an explicit pair with small second moment.
+For integer $s\ge1$ let
+\[
+ F_s(x)=\frac{1}{s}\left|\sum_{j=0}^{s-1}e^{ijx}\right|^2.
+\]
+Push the two densities $F_s(x)(1\pm\cos(2s x))$ with respect to
+$dx/(2\pi)$ on $[-\pi,\pi]$ forward by $\theta=a\sin x$.
+These are symmetric probabilities. Their difference has no frequency
+through $s$, so the first $s$ moments agree. They have second moments
+$O_a(1/s)$ since the Fourier coefficients of $F_s$ are
+$(1-|j|/s)_+$. Their values differ by at least $c_a/s$. Indeed
+$|\sin x|$ has complex Fourier coefficient $-2/(\pi(4l^2-1))$
+at frequency $2l\ne0$ and vanishes at odd frequencies.
+In the integral against $F_s(x)\cos(2sx)$ all nonzero contributions
+have the same sign, and order $s$ even frequencies near $2s$ have
+coefficient magnitude at least a constant times $s^{-2}$.
+Small $s$ follow directly from the central frequency.
+Mix in a common uniform component of mass $1/(s+1)$, which preserves
+both orders of magnitude.
+
+Choose $s=L(J_*+1)$ for a large fixed integer $L$ if $J_*+1$ is a
+sufficiently small fraction of $n$, and $s=n$ otherwise.
+In the first case \eqref{eq:mixture} with $j=s+1$ makes the joint
+total variation of $B+1$ observations at most $1/2$ by the same
+calculation as in Theorem~\ref{thm:uniform}. The extra polynomial factor
+$s+1$ is absorbed by the exponential bound. In the second case the
+observations are identical in distribution. The current table is included
+in the test. By \eqref{eq:currentloss} the expected error in comparing
+the conditional values to the two constant values is
+$O(n^{-\rho/2}/s)=o(1/s)$ as $n$ grows. Apply the two-point bound for
+estimation and for deciding whether to pay at the midpoint price.
+Even granting the optimal free direction once the buyer skips cannot
+invalidate the latter lower bound.
+
+For each remaining bounded $n$, choose $Y$ corresponding to all $+1$
+profiles. It has positive probability and
+\[
+ W_\nu(Y)=\frac{\E[t(1-t)^n]}{\E[(1+t)^n+(1-t)^n]},\qquad t=|\theta|.
+\]
+The integrand in the denominator is a polynomial in $t^2$ of degree at
+most $\lfloor n/2\rfloor$. The numerator is the expectation of a function
+outside that span. Uniform approximation duality gives two distributions
+of $t$ agreeing on that span but differing on this expectation.
+Give each a fair independent sign. All data laws then agree for any
+$B$, yet the two conditional values on this event differ.
+Choose the midpoint price for the purchase lower bound. The finitely
+many resulting positive constants suffice.
+\end{proof}

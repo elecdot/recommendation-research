@@ -1,0 +1,33 @@
+\paragraph{Why the residue can change the purchase.}
+For the symmetric law on $\{\pm b\}$, write $s=n/2$ and
+$p_d=\Pr_b(J=s+d)$, setting it to zero outside the support.
+Define $h_d=b(p_d-p_{-d})/4$ and $q_d=\operatorname{sign}(d)h_d$
+with $q_0=0$. Then $V_n=\sum_d q_d$ and
+$V_{n,r}=4\sum_{d\equiv r-s\bmod4}q_d$.
+We claim that uniformly in $0\le b\le a$,
+\begin{equation}\label{eq:residue}
+ V_{n,r}-V_n=-q_1\big[2\cos(\pi(r-s)/2)+(-1)^{r-s}/2\big]+O(bu^3),
+ \qquad q_1=\frac{b^2 p_0 s}{(s+1)(1-b^2)} .
+\end{equation}
+Indeed the centered second difference of $q$ equals $2q_1$ at zero
+and $\operatorname{sign}(d)$ times that of $h$ elsewhere.
+The first difference of this latter signed sequence has $\ell_1$ norm
+$O(bu^3)$ since the second difference of $h$ at zero vanishes.
+For this bound, split the binomial into three independent blocks of
+comparable sizes. Each first-differenced block mass has $\ell_1$ norm
+twice its maximum by unimodality, hence $O(u)$. Convolving these three
+differences bounds the third difference of $h$. Thus at each nontrivial
+fourth root of unity the transform of the second difference of $q$
+is $2q_1+O(bu^3)$. Divide by the corresponding multipliers $-2,-4,-2$
+and apply the roots-of-unity filter to obtain \eqref{eq:residue}.
+The formula for $q_1$ follows from the adjacent binomial masses.
+
+The leading term is $O(u^3)$ since $p_0=O(u e^{-nb^2/2})$.
+Consequently for $\rho\le2$ the common leave-one-out audit suffices
+in place of four residue estimates. But at $b=\lambda u$ with fixed
+$\lambda>0$ we have $q_1\sim\sqrt{2/\pi}\lambda^2 e^{-\lambda^2/2}u^3$.
+Mix this magnitude with a fixed magnitude above $2c$ to make $V_n=c$.
+The mixing weights stay bounded away from zero. For $\rho\ge4$ the
+free advantage is $o(u^3)$ on any compact central set, and so is the
+error in \eqref{eq:paid}. At the boundary price the preferred purchase
+then depends on the residue for a nonvanishing fraction of markets.

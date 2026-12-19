@@ -1,0 +1,157 @@
+\section{Exact checks and simulated decisions}\label{sec:checks}
+
+All results in this section concern the binary population model.
+None estimates the prevalence of these market laws in a service.
+The companion scripts include all seeds, sample sizes and comparators.
+
+\paragraph{How much do small tables give away?}
+With five answers and four people, the $32^4=1{,}048{,}576$ ordered
+samples reduce to 52,360 histograms and 52,100 tables. Exactly 80
+tables leave the number of positive row products ambiguous. In all
+of them the alternatives are zero and four. Under the uniform row
+law the total probability of ambiguity is only $0.003662109375$.
+
+There is a short explanation for these counts. A column split one
+versus three would reveal the entire unique row via pair counts,
+excluding opposite unanimous outcomes. Among four rows a balanced
+sign column is one of three orthogonal axes up to sign. Together with
+the constant axis these can be taken as the characters of the two-bit
+cube. The column Gram matrix fixes all axes and relative signs up to
+permuting the balanced axes and flipping their polarities.
+Changing the product of all columns from one constant to the opposite
+requires odd multiplicities on all three balanced axes. With five
+columns, the multiplicities can be $(1,1,1)$ with two constant columns
+or $(3,1,1)$ without constants. Each pattern gives
+$\binom52 4=40$ tables, choosing the constant or the two singleton
+positions and then the two free signs. Each orientation has $4!$
+orderings. The congruence for $J$ excludes any ambiguity except
+between zero and four.
+
+Use the uniform prior on $\theta\in\{\pm1/4,\pm3/4\}$ and $c=1/8$.
+At known $J$ the free direction can reproduce majority and ties have
+zero expected value. At each ambiguous table the posterior sign is
+fair, and the paid net gain is $1159/6216$. The optimal rule purchases
+exactly on these tables, of total probability $11655/1048576$.
+With the price choice before the table the optimal expected net gain
+is $100073/524288$. With the table shown first it is
+$1618553/8388608$, an improvement of $17385/8388608$.
+One program sums histogram masses, the other enumerates ordered samples.
+Both use integer counts and exact fractions.
+
+\paragraph{Do overlapping features help?}
+At $k=5$ there are $J=15$ partitions and $I_2=180$.
+A contraction check over all 225 ordered partition pairs gives
+\[
+ \E_\theta H_2(Y_n/\sqrt n)=60/n^2+180(1-1/n)\theta^2/n .
+\]
+For clarity, in the Hermite product of two partitions, any common
+block contributes its squared standardized sum minus one. At
+$\theta=0$ only pairs with no common block survive, of which there
+are 120, each contributing $1/n^2$ before the factor $1/2$.
+Indeed the bipartite components of \eqref{eq:partitions} that consist
+of a common block give a centered factor independent of the rest.
+With no common block there is just one component. The coefficient
+of $\theta^2$ is also given by \eqref{eq:gf}.
+
+For the opening example, we compare the centered, rescaled $H_2$ to
+$T_2$ for estimating the common moment $M_2=0.140625$. We also compare
+the audits from all 15 covers and one fixed cover. With $B=16n$,
+$n=1024$, the standard deviations of the moment estimates are
+0.592 and 5.787 under the fixed magnitude. The true moment can be much
+smaller than the typical error. In contrast, the two estimates using
+the deployed bit have standard deviations 0.0336 and 0.1313 for
+the value $0.1875$. At price 0.140625 the all-cover audit chooses
+incorrectly in $7.8\%$ of the 512 independent archives, compared with
+$36.3\%$ for one cover. Under the variable magnitude the corresponding
+rates are $6.6\%$ and $36.7\%$. Their individual Monte Carlo standard
+errors are at most 2.2 percentage points. The difference can disappear
+when very few markets are available. With $n=4096$ and $B=256$, the
+all-cover error rates are $45.2\%$ and $48.5\%$ in 2,048 replicates.
+At $n=64$ the optimistic audit omitting the tie correction overstates
+the variable-magnitude value by 0.03726 in expectation.
+
+\begin{figure}[!htbp]
+\centering
+\pgfplotsset{every axis/.append style={width=.49\linewidth,
+ height=5.85cm, tick label style={font=\scriptsize},label style={font=\small},
+ title style={font=\small\bfseries},axis line style={black!55},
+ legend style={font=\scriptsize,draw=none,cells={anchor=west}},
+ grid=major,grid style={black!8},minor grid style={black!4}}}
+\begin{tikzpicture}
+\begin{axis}[title={Regret rates for five answers},xmin=0,xmax=3.5,
+  ymin=0,ymax=2.42,xtick={0,1,1.5,2,3,3.5},
+  xlabel={Markets, $\log_n B$},ylabel={Exponent in $n$},legend pos=north west]
+  \addplot[thick,orange!85!black] coordinates {(0,0)(3,2)(3.5,2.25)};
+  \addlegendentry{Pay before table}
+  \addplot[thick,teal,dashed] coordinates {(0,0)(1.5,1)(3.5,2)};
+  \addlegendentry{See table first}
+\end{axis}
+\end{tikzpicture}\hfill
+\begin{tikzpicture}
+\begin{axis}[title={Simulated purchase rule},xmode=log,
+   xmin=48,xmax=5461,ymin=-.105,ymax=.32,
+   xtick={64,256,1024,4096},xticklabels={64,256,1024,4096},
+   xlabel={People per market, $n$},ylabel={Gain difference $\times\sqrt n$},
+   legend pos=north west]
+  \addplot[black!50,densely dashed,forget plot] coordinates {(48,0)(5461,0)};
+  \addplot[teal,thick,mark=*,error bars/.cd,y dir=both,y explicit]
+     table[x=n,y expr={sqrt(\thisrow{n})*\thisrow{versus_free}},
+        y error expr={2*sqrt(\thisrow{n})*\thisrow{versus_free_se}},
+        col sep=comma]{timing.csv};
+  \addlegendentry{Against free sign}
+  \addplot[ink,thick,mark=square*,error bars/.cd,y dir=both,y explicit]
+     table[x=n,y expr={sqrt(\thisrow{n})*\thisrow{versus_pay}},
+        y error expr={2*sqrt(\thisrow{n})*\thisrow{versus_pay_se}},
+        col sep=comma]{timing.csv};
+  \addlegendentry{Against always pay}
+\end{axis}
+\end{tikzpicture}
+\caption{Left, theoretical minimax exponents under the two timings
+of Section~\ref{sec:timing}, each with its own informed benchmark.
+Right, a different comparison at $B=n^2$. The learned rule pays
+for dedicated audits and then chooses per market. Bars are two
+Monte Carlo standard errors of its gain differences from two fixed
+policies.}
+\label{fig:timing}
+\end{figure}
+
+\paragraph{Does a policy pay for its audits?}
+We run a separate controlled test with five answers and fair
+orientations. Magnitudes $1/4,3/4$ are mixed so that
+$V_n=1/4+0.375/\sqrt n$ at each $n$. The price is $1/4$. This puts
+the choice at the scale of fluctuations of the free table.
+For $B=n^2$ we spend $l=\lceil n^{5/4}\rceil$ rounds on dedicated
+one-bit audits, split nearly equally between the randomized
+leave-one-out report and $R_1R_2$. These rounds have expected
+net gain $-c$ each. Subsequent decisions use
+$\widehat V_n-c>w\max(0,\widehat M_2)|A(z)|/2$, purchasing majority
+if the inequality holds and using the free sign of $A$ otherwise.
+Here the common audit is justified by \eqref{eq:residue}.
+No prior magnitude or reward is passed to the policy.
+
+Audit sign counts have two independent binomial laws. We integrate
+the rule over them, dropping total mass below $10^{-10}$, and compare
+the cutoff by integer arithmetic, skipping at equality.
+For each $n$ we generate 524,288 independent future markets,
+using the latent coefficient to score expected gain on a fresh user
+and averaging ties. This integrates over the archive distribution
+instead of simulating $B$ rounds for every replicate.
+The post-audit purchase rate increases from 0.443 at $n=64$ to
+0.529 at $n=4096$. At $n=64$ the learned rule loses 8.12 hits per
+thousand to the free sign after costs. At $n=1024$ it gains 1.72
+per thousand (Monte Carlo standard error 0.26) over that sign,
+and 3.71 per thousand (0.26) over always purchasing.
+The free comparator uses the leading score $A$ and could be improved
+at finite $n$. These numbers compare feasible policies on specified
+priors. They neither estimate the worst-case constants nor measure
+the exact regret to the informed conditional benchmark.
+
+\paragraph{Other checks.}
+The code verifies the vote identity at every even size through 200
+for four rational parameters and the local polynomial audit on a
+301-point parameter grid. At six noise levels an independent finite
+linear program for the second-moment Gaussian experiment agrees with
+the continuous price formula within $10^{-6}$ on the tested grids.
+A separate modular Jacobian calculation tests the direction count for
+$p=1,\ldots,9$ with five answers. These are finite checks. The
+analytic arguments establish the general limits.

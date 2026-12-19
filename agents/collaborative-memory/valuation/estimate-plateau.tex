@@ -1,0 +1,171 @@
+\subsection{Does absolute estimation ever catch up?}\label{sec:catch}
+
+The strict gap at $j=2$ might suggest that every positive amount of
+noise always worsens the absolute estimation risk. In fact the answer
+changes already at $j=4$. We give a criterion in terms of a single
+moment fiber.
+
+Write $j=2s$, $t=\theta^2$, $f(t)=\sqrt t/2$, and let $P_s$ be the
+best degree-$s$ approximation to $f$ on $[0,a^2]$. Its leading
+coefficient is $\beta=\beta_j$, its error $e=e_j$. Write
+$l=(\E t^i)_{0\le i<s}$, $z=\E t^s$, $v=\E f(t)$, so
+$\E P_s(t)=b(l)+\beta z$. An admissible triple $(l,z,v)$ arises from
+some probability law of $t$. The extremal pair realizing width $2e$
+at common $(l,z)$ has unique common coordinates $(l_*,z_*)$ as shown
+below. Put $v_*=b(l_*)+\beta z_*$ and
+\[
+ R_*=\max\{|v-v_*|:(l_*,z,v)\text{ admissible for some }z\}.
+\]
+Denote the minimax absolute risk of the Gaussian channel
+\eqref{eq:channel} by $R(\sigma)$.
+
+\begin{theorem}[Distinct noise thresholds]\label{thm:catch}
+For every even $j\ge2$,
+$R(\sigma)>e$ at and in a neighborhood of the pricing threshold
+$\sigma_{\rm price}=2e\phi(0)/|\beta|$. If $R_*\ge 2e$, the strict
+inequality holds for every $\sigma>0$. For $s\ge2$ and $R_*<2e$
+there is a number $0<\sigma_{\rm est}<\sigma_{\rm price}$
+such that $R(\sigma)=e$ precisely on $[0,\sigma_{\rm est}]$.
+This last case occurs at $j=4$ and for all sufficiently large even $j$.
+\end{theorem}
+
+\begin{proof}
+\emph{Contacts.}
+The alternation theorem gives at least $s+2$ alternating points for
+the error $r=f-P_s$. Its derivative has at most $s$ distinct interior
+zeros, counted with multiplicity, since $f^{(s+1)}$ is nonzero in
+the interior. Thus there are exactly $s+2$ contacts, both endpoints
+are included and the interior extrema are nondegenerate. Also
+$\beta\ne0$, or there could be at most $s-1$ interior critical points.
+On the ordered contacts $t_i$, the weights
+$1/\prod_{b\ne i}(t_i-t_b)$ annihilate powers through degree $s$
+by interpolation. Up to scaling this is the only such signed vector.
+Orient it and normalize the two parts separately to obtain probability
+laws with the same moments and values $v_*\pm e$. Conversely, a pair
+giving width $2e$ must be supported on the respective positive and
+negative contacts. This proves uniqueness.
+
+\emph{Strict separation.}
+Within each law vary all masses and interior locations, keeping the
+endpoint locations fixed. Counting total mass among the constraints
+gives exactly $s+1$ variables on each side, by alternation. Their map
+to moments $0,\ldots,s$ has nonsingular derivative. A left null vector
+would give a polynomial of degree at most $s$ vanishing at each of the
+side's contacts, with double zeros at its interior ones, hence at least
+$s+1$ zeros counting multiplicity. By the inverse function theorem
+there are two locally feasible curves with $l=l_*$ and
+\[
+ v_\pm(z)=v_*\pm e+\beta(z-z_*)+O((z-z_*)^2),
+\]
+since $r'$ vanishes at interior contacts. The endpoint at zero has
+fixed location, so differentiability there is unnecessary.
+
+If risk $e$ were possible on this fiber, it would be attained by a
+bounded estimate $T(Y)$, $Y\sim N(z,\sigma^2)$. Indeed take conditional
+means and clip to $[0,a/2]$. The bounded ball in $L^\infty$ of the
+reference normal law at $z_*$ is weak-star compact, and each risk is
+lower semicontinuous there as the supremum of
+$\E_z[h(Y)(T(Y)-v)]$ over $|h|\le1$. The two extremal laws imply
+$T\in[v_*-e,v_*+e]$ almost surely. All positive-noise normal translates
+are equivalent. If $R_*\ge2e$, a distant value either violates the risk
+bound or forces an endpoint constant, also impossible.
+Jensen's inequality on the two local curves forces
+$(d/dz)\E_z T|_{z_*}=\beta$. Differentiating gives
+\[
+ |\beta|=\left|\E_{z_*}(T-v_*)(Y-z_*)/\sigma^2\right|
+          \le 2e\phi(0)/\sigma .
+\]
+At $\sigma_{\rm price}$ equality forces
+$T=v_*+e\operatorname{sign}(\beta(Y-z_*))$.
+At $z$ near $z_*$ with $\beta(z-z_*)>0$, mixing the two curves
+allows value $v_*-e/2$. Its risk is
+$e+(e/2)(2\Phi(|z-z_*|/\sigma)-1)>e$.
+Continuity for positive $\sigma$ follows from bounded loss and the
+total variation distance between normals at different scales, uniform
+in the common mean. This proves strict separation.
+
+\emph{Attaining $e$ at small positive noise.}
+Suppose $s\ge2$ and $R_*<2e$. Each sign of contact has at most
+$s$ points. For either sign take a monic degree-$s$ polynomial
+vanishing on those contacts. Its square is bounded by a constant
+times $e\mp r$ by nondegeneracy at interior extrema, the nonzero
+one-sided slope at the right endpoint and the square-root behavior
+at zero. Integration and Jensen give linear forms $z_\pm(l)$ such that
+\begin{equation}\label{eq:slack}
+ e\mp (v-b(l)-\beta z)\ \ge\ c_0|z-z_\pm(l)|^2,\qquad
+ z_\pm(l_*)=z_*.
+\end{equation}
+
+Choose $0<\alpha<e$ with $R_*<e+\alpha$ and a small neighborhood of
+$l_*$ on which all feasible $v$ satisfy
+$|v-v_*|\le e+\alpha-\eta$ for some $\eta>0$, by compactness.
+Use a first estimate $T_0(Y)$ equal to $b(l)+\beta Y$ clipped to
+$[v_*-\alpha,v_*+\alpha]$. It is affine on a fixed neighborhood of
+$z_*$ for all such $l$, after shrinking the neighborhood of $l_*$.
+A direct use of this estimate could miss the exact bound because of
+a small tail bias. We now remove that bias at the two critical locations.
+
+Take a fixed closed interval $I$ about $z_*$ strictly inside the
+affine region, with both $z_\pm(l)$ in the middle half of $I$.
+Let $K_\sigma T(z)=\E_z T(Y)$. Add to $T_0$ a linear combination
+of four smooth compactly supported functions equal to
+$1,y,y^2,y^3$ on a neighborhood of $I$. Choose the combination so that
+\[
+ g(z)=K_\sigma T(z)-b(l)-\beta z
+\]
+vanishes with its first derivative at $z_+(l)$ and $z_-(l)$.
+When they coincide impose vanishing through order three.
+The coefficients exist for all small $\sigma$ and tend uniformly
+to zero. To see this use successive divided differences at the four
+nodes $z_+,z_+,z_-,z_-$ with repetitions interpreted as derivatives
+divided by factorials. On the four monomials the interpolation
+matrix is triangular with diagonal one and uniformly bounded inverse.
+The convolved functions converge in $C^3(I)$ to those monomials.
+Divided differences of order $i$ are bounded by the supremum of
+the $i$th derivative divided by $i!$, also at repeated nodes.
+The right hand side tends uniformly to zero in this system since the
+clipping points stay a positive distance from $I$ and Gaussian tails
+control all three derivatives of the convolution error there.
+In particular $\|g''\|_{\infty,I}=o(1)$.
+
+For $z\in I$ and $|v-v_*|\ge(\alpha+e)/2$ the estimate stays on one
+side of $v$, so absolute risk is just the absolute bias. It is at most
+$e$ by \eqref{eq:slack} and $|g(z)|\le o(1)|z-z_\pm(l)|^2$ for either
+sign. For $z\in I$ and $|v-v_*|<(\alpha+e)/2$, make $I$ and the
+neighborhood of $l_*$ small enough that
+$|T_0(z)-v_*|<(e-\alpha)/4$. Uniformly
+$\E_z |T(Y)-T_0(z)|=o(1)$ by the Lipschitz bound on $T_0$.
+This leaves strict slack. For $z$ outside $I$, \eqref{eq:slack}
+already gives uniform slack for the affine formula. Clipping retains
+uniform slack by the bound on $|v-v_*|$. Again use the Lipschitz bound.
+For $l$ outside the chosen neighborhood, compactness and uniqueness
+of the width-$2e$ pair give uniform slack for the midpoint rule when
+$z$ is known even up to a sufficiently small fixed tolerance. Use the
+midpoint over that tolerance about $Y$ with bounded fallback, since
+the probability of missing the true $z$ tends uniformly to zero.
+All these rules are measurable by continuity or compact optimization.
+
+The lower bound $e$ always holds. Adding independent Gaussian noise
+shows monotonicity in $\sigma$. Together with continuity and strict
+separation this yields the stated interval.
+
+\emph{Examples.}
+Since the lower moments alone restrict the value to an interval of
+length at most $2e_{j-2}$ containing $v_*\pm e_j$,
+$R_*\le 2e_{j-2}-e_j<2e_j$ for all sufficiently large $j$ by
+Bernstein's asymptotic. For $j=4$ rescale to $a=1$ and put
+$x=\sqrt t$, $z_0=(\sqrt3-1)/2$,
+$u_0=z_0/2-3z_0^2/4+z_0^4/4$. Let $b$ solve
+\[
+ 1/2-3/(4b)+1/(4b^3)=b u_0,\qquad 0.777<b<0.778 .
+\]
+The left side decreases and the right side increases, with opposite
+differences at the two rational endpoints. Then
+$P_2(t)=e+3t/(4b)-t^2/(4b^3)$ with $e=bu_0/2$ alternates at
+$x=0,bz_0,b,1$ as direct differentiation verifies. Matching moments
+gives $\mu=\E t=(b z_0)^2/(1+(b z_0)^2-b^2)$ and
+$v_*=e+\mu/(2b)$. On this fiber the entire value range is
+$[\mu/2,\sqrt\mu/2]$. Substituting the bounds on $b$ yields
+$0.169<\mu<0.171$, $0.0337<e<0.034$ and
+$\max(v_*-\mu/2,\sqrt\mu/2-v_*)<2e$.
+\end{proof}

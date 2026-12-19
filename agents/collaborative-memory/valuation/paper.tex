@@ -1,0 +1,55 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[a4paper,margin=26mm]{geometry}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsfonts,amsthm,booktabs,microtype,graphicx}
+\usepackage{xcolor,pgfplots}
+\pgfplotsset{compat=1.18}
+\definecolor{ink}{HTML}{154563}
+\definecolor{teal}{HTML}{006C66}
+\usepackage[colorlinks=true,linkcolor=ink,urlcolor=teal,citecolor=teal]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\operatorname{TV}}
+\setlength{\emergencystretch}{1.5em}
+\title{\bfseries Learning the Price of Forgotten Information\\[2mm]\large What aggregate histories reveal about future decisions}
+\author{Collaborative memory investigation \quad$\cdot$\quad Research draft}
+\date{19 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A platform keeps all item pairs and discards individual profiles.
+Can it learn from many past markets whether retaining additional information
+would be worth its cost? We exhibit two distinct obstructions.
+First, when markets differ through an interaction of order at least five,
+a polynomial number of large tables need not suffice to estimate
+even the average value of a single extra rule. For a binary family we
+derive the minimax rate at all sizes and exact limits between and at
+successive transitions. Saving one bit per market, the decision actually
+made with full profiles, allows a polynomial number of markets to suffice.
+We characterize the statistical price of requiring that bit to preserve
+the decision. We derive the regret of a learner that chooses which records to acquire. Seeing the free table before choosing can change its rate, even with the same free action available under both protocols. Second, for a market with several contexts, archives
+can identify the unconstrained value and still fail to identify the
+return to any individual budget slot. We derive the number of linked
+tables needed for exact identification and delimit the implications of
+that threshold for approximate valuation.
+\end{abstract}
+\input{intro}
+\input{scalar}
+\input{critical}
+\input{plateau}
+\input{estimate-plateau}
+\input{online}
+\input{bit}
+\input{efficient}
+\input{sequential}
+\input{contracts}
+\input{timing}
+\input{snapshots}
+\input{scope}
+\input{checks}
+\input{references}
+\end{document}

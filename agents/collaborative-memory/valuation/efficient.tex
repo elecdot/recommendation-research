@@ -1,0 +1,113 @@
+\subsection{A sharp bound with no permitted loss of action quality}
+
+The preceding rate uses any one disjoint partition of the $k$ items.
+It is possible to use all of them with a sharp leading constant.
+Let $J=|\mathcal P|=I_1$, with the notation of
+\eqref{eq:herm}. For $\pi\in\mathcal P$ let $T_\pi$ denote the
+order-one estimator of \eqref{eq:momest} with that partition.
+Set $T_* = J^{-1}\sum_{\pi\in\mathcal P}T_\pi$.
+
+\begin{theorem}[Efficient self-audit]\label{thm:efficient}
+For even $n\to\infty$ and $B/n^\rho\to\infty$, under \eqref{eq:fidelity}
+with $\delta=0$ the minimax \emph{mean squared} error for $V_n$ satisfies
+\[
+ \inf\sup_\nu \E(\widehat V_n-V_n(\nu))^2
+     \sim \frac{n^\rho}{4 J B}.
+\]
+The infimum is over recording schemes and estimators. The sample average
+of $S_n(T_*-U)/2$ attains the bound. Here $J=k!/(2^{\lfloor k/2\rfloor}
+\lfloor k/2\rfloor!)$.
+\end{theorem}
+
+\begin{proof}
+For two partitions $\pi,\pi'$ form a bipartite multigraph whose vertices
+are their parts and whose edge $i$ joins the two parts containing item
+$i$. Write $l$ for the number of connected components. Then
+\begin{equation}\label{eq:partitions}
+ \E_\theta T_\pi T_{\pi'} =
+ n^{l-2}+2^{l-1}(1-1/n)\theta^2 .
+\end{equation}
+To verify this identity, expand both products of sums. A term assigns
+a row to every vertex. In each row the set of items with odd multiplicity
+must be empty or all $k$ items. If every set is empty, each edge has both
+endpoints assigned the same row and there are $n^l$ terms. Otherwise
+exactly two rows must see all $k$ items, since each item occurs twice
+in total. Choose the two rows and a proper two-coloring of each connected
+component. These $\binom n2 2^l$ terms have expectation $\theta^2$.
+The normalization is $1/n^2$. Only identical partitions have $l=m$.
+Since $\rho\ge1$, \eqref{eq:partitions} gives
+$\E_\theta T_*^2=n^\rho/J+O_k(n^{\rho-1})$ uniformly. The independent
+tie sign contributes just one to $\E(T_*-U)^2$.
+Use \eqref{eq:bit-estimate} to conclude the upper bound.
+
+For a lower bound use the family with a fixed unknown magnitude
+$b\in[b_0,b_1]\subset(0,a)$ and independent fair signs $s$ across markets.
+The target is $v_n(b)$, with derivative tending uniformly to $1/2$.
+Indeed majority is wrong with probability at most $e^{-nb_0^2/2}$ and
+the complete row-sample score is bounded by $n/(1-a)$ in absolute
+value, which bounds the derivative of the error probability by this
+factor times the error probability. Reveal all seeds and the true signs
+to the auditor. Conditional on the seeds and $s$, the information from
+the table is $(I_1+o(1)) n^{-\rho}$ by the score expansion in
+Lemma~\ref{lem:local}, uniformly in $b$.
+
+The bit adds $o(n^{-\rho})$ Fisher information per market after these
+revelations, averaged over signs and seeds. For detail, on a central
+ball of radius $C\sqrt{\log n}$ in standardized counts, the ratio
+$p_{n,b}/p_{n,-b}$ lies in $[1/2,2]$ for large $n$, by
+\eqref{eq:lr} with $j=1$. A constant decoder on this ball has
+conditional sign error at least $1/3$ given the table and seeds.
+Its probability there is at most three times the average sign error,
+which is exponentially small by the fidelity condition. Outside the
+ball the probability is $O(n^{-A})$ with $A$ arbitrarily large.
+As in the proof of Theorem~\ref{thm:bit}, the bit therefore equals
+the idealized inverse-action bit except with probability $O_A(n^{-A})$.
+At a given table, sign and seed let the conditional exception
+probability be $e$. The two conditional bit scores have mean zero
+and are bounded by $2n/(1-a)$ since they are differences of conditional
+expectations of the complete score. Their variance is at most
+$C_a n^2 e$, by bounding the second moment about the score of the
+idealized bit if that bit has positive probability. The deterministic
+case has zero variance. Averaging proves the information claim by
+taking $A>\rho+2$. This argument does not require $B$ to be polynomial.
+
+Use a smooth prior density $\pi_0$ supported inside $[b_0,b_1]$ with
+finite Fisher information $I(\pi_0)$, vanishing at the endpoints.
+For the joint score of the prior and all observations, integration
+by parts gives its inner product with $\widehat V_n-v_n(b)$ equal
+to $\int v_n'(b)\pi_0(b)\,db$. The second moment of this score is
+at most $I(\pi_0)+B n^{-\rho}(I_1+o(1))$ by conditional independence
+given seeds and the chain rule. The resulting Cauchy--Schwarz
+bound (van Trees inequality) gives the matching lower bound.
+\end{proof}
+
+\paragraph{Odd sample sizes and a change of storage contract.}
+Evenness is consequential for exact calibration. If $n=2s+1$,
+the derivative of the expected majority sign is
+$n\binom{2s}s4^{-s}(1-\theta^2)^s$ by differentiating a binomial tail.
+Thus $v_n(\theta)$ has degree $n+1$ with leading coefficient
+$(-1)^s\binom{2s}s/(2\cdot4^s)$. Even the exact law of the \emph{raw}
+sample identifies just the first $n$ mixing moments, recovered using products of any
+$j\le n$ independent $R_i$. The minimax absolute
+identification radius is therefore
+$\binom{2s}s a^{n+1} 2^{-n}/(2\cdot4^s)$ by approximation duality and
+the monic Chebyshev polynomial of degree $n+1$ on $[-a,a]$.
+This obstruction is exponentially small for fixed $a<1$.
+For even $n$, if a shared writable counter is allowed instead of
+separate archives, the recorder can accumulate the number of positive
+audit signs corresponding to \eqref{eq:loo}.
+Just $\lceil\log_2(B+1)\rceil$ extra bits in total then suffice to
+obtain the $B^{-1/2}$ rate without sacrificing the deployed directions.
+This simple alternative requires the audit target to be known at
+collection time.
+
+\paragraph{A tie sign requiring no shared seed.}
+For even $n$ one may use $U=\prod_i X_{i1}$, obtainable from a column
+count. It is conditionally fair given all $R_i$. To check
+\eqref{eq:bit-estimate}, the extra term to control at a tie is
+$\E[U T_\pi\mid (R_i)]$. In the expansion of $T_\pi$, the items assigned
+to each row would have to be exactly $\{1\}$ or its complement, by
+conditional sign symmetry. The items partition $[k]$, so no term can
+survive with $n>2$. For $n=2$ the only possible contribution, when
+$\{1\}$ is a part, is $(R_1+R_2)/2$, which is zero on a tie.
+The sharp leading variance is unchanged for $n\to\infty$.

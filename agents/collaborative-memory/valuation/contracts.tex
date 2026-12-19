@@ -1,0 +1,89 @@
+\subsection{What does one bit buy?}\label{sec:contracts}
+
+Two distinctions are consequential. Is one bit a cap at each
+commission or a transferable allowance? Does the encoder also deploy
+the decision from its raw sample? To make these differences explicit,
+retain the precommitment protocol and fair fallback of
+Theorem~\ref{thm:adapt}.
+
+\begin{proposition}[Exceptions and action loss]\label{prop:exceptions}
+Allow an extra message, even the entire profile sample, on at most
+$u$ commissions in expectation. The encoder may choose these exceptions
+after seeing its local data. Bound cumulative expected loss from the
+deployed directions relative to majority on commissioned rounds by
+$d$. Both budgets apply under every symmetric prior, $0\le u,d\le B$.
+The minimax regret has order
+\begin{equation}\label{eq:except}
+ \frac{B}{\sqrt{1+B n^{-\rho}+u+\min\{d,B^{2/3}\}}}.
+\end{equation}
+If instead each market \emph{arrival} provides one bit of allowance
+which can be carried forward, majority can be deployed on every
+commission with regret of order $\sqrt B$, under every prefix budget.
+\end{proposition}
+
+\begin{proof}
+Write $D_-$ for the expected cumulative deployment loss in the minus
+world of Theorem~\ref{thm:adapt}. At a fixed history replace every
+exceptional message by the first ordinary bit and use its usual
+decoder. At either magnitude the squared Hellinger distance to this
+replacement is at most twice the corresponding probability of an
+exception, and the error probability increases by at most that
+probability. Their sum across the two magnitudes is bounded by a
+constant times the minus-world conditional exception probability.
+The same triangle inequality and KL argument give
+\[
+ \operatorname{KL}(P_-,P_+)
+     \le C\Delta^2(Bn^{-\rho}+u+D_-),\qquad
+ D_-\le\min(d,R_-).
+\]
+Call the expression under the radical in \eqref{eq:except} $F$ and
+take $\Delta=\gamma/\sqrt F$. If $d>B^{2/3}$ and
+$R_-<B\Delta/4$, then $D_-=O(B^{2/3})$. For smaller $d$ use the
+budget directly. Testing as before proves the lower bound.
+
+For the upper bound use a strategy for the largest term in $F$.
+The constant and table terms follow from the trivial strategy and the
+majority stopping rule. For the $u$ term use at most $\lfloor u\rfloor$
+rounds of the two-bit stopping strategy, applied with that short
+horizon. If it has not stopped, use its full short-horizon audit
+mean to decide the remaining rounds, sending only the majority when
+commissioning. Put $m=\lfloor u\rfloor\ge1$. When commissioning is optimal, a
+wrong stop by time $m$ also costs on every subsequent round. Including
+the last checkpoint, its expected per-round cost is bounded by
+\[
+ C\sum_{j=3\cdot 2^i\le m}
+ \frac{\Delta}{j^2(\Delta+h_j)^4}
+ \le C'\sum_{j=3\cdot 2^i\le m}\frac1{j^2 h_j^3}=O(m^{-1/2}),
+ \qquad h_j=(m/j)^{1/4}/\sqrt j .
+\]
+Without stopping, wrong continuation costs at most the unconditional
+absolute error of the potential short-horizon mean in expectation.
+Combined with the short-horizon bound the regret is
+$O(\sqrt u+B/\sqrt u)$.
+For the last term take $l=\lfloor\min(d,B^{2/3})\rfloor$ dedicated
+audits and use their mean for the remaining decisions. This costs
+at most $l$ in deployment loss and $O(l+B/\sqrt l)$ regret.
+Terms below one can be omitted.
+
+For transferable bits alternate a skip with a two-bit majority and
+audit commission. Each pair costs expected regret $\Delta=|V_n-c|$,
+regardless of the better contract. At $m=3\cdot2^j$ pairs use the
+median rule of Theorem~\ref{thm:adapt} with $v=1$, now stopping either
+above $c+h_m$ or below $c-h_m$. In the former case use one-bit majority
+commissions thereafter, in the latter always skip. Wrong stopping costs
+at most $CB\sum_m\Delta/(m^2(\Delta+h_m)^4)=O(\sqrt B)$.
+While continuing, at most $m$ further pairs cost $O(mh_m)$ in
+expectation, splitting at $\Delta=2h_m$ as in the preceding proof.
+The remaining unpaired round costs at most a constant.
+The $\sqrt B$ lower bound holds even with all magnitudes given after
+their respective decisions.
+\end{proof}
+
+Thus voluntary sacrifices in current quality really are needed in a
+specific regime. For example when $B\to\infty$, $B=o(n^{3\rho})$
+and no exceptions are allowed, a uniform $O(B^{2/3})$ guarantee forces
+$\Omega(B^{2/3})$ expected deployment loss at some prior by
+\eqref{eq:except}. If a local system can deploy directly from the
+rows, its bit can be used entirely for the audit, giving the two-bit
+rate. Recording a representative future reward for each commission
+also changes the problem by making the value directly estimable.

@@ -1,0 +1,154 @@
+\section{One bit that must also serve a recommendation}\label{sec:bit}
+
+The value in \eqref{eq:v} assumes access to the correct direction.
+A real archive could instead have retained the direction learned on
+the same $n$ profiles. What is the expected gain of that implementable
+policy on \emph{new} users? And could the platform learn this gain by
+keeping the bit itself, without labelled evaluations of the policy?
+
+Let $R_i=\prod_j X_{ij}$ and $A_n=n^{-1}\sum_i R_i$. Set $S_n$ to the
+sign of $A_n$, breaking a tie by a public independent fair sign $U$.
+The learned rule predicts $S_n\prod_{j<k}X_j$ on a new prefix. Define
+\[
+ v_n(\theta)=\theta\E_\theta S_n/2,\qquad
+ V_n(\nu)=\int v_n(\theta)\,d\nu .
+\]
+For all $n$, $0\le|\theta|/2-v_n(\theta)\le n^{-1/2}$ because a wrong sign
+costs at most $|\theta-A_n|$. Thus the step limits for table-only
+valuation and pricing also apply to $V_n$ as $n\to\infty$.
+
+\paragraph{The bit contract.}
+Each archive unit is one market with $n$ iid profiles. It keeps the
+full table $Y_n$ and \emph{one} additional bit computed from those
+profiles. The bit may be randomized. The direction deployed in this
+market is decoded from its table, bit and coins. Mechanisms are fixed
+before any market data, operate separately, and may share public
+randomness independent of the data. Each mechanism must satisfy
+\begin{equation}\label{eq:fidelity}
+ \frac{\theta}{2}\E_\theta \widehat S
+       \ge v_n(\theta)-\delta,\qquad -a\le\theta\le a ,
+\end{equation}
+for $\widehat S\in\{-1,1\}$. Thus $\delta$ is a tolerance in success
+probability, averaged over the local sample and coins. We estimate
+the gain of the \emph{specified} full-sample rule $S_n$, including when
+the chosen recording scheme sometimes deploys a different action.
+There are no later action-outcome pairs in this archive.
+Allowing one encoder to see all markets at once would permit direct
+transmission of a global estimate and would change the problem.
+
+\begin{theorem}[One-bit estimation versus action]\label{thm:bit}
+For even $n\ge2$ and $0\le\delta\le1$, the minimax expected absolute
+error for $V_n$ over one-bit schemes satisfying \eqref{eq:fidelity} is
+\[
+ \asymp_{k,a}\ 1\wedge\frac1{\sqrt{B(\delta+n^{-\rho})}} .
+\]
+The same order holds for minimax pricing regret uniformly over prices.
+The upper bounds allow any mixing distribution. The lower bounds hold
+already for symmetric mixtures of two fixed positive magnitudes with
+independent fair signs. With two bits one can simultaneously preserve the
+full action and estimate $V_n$ at rate $B^{-1/2}$.
+\end{theorem}
+
+\begin{proof}
+\emph{The full action can be audited.}
+Use the disjoint-part statistic $T_1$ of \eqref{eq:momest}.
+Conditional on the $R_i$, each row of the $m$ product signs is uniform
+given its product, independently across rows. Therefore
+$\E[T_1\mid R_1,\ldots,R_n]=A_n$ by expanding the product of the
+column sums. With even $n$,
+\begin{equation}\label{eq:loo}
+ \frac1n\sum_{i=1}^n R_i\operatorname{sign}\left(\sum_{l\ne i}R_l\right)
+       = |A_n|-\mathbf1\{A_n=0\}.
+\end{equation}
+A nonzero total cannot change sign on removing one row. At zero
+each removed sign is opposite to the remaining majority. The left
+side has mean $\theta\E_\theta S_{n-1}=\theta\E_\theta S_n$.
+For the last equality the mean leave-one-out sign conditional on
+the rows is the full sign off ties and zero at ties.
+Since $\E_\theta S_n U=\Pr_\theta(A_n=0)$, we have
+\begin{equation}\label{eq:bit-estimate}
+ \E_\theta\left[\frac12 S_n(T_1-U)\right]=v_n(\theta).
+\end{equation}
+Without the tie correction, using $S_n T_1/2$ alone estimates an
+optimistic training quantity. Use independent ties and average the
+display over markets. Its second moment is $O_{k}(n^\rho)$ by
+\eqref{eq:momest}. Clip the average to the feasible range. This
+achieves the claimed rate when $\delta\le n^{-\rho}$ and exactly
+reproduces $S_n$.
+
+\emph{Allowing small decision losses.}
+When $\delta>n^{-\rho}$, use an independent public flag of probability
+$\delta$ per market. In flagged markets store a random sign with
+conditional mean equal to the right side of \eqref{eq:loo}, which is
+in $[-1,1]$. Deploy a fair direction in those markets. Otherwise send
+and deploy the full sign. The loss in \eqref{eq:fidelity} is at most
+$\delta$. Averaging the flagged signs, with unflagged terms set to zero,
+and dividing by $2\delta$ gives an unbiased estimate with variance at
+most $1/(4B\delta)$. Two bits allow the full sign and this randomized
+report in every market. In all cases the plug-in price rule loses at
+most the value estimation error.
+
+\emph{The bit cannot cheaply do both jobs.}
+For a magnitude $b\in\{b_0,b_1\}$ with $0<b_0<b_1<a$, let $\theta$
+equal $b$ or $-b$ with equal probability. Write $s$ for its sign.
+The full rule has sign error at most $e^{-n b^2/2}$ by Hoeffding's
+inequality. By \eqref{eq:fidelity}, the decoded sign error is at most
+$e^{-nb^2/2}+\delta/b$. Include all coins in the observable transcript,
+which can only aid estimation, and condition on them so the decoder
+is deterministic. Its map from the bit to the action is either invertible
+or constant at a given table.
+
+Construct an idealized transcript from the table and true sign.
+For an invertible map use the bit that decodes to the true sign. On a
+constant map use a fixed bit. This kernel does not use $b$. The actual
+and idealized bits disagree with probability at most the sign error
+plus the probability of a constant map. On the set where the decoder
+is constant, if $p$ and $q$ are the table densities under respectively
+the correct and wrong sign for that constant action, then
+$p+q\le 3q+2(\sqrt p-\sqrt q)^2$. Integrate with the prior weights
+and average over coins. The probability of a constant map is bounded
+by three times the decoded error plus $H^2(p_{n,b},p_{n,-b})$.
+The latter is $O(n^{-\rho})$ by Lemma~\ref{lem:local}.
+Coupling therefore bounds the squared Hellinger distance of actual
+and idealized transcripts by $O(\delta+n^{-\rho})$.
+The two idealized laws for $b_0,b_1$ are also within $O(n^{-\rho})$
+in squared Hellinger distance by conditioning on $s$ and using data
+processing. The triangle inequality gives the same
+$O(\delta+n^{-\rho})$ bound for the two actual one-market laws.
+
+Let the mixing weight of $b_1$ now be $1/2\pm u$, $0<u\le1/4$.
+The squared Hellinger distance for these two mixtures is bounded by
+$C u^2$ times the distance squared between the component laws,
+by subtracting the densities and using that each mixture dominates a
+quarter of their sum. For shared coins, condition on all of them
+when tensorizing, then average over the common seed law. The preceding
+one-market bounds use just the seed-averaged errors, so the joint
+squared Hellinger distance is at most
+$C_{k,a}Bu^2(\delta+n^{-\rho})$ for fixed choices such as
+$b_0=a/3,b_1=2a/3$. This remains true for different mechanisms in
+different markets. With arbitrarily many extra bits the argument
+still gives the bound $C B u^2$ by revealing the magnitude,
+which proves the matching $B^{-1/2}$ lower rate for two bits.
+
+The values at the two magnitudes are separated by a constant uniformly
+in $n$. For positive $b$ the expected majority sign is nondecreasing
+in $b$ by coupling and at least $b$, since for a symmetric prior on
+$\pm b$ majority is optimal and can do at least as well as a single
+row. Hence $v_n(b_1)-v_n(b_0)\ge (b_1-b_0)b_1/2$.
+Choose $u$ a sufficiently small constant times the claimed rate.
+Two-point testing, also at the midpoint price, proves the two lower
+bounds. With arbitrary records, even revealing the magnitudes gives
+the usual $B^{-1/2}$ two-weight lower bound.
+\end{proof}
+
+\paragraph{Why the distinction matters.}
+Under a symmetric mixing law, a full sign alone is fair for every
+magnitude when its tie coin is private. Even with its tie coin available,
+it carries vanishing information about fixed positive magnitudes as
+$n$ grows. The table alone needs superpolynomially many markets for
+uniformly consistent valuation. Keeping both permits consistency when
+$B/n^\rho\to\infty$. A dedicated audit bit with no duty to act achieves
+the ordinary rate for the implementable policy. If representative outcomes
+of the deployed full policy have already been retained, its mean gain
+over a fair fallback is directly estimable from those outcomes. The
+barrier here concerns an archive missing those evaluations.

@@ -1,0 +1,99 @@
+\subsection{When deciding reaches its limit before valuation}\label{sec:plateau}
+
+There is a difference between estimating a benefit and deciding whether it
+exceeds a known price. We quantify it in the critical channel. The
+modulus argument below adapts the Gaussian minimax-regret construction
+of Yata \cite{yata} to a supremum over prices and a moment set that need
+not be centrally symmetric. All expectations refer to mixing laws.
+
+Write $\sigma^2=1/(\lambda I_j)$ and let $\Phi,\phi$ be the standard
+normal cdf and density. Put $f(\theta)=|\theta|/2$ and define
+\[
+ \omega(d)=
+ \tfrac12\max\{V(\nu)-V(\nu'):M_l(\nu)=M_l(\nu')\ \ (l<j),\
+                   |M_j(\nu)-M_j(\nu')|\le 2d\},\quad d\ge0 .
+\]
+Let $\beta_j$ be the leading power coefficient of the best degree-$j$
+approximant to $f$ on $[-a,a]$.
+
+\begin{proposition}[Critical pricing]\label{prop:price}
+In \eqref{eq:channel} the minimax pricing regret is
+$\max_{d\ge0}\omega(d)\Phi(-d/\sigma)$. It equals $e_j/2$ exactly
+when $\sigma|\beta_j|\le 2e_j\phi(0)$.
+For $j=2$ this occurs at $\lambda I_2\ge32\pi/a^4$. In contrast,
+the minimax absolute error for estimating $V$ at $j=2$ is strictly
+greater than $a/16=e_2$ for every finite positive $\lambda$.
+\end{proposition}
+
+\begin{proof}
+Let $E(\beta)=\inf_{\deg p<j}\|f-p-\beta\theta^j\|_\infty$.
+Uniform approximation duality applied after fixing $\beta$ shows
+that $E(\beta)$ is the maximum of $v-\beta z$ over the compact convex
+centrally symmetric set of half-differences
+$(z,v)=(\Delta M_j,\Delta V)/2$ with matching lower moments.
+Thus, by a supporting line at the maximizing ordinate with $|z|\le d$,
+\[
+ \omega(d)=\min_{\beta\in\mathbb R}\{E(\beta)+d|\beta|\}.
+\]
+For detail, this is the dual of maximizing $v$ on the half-difference
+set with inequalities $\pm z\le d$. The difference of the two nonnegative
+multipliers is $\beta$. Strong duality holds by strict feasibility at
+$d>0$ and continuity at zero, since $E(\beta)$ grows at least linearly
+for large $|\beta|$ by positive distance of $\theta^j$ from lower
+polynomials. The symmetry of the mixing class allows all polynomials
+to be even. Consequently $\omega$ is concave, nondecreasing,
+$\omega(0)=e_j$, and $\omega'(0+)=|\beta_j|$ by uniqueness of the
+minimizing polynomial at zero. For the derivative, compare a minimizer
+at $d$ with the one at zero and use convergence of the minimizers.
+
+For any $d$, choose an attaining pair of distributions, and the midpoint
+price. A wrong decision costs $\omega(d)$ and the equal-prior Gaussian
+error is at least $\Phi(-d/\sigma)$. This proves the lower bound.
+
+For the upper bound, $\omega(d)\Phi(-d/\sigma)$ is log-concave and has
+a maximizer $d_*$. The zero endpoint maximizes precisely under the
+condition of the proposition, by the right derivative. For $d_*>0$ put
+\[
+ q=\frac{\omega(d_*)\phi(d_*/\sigma)}
+          {\sigma\Phi(-d_*/\sigma)}.
+\]
+The first-order condition makes $q$ a supporting slope of $\omega$.
+One can choose $\beta$ with $|\beta|=q$ and
+$E(\beta)=\omega(d_*)-q d_*$. To see this define
+$F(q)=\min_{|\beta|\le q}E(\beta)$, convex and nonincreasing on
+$[0,\infty)$. Then $\omega(d)=\min_{q\ge0}(F(q)+dq)$ and
+$F(q)=\sup_{d\ge0}(\omega(d)-dq)$ by convex duality.
+A supporting $q$ realizes this equality at $d_*$. Strict inequality
+$|\beta|<q$ would contradict the formula for $\omega(d_*)$.
+
+Compare the noisy polynomial estimate $\int p\,d\nu+\beta Z$ to the
+price, using the minimizing $p$ for $E(\beta)$. At true distance
+$x$ from the price the regret is at most
+\[
+ x\Phi\big((E(\beta)-x)/(q\sigma)\big).
+\]
+This is log-concave and stationary at $x=\omega(d_*)$ by the formula for
+$q$. Its maximum is the lower bound. If $d_*=0$, use the best
+degree-$j$ polynomial and add independent normal noise to bring the
+standard deviation to $2e_j\phi(0)$. The same bound with bias $e_j$
+now peaks at $x=e_j$ and equals $e_j/2$.
+
+For $j=2$, conditional on $M_2=u$, the attainable values are exactly
+$[u/(2a),\sqrt u/2]$ by mixing a law on $\{0,\pm a\}$ with a law on
+$\{\pm\sqrt u\}$. Thus
+\[
+ \omega(d)=\begin{cases}
+ a/16+d/(2a)&0\le d\le a^2/8,\\
+ \sqrt{2d}/4&a^2/8\le d\le a^2/2,\\
+ a/4&d\ge a^2/2 .
+ \end{cases}
+\]
+At $u=a^2/4$ the interval is $[a/8,a/4]$ and its half-width is $a/16$.
+If a sequence of clipped value estimates attained worst error tending to
+$a/16$, summing the errors at these two indistinguishable endpoints
+forces mean distance to the interval to tend to zero.
+Normal location laws at $u=a^2/4$ and $u=0$ are equivalent for
+$\sigma>0$. The distance thus tends to zero in probability and, by
+boundedness, in mean at $u=0$ as well. There the target is zero, so
+error has limit inferior at least $a/8$, a contradiction.
+\end{proof}

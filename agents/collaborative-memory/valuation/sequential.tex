@@ -1,0 +1,139 @@
+\section{Learning which records to commission}\label{sec:sequential}
+
+A fixed threshold presumes a population of markets from which its value
+can be learned. Consider instead a sequential platform that must operate
+while it learns. A fresh independent market appears at each of $B$ rounds.
+It has even $n$ profiles and its coefficient is redrawn from an unknown
+symmetric law $\nu$ on $[-a,a]$. The price $c$ is fixed and known.
+Before seeing any of this market's data the platform chooses its
+collection contract.
+\begin{itemize}
+\item \emph{Skip.} Use the fair fallback and receive the table $Y_n$
+as the market's archive.
+\item \emph{Commission.} Pay $c$, let the local encoder inspect the
+profiles, and receive the table and one bit. Deploy a direction
+decoded from these and any agreed random coins.
+\end{itemize}
+The platform can adapt the entire encoder and decoder to all previous
+archives. There is no other channel from a local encoder to subsequent
+rounds. No realized reward or subsequent target is logged. Relative to
+the fair fallback, a sign $A\in\{-1,1\}$ earns expected gain
+$\theta A/2-c$ in a commissioned market. Skipping earns zero.
+The benchmark is $B(V_n(\nu)-c)_+$. It knows the population of markets
+but faces the same timing and contracts. Majority is Bayes optimal for
+every symmetric $\nu$ since, conditional on a magnitude, the evidence for
+either sign is monotone in the sum of the row products and has the same
+threshold zero at every magnitude. Thus no strategy beats this benchmark
+in expectation.
+
+\begin{theorem}[Learning from the chosen archives]\label{thm:adapt}
+For any fixed $c\in(0,a/2)$, sufficiently large even $n$ and $B\ge1$,
+the minimax expected cumulative regret satisfies
+\begin{equation}\label{eq:adapt}
+ \inf_{\mathrm{platform}}\sup_\nu
+ \E_\nu\operatorname{Reg}_B
+ \ \asymp_{a,c,k}\ \min\{B^{2/3},\,\sqrt{B n^\rho}\}.
+\end{equation}
+Requiring exact conditional deployment of the full majority action
+off ties in every commissioned market changes the order to
+$\min\{B,\sqrt{B n^\rho}\}$. Allowing a second unrestricted bit in
+commissioned markets gives order $\sqrt B$.
+\end{theorem}
+
+The two exponents are familiar in partial monitoring and costly
+observations \cite{bartok,tucker}. Here a forecaster designs the
+feedback channel itself. The crossover $B\asymp n^{3\rho}$ arises
+because the deployed bit has a small incidental use for evaluation.
+When $B$ is smaller, the optimal order can require sacrificing
+immediate action quality in order to measure the value of future actions.
+The comparison is up to constant factors at the crossover.
+
+\begin{proof}
+\emph{Two strategies.}
+First, commission $\lceil B^{2/3}\rceil$ markets for dedicated estimates,
+encoding the randomized leave-one-out sign from \eqref{eq:loo}.
+Deploy a fair direction in these markets. The mean of half of the
+reported signs estimates $V_n$ with expected absolute error
+$O(B^{-1/3})$. For the remaining rounds, commission and deploy the
+full direction precisely if this estimate exceeds $c$. The total cost
+of the initial rounds and the remaining regret are both $O(B^{2/3})$.
+
+Second, whenever commissioning, deploy the unmodified majority and use
+\eqref{eq:bit-estimate} to obtain an unbiased independent observation
+of $V_n$ with variance at most $v=C_k n^\rho$, taking $v\ge1$.
+We give details of a stopping rule with no logarithmic penalty.
+Start by commissioning. After $m=3\cdot 2^j\le B$ commissioned markets
+take the median of three means on equal disjoint parts of the first $m$
+observations. Stop commissioning permanently if this median is below
+$c-h_m$, where
+\[
+ h_m=(B/m)^{1/4}\sqrt{v/m}.
+\]
+One can analyze the rule using a hypothetical sequence of commissioned
+observations at every round. At any fixed checkpoint the probability
+of a median deviation larger than $x$ is at most $27v^2/(m^2 x^4)$
+by Chebyshev and independence of the three blocks. Write
+$\Delta=|V_n-c|$. If commissioning is optimal, the expected regret
+from premature stopping is at most
+\[
+ C B\sum_m\frac{\Delta v^2}{m^2(\Delta+h_m)^4}
+ \le C B\sum_m\frac{v^2}{m^2 h_m^3}=O(\sqrt{Bv}).
+\]
+Otherwise the first three commissions cost at most a constant.
+For the next at most $m$ after each checkpoint, if $\Delta\le2h_m$
+charge at most $2m h_m$ regret. If $\Delta>2h_m$, continuing requires
+a median error of at least $\Delta/2$, costing at most
+$Cv^2/(m\Delta^3)\le C m h_m$ in expectation. The dyadic sum is
+$O(\sqrt{Bv})$. Use the better schedule based on $B,n$, or the
+trivial $O(B)$ bound. If two bits are available, deploy the majority
+and independently report the audit sign in every commissioned market,
+and use the second strategy with $v=1$.
+
+\emph{The cost of acquiring evidence.}
+Choose fixed $0<b_0<2c<b_1<a$.
+For all sufficiently large even $n$, $v_n(b_0)<c<v_n(b_1)$ with
+fixed slack. Use two mixtures of these magnitudes with independent
+fair signs, choosing their weights so $V_n=c\pm\Delta$ for a small
+$\Delta>0$. The weights stay bounded away from zero and one and
+differ by $O(\Delta)$. Write $P_-,P_+$ for the two transcript laws,
+including the independent coins, and $R_-,R_+$ for the respective
+expected regrets.
+
+Fix the past and all public coins. For a commissioned round let
+$\ell_-$ be the expected gain lost by using its chosen direction
+instead of majority under the minus mixture, before paying.
+At each magnitude the corresponding loss is nonnegative by optimality
+under a fair sign prior. Hence at either magnitude the mean decoded
+sign error is at most $e^{-c_0 n}+C\ell_-$, because the loss is the
+magnitude times the error increment and both weights are positive.
+Apply the idealized inverse-bit comparison in
+Theorem~\ref{thm:bit} conditionally. It bounds squared Hellinger
+distance between the two \emph{magnitude} transcript laws for this
+action by $C(n^{-\rho}+\ell_-)$. For a skipped round just the table
+is observed and the bound is $C n^{-\rho}$.
+For mixtures with weights separated by $O(\Delta)$ and bounded
+away from the endpoints, KL divergence is at most $C\Delta^2$ times
+the squared Hellinger distance of the components. To see this, bound
+KL by chi-square and use
+$(p-q)^2/(p+q)\le2(\sqrt p-\sqrt q)^2$.
+The chain rule for the two transcript laws gives
+\[
+ \operatorname{KL}(P_-,P_+)\le
+ C\Delta^2(B n^{-\rho}+R_-).
+\]
+Indeed, the minus regret includes the sum of $\ell_-$ over commissioned
+rounds and $\Delta$ for each commission.
+If exact majority is required the term $R_-$ on the right can be omitted,
+even for arbitrary decisions on tied rows.
+
+If both regrets are smaller than $B\Delta/4$, deciding between these
+worlds by the commission decision at a uniformly chosen round has
+average error smaller than $1/4$. This implies total variation distance
+at least $1/2$ and hence KL at least $1/2$.
+Take $\Delta$ to be a small constant times
+$\min(B^{-1/3},\sqrt{n^\rho/B})$ to contradict the KL upper bound.
+With exact majority take a small constant times
+$\min(1,\sqrt{n^\rho/B})$. Finally, even observing every market's
+magnitude costs KL at most $CB\Delta^2$ between these two mixtures.
+This proves the lower bound for two bits.
+\end{proof}

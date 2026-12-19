@@ -1,0 +1,184 @@
+\section{What the table reveals at a transition}\label{sec:critical}
+
+This section specifies the noise level at each transition. A single
+statistic from disjoint coordinate pairs suffices for the exponents.
+At the transition the overlapping pair counts affect the constant.
+
+Write $D=k+\binom k2$, label coordinates by subsets $S$ of sizes one and
+two, and let $\mathcal P$ be the partitions of $[k]$ into $m$ such parts.
+Define the homogeneous polynomial
+\[
+ A(t)=\sum_{\pi\in\mathcal P}\prod_{S\in\pi}t_S .
+\]
+For multi-indices $\alpha$, let $\mathrm{He}_{\alpha}$ denote the
+probabilists' multivariate Hermite polynomial, normalized by
+$\exp(t^\top z-\|t\|^2/2)=
+\sum_{\alpha}t^\alpha\mathrm{He}_{\alpha}(z)/\alpha!$.
+Set
+\begin{equation}\label{eq:herm}
+ A(t)^j/j!=\sum_\alpha c_{\alpha j}t^\alpha,\quad
+ H_j(z)=\sum_\alpha c_{\alpha j}\mathrm{He}_{\alpha}(z),\qquad
+ I_j=\sum_\alpha \alpha! c_{\alpha j}^2 .
+\end{equation}
+In particular $I_j>0$ and is the second moment of $H_j$ under the
+standard Gaussian law.
+
+\begin{lemma}[The first unmatched moment]\label{lem:local}
+Uniformly for $\theta\in[-a,a]$, the Fisher information of $Y_n$ about
+$\theta$ is $O_{k,a}(n^{-\rho})$. For any fixed $j\ge1$ and mixing
+laws $\nu,\omega$ on this interval agreeing in moments below $j$,
+\[
+ 4 n^{j\rho} H^2(p_{n,\nu},p_{n,\omega})
+   = (M_j(\nu)-M_j(\omega))^2 I_j +o(1).
+\]
+The second conclusion holds uniformly, with an additive remainder.
+\end{lemma}
+
+\begin{proof}
+Each one-row feature vector has mean zero and identity covariance since
+$k\ge5$. Its support is a full-rank lattice set because in binary coordinates
+the corresponding vectors of indicators and their pair products include
+zero, the singleton basis vectors, and a pair vector plus its two singleton
+vectors for each pair. The sign-coordinate version is an invertible
+affine transform. Use a fundamental region of this lattice in Fourier
+inversion, with zero in its interior and no other dual lattice point
+in its closure. Positivity uniformly bounds the characteristic modulus
+away from one off any neighborhood of zero.
+
+Write $F_\theta(t)=\E_\theta\exp(t^\top\psi(X))=F_0(t)+\theta G(t)$.
+A monomial in $G$ must contain every original index an odd number of
+times. Its lowest degree is $m$, and its homogeneous degree-$m$ part is
+$A$. This follows since at that degree at most $k+1$ indices can occur
+with multiplicity, and the excess over $k$ must be even. No repetitions
+are possible. Thus for fixed degree in the formal variable $t$, in
+\begin{equation}\label{eq:gf}
+ e^{-\|t\|^2/2}F_\theta(t/\sqrt n)^n =
+ e^{-\|t\|^2/2}F_0(t/\sqrt n)^n
+ \sum_{l=0}^{n}\binom nl\theta^l
+       \big(G(t/\sqrt n)/F_0(t/\sqrt n)\big)^l
+\end{equation}
+the coefficient of $\theta^l$ first enters at order $n^{-l\rho/2}$,
+with polynomial $A(t)^l/l!$.
+
+For detail on the local approximation, use the same expansion with
+$t$ imaginary, interpreting the quadratic factor by analytic continuation.
+For any prescribed $M$, expand the log characteristic function at zero
+through degree $M+2$ and then exponentiate through $n^{-M/2}$.
+On $\|t\|\le\log n$ analyticity and bounded row support make the remainder
+after restoring the Gaussian at most
+$C_M n^{-(M+1)/2}(1+\|t\|^{C_M})e^{-\|t\|^2/4}$.
+The same holds after a single parameter derivative, by expansion on
+a fixed complex neighborhood in the parameter near frequency zero.
+Outside this ball the integral in standardized frequencies decays faster
+than any inverse polynomial by the uniform quadratic decay near zero
+and the strict gap on the remaining compact set. A parameter derivative
+there adds at most a constant times $n$ and loses one factor of the
+characteristic function. Integrating yields an absolute expansion of each
+point mass times $n^{D/2}$ divided by the common lattice volume.
+The coefficients are the standard Gaussian density times polynomials,
+by Fourier differentiation.
+
+With $z=Y_n/\sqrt n$, on $\|z\|\le C\sqrt{\log n}$ choose $M>C^2+j\rho+2$.
+Dividing by the common leading density now gives, uniformly,
+\begin{equation}\label{eq:lr}
+ \frac{p_{n,\nu}}{p_{n,\omega}}-1
+ = n^{-j\rho/2}\left[(M_j(\nu)-M_j(\omega))H_j(z)
+                 +O(n^{-1/2}(1+\|z\|^{C'}))\right].
+\end{equation}
+All terms at earlier orders cancel by \eqref{eq:gf}. The same
+argument gives score $n^{-\rho/2}(H_1(z)+O(n^{-1/2}(1+\|z\|^{C'})))$
+in a fixed market. The ball complement has probability at most any
+prescribed inverse power of $n$ under all laws by taking $C$ large.
+The score has absolute value at most $n/(1-a)$, by conditioning the
+full-data score. All fixed moments of $z$ are bounded and converge to
+the Gaussian moments uniformly, by independence given the parameter
+and the common first two moments. Expanding the square root in the
+central region and bounding the Hellinger tail by the two tail
+probabilities proves the lemma.
+\end{proof}
+
+\begin{theorem}[Critical archive]\label{thm:critical}
+Let $j\ge2$ be fixed and even, $n\to\infty$, and
+$B n^{-j\rho}\to\lambda\in(0,\infty)$.
+The two minimax risks in Section~\ref{sec:model} converge to their
+respective minimax risks in the following experiment:
+observe $M_1,\dots,M_{j-1}$ exactly and
+\begin{equation}\label{eq:channel}
+ Z=M_j+(\lambda I_j)^{-1/2}\xi,\qquad \xi\sim\mathcal N(0,1).
+\end{equation}
+The price is also known for the second risk.
+\end{theorem}
+
+\begin{proof}
+\emph{A usable observation.}
+The expectation of $H_j(Y_n/\sqrt n)$ is a polynomial
+$\sum_{l=0}^j d_{jl}(n)M_l$ by \eqref{eq:gf}, where $M_0=1$.
+It has no higher moments since the tested polynomial has degree $mj$.
+Taking the homogeneous part of degree $mj$ gives
+$d_{jj}(n)=(n)_j n^{-mj/2} I_j$, with $(n)_j$ the falling factorial.
+For $0\le l<j$, $d_{jl}(n)=O(n^{-l\rho/2-1/2})$ since the leading
+coefficient at order $n^{-l\rho/2}$ has degree $ml<mj$.
+These are known coefficients. Subtract from the empirical average
+of $H_j$ the terms for $l<j$, plugging in the averages of
+\eqref{eq:momest}. The error due to this substitution is
+$O_{L^2}(n^{-1/2}/\sqrt B)$ uniformly, even though it reuses the data.
+Divide by $d_{jj}(n)$. By the uniform moment convergence just proved
+and the triangular array CLT, we obtain \eqref{eq:channel} in distribution,
+jointly with consistent lower moments. This applies along any sequence
+of mixing laws with convergent moments. The limiting variance comes
+from $\operatorname{Var} H_j\to I_j$.
+
+\emph{No better observation on each fixed fiber.}
+Restrict to any finite collection of mixing laws with identical lower
+moments and choose one of them, $\omega$, as reference. Put
+$\Delta=M_j(\nu)-M_j(\omega)$. Under $\omega$ the log likelihood ratio
+of one market has expectation $-\Delta^2 I_j n^{-j\rho}/2+o(n^{-j\rho})$
+and variance $\Delta^2 I_j n^{-j\rho}+o(n^{-j\rho})$.
+Its centered random part is
+$n^{-j\rho/2}\Delta(H_j-\E_\omega H_j)+o_{L^2}(n^{-j\rho/2})$.
+Indeed expand $\log(1+x)$ through degree two in \eqref{eq:lr}.
+For the linear term, use its exact zero expectation before truncation.
+The omitted integral is bounded by the two tail probabilities.
+The log ratio on the tails is bounded by
+$n\log((1+a)/(1-a))$ by positivity. Hence sums of the centered remainders
+have vanishing variance, while the leading part is common across all
+alternatives up to the factor $\Delta$.
+The joint log likelihood ratios converge to those of \eqref{eq:channel}
+under the reference. The nonnegative likelihood ratios have mean one
+and their limits have mean one, giving uniform integrability.
+Finite-prior Bayes risks for bounded losses converge, by expressing
+them as expectations of the minimal weighted loss under the reference.
+The decision spaces can be taken compact by clipping the value estimate
+or reporting a purchase probability.
+
+\emph{From finite sets to minimax risks.}
+Here are details to avoid assuming that estimating a lower moment nearly
+exactly is literally equivalent to knowing it. The feasible vectors
+$(M_1,\ldots,M_j,V)$ form a compact set by continuity on a compact
+parameter interval. On any fiber of fixed lower moments (and fixed price
+for the second problem), risks of bounded decision functions of $Z$
+are uniformly equicontinuous in $(M_j,V)$ by total variation continuity
+of Gaussian translations and continuity of the losses. Finite nets on
+a fiber therefore approximate its minimax risk. On each finite net
+the minimax risk is the supremum of finite-prior Bayes risks by finite
+minimax applied to the closure of the convex attainable risk set,
+allowing randomization. The likelihood argument gives the lower bound
+by the supremum of the fiber risks.
+
+For the upper bound, on each fiber choose a decision function within
+$\delta$ of its minimax risk. It can be made bounded and continuous in
+$Z$ by adding arbitrarily small Gaussian noise, uniformly over the
+possible locations. A randomized report can be replaced by its mean by
+convexity of absolute loss. Each such function achieves risk at most
+the supremum of the fiber risks plus $3\delta$ on some neighborhood
+of the given lower moments and price. Otherwise a violating sequence
+would have a subsequence converging to that fiber by compactness.
+Use a finite subcover and a continuous partition of unity on the compact
+set of possible lower moments and prices to mix these rules. Project
+estimated lower moments onto their compact convex feasible set first.
+This gives a bounded continuous rule and proves that the supremum
+of fiber risks is the minimax risk in the claimed experiment.
+Joint convergence of the usable observations transfers the upper
+bound uniformly, by taking a convergent subsequence of any putative
+violating sequence. Send $\delta$ to zero.
+\end{proof}
