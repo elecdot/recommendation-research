@@ -1,0 +1,354 @@
+\section{Learning a comparison and learning a replacement}
+\label{sec:learning}
+
+Each of $N$ independent people brings a fresh table $(X,Y)$
+from the same unknown distribution, with no covariates.
+The researcher makes $m$ distinct queries per person. Each query
+reveals its report and the last one also yields the separately
+measured outcome $Y_{I_m}$. The researcher can use all earlier people
+and the reports so far on the current person to choose the next unused
+item. All chosen identities are known. Deployment sees reports only.
+Throughout this section $n\ge m+1$.
+
+We study two objectives for a new person from the same population.
+\begin{itemize}
+\item \emph{Replacement.} Return a policy matching a uniformly random
+ordered list of length $m$. Maximize its improvement on the last outcome.
+\item \emph{Discovery.} Return a matched pair maximizing the signed
+last-outcome gap. Both policies can be chosen.
+\end{itemize}
+Regret is the expected difference between the best
+feasible objective with knowledge of the distribution and the objective
+attained. Output feasibility must hold for every training realization.
+The minimax risk takes the infimum over learning procedures of the
+supremum of regret over table distributions.
+
+Write $d=\binom{n}{m}$. By Theorem~\ref{thm:flow}
+and \eqref{eq:baseline}, the objectives are $\langle c,w\rangle$
+optimized over, respectively,
+\[
+ \mathcal C_U=\{c:\partial c=0,\ \|c\|_\infty\le 1/d\},\qquad
+ \mathcal C_D=\{c:\partial c=0,\ \|c\|_1\le 2\}.
+\]
+We also consider the restriction that each person's training policy
+must match the uniform list, conditional on all prior people's data.
+This includes querying a uniform list and permits adaptive changes.
+
+\begin{theorem}[Statistical cost of the two objectives]\label{thm:learn}
+For fixed $m\ge 2$ and all sufficiently large $n$ depending on $m$,
+the minimax risks, up to positive constants depending only on $m$, are
+\begin{center}
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Training policy & Replacement & Discovery\\
+\midrule
+Unrestricted &
+$\displaystyle 1\wedge(n/N)^{1/4}\wedge\sqrt{d/N}$ &
+$\displaystyle 1\wedge\sqrt{d/N}$\\[3pt]
+Must match uniform &
+$\displaystyle 1\wedge(n/N)^{1/4}\wedge\sqrt{d/N}$ &
+$\displaystyle 1\wedge\sqrt{d\log d/N}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The lower bounds hold for binary outcomes with $Y_i=0$ unless $X_i=1$.
+The second row also gives the risks for training designs fixed
+before collecting data, with no restriction on how feedback is
+used within each person's experiment.
+All distributions within each lower-bound family share a common law of
+$X$, which can even be disclosed before learning. If the researcher
+can query at most $m-1$ distinct items per person, both risks stay
+bounded below by a positive constant depending only on $m$, for
+every $N$, even if all queried items reveal both entries.
+\end{theorem}
+
+For sufficiently small constant accuracy the two sample sizes are
+linear in $n$ and of order $n^m$ respectively under free collection.
+Both objectives concern the same ordered reports and outcome.
+Discovery can concentrate a comparison on rare sets of items.
+Uniform replacement has a strict capacity on each set and can exploit
+averaging. The bounds are information theoretic. Large $m$ can
+incur large constants, including factorials.
+
+\subsection{What one person's record estimates}\label{sec:face-est}
+
+Choose $F$ of size $m$ and order it uniformly. Let $\sigma$ be
+the sign of the order relative to increasing order. The observation
+\[
+ V=m!\,\sigma\,Y_{I_m}
+       \prod_{k=1}^{m-1}\one\{X_{I_k}=k\}
+\]
+has conditional expectation $w_F$ by expansion of the determinant.
+Thus a single outcome suffices. For uniform independent sets across
+people, use the entrywise estimates
+$\widehat w_F=dN^{-1}\sum_{s=1}^N\one\{F_s=F\}V_s$.
+The variance is at most $(m!)^2 d/N$.
+Optimizing for $\widehat w$ in place of $w$ incurs regret at most
+twice the expected supremum of $|\langle c,\widehat w-w\rangle|$.
+For $\mathcal C_U$ this gives $O_m(\sqrt{d/N})$ by averaging absolute
+errors. For $\mathcal C_D$ the maximum absolute error suffices.
+Bernstein's inequality and a union bound give
+$O_m(\sqrt{d\log d/N}+d\log d/N)$ in expectation.
+All objectives have bounded range.
+
+For better replacement at smaller sample sizes, let $\mathcal W$ be
+the convex hull of the arrays $w(x,y)$ for deterministic reports
+and binary outcomes. Linearity in the outcome column puts every
+population $w$ in this hull. There are at most $(2m)^n$ vertices, each
+bounded by one in absolute value. A nonzero determinant either
+selects a single outcome or a difference of two outcomes.
+Minimize empirical squared error for $V$ given $F$ over $\mathcal W$.
+With $P$ the joint sampling law and $P_N$ its empirical counterpart,
+\[
+ \E\, d^{-1}\|\widehat w-w\|_2^2
+ \le 2\E\sup_{u\in\mathcal W} |(P_N-P)(u_F^2-2V u_F)|
+ \le C_m\sqrt{n/N}.
+\]
+The first inequality follows by empirical optimality after canceling $V^2$.
+The linear term takes its supremum on vertices, and $u_F^2$
+is a convex combination of pairwise products of vertex coordinates.
+Apply the bounded-variable maximal inequality to at most $(2m)^{2n}$
+such products and $(2m)^n$ linear terms. Taking the square root and
+using the uniform capacity gives the fourth root in the theorem.
+
+This use of bounded products is closely related to
+max-norm matrix completion \cite{cai} and sign tensor completion
+\cite{ghadermarzy,onebit}. For $m=2$, the least-squares step can
+be relaxed to a polynomial-size semidefinite program. Each array
+$xy^\top-yx^\top$ has matrix max-norm at most two, by factoring
+through two columns of row norms at most $\sqrt{2}$. The ball of
+radius two is contained in $2K_G$ times the convex hull of rank-one
+sign matrices by Grothendieck's inequality \cite[Eq.~(2.3)]{cai}.
+Restricting to increasing pairs and repeating the finite-product bound
+therefore preserves the rate. The Gram matrix formulation bounds
+both sets of diagonal entries by two. For general $m$ we make no
+computational claim for fitting over $\mathcal W$.
+
+\subsection{Adaptive discovery}
+
+Here the uniform constraint during collection matters.
+Lift $\mathcal C_D$ to distributions $p$ on $2d$ signed sets with
+$\partial(p_+-p_-)=0$, and take $c=2(p_+-p_-)$.
+Positive and negative parts plus equal slack show this is onto.
+Each round draw a signed set $(F,e)$ according to $p$, query its
+items as in Section~\ref{sec:face-est} and use loss
+$\ell=(1-eV/m!)/2\in[0,1]$. The mean loss is
+$1/2-\langle c,w\rangle/(4m!)$.
+This is a linearly constrained bandit \cite{carlsson}.
+For completeness we give a short argument using the standard
+half-Tsallis regularizer \cite{tsallis}.
+
+Write $K=2d$, $R(p)=-2\sum_i\sqrt{p_i}$. Use mirror descent with
+step $\eta$ starting from the feasible uniform vector. On observing
+coordinate $i$ and loss $\ell$, put $g=\ell e_i/p_i$, where $e_i$
+here denotes the coordinate vector. Choose $p'$ to minimize
+$\eta g^\top u+D_R(u,p)$ over the lifted feasible set, with $D_R$
+the Bregman divergence. Every iterate is positive, since mixing
+toward the uniform vector gives an infinite one-sided improvement
+at a zero coordinate. The first-order inequality against any
+comparator $u$ gives
+\[
+ \eta g^\top(p-u)
+ \le D_R(u,p)-D_R(u,p')
+    +\eta g^\top(p-p')-D_R(p',p).
+\]
+For $p_i'\ge p_i$ the last two terms are nonpositive. Otherwise
+$R''_i(s)=1/(2s^{3/2})$ gives
+$D_R(p',p)\ge(p_i-p_i')^2/(4p_i^{3/2})$.
+Maximizing the resulting quadratic bounds those terms by
+$\eta^2 g_i^2 p_i^{3/2}$. Their conditional expectation is at most
+$\eta^2\sum_i\sqrt{p_i}\le \eta^2\sqrt K$. The initial
+divergence is at most $2\sqrt K$. The estimator is unbiased for the
+vector of mean losses. Sum, take $\eta=N^{-1/2}$ and return the
+average feasible vector. This proves the unrestricted discovery upper
+bound.
+
+\subsection{Why discovery can require the whole catalog of sets}
+
+The alternatives are indexed by one of the $d$ sets $F$.
+Under a common reference law draw all reports independently and
+uniformly. Conditional on the reports the outcomes are independent,
+zero for $X_i\ne1$ and otherwise fair coins.
+For $F$ let $j$ be its largest element, and list the other elements
+in increasing order. Define $U$ on their reports to be the sign of
+the permutation completed with the missing symbol, relative to
+$(1,\ldots,m-1,0)$, and zero when a report repeats.
+Its mean over any single input coordinate is zero. When the others
+are distinct, the two nonzero completions have opposite signs.
+Change only the chance of success at $j$ when $X_j=1$, from $1/2$
+to $1/2+\delta U$, where $0<\delta\le1/4$.
+
+Only $w_F$ changes. The change is $a_m\delta$ for
+$a_m=(m-1)!/m^m$, since the determinant selects precisely the
+orders of the other $m-1$ labels $1,\ldots,m-1$ when the $Y_j$
+term is used. The reference has zero contraction on every cycle
+by exchangeability. A cycle given by the boundary of $F$ and one
+extra vertex puts coefficient $2/(m+1)$ on $F$ after scaling and
+orienting. Write $\theta=2/(m+1)$. An output with $|c_F|<\theta/2$
+loses at least $a_m\theta\delta/2$, and any output can list at most
+$4/\theta$ indices at or above this threshold.
+
+Information can enter only if the other members of $F$ are queried
+first and $j$ last. If even one other member is missed, integrating
+over it removes the tilt, since the transcript up to the outcome
+depends only on queried reports and fresh randomization.
+With $P_F$ and $P_0$ the full adaptive data laws, the chain rule and
+the Bernoulli divergence bound give
+\[
+ \frac1d\sum_F\KL(P_0\|P_F)\le C N\delta^2/d.
+\]
+At most one of the required terminal experiments occurs per
+person, evaluated under the common reference. By Pinsker's inequality
+and averaging, the mean probability of listing the true set is at most
+$4/(\theta d)+\sqrt{C N\delta^2/(2d)}$.
+Taking $\delta$ a small constant times $1\wedge\sqrt{d/N}$ proves
+the first discovery lower bound.
+
+For training policies that must match uniform, a nonzero tilt also
+requires distinct first $m-1$ reports. For every such forced history
+Lemma~\ref{lem:last} bounds the probability of each ordered list by
+twice its uniform probability, since a swap changes the sign of
+the perturbation. This bound holds conditional on the previous people,
+for every table. Hence $\KL(P_F\|P_0)\le C N\delta^2/d$ for each $F$,
+now in the forward direction. With the hidden index uniform, the mutual
+information is at most this bound. If a list of size $L$ succeeds with
+probability $s$, the entropy bound conditional on success or failure gives
+$s\log(d/L)\le I+\log 2$. Take $L=4/\theta$ and
+$\delta$ a small constant times $1\wedge\sqrt{d\log d/N}$.
+This proves the second discovery lower bound.
+
+For designs fixed across people in advance, condition on the common
+random seed. For each person the report path before the terminal
+outcome has the same law under every alternative. The sum over $F$
+of the probabilities of the required experiment is at most one.
+Consequently the forward divergence bound just used holds after
+averaging over $F$, even without matching during collection.
+This average suffices for the same information argument.
+
+\subsection{A dense family that forces replacement regret}\label{sec:dense}
+
+A lower bound for generic noisy tensor estimation need not apply
+to decisions here. First, the observations must come from a single
+joint law on a person's table. Second, even a large error can lie in
+the row space of $\partial$ and have no effect on any feasible choice.
+We build a joint law with many free signs that can all be exploited
+simultaneously by an exactly matched replacement.
+
+Put $p=m-1$. Take $p$ disjoint groups $A_1,\ldots,A_p$ and a final
+group $B$, in this order. Each $A_k$ has $l$ blocks, each with $a$
+copies of each of two orientations $\xi=\pm1$. For
+$1\le l\le\lfloor n/(4p)\rfloor$ take $a=\lfloor n/(4pl)\rfloor$.
+In $B$ put $b=\lfloor n/4\rfloor$ pairs of opposite orientations,
+and assign all leftover items to $B$ as unpaired items.
+For each person draw independent fair signs $S_{kh}$,
+$1\le k\le p$, $1\le h\le l$. An $A_k$ item in block $h$ has
+report $k$ if $\xi S_{kh}=1$ and zero otherwise, and has outcome zero.
+Every $B$ item has report 1.
+Let $r=l^p$, $L=br$ and let $\theta_{j,H}$ be $L$ freely chosen
+signs indexed by pairs $j\le b$ and $H\in[l]^p$.
+For each $j$ we will use a function $f_j(S)\in[-1/4,1/4]$ with
+\begin{equation}\label{eq:chaos}
+ \E[f_j(S)\mid S_{1h_1},\ldots,S_{ph_p}]
+   =\delta\theta_{j,H}\prod_{k=1}^p S_{kh_k},
+ \qquad \delta\le 3^{-p/2}/(4\sqrt r),
+\end{equation}
+odd under flipping any whole group of signs.
+The outcomes in $B$ are conditionally independent coins, with
+mean $1/2+\xi f_j(S)$ for an item in pair $j$ and mean $1/2$ for an
+unpaired item.
+
+\paragraph{Existence of the simultaneous biases.}
+Write $\chi_H=\prod_k S_{kh_k}$. For
+$U=\sum_H u_H\chi_H$, orthogonality gives
+$\E U^2=\|u\|_2^2$ and
+$\E U^4\le3^p\|u\|_2^4$.
+For the latter, condition on the last $p-1$ groups, write the sum as
+$\sum_h S_{1h}U_h$, and bound its conditional fourth moment by
+$3(\sum_h U_h^2)^2$ by expansion. Apply Cauchy--Schwarz to
+each $\E U_h^2U_k^2$ and induct from $p=0$.
+Interpolation gives $\E|U|\ge3^{-p/2}\|u\|_2$.
+The compact convex image
+$\{(\E f\chi_H)_H:\|f\|_\infty\le1/4\}$
+therefore has support function at least
+$3^{-p/2}\|u\|_2/4$ in every direction. It contains the Euclidean
+ball of this radius, by separation. This supplies the required moments
+$\delta\theta_{j,H}$. Antisymmetrizing over the two possible signs
+of each group preserves all these moments and the bound on $f$.
+Given one sign from each group, the conditional mean is odd in each
+of those signs, proving \eqref{eq:chaos}.
+
+\paragraph{What placement can earn.}
+Relative to the law with $f=0$, only sets containing one item from
+each $A_k$ and one paired $B$ item have a change in $w_F$.
+A missing group integrates the change to zero by oddness.
+On such a set, indexed by $(j,H)$, direct expansion gives
+\begin{equation}\label{eq:tilt}
+ w_F-w_F^0=2^{-p}\delta\theta_{j,H}\xi_B\prod_k\xi_k .
+\end{equation}
+The factors $2^{-p}$ come from requiring all selected $A_k$ items
+to report $k$. The reference $w^0$ is invisible to cycles. Indeed
+the determinant at the reference can be averaged row by row.
+Two items from the same $A_k$ have collinear rows even before
+averaging. With at most one per such group the rows are independent.
+In the resulting mean rows the final column is the sum of the other
+columns minus the constant $1/2$, so contraction with any cycle is zero.
+
+The sign pattern of \eqref{eq:tilt}, extended by zero off these sets,
+is itself a cycle. Fix all but one item. Either there is no completion
+or all completions cancel in opposite-orientation pairs.
+Thus the best replacement can choose $c_F$ equal to that pattern
+divided by $d$. Each hidden sign affects the same $M=2(2a)^p$ sets.
+The fraction $LM/d$ is bounded below by a positive constant depending
+only on $m$, since $la\ge n/(8p)$ and $b\ge n/8$.
+Given any learned feasible $c$, average $d c_F\xi_B\prod_k\xi_k$
+over the $M$ sets for each sign. The average lies in $[-1,1]$.
+Rounding to a sign, with arbitrary ties, makes a mistake only when
+the corresponding regret contribution is at least
+$2^{-p}\delta M/d$. Consequently the expected regret is at least a
+constant times $\delta$ times the expected fraction of sign mistakes.
+
+\paragraph{What one record can reveal.}
+Draw the hidden signs independently and uniformly once for the
+population. All reports are independent of this parameter.
+For the terminal outcome to give information the earlier queries
+must have probed one block per group and the final item must be
+in a pair of $B$. Otherwise a whole group of fresh signs was unseen
+and the conditional bias vanishes, or the outcome is deterministic
+or an unpaired fair coin. Adaptive query decisions add no information
+given the responses already supplied. More explicitly, conditional
+on the past, the random tape and a particular path, consistency of
+the path restricts only the signs read on it. Thus even on an
+adaptive path the bias at the informative step is exactly
+$\pm\delta\theta_{j,H}$ by \eqref{eq:chaos}.
+The divergence from the reference law is at most $4N\delta^2$,
+by the chain rule and the Bernoulli bound. This also bounds the
+mutual information between the signs and the data. Independence
+of the signs implies that the sum of their individual mutual
+informations with the data is no larger. By Pinsker's inequality
+for the posterior of each sign, the mean probability of a sign error
+is at least $1/2-\sqrt{2N\delta^2/L}$.
+
+Choose $\delta=c_m\min(r^{-1/2},\sqrt{nr/N})$ for sufficiently small
+$c_m>0$. The mean error stays bounded below by a positive constant.
+Taking $l$ so that
+$r=l^p$ is within constants depending on $m$ of
+$\max(1,\min\{\sqrt{N/n},n^p\})$ now gives the asserted risk.
+This is possible by truncating $l$ to the stated range and rounding.
+With fewer than $m$ queries the data law is the reference law for
+every parameter. Taking $l=1$ and a small constant $\delta$ gives
+constant replacement regret.
+For the stronger assertion allowing paired readings at every query,
+take $l=1$ and either all $+$ or all $-$ parameters. Use one fair sign
+per group $A_k$ as before. Replace the outcome coins on paired items
+in $B$ by a single shared sign $H$ per person with
+$\Pr(H=1\mid S)=1/2\pm\delta\prod_k S_{k1}$, setting each paired
+outcome to $(1+\xi H)/2$ and keeping all other entries unchanged.
+The last-position objectives still depend on only one outcome per term,
+so \eqref{eq:tilt} still holds. The joint law on any $m-1$ items is
+identical across these worlds. Either it omits all information about $H$
+or at least one whole group is unobserved, leaving $H$ conditionally
+fair. Probabilities of adaptive transcripts inherit equality by fixing
+each path. For either objective the best values in the two worlds are
+bounded below by a constant depending only on $m$, whereas averaging
+the worlds gives zero contrast for every common decision.
+This completes the proof of Theorem~\ref{thm:learn}.

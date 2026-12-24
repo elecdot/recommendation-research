@@ -1,0 +1,55 @@
+{
+  "seed": 25122027,
+  "sparse": [
+    {
+      "m": 2,
+      "tables": 16,
+      "faces": 6,
+      "signal": 0.0625
+    },
+    {
+      "m": 3,
+      "tables": 243,
+      "faces": 10,
+      "signal": 0.0185185185
+    },
+    {
+      "m": 4,
+      "tables": 4096,
+      "faces": 15,
+      "signal": 0.005859375
+    }
+  ],
+  "dense": [
+    {
+      "m": 2,
+      "blocks": 3,
+      "sign_vectors": 8,
+      "faces": 45,
+      "informative": 24,
+      "gain": 0.0222222222
+    },
+    {
+      "m": 3,
+      "blocks": 2,
+      "sign_vectors": 16,
+      "faces": 220,
+      "informative": 64,
+      "gain": 0.003030303
+    },
+    {
+      "m": 4,
+      "blocks": 1,
+      "sign_vectors": 8,
+      "faces": 210,
+      "informative": 32,
+      "gain": 0.000916429
+    }
+  ],
+  "short_banks": [
+    6,
+    28,
+    120,
+    495
+  ]
+}
