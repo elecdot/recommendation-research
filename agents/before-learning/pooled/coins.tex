@@ -1,0 +1,72 @@
+\subsection{A cap can have a different effect on coin bias}
+
+\begin{proposition}\label{prop:coin}
+With the notation of Theorem~\ref{th:highcap}, for $T\ge2$ the
+minimax separation for coin bias is of order
+\[
+ 1\wedge\left(\frac{\La_1(v)\La_R(v)}{n}\vee
+                           \frac1{\sqrt{nT}}\right).
+\]
+For equal allotments on the population it is of order
+$1\wedge(n^{-2/3}\vee1/\sqrt{nT})$. With $T=1$ the separation
+is one in either model.
+\end{proposition}
+\begin{proof}
+One read per person cannot distinguish a uniformly random deterministic
+sign per person from a fair stream. For larger caps, the first
+lower bound follows from Theorem~\ref{th:delta} as before.
+For the second we need only $n\ge T$. Give each person signed mean
+$\pm\sqrt\rho$ with equal probabilities.
+In the expansion of Lemma~\ref{lem:transfer} at zero the odd
+coefficients vanish. Thus for $\rho T$ sufficiently small,
+\[
+ \|f_1-1\|_2\le \sqrt{\E_0\tau/T}
+ \sum_{r\ge2}\frac{(\rho T)^{r/2}}{\sqrt{(r-1)!}}
+ \le C\rho\sqrt{T\E_0\tau}.
+\]
+Since $f_1\ge(1-\rho)^{T/2}$, the divergence from the null
+is $O(\rho^2 T b)$. Every alternative roster has mean square
+exactly $\rho$. Take $\rho=c/\sqrt{nT}$.
+
+At constant error, for $q\ge2$ reads on each of $N$ arbitrary
+people use the mean of the unbiased estimates
+\[
+  U_i=\frac{(\sum_{j=1}^q X_{ij})^2-q}{q(q-1)},\qquad
+  \operatorname{Var}(U_i)
+  =\frac{4v_i^2(1-v_i^2)}q+\frac{2(1-v_i^2)^2}{q(q-1)}.
+\]
+Expand in the centered signs to obtain the variance by orthogonality.
+Chebyshev gives any fixed error at separation $C/(q\sqrt N)$.
+Use the capped construction of Section~\ref{sec:uppercap} with
+$J_R=\La_1(b\wedge M)\La_R(b\wedge M)$ and
+\[
+q=\max(2,\lfloor\min(T,b/J_R)/4\rfloor),\qquad
+N=M\wedge\lfloor b/(4q)\rfloor.
+\]
+At small $r=J_R/b\vee 1/\sqrt{bT}$, $N\asymp b/q$ and
+$1/(q\sqrt N)\lesssim r$. Replace $H$ by $q$ in the screening
+calculation and use the displayed estimator in the first experiment.
+For $u>\eps$ in that argument the only changes are
+$u/\eps\lesssim C_2\sqrt{N}\log(eN)$ and
+$u/(Nr)\lesssim C_2\log(eN)/\sqrt N$, which give the same budget,
+cap and power guarantees. If $q=2$, take $C_2$ large so there is
+no screening. This proof attains any fixed small error without
+dividing the cap.
+
+Apply the partition argument of Theorem~\ref{th:highcap}, using
+within-group cap $\max(2,\lfloor T/2\rfloor)$ limited by the group
+budget. When the whole-roster top-subset test is needed, its per-person
+allocation is at least two by taking $C$ large relative to $C_0$.
+Its total cost at most $b/2$ thus forces $T\ge4$.
+Otherwise the small-cap groups fit without that extra test.
+The new group term is of order at most
+$1/n\vee1/\sqrt{nT}$.
+
+Finally in a population with uniform quota $q\ge2$, the additional
+variance from sampling people is at most $\E v^2$ per observation
+of $U_i$. On independent panels of order $n/q$ people, the same
+test works at separation $C(q/n+1/\sqrt{nq})$ with constant errors.
+Parallel repetition and the matching contamination and symmetric-sign
+lower bounds give the asserted rate by choosing $q$ of order
+$n^{1/3}$ capped at $T$, with minimum two.
+\end{proof}

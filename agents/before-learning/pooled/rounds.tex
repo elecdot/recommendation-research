@@ -1,0 +1,82 @@
+\section{The price of restricting allocation rounds}\label{sec:round}
+
+We strengthen \eqref{eq:unlimited} to
+\begin{equation}\label{eq:roundmin}
+  \min_k K_k\le C\,\frac{\rho B}{L\La_R(u)}+o(1),
+\end{equation}
+where $K_k$ may include the mark of a selected person.
+If $\La_R(u)$ is bounded by a sufficiently large absolute constant,
+\eqref{eq:unlimited} suffices. Otherwise set
+\[
+ a_j=\alpha\La_{R-j+1}(u),\quad j=1,\ldots,R,
+ \qquad a_0=0,
+\]
+where $\alpha>0$ is a sufficiently small absolute constant.
+Then $a_1$ is at least a large constant, $a_R=\alpha L$, and
+$a_j=\alpha\exp(a_{j-1}/\alpha)$ for $j\ge2$.
+In \eqref{eq:charge} take $a=a_R$. Restrict the scales in
+\eqref{eq:levels} to powers of two, still numbering $\asymp L$.
+
+For one person write $t$ for the cumulative number of observations
+before allocation round $j$, and $t'$ for the number after the
+allocation, including any ignored observations. Both depths are known
+before seeing the batch. Reaching $h=\lceil a_R k\rceil$ requires
+some round with
+\[
+       t<a_{j-1}k,\qquad t'\ge a_j k ,
+\]
+where the first condition is vacuous in round one and $t=0$ there.
+Let $A_{ijk}$ denote this event for person $i$. For any such round,
+$t<h$. Under the null, conditional on external randomization and the
+other streams, the event is known at stopping time $t$.
+By the martingale property of $L^{(i)}$,
+\[
+ \E_0[\one\{T_i\ge h\}L^{(i)}_h]\le
+      \sum_{j=1}^R \E_0[\one_{A_{ijk}}L^{(i)}_t].
+\]
+This is the step that uses the batch restriction.
+
+First account for 1 in each $L_t^{(i)}=1+(L_t^{(i)}-1)$.
+Pathwise, $\sum_{k\le t'/a_j}p_k\le C\rho t'/a_j$
+by geometric summation. The remaining term vanishes in round one.
+In round $j\ge2$, use \eqref{eq:lr} with $t/k\le a_{j-1}$
+on the indicated event. For each fixed realized prefix, summing
+over the same powers of two gives
+\[
+ \sum_k p_k\one_{A_{ijk}} |L_t^{(i)}-1|
+ \le C\rho e^{C a_{j-1}}
+       \sqrt{t t'/a_j}\ \exp(\eta (S^{(i)}_t)^2/(2t)),
+\]
+with zero right side at $t=0$. The sum is pathwise because $t,t'$
+are taken under the \emph{same} null for every $k$.
+By Cauchy--Schwarz over people and data, the expected sum of
+$\sqrt{tt'}\exp(\eta (S_t^{(i)})^2/(2t))$ over people is $O(B)$
+by Lemma~\ref{lem:stop} and the total budget.
+Consequently, summed over the dyadic scales in \eqref{eq:levels},
+the middle term of \eqref{eq:charge} is at most
+\[
+ C\rho B\left[\sum_{j=1}^R\frac1{a_j}
+       +\sum_{j=2}^R\frac{e^{C a_{j-1}}}{\sqrt{a_j}}\right]
+ \le C'\rho B/a_1.
+\]
+For the last step choose $\alpha$ so that
+$1/(2\alpha)>C+1$ and use the rapid growth of $a_j$.
+
+Shrinking $\alpha$ if necessary, the first term and the output term
+in \eqref{eq:charge} are bounded on each scale by
+$C[u^{-1/3}\rho B+u^{-2/3}+\sqrt{u^{-1/3}\rho B}]$,
+since $p_k\le u^{-2/3}$.
+Their sum over $O(L)$ scales is $O(\rho B/a_1)+o(1)$
+by Young's inequality and $a_1\le L$.
+Averaging proves \eqref{eq:roundmin}. This finishes the proof of
+Theorem~\ref{th:scale}.
+
+\paragraph{From complexity to separation.}
+Use $b=B\wedge(MT)$ in place of $B$.
+For $\rho=cJ_R/b$ with $c$ small,
+$M\wedge(1/\rho)\ge V/(C\log^2(eV))$ and
+$\La_1(M\wedge(1/\rho))\gtrsim\La_1(V)$.
+This comparison propagates to all iterates with an absolute factor:
+$\La_1(v/2)\ge\La_1(v)/2$ for $v\ge2$.
+The bounded-$V$ case follows from the single-scale lower bound.
+Thus the term $J_R/b$ in Theorem~\ref{th:cap} is necessary.

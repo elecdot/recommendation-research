@@ -1,0 +1,72 @@
+\section{Reliability and a finite menu of experiments}
+\label{sec:confidence}
+
+\begin{theorem}[Both testing errors at most $\delta$]\label{th:delta}
+In the uncapped model take $\rho>0$ sufficiently small. Let $0<\delta\le1/4$, $H=\log(1/\delta)$
+and $u=\max\{1,\min(\rho^{-1},M/H)\}$.
+For either experiment the minimum budget is of order
+\[
+ \frac H\rho\,\La_1(u)\La_R(u).
+\]
+\end{theorem}
+\begin{proof}
+For the population, repeat the constant-error procedure
+$O(H)$ times in parallel on fresh people and take a majority vote.
+Independent replications can be executed in the same $R$ rounds.
+In the roster case put $h=\min(M,\lceil H\rceil)$.
+First consider $h<M$. Run the same independent replications on
+the roster, cutting the squared severity grid off at
+$w=\min(1,M\rho/h)$. Use $\eps=c\rho$ for small $c$ as in the
+proof of Theorem~\ref{th:scale}, limiting the sample size at each scale
+to $M$. If a scale contains a violating person and the allocation
+reaches $M$, that person alone suffices for power there.
+Otherwise the original argument gives constant success probability
+whenever the part of the mean from $F^2\le w$ is at least $\rho/2$.
+The number of scales is $O(\La_1(u))$. The term from the first
+stage of screening on any scale is $O(\La_R(u))$ in blocks, since
+$w/\eps\le C u$. The resulting cost is at most the claimed order.
+
+If $w<1$, also test whether the largest $h$ squared losses sum to
+at least $M\rho/2$. This covers the remaining alternative, since
+$h w=M\rho$ when $h<M$. When $h=M$ use only this second test.
+On all $M$ people allocate
+\[
+ t=\left\lceil C H\log(eM/h)/(M\rho)\right\rceil
+\]
+readings each and estimate each loss by the direct empirical plug-in rule.
+The total cost is $O(H\log(eM/h)/\rho)$ since $M\rho\le h$ here.
+By bounded-variable concentration and fixed dimensions the errors $E_i$
+satisfy $\E\exp(c' t E_i^2)\le C'$ uniformly.
+For any one $h$-subset the probability that its squared errors sum to
+more than $M\rho/32$ is at most $(C')^h e^{-c't M\rho/32}$.
+Union bound over at most $(eM/h)^h$ subsets, using $h\le 2H$.
+For large $C$ this probability is below $\delta/2$.
+By the triangle inequality on each subset, a cutoff of $M\rho/8$
+on the largest estimated sum now works. Allocate the other $\delta/2$
+to the replicated tests. This uses only one additional parallel batch,
+which can be taken in the first round.
+
+For the lower bound use this section's $u$ in \eqref{eq:levels}.
+For large $u$ we have $Mp_k\ge H u^{1/5}$ when $M$ is finite.
+Thus the chance that fewer than half the expected number are marked
+is at most $\delta$ by a binomial tail bound.
+Under each mixture the probability of failing to reject is at most
+$2\delta$, whereas under the null it is at least $1-\delta$.
+Binary data processing therefore gives $K_k\gtrsim H$.
+Equation~\eqref{eq:roundmin} applies unchanged, giving the lower bound.
+If $u$ stays bounded, compare to the homogeneous alternative with
+all means $2\sqrt\rho$. Its divergence is at most $C B\rho$,
+which gives the remaining assertion.
+\end{proof}
+
+\paragraph{Testing two collections of binary laws.}
+On each query choose a label $i$ in a known roster and choose which
+of two Bernoulli parameters $p_i,q_i$ to measure. For testing
+$p_i=q_i$ for all $i$ against $M^{-1}\sum_i(p_i-q_i)^2\ge\rho$,
+the preceding bounds apply directly. Randomly measuring the first
+bit as a sign or the second as a negated sign gives mean $p_i-q_i$.
+For a lower bound fix the second law to be fair and the first to
+encode a signed bias. This costs only a factor four in separation.
+For fixed confidence the number of measurements therefore has order
+$\rho^{-1}\La_1(M\wedge\rho^{-1})\La_R(M\wedge\rho^{-1})$.
+The query model appears in Yu \cite{yu}.

@@ -1,0 +1,170 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{13,64,112}
+\usepackage[colorlinks=true,linkcolor=ink,citecolor=ink,urlcolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\La}{\Lambda}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\sign}{\operatorname{sign}}
+\title{How many people, how many times?\\Testing heterogeneous signals with a shared budget}
+\author{Research manuscript}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An investigator can recruit independent individuals or return to any of them
+for fresh noisy observations. A violation with mean square $\rho$ might be
+rare and large, widespread and small, or spread across scales.
+For testing whether all personal coin biases vanish, we show that fully
+adaptive testing costs order $\rho^{-1}\log(1/\rho)$.
+With $R$ rounds of sample allocation the cost has an additional factor
+of the $R$-fold iterated logarithm of $1/\rho$, truncated below at one.
+For a finite roster the logarithms saturate at its size. A stopped-likelihood
+argument charges information at many scales to the same sample path.
+We also study whether each person's proxy experiment can simulate their
+outcome experiment. Imposing an individual cap introduces a second, sharp
+obstruction. The combined bound quantifies when pooling the budget changes
+what can be tested. We transfer testing lower bounds to best-arm
+identification in a reservoir, with the same product of optimal mass
+and squared gap on every hard instance. For a fixed number of batches
+we give matching rates also when the required error tends to zero.
+\end{abstract}
+
+\section{Experiments}
+
+Suppose a platform uses a quick reaction to judge the value of an item.
+It can investigate this convention with repeated measurements of both
+the reaction and a separate outcome, perhaps an explicit response.
+One early choice is whether every participant must answer equally many
+questions. A second is how often the platform can use data to change
+the number of questions assigned. We distinguish these choices even if
+the analyst receives the same total number of answers.
+
+In a basic experiment each person has a fixed signed mean $v\in[-1,1]$.
+A query returns a sign in $\{-1,1\}$ of mean $v$. Given all personal
+parameters, readings are fresh and independent. The null is $v=0$
+almost surely and the alternative is $\E v^2\ge\rho$.
+In the population model the investigator draws new people independently
+from the same unknown law, without informative covariates. In the roster
+model there are $M$ labeled people of arbitrary fixed parameters, and
+$\E$ in the hypothesis means the uniform average over this list.
+Write $M=\infty$ for the population model. There are no costs other than
+reading individual components. Each queried person uses at least one
+unit of budget. We require both errors at most $1/4$.
+
+For the channel experiment, each person has row-stochastic matrices
+$P,Q$ on a common fixed set of $K\ge2$ actions. Their row lengths
+$m,\ell\ge2$ are also fixed. A fresh draw at action $a$ has these two
+marginals $P_a,Q_a$, with any fixed personal coupling.
+Read either component, or both at a cost of two. One may wait to see
+one component before requesting the other. Actions may be chosen using
+past data. We test $F=0$ almost surely versus $\E F^2\ge\rho$ for
+either of the two losses
+\begin{align*}
+ D(P,Q)&=\min_{H\ {\rm stochastic}}\max_a\TV(Q_a,(PH)_a),\\
+ G(P,y)&=\max_{p,q\in\Delta_K}\big[(p-q)^\top y-
+                    \TV(P^\top p,P^\top q)\big].
+\end{align*}
+Here $\TV$ is half the $\ell_1$ distance, $H$ is row-stochastic,
+and for $G$ the outcome is binary with success probabilities $y$.
+The first is Le Cam deficiency. The second measures the largest
+excess of an outcome contrast over what a proxy score of range one
+could show. Equivalently it is the minimum over $h\in[0,1]^m$
+of the range across actions of $y-Ph$, by finite minimax.
+The maps may differ arbitrarily from person to person.
+The same results below hold for the binary-channel restrictions
+$D_\uparrow,G_\uparrow$ in which the two decoder probabilities
+or scores must be nondecreasing. All these are questions about
+marginal distributions. Reactions altered by earlier queries,
+voluntary attrition, simultaneous capacity limits across participants,
+and the choice of which outcome to value are outside this model.
+
+A budget $B$ means a hard upper bound, on every path. With $R\ge1$
+rounds the researcher allocates the next batch of counts by person
+at its start. Counts can be randomized using all previous batches.
+Even when actions and components are chosen adaptively within a batch,
+the number of paid readings per person for that batch must be decided
+before seeing its data. Reserved slots count in full against the budget,
+even if their outcomes are ignored. All lower bounds allow arbitrary interleaving
+within that rule. With unlimited rounds every single read can be
+reallocated. A cap $T$ limits each person's total across batches.
+
+Put $\La_1(u)=\max\{1,\log u\}$ for $u\ge1$ and
+$\La_{i+1}(u)=\La_1(\La_i(u))$, using natural logarithms.
+Put $\La_\infty=1$. All orders below are uniform in the number of
+rounds. Constants can depend on the fixed channel dimensions.
+
+\begin{theorem}[A common scale law]\label{th:scale}
+With no individual cap, let $u=M\wedge \rho^{-1}$.
+For both experiments and all sufficiently small $\rho>0$,
+the minimum budget for $R$ rounds is
+\begin{equation}\label{eq:rate}
+ \asymp\ \rho^{-1}\La_1(u)\La_R(u).
+\end{equation}
+\end{theorem}
+
+For a single round this is a squared logarithm. Two rounds reduce
+one logarithm to a double logarithm. Order $\log^*u$ rounds attain
+the unlimited-round rate. All comparisons are for testing, with no
+requirement to find a particular violating person.
+
+\begin{theorem}[An individual cap]\label{th:cap}
+For the channel experiment, let $1\le T\le B$, $b=B\wedge(MT)$,
+$V=b\wedge M$, $\lambda=\min\{T,\log(eb/T)\}$ and
+$J_R=\La_1(V)\La_R(V)$. The minimax separation, the infimum
+of feasible $\rho>0$ with empty alternatives allowed, is
+\begin{equation}\label{eq:cap}
+             \asymp\ \frac{J_R}{b}\ \vee\ \frac{1}{T\lambda}.
+\end{equation}
+The cap term can dominate even with unlimited rounds. It is specific
+to the unknown personal-channel problem. For example two observations
+per person suffice to estimate the mean squared coin bias consistently
+from an increasing number of people.
+\end{theorem}
+
+\begin{corollary}[Equal allotments]\label{cor:equal}
+In the population channel experiment, suppose instead that the investigator
+chooses a deterministic common quota $h\le T$ and can use
+$\lfloor B/h\rfloor$ people at that quota, without transferring spare
+capacity. Optimizing over $h$ gives separation of order
+\[
+   \frac{1}{\sqrt{B\log(eB)}}\ \vee\
+   \frac{1}{T\min\{T,\log(eB/T)\}}.
+\]
+In particular, without an individual cap, this costs order
+$\rho^{-2}/\log(1/\rho)$ to attain small separation $\rho$.
+\end{corollary}
+
+\paragraph{Scope of the improvements.}
+Evenly spreading a few measurements across a large panel and asking
+everyone many times solve different problems. If the budget always
+allows very deep replication on selected people, then even a
+predetermined schedule with unequal quotas improves substantially
+on the best common quota. In a population with unlimited recruitment,
+if $T$ stays fixed as $B$ grows,
+\eqref{eq:cap} instead saturates at order $T^{-2}$.
+Pooling assumes that repeated access to the chosen person is possible
+at the same price. In particular, a bound on the number of readings
+is not a bound on the organizational cost of follow-up.
+
+\input{screens}
+\input{stopping}
+\input{rounds}
+\input{cap}
+\input{confidence}
+\input{highcap}
+\input{coins}
+\input{identification}
+\input{related}
+\end{document}

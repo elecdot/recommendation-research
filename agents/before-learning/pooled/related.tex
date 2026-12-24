@@ -1,0 +1,149 @@
+\section{Precedents and limits}
+
+\paragraph{Repeated distribution testing.}
+Yu \cite[Algorithm 1]{yu} explicitly formulates the binary collections
+test. Our squared loss differs from the average absolute distance in
+other collection tests \cite{dk}. A fraction $p$ of people with
+effect $a$ contributes $pa^2$ here and $p|a|$ there. The relation
+depends on the unknown prevalence.
+In a nested sampling experiment with an unknown common mean,
+drawing two independent people and then reading a random one,
+negating the sign for the second, produces a stream whose conditional
+mean has mean square $\operatorname{Var}(v)/2$.
+This connects testing for heterogeneity to the coin model.
+The levels in \eqref{eq:levels} have variance $(1-p_k)p_k/k$,
+of the same order as the second moment.
+
+\paragraph{How much is already in work investment?}
+The dyadic allocation has direct antecedents in Levin's work
+investment strategy \cite{gold,brY}. The exact threshold model
+in Berman, Raskhodnikova and Yaroslavtsev
+\cite[Lemma 2.5 and Appendix C]{brY} already gives a single logarithm
+for unknown severity. Its lower bound uses the lack of partial
+evidence before crossing a threshold. Our measurements supply
+information from the first observation.
+Adar, Fischer and Levi \cite[Lemma 5.6 and Appendix A]{afl}
+allow a two-sided conditional test costing the reciprocal of the
+local threshold. This fits our experiment by taking the conditional
+quantity to be a person's squared loss. Their lemma states a single
+logarithm. Their explicit fixed amplification algorithm uses a
+squared logarithm. Sequential elimination for two-sided tests is
+already present in Goldreich \cite{gold}.
+Our upper bounds draw on these ideas. The lower bound must apply to
+noisy early observations, arbitrary interleaving, different depths
+and a common null across the unknown scales.
+
+\paragraph{Adaptivity and search.}
+Goyal and Saks \cite{goyal} gave the iterated logarithm and the
+$\log^*$ transition for noisy parallel OR. Agarwal et al.~\cite{agarwal}
+obtained an analogous effect for finding the most biased coins at
+a specified gap. These single-scale costs are precursors to
+\eqref{eq:roundmin}. A maximum of two separate lower bounds would
+not imply their product.
+Jamieson, Haas and Recht \cite{jamieson} studied two unknown coin
+populations and a search over rarity and gap. Lee and Valiant
+\cite{lee} established adaptive sample bounds for estimating a mixing
+proportion at a known separation, including a reduction to individual
+coins. De Heide et al.~\cite{heide} gave the closest fixed-budget
+identification bounds. We use their replenishment idea. Our lower
+bound is uniform over reservoirs with the same product and varying
+factors. With the individual scales known, sampling order $1/p$
+arms and applying median elimination \cite{median} at accuracy
+$\Delta/2$ already suffices at constant confidence in order
+$1/(p\Delta^2)$ pulls. Distinct quantifiers also arise for a known
+quantile and approximation tolerance \cite{gong} and for a
+finite set with one best arm and a range of gaps \cite{locatelli}.
+
+\paragraph{Two direct December precedents.}
+Anonymous \cite[Theorem 1 and Appendix C]{verify} derives the
+$H^{1+1/R}$ cost at fixed label mass and fixed separation in a noisy
+verification problem, with additional sharp constants. Their Lemma 8
+also gives a direct route to the sequential \emph{testing} lower bound
+here. Use a dyadic horizon $h$, squared sign mean $c/h$ and mark
+probability $C\rho h$, with small $c$. Their one-sided bound on the
+expected negative log likelihood for one stopped stream of length
+$N$ is at most a constant times
+$\rho^2 h\E_0 N+\rho\E_0[(N\wedge h)^2]/h$.
+Summing over horizons $h\le c'/\rho$ gives $O(\rho\E_0 N)$.
+For identification, their Eq.~(11) charges an additional
+$\log(B+1)$ for a selected stream. Inequality~\eqref{eq:output}
+controls it directly on the rare alternatives that matter here.
+Alternatively the activity-coin reduction transfers testing bounds
+without an extra round or an output charge. For unlimited rounds,
+post-selection validation alone would already suffice to transfer
+the testing lower bound at this order.
+The new confidence calculation combines unknown scales with
+a shrinking gap. It separates a single batch from multiple batches.
+
+The batch threshold argument in 512 Lab
+\cite[Appendix G.4]{task} also gives an antecedent of the key
+crossing estimate. Their target is the value of routing among models
+or the positive part of a task-level regression, with a different
+gap criterion and number of scales. The geometric summation
+of truncated likelihoods over crossing events is shared.
+Our proof uses a stopped exponential bound on one stream,
+and includes the output mark, finite-roster and individual-cap
+terms. These two preprints were located in an additional priority
+check. The distinction rests on the stated experiments and rates.
+Neither stopping nor the crossing argument alone is a claim to priority.
+
+\paragraph{Limits.}
+Testing for the presence of an average violation neither locates it
+nor identifies a new policy. The reservoir problem has the additional
+structure of a positive mass at the top and a gap separating all
+remaining arms. The shared lower-bound construction relates the
+two tasks on a subclass. Repeated observations of the same person
+under different time conditions need not follow the assumed model.
+In particular, a real deployment may have a binding burden constraint
+well below the depth that minimizes aggregate measurement counts.
+Our bounds charge each observed component equally.
+
+\begin{thebibliography}{99}
+\bibitem{afl} T. Adar, E. Fischer and A. Levi.
+\href{https://arxiv.org/pdf/2408.02347v2}{Improved bounds for high-dimensional equivalence and product testing using subcube queries}.
+\bibitem{agarwal} A. Agarwal, S. Agarwal, S. Assadi and S. Khanna.
+\href{https://proceedings.mlr.press/v65/agarwal17c.html}{Learning with limited rounds of adaptivity}.
+COLT, 2017.
+\bibitem{brY} P. Berman, S. Raskhodnikova and G. Yaroslavtsev.
+\href{https://grigory.us/files/L_p-testing-full.pdf}{$L_p$-Testing}. Full version, 2016.
+\bibitem{locatelli} A. Carpentier and A. Locatelli.
+\href{https://arxiv.org/abs/1605.09004}{Tight (lower) bounds for the fixed budget best arm identification bandit problem}.
+\bibitem{heide} R. de Heide, J. Cheshire, P. M\'enard and A. Carpentier.
+\href{https://papers.nips.cc/paper_files/paper/2021/file/bd33f02c4e28615b5af2d24703e066d5-Paper.pdf}
+{Bandits with many optimal arms}. NeurIPS, 2021.
+\bibitem{dk} I. Diakonikolas and D. Kane.
+\href{https://www.iliasdiakonikolas.org/papers/new-testing.pdf}{A new approach for testing properties of discrete distributions}. Proposition 2.18.
+\bibitem{median} E. Even-Dar, S. Mannor and Y. Mansour.
+\href{https://www.jmlr.org/papers/volume7/evendar06a/evendar06a.pdf}
+{Action elimination and stopping conditions for the multi-armed bandit and reinforcement learning problems}. JMLR, 2006.
+\bibitem{gold} O. Goldreich.
+\href{https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2014.704}
+{On multiple input problems in property testing}. APPROX/RANDOM, 2014.
+\bibitem{gong} X.-Y. Gong and M. Sellke.
+\href{https://arxiv.org/abs/2306.01995}{Asymptotically optimal pure exploration for infinite-armed bandits}.
+\bibitem{goyal} N. Goyal and M. Saks.
+\href{https://theoryofcomputing.org/articles/v006a006/}{Rounds vs. queries tradeoff in noisy computation}. Theory of Computing, 2010.
+\bibitem{jamieson} K. Jamieson, D. Haas and B. Recht.
+\href{https://papers.nips.cc/paper_files/paper/2016/file/98b297950041a42470269d56260243a1-Paper.pdf}
+{The power of adaptivity in identifying statistical alternatives}. NeurIPS, 2016.
+\bibitem{juditsky} A. Juditsky and A. Nemirovski.
+\href{https://www2.isye.gatech.edu/~nemirovs/AnnStat_Posit_2002.pdf}
+{On nonparametric tests of positivity/monotonicity/convexity}. Annals of Statistics, 2002.
+\bibitem{lee} J. C. H. Lee and P. Valiant.
+\href{https://arxiv.org/abs/1904.09228}{Uncertainty about uncertainty}. SODA, 2021.
+\bibitem{personal} Companion manuscript.
+Testing personalized comparisons of experiments with unequal replication budgets.
+Fixed-roster Theorem 1 and Proposition 7.
+\bibitem{yu} N. Yu.
+\href{https://arxiv.org/pdf/2009.11518v1}{Sample optimal quantum identity testing via Pauli measurements}. 2020 version.
+See also the \href{https://doi.org/10.1109/TIT.2023.3271206}{2023 journal version}
+for a revised result.
+\bibitem{verify} Anonymous.
+\href{https://doi.org/10.5281/zenodo.25131137}
+{How many rounds of noisy verification? Sharp test-time allocation under a hard budget}.
+Preprint, 12 December 2026.
+\bibitem{task} 512 Lab.
+\href{https://doi.org/10.5281/zenodo.25391007}
+{Testing for task-level regressions in agent evaluation}.
+Preprint, 18 December 2026.
+\end{thebibliography}

@@ -1,0 +1,122 @@
+\section{An arbitrarily adaptive design under an individual cap}\label{sec:cap}
+
+The total budget does not act as if every person had reached the cap.
+The following argument keeps the effective number $b/T$ in the
+logarithm even when the realized number of people is much larger.
+
+\begin{lemma}[A transfer for capped moment matching]\label{lem:transfer}
+Suppose personal signed means are drawn independently from $\mu_0$
+in one world and from $\mu_1$ in a second.
+Both laws are supported on $[-a,a]$, where
+$a=c_0\sqrt{d/T}$ for an integer $1\le d\le T$, and match
+moments through $d$. For any prescribed $A>0$, if $c_0$ is
+sufficiently small as a function of $A$, with $c_0\le 1/8$, the relative entropy from
+the first transcript law to the second is at most
+\[
+                   C (b/T)e^{-A d}
+\]
+for any adaptive design. Here $b$ bounds the expected number of
+observations under $\mu_0$, and no person can have more than $T$.
+The number of potential streams can be any fixed finite number.
+If $d=T$, the laws coincide.
+\end{lemma}
+\begin{proof}
+Take a reference stream of independent signs of the common mean $v_0$.
+For one stream, condition on all other streams and the random tape.
+Then its sampled depth $\tau$ is a bounded stopping time.
+Under the reference, $Y_i=X_i/(1+v_0X_i)$ are centered and
+$|Y_i|\le2$. Write $\sigma^2=\E_*Y_i^2$ and
+\[
+ g_j(z)=\prod_{i=1}^j(1+zY_i)=\sum_{r=0}^j C_r(j)z^r,\qquad
+ f_l=\int g_\tau(v-v_0)\,\mathrm d\mu_l(v) .
+\]
+Set $C_r(j)=0$ for $r>j$. The two $f_l$ are likelihoods relative to the reference on the stopped
+stream. Jensen's inequality, $|v-v_0|\le 2a$ and
+$\log(1+w)\ge w-2w^2$ for $|w|\le1/2$ imply
+$f_l\ge\exp(-C c_0^2 d)$, uniformly, since the linear term integrates
+to zero.
+
+The stopped coefficient martingales have increments
+$\one\{\tau\ge j\}Y_j C_{r-1}(j-1)$.
+Their isometry yields, for $r\ge1$,
+\[
+ \E_* C_r(j\wedge\tau)^2
+       \le \sigma^{2r}\binom{j}{r-1}\E_*\tau .
+\]
+For $r=1$ this follows from the stopped sum of centered signs.
+For the next degree, apply the previous bound to the stopped
+coefficient, dropping the indicator after squaring and then summing
+$\sum_{i=1}^j\binom{i-1}{r-2}=\binom j{r-1}$.
+Consequently, by matching moments,
+\[
+ \|f_1-f_0\|_{L^2(*)}
+ \le 2\sqrt{\E_*\tau/T}\sum_{r>d}
+        \frac{(2\sigma c_0\sqrt d)^r}{\sqrt{(r-1)!}} .
+\]
+The ratio of successive summands is at most $2\sigma c_0$,
+and the first is bounded by
+$2\sigma c_0\sqrt d(2\sigma\sqrt e c_0)^d$.
+This gives an arbitrarily small exponential in $d$ by taking $c_0$
+small. For $d=T$ the original sum is empty.
+
+As in \eqref{eq:charge}, the full log likelihood ratio is a sum
+over streams. Under the first law the conditional expected term is
+$\E_* f_0\log(f_0/f_1)\le \E_*[(f_0-f_1)^2/f_1]$.
+Use the uniform lower bounds on both densities, the latter also
+to convert $\E_*\tau$ to at most $e^{C c_0^2 d}\E_* f_0\tau$.
+Integrate over the other streams under the first law and sum.
+This yields the stated bound.
+\end{proof}
+
+We recall the moment construction used in the fixed-quota study.
+Set $d=T\wedge\lceil\log(eb/T)\rceil$ and
+$w=a\sqrt{\beta/(d^2+\beta)}$ for a small absolute
+$\beta>0$. There are symmetric priors on signed means $v$
+in $[-a,a]$ which match through degree $d$, one with $|v|\ge w$
+and the other with mass at least $0.99$ at zero.
+Indeed on $[w^2,a^2]$ interpolate evaluation at zero by the $d+1$
+Chebyshev extrema. After affine rescaling from that interval to
+$[-1,1]$ the evaluation point is $1+2\beta/d^2$.
+The signed Lagrange weights alternate, have sum one and absolute sum
+$T_d(1+2\beta/d^2)\le\cosh(2\sqrt\beta)$, by interpolation of the
+constant and the degree-$d$ Chebyshev polynomial $T_d$.
+Positive weights on one side balance the negative weights plus
+a unit atom at zero on the other. Divide by the positive mass.
+Symmetrizing the square roots gives the desired laws.
+This is the classical one-sided moment construction
+\cite[pp.~515--516]{juditsky}.
+
+Under action sign $\sigma\in\{-1,1\}$, let the source be a sign
+of mean $\sigma v$ and the target a conditionally independent sign
+of mean $\sigma(v/2-w/4)$. Include both signs among the actions.
+Every paid reading can be simulated with one independent sign of mean
+$v$ and independent randomization. For a target, use the sign with
+probability $1/2$, otherwise use a fresh sign of mean $-w/2$.
+Apply the action flip in either case. This is a valid reduction even
+for selective revelation within a draw.
+For $|v|\ge w$, the ratio of the target and source contrasts lies
+between $1/4$ and $3/4$, so a common, monotone symmetric decoder
+works for this person. At zero, every loss is at least $w/8$.
+The two priors thus give the desired separation at scale
+$w^2\asymp1/(T\lambda)$.
+Taking $A$ large in Lemma~\ref{lem:transfer} and using Pinsker gives
+total variation below $0.05$. On a finite roster condition the alternative on at
+least half the people having zero source bias. The discarded probability
+is at most $0.02$ by Markov's inequality, so the sum of testing errors
+is still greater than $1/2$. This proves the remaining lower bound
+of Theorem~\ref{th:cap}.
+
+\paragraph{Proof of Corollary~\ref{cor:equal}.}
+For the upper bound choose
+$h=T\wedge\lfloor\sqrt{B/\log(eB)}\rfloor$, with minimum one,
+and use \eqref{eq:roster}. For $N=\lfloor B/h\rfloor$ the empirical
+mean of $F^2$ is at least half its population mean $\mu$ except with
+probability at most $4/(N\mu)$. Thus the separation is at most a
+constant times $1/N+1/[h\min(h,\log(eN))]$, proving the asserted
+upper bound. For the converse, by the cap lower bound with $T=h$,
+every common quota costs at least the corresponding second term.
+The population can put probability $1/(10N)$ on a violation of
+constant size, which forces the first. Since their maximum dominates
+a constant times $1/\sqrt{B\log(eB)}$, and
+$h\min(h,\log(eB/h))$ is increasing on $[1,B]$, the claim follows.
+\hfill$\square$

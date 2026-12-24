@@ -1,0 +1,141 @@
+\section{Upper bounds from experiments at multiple scales}
+\label{sec:upper}
+
+This section uses only a simple single-person test and, to handle a
+small individual cap, a fixed-roster result recalled below.
+For the basic experiment write $F=|v|$. In all cases $0\le F\le1$.
+A block of $C/a$ readings suffices to tell $F=0$ from $F^2\ge a$
+with constant errors. More precisely, after $l$ such blocks a test
+has both errors bounded by $\exp(-c l)$ for any prescribed constant
+$c$, at the price of increasing $C$. For coins use the absolute
+empirical signed mean. For channels estimate each row of each matrix
+with separate draws, compute the same loss on the empirical channels,
+and compare to $\sqrt a/2$. Each loss is Lipschitz with a fixed
+constant by the triangle inequality, so the assertion follows from
+Hoeffding's inequality. Round up all sample counts below.
+
+\subsection{Screening at one scale}
+
+Here is a useful accounting rule. At a scale $a$, screen $d$ people,
+with $d$ of order $a/\eps$ for $0<\eps\le a\le1$.
+There is an $R$-round screen with the following properties, for a
+fixed sufficiently small $\gamma>0$.
+\begin{enumerate}
+\item It flags a valid person with probability at most
+$\gamma(\eps/a)^3$ and a person with $F^2\ge a$ with probability at
+least $3/4$.
+\item The maximum cost per person is $C\La_1(a/\eps)/a$.
+Under validity the expected cost is at most $C\La_R(a/\eps)/a$.
+The constants are uniform in $R$.
+\end{enumerate}
+
+For a proof, set $u=a/\eps$, $L=\La_1(u)$ and
+$H_1=L,\ H_{j+1}=\max(1,\log H_j)$. Stop this recursion at
+$j=R$ or the first index with $H_j\le 2$, whichever comes first,
+and denote the stopping index by $J$.
+In successive rounds use cumulative block counts
+$\lceil H_J\rceil,\lceil H_{J-1}\rceil,\ldots,\lceil H_1\rceil$.
+Drop anyone who fails to signal a violation at any check.
+The probability a true violation of the stated size is missed is at
+most $\sum_{i\le J}\exp(-c H_i)$ by a union bound on the full potential
+sequence. This is small uniformly since $H_i=\exp H_{i+1}$ when
+$H_{i+1}>1$, with at most the initial jump from 1 exceptional.
+The last check bounds the false flag probability.
+Under validity expected blocks are at most
+\[
+ \lceil H_J\rceil+\sum_{i<J}\lceil H_i\rceil e^{-c H_{i+1}}
+ \le C\La_R(u).
+\]
+The sum is bounded because $H_i\le e^{H_{i+1}}$ and the $H_i$ grow
+at least geometrically in reverse order, apart from that same first
+jump. This is the accelerated elimination principle used in
+limited-round coin identification \cite{agarwal}.
+
+\subsection{Uncapped testing}
+
+Use $\eps$ a small constant times $\rho$. Consider squared severities
+$a=\eps,2\eps,4\eps,\ldots$ up to $\min(1,M\eps)$, including that endpoint.
+At scale $a$ select $d=\lceil a/\eps\rceil$ fresh people, or a simple
+random sample of that size without replacement from the roster.
+In the finite case repeat this randomization independently at different
+scales, using fresh readings. Run the screens in parallel.
+Reject if anyone is flagged. The sum of all false flag probabilities
+is at most $C\gamma$. The total expected cost under the null is at most
+\[
+ C\eps^{-1}\La_1(M\wedge\eps^{-1})\La_R(M\wedge\eps^{-1}).
+\]
+At any round where the next allocation would exceed a large constant
+multiple of this amount, reject instead of making it.
+This enforces a hard budget. Markov's inequality controls the added
+type I error, and no rejection can be lost under the alternative.
+
+To check power, at each scale the probability of no flag is at most
+$\exp[-(3/4)d\,\Pr(F^2\ge a)]$, writing the roster fraction as a
+probability. In the roster case the mean product of the individual
+failure probabilities for a uniform subset is at most the corresponding
+power of their mean. This follows by replacing any two factors by their
+average in the elementary symmetric sum, which can only increase it.
+The screens across scales, considered without the early budget cutoff,
+are independent. If a roster contains any person with $F^2\ge M\eps$
+and $M\eps\le1$, the endpoint tests the whole roster. The constant
+$3/4$ in the screening power can be increased to $0.99$ as needed.
+Otherwise
+\[
+ \sum_a a\,\Pr(F^2\ge a)\ge \tfrac12\E[F^2\one\{F^2\ge\eps\}],
+\]
+by taking the preceding grid point for each violation.
+Thus both errors can be made less than $1/4$.
+This proves the upper bound of Theorem~\ref{th:scale}. It uses the
+multiscale allocation from the work-investment literature
+\cite{gold,brY,afl}. The two-sided error of the individual test is the
+reason for screening in stages or paying for amplification.
+
+\subsection{Adapting the screens to a hard cap}\label{sec:uppercap}
+
+\input{roster}
+
+Write $r=J_R/b\vee1/(T\lambda)$ from Theorem~\ref{th:cap}.
+Take
+\[
+ H=\lfloor\min\{T,b/J_R\}/4\rfloor,\qquad
+ N=M\wedge\lfloor b/(4H)\rfloor .
+\]
+We may assume $r$ sufficiently small, since the loss is at most one.
+Then $H$ is large, $N\asymp b/H$ because $J_R\lesssim V$ and
+$b/T\le M$. Use $N$ fresh people or a uniform roster subset with $H$
+readings each and run \eqref{eq:roster}. Its threshold is $O(r)$.
+Indeed, if $H\asymp T$ this follows from $N\asymp b/H$, and otherwise
+$1/H\asymp J_R/b$.
+
+Set $\eps=C_1 r$ and
+$u=\max\{\eps,C_2\log(eN)/H\}$.
+In a second, independent experiment run the screens on the grid from
+$u$ to $\min(1,M\eps)$ in factors of two, including the final endpoint.
+If the interval is empty run no screens. The same type I argument
+applies. Since $1/r\lesssim H\log(eN)$ and $1/r\le b$, the total
+expected cost under the null is $O(J_R/\eps)$.
+Use $b/2$ for its hard cutoff and choose $C_1$ sufficiently large.
+Even on a roster member included at every scale, the sum of maximum
+costs is at most
+\[
+ C\,\log(eu/\eps)/u \ \le\ H .
+\]
+For the last inequality if $u>\eps$ then
+$u/\eps\lesssim C_2\log^2(eN)$ and we can choose $C_2$ sufficiently
+large before choosing $C_1$. If $u=\eps$, use $u\ge C_2/H$.
+This proves the individual cap, since the first experiment uses
+at most $H$ more.
+
+If the mean of $Z=\min(F^2,u)$ exceeds a sufficiently large constant
+times $r$, the $N$ sampled people in the first experiment have
+empirical mean of $F^2$ at least half that mean with high probability.
+Indeed the variance of their empirical mean of $Z$ is at most
+$u\,\E Z/N$ under either sampling method, and
+$u/(Nr)=O(1)$ since $\log^2(eN)/N$ is bounded.
+Apply \eqref{eq:roster}. If this truncated mean is smaller, a sufficiently
+large full mean must place at least a large constant times $\eps$ in
+$F^2\ge u$. The above screen argument then applies.
+When $u>\eps$, the bound $u/(Nr)\lesssim C_2$ implies $u\le M\eps$
+for sufficiently large $C_1$ since $N\le M$.
+If $u>1$, the truncated mean already equals the whole mean.
+This proves the capped upper bound.

@@ -1,0 +1,171 @@
+\section{What a partially observed person can reveal}\label{sec:stop}
+
+The lower bound needs to charge exploration at many unknown scales to
+one experiment. A fixed sample bound applied at a random depth could
+understate the information obtained. An experiment may give more
+samples precisely to people with extreme early responses.
+
+\begin{lemma}[A stopped sign process]\label{lem:stop}
+Under a stream of independent fair signs let $S_t$ be their sum to
+time $t$. For any bounded stopping time $\tau$, including zero,
+\[
+ \E_0\left[\tau e^{\eta S_\tau^2/\tau}
+   +\sum_{k=1}^{\tau-1} e^{\eta S_k^2/k}\right]\le C\E_0\tau ,
+ \qquad\eta=1/8.
+\]
+Take the first term as zero if $\tau=0$.
+\end{lemma}
+\begin{proof}
+Set $V_0=0$, $V_t=t\exp(\eta S_t^2/t)$.
+Writing $z=S_t^2/t$, at $t\ge1$,
+\[
+ \frac{\E_0[V_{t+1}\mid S_t]}{V_t}
+ = (1+1/t)\exp\!\left(\frac{\eta(1-z)}{t+1}\right)
+ \cosh\!\left(\frac{2\eta S_t}{t+1}\right)
+ \le\exp((C_0-c_0z)/t)
+\]
+by $\cosh r\le e^{r^2/2}$. Here $c_0>0$ since $\eta<1/2$.
+When $z$ is large the right side is at most $e^{-1/t}$, giving
+drift at most $-(1-e^{-1})e^{\eta z}$.
+For bounded $z$ the drift is bounded by a constant.
+Thus the drift plus a fixed positive multiple of $e^{\eta z}$ is
+bounded above. The first step also has bounded cost. Sum the drift
+inequality over the steps taken, and use $V_t\ge0$.
+\end{proof}
+
+For a sign stream of mean $\sqrt{x}$, $0<x\le1/4$, write
+$L_t=\prod_{s\le t}(1+\sqrt{x}\,X_s)$ for the likelihood ratio
+relative to the fair stream. For all $t\ge1$,
+\begin{equation}\label{eq:lr}
+ L_t\le\exp\!\left(\eta S_t^2/t+Cxt\right),\qquad
+ |L_t-1|\le C\sqrt{xt}\exp\!\left(\eta S_t^2/(2t)+Cxt\right).
+\end{equation}
+The first follows from $\log L_t\le\sqrt x S_t$ and Young's inequality.
+For the second use $|\log L_t|\le\sqrt x|S_t|+Cxt$,
+$|e^z-1|\le |z|\max(1,e^z)$, and absorb the polynomial factors into
+the exponential. In particular if $\tau\le c/x$ for fixed $c$,
+\begin{equation}\label{eq:stoppedLR}
+         \E_0(L_\tau-1)^2\le C_c x\,\E_0\tau.
+\end{equation}
+The estimates apply person by person even to an interleaved
+procedure. Presample independent streams and condition on the random
+tape of the procedure and every other person's stream. The final
+number of draws from this person, and the cumulative number at the
+end of any fixed round, are then stopping times for that person's stream.
+
+\subsection{Null and alternatives at many scales}\label{sec:scales}
+
+Take $u=M\wedge\rho^{-1}$, assume $u$ is large, and put $L=\log u$.
+Under the null every person has a fair stream.
+For an integer $k$ with
+\begin{equation}\label{eq:levels}
+    u^{-4/5}\le p_k=8\rho k\le u^{-2/3}
+\end{equation}
+independently mark each person with probability $p_k$.
+Marked people have sign mean $1/\sqrt{k}$ and the others are fair.
+These are one-sided alternatives. The least $k$ tends to infinity
+because $\rho\le1/u$. Every alternative has population mean square
+$8\rho$. In the roster model the marked fraction exceeds or equals
+$p_k/2$ with probability $1-o(1)$ uniformly, since $Mp_k\ge u^{1/5}$.
+Use the resulting mixture over deterministic rosters for a lower bound.
+
+For channels fix the source to be fair at all actions and let
+the two target signs have means $v$ and $-v$ for the same personal
+bias $v$, repeating either action as necessary.
+Extra categories have probability zero. Target and source draws
+are conditionally independent. Then $G=G_\uparrow=|v|$ and
+$D=D_\uparrow=|v|/2$ in their respective models.
+Every observation procedure can be simulated by flipping signs
+and adding external randomness. It suffices to bound the more
+informative problem of receiving a sign for every paid slot.
+Unused slots can be filled with signs that the algorithm ignores.
+
+For either experiment successful testing requires variation at least
+$1/2-o(1)$ between the null and each mixture transcript law.
+At most $B\wedge M$ streams are queried on each path. Use a bank
+of $M$ streams on a finite roster or $B+1$ in an infinite pool.
+An infinite pool may be indexed in order of first use.
+If $u$ is bounded, the simpler experiment where every stream has
+mean $2\sqrt\rho$ instead of zero gives the $\Omega(1/\rho)$ lower
+bound directly by the chain rule for relative entropy and Pinsker's
+inequality, for sufficiently small $\rho$.
+
+
+\subsection{Comparing likelihoods before and after a cutoff}
+
+Write $P_k$ for the transcript law under the mixture at scale $k$
+and $P_0$ for the null law. Include all private randomization in the
+transcript. Let $T_i$ be the number of reads from person $i$.
+Use $x=1/k$, $p=p_k$ and $L^{(i)}_s$ from \eqref{eq:lr}.
+For $a\ge1$ let $h=\lceil ak\rceil$.
+A useful experiment for comparison switches marked people back to
+fair signs after $h$ reads. Its likelihood relative to the null is
+\[
+     \prod_i[1-p+p L^{(i)}_{T_i\wedge h}].
+\]
+Fixing a transcript fixes the choices made by the procedure.
+The remaining stream factors average independently over the marks.
+This argument gives the actual likelihood too, by omitting the truncation.
+
+We also allow the procedure to name one person at the end and, only
+for the purpose of evaluating its success, append that person's mark
+to the transcript. Let $K_k$ be the divergence from the null transcript
+law to the alternative transcript law, either without the extra mark or
+with it. In the latter case, under the null it is always zero.
+For a random stream index $J$ named at the end, define
+\[
+ R_k=2p\,\E_0[\one\{T_J<h\} L^{(J)}_{T_J}],
+\]
+and take $R_k=0$ if no mark is appended. An unqueried name is allowed,
+with $T_J=0$ and $L_0=1$.
+Then
+\begin{equation}\label{eq:charge}
+ K_k\le C e^{Ca}p^2 B/k+
+  2p\sum_i\E_0[\one\{T_i\ge h\}L^{(i)}_h]+ R_k .
+\end{equation}
+Indeed $\E_0 L^{(i)}_{T_i\wedge h}=1$, so using
+$-\log(1+z)\le-z+C z^2$ for $z\ge-1/2$ and \eqref{eq:lr} gives
+\[
+ -\E_0\sum_i \log[1-p+p L^{(i)}_{T_i\wedge h}]
+ \le C p^2\sum_i\E_0 (L^{(i)}_{T_i\wedge h}-1)^2
+ \le C e^{Ca}p^2 B/k .
+\]
+For any stream reaching $h$, the true likelihood factor is at least
+$1-p$. This is also the exact factor for the named person if the mark
+is read and is zero. Replacing the truncated factor in the negative
+log likelihood thus adds at most
+$\log(1+pL_h^{(i)}/(1-p))\le2pL_h^{(i)}$.
+For a named stream not reaching $h$ the same argument gives $R_k$.
+Cauchy--Schwarz and the same stopped second moment bound show
+\begin{equation}\label{eq:output}
+ R_k\le 2p\left[1+\left(\sum_i\E_0(L^{(i)}_{T_i\wedge h}-1)^2\right)^{1/2}\right]
+ \le C p+C\sqrt{e^{Ca}p\rho B}.
+\end{equation}
+These inequalities charge readings made on apparently favorable
+streams even if one of them is selected using the entire transcript.
+
+\subsection{Unlimited rounds}\label{sec:unlimited}
+
+Set $a=1$ and sum \eqref{eq:charge} divided by $k$ over \emph{all}
+integers in \eqref{eq:levels}. The first terms sum to
+$O(\rho B\sum_k p_k/k)=O(\rho B u^{-2/3})$.
+By \eqref{eq:output}, using $\sqrt{ab}\le(a+b)/2$ directly or summing
+the square roots, the last terms sum to
+$O(u^{-2/3}+u^{-1/3}\sqrt{\rho B})$.
+For the middle terms $xk=1$ in \eqref{eq:lr}, so
+\[
+ \sum_k \frac{2p_k}{k}\sum_i\E_0[\one\{T_i\ge k\} L^{(i)}_k]
+ \le C\rho\sum_i\E_0
+       \sum_{1\le k\le T_i}\exp(\eta (S_k^{(i)})^2/k)
+ \le C'\rho B
+\]
+by Lemma~\ref{lem:stop}. The harmonic sum over these $k$ is
+$\asymp L$. Therefore
+\begin{equation}\label{eq:unlimited}
+    \min_k K_k \ \le\ C\,\rho B/L+o(1),
+\end{equation}
+with the additive $o(1)$ uniform in $B$ by absorbing a term bounded
+by $C\rho B/L$. Since each $K_k$ must be at least a constant by
+Pinsker's inequality, the unlimited-round lower bound follows.
+The same reasoning works if only the expected budget under the null
+is controlled, with bounded stopping and a finite stream bank.

@@ -1,0 +1,76 @@
+\begin{lemma}[Equal depths on a fixed roster]\label{lem:roster}
+Let a person's loss $F\in[0,1]$ be a Lipschitz function of a fixed
+finite list of expectations of bounded readings. Each component can
+be measured separately at unit cost. With $H$ readings per person
+on $N$ arbitrary people there is a single-batch test, with both
+errors below $0.02$, at mean-square separation
+\begin{equation}\label{eq:roster}
+                  C/[H\min\{H,\log(eN)\}].
+\end{equation}
+The constant may depend on the dimension, the bounds on the readings
+and the Lipschitz constant.
+\end{lemma}
+\begin{proof}
+This specialization of the localized polynomial argument
+in \cite{personal} does not require different resolutions on the
+two channels. Each channel loss here is Lipschitz by minimization
+over bounded decoders. Extend $F$ with the same Lipschitz constant
+$L_0$ to the full coordinate box using
+$\inf_x\{F(x)+L_0\|x-\cdot\|_\infty\}$ over feasible $x$.
+Rescale so readings are in $[0,1]$. For fixed dimension $s$ take
+$\lfloor H/(2s)\rfloor$ independent readings per coordinate for a pilot
+and as many independent validation readings. All counts are chosen
+in advance. We can assume $H$ larger than any fixed constant by increasing
+the separation constant. Set
+\[
+ w=1\wedge C_0\sqrt{\log(eN)/H},\qquad
+ D=1\vee\lfloor c_0(H\wedge\log(eN))\rfloor,\qquad h=w/D .
+\]
+For $C_0$ large, with probability at least $.995$ each true vector
+lies within $w$ of its pilot mean $x_0$, by a union bound.
+Reject if any $F(x_0)>L_0w$. In the proof below condition on the
+good pilot event, the realized pilots and the fixed roster,
+assuming no such rejection.
+
+For $\xi_j=\cos\theta_j$, form the function
+\[
+ A(\xi)=h^{-2}\E_V F(x_0+w\cos(\theta+V))^2 .
+\]
+Use independent coordinates for $V$ on $[-\pi,\pi]$ with density
+proportional to $[\sin(Dv/2)/(D\sin(v/2))]^4$.
+This even trigonometric polynomial has degree $2(D-1)$.
+Its normalized second moment is $O(D^{-2})$, since the unnormalized
+function is bounded below on $[-1/D,1/D]$ and bounded above by
+$1\wedge(\pi/(D|v|))^4$.
+Convolution and evenness therefore make $A$ a polynomial of degree
+at most $2D$ in each $\xi_j$.
+Its supremum is $O(D^2)$ on the box by the pilot check.
+The sum of absolute coefficients is at most $\exp(CD)$ by expanding
+in tensor Chebyshev polynomials, whose coefficients in this expansion
+are bounded by $2^s$ times the supremum, then using the coefficient
+norm bound $3^j$ for $T_j$ from the recurrence.
+At $x=x_0+w\xi$ we have
+\[
+   F(x)^2/(2h^2)-C\le A(\xi)\le 2F(x)^2/h^2+C
+\]
+by Lipschitz continuity and the second moment bound.
+
+Estimate a power $\xi_j^k$ by the average product on $k$ distinct
+validation draws of $(X-x_{0j})/w$. Take $c_0$ small so that
+every needed $k$ fits in $l=\lfloor H/(2s)\rfloor$ readings.
+For two independent uniform $k$-subsets with intersection size $I$,
+the estimator's second moment is at most
+$\E(1+w^{-2})^I\le (1+k/(lw^2))^k\le e^{Ck}$.
+Indeed $\E\binom{I}{r}=\binom{k}{r}\binom{k}{r}/\binom{l}{r}
+\le\binom{k}{r}(k/l)^r$. Use independent coordinate blocks.
+The polynomial estimator has mean $A(\xi)$ and second moment
+at most $\exp(CD)$, by the triangle inequality in $L^2$,
+uniformly for small $c_0$. Choose $c_0$ so the variance of the
+mean across people is bounded by a constant. Under validity its
+mean is bounded above by a fixed constant. At average squared loss
+a sufficiently large multiple of $h^2$ the mean exceeds that bound
+by an arbitrarily large constant. A fixed cutoff between these
+expectations works by Chebyshev's inequality, with the stated error
+including pilot failure. Finally $h^2$ has the order in
+\eqref{eq:roster}.
+\end{proof}

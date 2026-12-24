@@ -1,0 +1,323 @@
+\section{Selecting an optimal arm from a reservoir}\label{sec:bai}
+
+A different task asks for an actual discovery. Each new arm drawn
+independently from a reservoir has an unknown reward distribution
+on $[0,1]$. Conditional on all arm laws, every pull is fresh and
+independent, including across different arms.
+An arm is optimal with probability $0<p<1$ and has mean $\mu_*$ in
+that case. All other arms have means at most $\mu_*-\Delta$,
+$0<\Delta\le1$. If all arms are optimal any selection succeeds.
+No observable covariates identify good arms. One pull
+costs one unit, including the first pull of a new arm. The goal is to
+output an optimal arm. The algorithm may know a lower bound
+$\rho\le p\Delta^2$ but neither factor is given. Use the same batch
+convention, with arms in place of people. All statements in this
+section concern the infinite reservoir.
+
+De Heide et al.~\cite[pp.~3, 8--9]{heide} gave a parameter-free
+upper bound $2\log B\,\exp[-c Bp\Delta^2/\log B]$ and a lower bound
+of order $\exp[-C Bp\Delta^2]$. They asked about the logarithm
+in the exponent. A December 2026 preprint \cite[Theorems 5--6]{verify}
+already gives the full order when both scales are known and proves
+a logarithmic adaptation cost for a known mass and unknown gap.
+Here the procedure knows the product bound and needs to distinguish
+different allocations of the \emph{same product}. The uniform
+adaptation cost persists in this setting, down to constant confidence.
+This does not assert a pointwise lower bound at every fixed
+$(p,\Delta)$.
+
+\begin{theorem}[Reservoir identification]\label{th:bai}
+Write $L=\log(1/\rho)$ and $H=\log(1/\delta)$ for $0<\delta\le1/4$,
+with $\rho>0$ sufficiently small.
+\begin{enumerate}
+\item For unlimited rounds the minimax budget is $\asymp H L/\rho$.
+A single algorithm requiring only $B$ has error at most
+$C\exp(-cBp\Delta^2/\log(eB))$ on every instance.
+\item At constant confidence the $R$-round minimax budget is
+$\asymp L\La_R(1/\rho)/\rho$, uniformly in $R$.
+\item For each fixed finite $R$ the joint budget for accuracy
+$\rho$ and error $\delta$ is, up to constants depending only on $R$,
+\[
+ \frac H\rho
+ \begin{cases}
+      L(L+H) & R=1,\\
+      L\La_R(1/\rho)+H^{1/R} & 2\le R<\infty.
+ \end{cases}
+\]
+\end{enumerate}
+All lower bounds use reservoirs with just two Bernoulli means and
+$p\Delta^2=\rho$.
+\end{theorem}
+
+\subsection{The lower bound from unknown scales}
+
+Use the one-sided alternatives of Section~\ref{sec:scales} with
+$\rho/2$ in place of $\rho$, converting signs to bits. Then
+$p=4\rho k$ and $\Delta=1/(2\sqrt{k})$.
+In the augmented transcript the reported arm's mark is zero with
+certainty under the null. Under each alternative the probability
+it is zero is exactly the error. Thus $K_k\ge H$ for every $k$
+by binary data processing. The algorithm need only be correct on
+the alternatives. Its budget and round rules can always be imposed
+on every transcript, including under the reference law.
+Equations~\eqref{eq:unlimited} and \eqref{eq:roundmin} give
+\begin{equation}\label{eq:baibase}
+   B\gtrsim \rho^{-1}H L\La_R(1/\rho).
+\end{equation}
+This argument avoids a further validation round.
+More precisely some alternative has error at least
+$\exp(-C B\rho/[L\La_R(1/\rho)]-o(1))$.
+For example, take $\rho=B^{-\beta}$ for any fixed $0<\beta<1$.
+Then the unrestricted exponent agrees up to constants with the
+parameter-free upper bound below. This explicitly specifies the
+sense in which the logarithm in \cite{heide} cannot be removed.
+
+\paragraph{A reduction that preserves batches.}
+There is also a short route to \eqref{eq:baibase} without appending
+a mark to the data. Feed a selector the testing problem at separation
+$\rho$ from Section~\ref{sec:scales}. Independently designate each new
+arm active with probability $1/2$, hiding these coins from the selector.
+For active arms supply samples from the given streams. For inactive
+ones generate private fair signs. Under an alternative the selector
+sees exactly the reservoir with $p=4\rho k$ and
+$\Delta=1/(2\sqrt k)$. Reject the null if the chosen arm is active.
+The null rejection probability is $1/2$ since the activity indicators
+are independent of the selector's observations under the null.
+Under the alternative a correct selection always rejects, hence
+the failure to reject has probability at most $\delta$.
+Thus the ordinary testing divergence must be at least
+$\mathrm{kl}(1/2,\delta)\gtrsim H$ at every scale.
+This gives the asserted order from \eqref{eq:roundmin} applied
+only to testing. Unused pulls can be charged and ignored.
+
+\subsection{A parameter-free procedure}
+
+We analyze a minor variant of the elimination and replenishment
+algorithm of \cite{heide}. Their longer proof, Appendix B.1 before
+Eq.~(16), already tracks an improving exponent. We retain that
+improvement when summing over stages to remove a prefactor. Let $M$ be a power of two of order
+$B/\log(eB)$, chosen with $M\log_2 M\le B$.
+Start with $M$ fresh arms. At sizes $k=M,M/2,\ldots,4$ use $M/k$
+new pulls per arm. Keep the $k/4$ best empirical means and replenish
+with $k/4$ new arms. At size two take $M/2$ fresh pulls of each
+and return the higher empirical mean. A bounded budget can be
+handled by enlarging the prefactor.
+
+Write $Y=M\Delta^2$ and $z=pY$. We only need to consider sufficiently
+large $z$. Begin the analysis at a scheduled size $k_0$ between
+$Y/C_0$ and $2Y/C_0$, for a sufficiently large numerical $C_0$.
+At least half are fresh, so except with probability $\exp(-c z)$
+the optimal fraction is at least $p/4$.
+At size $k=k_0/2^j$ let
+$a_j=\min\{(3/2)^jp/4,1/4\}$.
+Given an optimal fraction at least $a_j$, call an arm high when
+its empirical mean is at least $\mu_*-\Delta/2$.
+The wrong classification probability per arm is at most $e^{-Y/(2k)}$.
+Independence and the binomial tail bound
+$\Pr(Z\ge r)\le(e\E Z/r)^r$ for $r\ge\E Z$ imply, except with
+probability at most $2e^{-c a_j Y}$, that at least
+$3a_j k/4$ optimal arms are high and at most $k/16$ suboptimal arms
+are high. In the first bound apply the tail inequality to the number
+of mistakes among the actual optimal arms.
+At least $\min(3a_j k/4,3k/16)$ optimal arms survive. This gives
+the required fraction at the next size. Until $a_j$ saturates,
+the error exponents grow geometrically. Thereafter at most
+$O(\log(eY))$ terms of order $e^{-c'Y}$ remain. The final comparison
+fails with probability at most $2e^{-Y/4}$ given a surviving optimum.
+Summing gives $C e^{-c''z}$, proving the parameter-free assertion.
+For constant failure probability this gives a budget of order $L/\rho$.
+
+\subsection{Constant error with any number of rounds}\label{sec:constbai}
+
+Use brackets $q=1,2,4,\ldots$ up to $1/\rho$,
+all run in parallel. Set $d_q=\sqrt{\rho q}/8$.
+For the largest $q\le1/p$, we have $q>1/(2p)$ and $d_q\le\Delta/8$.
+This bracket, called correct in the argument, starts with
+$\lceil C q\rceil$ arms, as does every other bracket of scale $q$.
+It has an optimum except with probability $e^{-C/2}$.
+
+For a bracket use the increasing block schedule in
+Section~\ref{sec:upper} with $u=q$.
+Write its successive precisions as $b_1,\ldots,b_J$, the reversed
+$H_i$ before rounding. At stage $j$ take
+$\lceil A b_j/d_q^2\rceil$ \emph{fresh} pulls of each remaining arm.
+Except at the last stage, retain the best
+$\lceil \lceil Cq\rceil e^{-2b_j}\rceil$ arms, or all if fewer remain.
+In the correct bracket, conditional on having an optimal arm,
+a specified optimum scores above $\mu_*-\Delta/2$ and fewer than
+the retention count of suboptimal arms score as high, except with
+probability at most $C' e^{-c A b_j}$. This follows by Hoeffding
+for that optimum and Markov for the suboptimal count.
+The conditional errors sum to a small constant uniformly in $R$.
+At the final stage the probability that any surviving mean in
+\emph{any} bracket misses its true mean by more than $d_q$ is small
+by a union bound over dyadic $q$, using $b_J=\La_1(q)$.
+Return the arm with largest final estimate minus its $d_q$.
+On these events the correct bracket supplies a lower confidence
+bound above $\mu_*-\Delta$ and all bounds are valid.
+
+The cost per bracket is $O(\rho^{-1}\La_R(q))$.
+For the retained fraction use
+$\sum_{j<J} e^{-2b_j} b_{j+1}=O(1)$,
+and for rounding use $\sum_j b_j=O(\log(eq))=O(q)$.
+Summing proves part 2. The constants can give failure at most $.01$.
+
+\paragraph{Unlimited-round amplification without a $\log H$ penalty.}
+The use of a median of tournament winners for setting a verification
+threshold also occurs in \cite[Appendix B]{verify}. Here we reuse the
+winners for a sequential vote. Run $h=\lceil C H\rceil$ independent
+constant-error searches and
+estimate each winner with a fresh block of $A/\rho$ pulls, accurate
+to $\sqrt\rho/8$ except with probability $.01$.
+Except with probability $e^{-ch}$, over $0.8h$ candidates are optimal
+and accurately measured. The median $m_0$ is then within $\sqrt\rho/8$
+of $\mu_*$. For these same candidates in order use new independent
+blocks of the same size. Give a $+1$ vote if the block mean exceeds
+$m_0-\sqrt\rho/2$, otherwise $-1$. Each vote classifies the candidate
+correctly with probability at least $.99$ since $\Delta\ge\sqrt\rho$.
+For each candidate start at zero, discard at $-1$ and return at $h$.
+Allow $4h$ blocks in total. Except with probability $e^{-c'h}$,
+fewer than $h/4$ votes are wrong, by conditional concentration.
+On this event a bad candidate cannot be returned and at most $h/4$
+optimal candidates can be discarded. A discarded walk uses at most
+one plus twice its errors in blocks. An unfinished walk uses at most
+$h$ plus twice its errors. Thus the cutoff cannot bind without an
+optimal return. This proves part 1 with product information.
+
+\subsection{High confidence with a fixed number of rounds}
+
+Here constants can depend on $R$.
+First take $R=1$. For bracket $q$ of Section~\ref{sec:constbai}
+sample $\lceil C H q\rceil$ arms to accuracy $d_q$ using
+$\lceil A(H+\log(eq))/d_q^2\rceil$ pulls each.
+Selecting the largest lower bound works by a union bound and the
+probability of missing the optimal set in the correct bracket.
+The cost is $O(\rho^{-1}H L(H+L))$.
+
+For $R\ge 2$ start with $n_1=\lceil C H q\rceil$ arms in every
+bracket. We use increasing precisions $b_1,\ldots,b_R$,
+$b_1\ge 2,\ b_{j+1}\ge2b_j$, and
+$b_R\gtrsim_R H+\log(eq)$. Use fresh samples as before with a
+sufficiently large $A$ depending on $R$. After stage $j<R$, retain
+the best
+\[
+             \left\lceil n_1 e^{-2b_j}+4H/b_j\right\rceil
+\]
+or all if fewer remain. In the correct bracket we start with at
+least $2H$ optimal arms except with probability $e^{-cCH}$.
+Inductively suppose there are at least $2H/b_{j-1}$, with $b_0=1$.
+Except with probability $\le 2e^{-cAH}$ at least half of them
+score high and at most $n_1 e^{-2b_j}+2H/b_j$ bad ones do.
+Use the same threshold and binomial tail bound as in the
+parameter-free proof. In the second bound the ratio of expectation
+to the cutoff is at most $\exp(-(cA-2)b_j)$ and the cutoff is
+at least $2H/b_j$. Thus at least $2H/b_j$ optimal arms are retained.
+At the last stage use the largest lower confidence bound across
+all brackets. The union of all final failures has probability
+at most $\sum_q 2n_1\exp(-2A b_R)$, which together with the
+preceding errors is at most $\delta$ for suitable constants.
+The use of fresh observations at each step is important here.
+
+The cost at bracket $q$, divided by $H/\rho$, is at most a constant
+depending on $R$ times
+\begin{equation}\label{eq:sched}
+ b_1+\sum_{j<R}\left(
+     b_{j+1}e^{-2b_j}+\frac{b_{j+1}}{q b_j}
+                       +\frac{b_{j+1}}{qH}\right).
+\end{equation}
+If $q\le H^R$ take $u=(qH)^{1/R}$ and
+$b_j=2^j[\log(eH)+u^j/q]$.
+Then $b_R\gtrsim_R H+\log(eq)$, $b_{j+1}/b_j\le 2u$,
+$b_{j+1}\lesssim_R H$, and the first sum of exponential terms
+is bounded. Summing \eqref{eq:sched} over these dyadic brackets
+costs $O_R(\log^2(eH)+H^{1/R})=O_R(H^{1/R})$ since
+$\sum_q q^{-1+1/R}=O(1)$ over powers of two.
+For $q>H^R$ put $b_R=2^R(H+\log(eq))$ and
+$b_j=2^j\La_{R-j}(H+\log(eq))$ for $j<R$.
+Then $b_{j+1}\le2^{j+1}\exp(b_j/2^j)$.
+The exponential terms are bounded and the terms with $q$ in
+the denominator sum to $O_R(1)$ over these brackets.
+The remaining first terms sum to
+$O_R(L\La_{R-1}(H+L+1))=O_R(L\La_R(1/\rho)+H^{1/R})$.
+For the last step split at $H=L^{2R}$. Below that threshold the
+logarithm of $H+L+1$ is $O_R(\log(eL))$. Above it,
+$L\log(H+L+1)\lesssim_R H^{1/R}$.
+This gives the upper bound in part 3.
+
+\paragraph{Why high confidence costs an additional power.}
+We use a second change of law for identification.
+Take the Bernoulli instance with mark probability $p$, signed
+mean $\sqrt{x}$ on marked arms and zero on others, where
+$p x=4\rho$. Under the true law an arm with observed sign sum
+$S_t$ after $t$ pulls has posterior odds of being marked
+$p L_t/(1-p)$. This remains true given all data through the
+end of a batch, by factorization. A comparison law may
+\emph{force} an arm to be unmarked at a batch boundary,
+revealing its status then. Under the true law reveal this status
+at the same rule for deciding to force. Under the comparison law
+assign it to be unmarked with probability one, then take fair
+samples from it in later batches. Until forced, simulate an arm's
+data with the original mixture law. This defines a valid pair of
+transcript laws including those status reveals, which the learner
+never sees. On any realized history, statuses of unrevealed arms
+remain conditionally independent with the stated odds.
+Thus the divergence from the comparison to the true law is the
+comparison expectation of the sum, over newly forced arms, of
+\begin{equation}\label{eq:force}
+   \log(1+p L_t/(1-p)).
+\end{equation}
+All other conditional kernels agree. Always force the named arm at
+the end if needed. Then the divergence must be at least $H$ by
+data processing, since the comparison always outputs a bad arm.
+
+Let $p=1/2$, $x=8\rho$. For analysis one can generate an independent
+latent mark and potential sequence for every arm under the comparison,
+using the sequence only up to the instant the arm is forced.
+For an unforced arm, write $W_t$ for the sum of the signs seen minus
+their mean conditional on that original mark, up to $t$.
+At forcing, \eqref{eq:force} is at most
+$C(1+xt+\sqrt{x}|W_t|)$ since $\log L_t\le\sqrt{x} S_t$.
+At any batch boundary the sum over arms of the expected squares
+of their stopped centered sums is at most $B$ by the martingale
+isometry, including pulls only up to forcing.
+This uses conditional independence given the original marks and
+predictable sampling.
+
+Put $w=(c_1H)^{1/R}$ with $c_1$ small.
+If $w<2$, \eqref{eq:baibase} suffices for the additional power.
+Before batch $j$ force every unforced arm due to reach cumulative
+depth at least $w^j/x$ after this batch. At most $Bx/w^j$ arms
+are so forced, each with prior depth $t<w^{j-1}/x$ and $t=0$
+in batch one. The constant and linear terms cost $O(Bx/w)$ in
+total. Indeed an arm newly forced at $j$ is allocated at least
+$w^j/(2x)$ new samples. Charge that batch only. By Cauchy--Schwarz the centered term in batch $j\ge2$ costs
+at most $C\sqrt{x}\sqrt{(Bx/w^j) B}=C Bx/w^{j/2}$ in expectation.
+The terminal force, if needed, costs at most
+$C(1+c_1H+\sqrt{xB})$ by the same isometry.
+Consequently $H\le C Bx/w+C(1+c_1H+\sqrt{xB})$.
+For large enough $H$ this gives $B\gtrsim_R H^{1+1/R}/\rho$.
+Bounded $H$ is already covered by \eqref{eq:baibase}.
+
+\paragraph{One round must pay this cost at many scales.}
+It remains to show $B\gtrsim H^2 L/\rho$ for $R=1$, $H>L$.
+Assume $B\le H^2L/\rho$, so $\log(eB)\lesssim H$.
+Use each dyadic scale from \eqref{eq:baibase} in turn.
+Force in advance all arms receiving at least $c_2 H/x$ pulls.
+The allocation has a common distribution across scales, and the
+divergence charge for this step is at most
+$2p\,\E\#\{i:T_i\ge c_2H/x\}$.
+If the selected arm has fewer pulls, the expected additional cost is
+at most
+\[
+   C(1+c_2 H+\sqrt{c_2 H\log(eB)}).
+\]
+Indeed each shallow centered sum conditional on the allocation and
+its original mark is sub-Gaussian with variance proxy $c_2H/x$.
+Bound the maximum absolute value over at most $B$ sampled arms.
+An unsampled arm costs at most a constant. With small enough $c_2$
+this is at most $H/2$ for large $H$.
+Hence each scale requires $2p\,\E\#\{i:T_i\ge c_2Hk\}\ge H/2$.
+As $p=4\rho k$, summing over dyadic $k$ costs at most
+$C\rho B/H$ on the left and at least $cHL$ on the right.
+This completes the proof of Theorem~\ref{th:bai}.
+\hfill$\square$

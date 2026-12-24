@@ -1,0 +1,106 @@
+\section{An individual cap at high confidence}\label{sec:highcap}
+
+\begin{theorem}\label{th:highcap}
+In the channel experiment let $0<\delta\le1/4$ be the bound on each
+error. Write $H=\log(1/\delta)$, $b=B\wedge(MT)$,
+$n=b/H$, $v=1\vee(n\wedge(M/H))$ and
+$\lambda_H=T\wedge \log(e\max\{1,n/T\})$.
+The minimax separation is of order
+\[
+ 1\wedge r,\qquad
+ r= \frac{\La_1(v)\La_R(v)}{n}
+                  \ \vee\ \frac1{T\lambda_H}.
+\]
+For a population and a common quota as in Corollary~\ref{cor:equal},
+it is of order $1\wedge[(n\log(e\max(1,n)))^{-1/2}
+\vee1/(T\lambda_H)]$.
+\end{theorem}
+
+\begin{proof}
+Theorem~\ref{th:delta} gives the first term by inversion, as after
+\eqref{eq:roundmin}, using a sufficiently small constant separation
+when $n$ is bounded. For the cap term assume $n\ge T$, otherwise
+the first term dominates it. Use the construction of
+Section~\ref{sec:cap} with degree $d=T\wedge\lceil\log(en/T)\rceil$.
+Lemma~\ref{lem:transfer} bounds divergence by an arbitrarily small
+constant times $H$, taking $A$ large. If the roster is finite
+then $M\ge b/T\ge H$ and the probability that fewer than half
+violate at the specified magnitude is at most
+$2^M(.01)^{M/2}\le\delta$. Thus any successful test has divergence
+at least $cH$ by binary data processing, a contradiction.
+For equal allotments in the population the additional lower bound
+is $\Omega(1\wedge H/N)$ at $N$ people, by using a rare group of
+fixed-size violations which can be missed with probability
+greater than $\delta/(1-\delta)$.
+Optimizing exactly as in Corollary~\ref{cor:equal}, with $n$ replacing
+$B$, proves the common-quota lower bound.
+
+We detail the upper bound as the finite roster requires the cap to
+hold over all repetitions of the procedure.
+Any constant-error design in Theorem~\ref{th:cap} can be made to
+have any smaller \emph{fixed} error by parallel repetition, losing
+only a constant factor in separation. Divide the total budget and
+the cap by the repetition count, using fresh independent measurements
+on a fixed roster or new people in a population. The loss in
+effective budget and cap is a fixed factor. Bounded budgets or caps
+are handled by increasing constants. A common-quota design uses the
+same quota for every person in all population repetitions and need
+not spend any residual budget.
+
+We may assume $r$ sufficiently small, hence $n,T$ large.
+Take $h=\lceil C_0H\rceil$. For the population run $h$ independent
+constant-error tests with budgets $\lfloor b/h\rfloor$ on fresh people,
+keeping the original individual cap or the smaller batch budget.
+Use majority vote. The order for each test in Theorem~\ref{th:cap}
+is bounded above by a constant times $r$. Indeed changing $n$ by
+a fixed factor changes the logarithms by bounded factors uniformly
+over all iterates. When $T$ exceeds the divided budget the individual
+term becomes order $1/n$. The equal-quota result follows in the
+same way from Corollary~\ref{cor:equal} by using disjoint panels with
+the same quota.
+
+For a finite roster put $h'=\min(M,h)$ and take $\rho=C_1 r$.
+If $M\le h$ or $M\rho/h\le1$, run the top-$h'$ test of
+Theorem~\ref{th:delta} with
+$\lceil C H\log(eM/h')/(M\rho)\rceil$ readings per person.
+It is needed only if at least $M\rho/2$ of the total squared violation
+is on $h'$ people. Choose $C$ large depending on $C_0$ to cover the larger subset size.
+With $C_1$ large relative to both the cost
+is at most $b/2$ and the cap used per person is at most $T/2$.
+In fact $M\le b$ in these cases since $M\le h/\rho$ when $\rho\le1$
+and $r\ge H/b$. By increasing $C_1$, $M/b$ here is arbitrarily
+small. Also $\log(eM/h')\lesssim \La_1(v)$, so the nonrounded
+cost fits as well. The error is at most $\delta/2$ as before.
+If $M\le h$ this concludes the construction.
+
+For the remaining alternatives the clipped severities
+$Z_i=\min(F_i^2,M\rho/h,1)$ have mean at least $\rho/2$.
+Randomly partition the roster into $h$ groups of size
+$q=\lfloor M/h\rfloor$, ignoring the remainder.
+Except with probability $\exp(-c h)$, at least $\beta h$ groups
+have mean $Z_i$ of at least $\rho/8$, where $\beta=10^{-3}$.
+Otherwise some $\lceil(1-\beta)h\rceil$ groups have smaller means.
+For any specified such collection, the union samples at least
+$(1-\beta)M/2$ people uniformly without replacement. Normalize by
+$M\rho/h$. The mean normalized severity is at least $h/(2M)$.
+The multiplicative Chernoff lower-tail bound for the union gives
+$\exp[-(9/32)(1-\beta)h/4]$. The bound follows exactly as for
+independent samples by applying the mean-product inequality to the
+exponential factors. A union bound costs at most
+$\exp(h[-\beta\log\beta-(1-\beta)\log(1-\beta)])$, giving the claim.
+
+For each group independently use Theorem~\ref{th:cap} at error
+at most $\beta/10$, budget $\lfloor b/(8h)\rfloor$ and individual
+cap $\lfloor T/2\rfloor$, reduced to the group budget if needed.
+The effective group budget is of order $n$, since $b\le MT$ and
+$q\ge M/(2h)$. Its separation is at most a fixed multiple of $r$,
+using $q\asymp M/H$ and the population calculation above.
+Take $C_1$ large enough that $\rho/8$ exceeds this threshold.
+Reject if at least $\beta h/2$ groups reject or if the top-$h'$
+test rejects. Given the partition the group errors are independent.
+Under the null a binomial upper tail controls excessive rejections.
+Under the alternative a lower tail on the good groups controls too
+few. Both probabilities are at most $\exp(-c_\beta h)$.
+Taking $C_0$ sufficiently large fits the error budget.
+All tests can run in parallel, with no calls between groups.
+\end{proof}
