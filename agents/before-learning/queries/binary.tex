@@ -27,7 +27,7 @@ Gaussian field only on low-degree vertices. After those spins are
 summed out, the large diagonal of a Gram matrix drops out of the
 multilinear Hessian. The sparse submatrix estimate controls the columns
 where a large local field could interfere with this cancellation.
-\subsection{A deterministic block description}
+\subsection{A deterministic block description}\label{sec:spin-block}
 
 Fix a compatible prefix and the strategy tape. Write \(M\) for the
 symmetric matrix with observed signs on queried pairs and zeros
@@ -246,7 +246,7 @@ on the ball. The log marginal density of \(g\) in (A.2) has Hessian
 \]
 throughout that ball when \((3\ell)^{-1}\ge C_a+1\). Now choose
 \(\ell>0\) small enough for this and \(9\ell^2+3\ell\le r^2/2\),
-then \(\gamma,c_a\) as in Section 1. This finishes the choice of
+then \(\gamma,c_a\) as in Section~\ref{sec:spin-block}. This finishes the choice of
 constants.
 
 Let \(\bar\mu\) be the spin marginal after conditioning (A.2) on
