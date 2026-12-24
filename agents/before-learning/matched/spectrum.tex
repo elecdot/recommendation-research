@@ -1,0 +1,315 @@
+\section{How large can the benchmark be?}\label{sec:spec}
+
+Small absolute regret could simply mean that all feasible replacements
+have tiny gain. We give a population restriction that makes this
+issue quantitative. It also gives the unrestricted replacement
+lower bound with identical single-item laws.
+
+Put $p=m-1$ and let $\partial_s$ act on oriented $s$-sets
+by deletion of entry $i$ with sign $(-1)^{s-i}$.
+Thus $\partial_1$ sums entries. On increasing $p$-sets define
+\[
+ \psi_S(X)=\det[\one\{X_i=t\}-1/m]_{i\in S,\,1\le t\le p},
+\quad
+ \lambda=\max_{\partial_p v=0,\ \|v\|_2=1}
+                      \E\langle v,\psi\rangle^2,
+\quad
+ \alpha=p!/m^m .
+\]
+This is a second moment. Removing the mean of $\psi$ could
+discard a useful signal.
+
+\begin{theorem}\label{thm:lambda}
+For any report law every uniform-baseline replacement has
+absolute gain at most $\frac12\sqrt{mn\lambda/d}$.
+Suppose $1\le R\le n^p$ and restrict the marginal law of reports
+by $\lambda\le\alpha R$. Under the conditions of
+Theorem~\ref{thm:learn}, the minimax replacement regret in all
+three training designs is of order
+\begin{equation}\label{eq:spectral}
+       1\wedge\sqrt{nR/d}\wedge(n/N)^{1/4}\wedge\sqrt{d/N}.
+\end{equation}
+With at most $m-1$ probes, even reading both entries on each,
+the order is $1\wedge\sqrt{nR/d}$. Discovery keeps all the rates
+in Theorem~\ref{thm:learn}. The constants depend only on $m$.
+\end{theorem}
+
+\paragraph{Spectral calculation.}
+For an $m$-cycle $c$, set $c_j(S)=c(S,j)$, with zero on
+repeats. Alternation gives $\partial_p c_j=0$ and
+$\sum_j\|c_j\|_2^2=m\|c\|_2^2$. Expanding the centered determinant,
+\[
+     |\langle c,w\rangle|
+     =\left|\sum_j\E[(Y_j-1/2)\langle c_j,\psi\rangle]\right|
+     \le\tfrac12\sqrt{mn\lambda}\|c\|_2.
+\]
+Here Cauchy--Schwarz applies first in expectation and then over
+$j$. For the uniform capacity $\|c\|_2\le1/\sqrt d$.
+This also bounds the range of attainable gains by twice the
+oracle bound, giving the new upper bound even without
+telling the learning rule $R$.
+
+Write $D=\partial_m$ and $P$ for projection onto $\ker\partial_p$.
+The complete-simplex identity
+$DD^\top+\partial_p^\top\partial_p=nI$ follows by counting
+$n-p$ upper and $p$ lower diagonal terms. The off-diagonal
+terms from a single replacement cancel. Since $\partial_pD=0$,
+$DD^\top=nP$. This is the complete-skeleton Laplacian
+calculation \cite{lap}. Setting $h=D^\top\psi$, the value
+$h_F^2$ indicates all symbols occur on $F$, by expansion of
+the determinant with final column one. Hence
+\[
+ \lambda=n^{-1}\|\E hh^\top\|_{\rm op}
+ \le n^{-1}\E\prod_a |C_a|\le n^p/m^m .
+\]
+Thus the largest $R$ includes all laws.
+
+Under item exchangeability $\E\psi\psi^\top$ is of the form
+$(u-pv)I+v\partial_p^\top\partial_p$. Indeed its diagonal
+is constant $u$. Entries vanish when one set has at least two
+items outside the other, by a sign-reversing transposition of
+those two items. For sets with $p-1$ shared items put the common
+items first in identical order. Their second moment is one
+number $v$. Orienting the two lists in increasing order produces
+exactly the two deletion signs. Testing on $D e_F$ with squared
+length $m$ now gives
+\[
+  \lambda=\Pr(\text{all reports on a given }m\text{-set differ})/m .
+\]
+In particular the oracle is worth at most $O_m(n^{-p/2})$
+under exchangeable reports. Under independent uniform reports
+$\E\psi\psi^\top=\alpha I$, by integrating any unshared
+centered row. This law already yields all discovery lower bounds.
+Exchangeability of the \emph{joint} report and outcome table
+would force $w=0$ by swapping two rows.
+\subsection{A dense family that forces replacement regret}\label{sec:dense}
+
+A lower bound for generic noisy tensor estimation need not apply
+to decisions here. First, the observations must come from a single
+joint law on a person's table. Second, even a large error can lie in
+the row space of $\partial$ and have no effect on any feasible choice.
+We build a joint law with many free signs that can all be exploited
+simultaneously by an exactly matched replacement.
+
+Take $p$ disjoint groups $A_1,\ldots,A_p$ and a final
+group $B$, in this order. Each $A_k$ has $l$ blocks, each with $a$
+copies of each of two orientations $\xi=\pm1$. For
+$1\le l\le\lfloor n/(4p)\rfloor$ take $a=\lfloor n/(4pl)\rfloor$.
+In $B$ put $b=\lfloor n/4\rfloor$ pairs of opposite orientations,
+and assign all leftover items to $B$ as unpaired items.
+For each person draw an independent uniform report for each
+triple $(k,h,\xi)$, copying that report to all $a$ items of
+this type. Give each item in $B$ an independent uniform report.
+For fixed $(k,h)$ write $X_{kh,+},X_{kh,-}$ for its two reports.
+Take $S_{kh}$ to be the sign of
+$\one\{X_{kh,+}=k\}-\one\{X_{kh,-}=k\}$, breaking ties
+independently by a fair sign. These signs are independent and fair,
+and conditioning gives
+\begin{equation}\label{eq:sign}
+ \E[S_{kh}\mid X_{kh,\xi}=t]=\xi(\one\{t=k\}-1/m).
+\end{equation}
+Let $r=l^p$, $L=br$ and let $\theta_{j,H}$ be $L$ freely chosen
+signs indexed by pairs $j\le b$ and $H\in[l]^p$.
+For each $j$ we will use a function $f_j(S)\in[-1/4,1/4]$ with
+\begin{equation}\label{eq:chaos}
+ \E[f_j(S)\mid S_{1h_1},\ldots,S_{ph_p}]
+   =\delta\theta_{j,H}\prod_{k=1}^p S_{kh_k},
+ \qquad \delta\le 3^{-p/2}/(4\sqrt r),
+\end{equation}
+odd under flipping any whole group of signs.
+Outcomes are zero unless the item's report is 1. On that event
+use conditionally independent fair coins except that an item
+in pair $j$ of $B$ uses mean $1/2+\xi f_j(S)$. The tie
+randomization is part of the latent table generation.
+The marginal law of each single complete record is identical
+over items and parameters. The full report law is common
+to the family and can be revealed.
+
+Any $p$-set repeating one base variable has $\psi_S=0$.
+The remaining sets form blocks indexed by unordered lists of
+the base variables. Within each block the minors agree up to
+sign. Different blocks are orthogonal by a missing centered row.
+Each block has size at most $a^p$ and diagonal $\alpha$. Hence
+$\lambda\le\alpha a^p$.
+
+\paragraph{Existence of the simultaneous biases.}
+Write $\chi_H=\prod_k S_{kh_k}$. For
+$U=\sum_H u_H\chi_H$, orthogonality gives
+$\E U^2=\|u\|_2^2$ and
+$\E U^4\le3^p\|u\|_2^4$.
+For the latter, condition on the last $p-1$ groups, write the sum as
+$\sum_h S_{1h}U_h$, and bound its conditional fourth moment by
+$3(\sum_h U_h^2)^2$ by expansion. Apply Cauchy--Schwarz to
+each $\E U_h^2U_k^2$ and induct from $p=0$.
+This is a form of the multiple Khintchine inequality
+\cite{khintchine}. Interpolation gives $\E|U|\ge3^{-p/2}\|u\|_2$.
+The compact convex image
+$\{(\E f\chi_H)_H:\|f\|_\infty\le1/4\}$
+therefore has support function at least
+$3^{-p/2}\|u\|_2/4$ in every direction. It contains the Euclidean
+ball of this radius, by separation. This supplies the required moments
+$\delta\theta_{j,H}$. Antisymmetrizing over the two possible signs
+of each group preserves all these moments and the bound on $f$.
+Given one sign from each group, the conditional mean is odd in each
+of those signs, proving \eqref{eq:chaos}.
+
+\paragraph{What placement can earn.}
+At $f_j=0$ the conditional expected outcome column equals
+half the first indicator column, so $w^0=0$ entrywise.
+A missing probe group integrates any change to zero by oddness.
+A changed set thus has one item from each $A_k$ and one paired
+item of $B$. The probe moment from \eqref{eq:sign} is
+$\E[S_{kh}\one\{X_{kh,\xi}=t\}]=\xi(\one\{t=k\}-1/m)/m$.
+Expanding the determinant in the outcome column, using
+\eqref{eq:chaos} and independence between groups, gives
+\begin{equation}\label{eq:tilt}
+ w_F=m^{-(m+1)}\delta\theta_{j,H}\xi_B\prod_k\xi_k .
+\end{equation}
+Indeed after factoring out the orientations, the probe
+matrix is $(I-\one\one^\top/m)/m$, with determinant $m^{-m}$.
+The terminal report equals 1 with probability $1/m$.
+
+The sign pattern of \eqref{eq:tilt}, extended by zero off these sets,
+is itself a cycle. Fix all but one item. Either there is no completion
+or all completions cancel in opposite-orientation pairs.
+Thus the best replacement can choose $c_F$ equal to that pattern
+divided by $d$. Each hidden sign affects the same $M=2(2a)^p$ sets.
+The fraction $LM/d$ is bounded below by a positive constant depending
+only on $m$, since $la\ge n/(8p)$ and $b\ge n/8$.
+Given any learned feasible $c$, average $d c_F\xi_B\prod_k\xi_k$
+over the $M$ sets for each sign. The average lies in $[-1,1]$.
+Rounding to a sign, with arbitrary ties, makes a mistake only when
+the corresponding regret contribution is at least
+$m^{-(m+1)}\delta M/d$. Consequently the expected regret is at least a
+constant times $\delta$ times the expected fraction of sign mistakes.
+
+\paragraph{What one record can reveal.}
+Draw the $L$ hidden signs uniformly and independently once for
+the population. Information can enter only if the probes visit
+one block per group and the terminal item is paired in $B$
+with report 1. Conditional on any path and the previous people,
+the selected signs in different groups are independent given
+their respective reports. The other signs remain independent
+fair signs. Indeed after fixing the private randomization, path
+consistency involves only the reports on that path.
+Thus \eqref{eq:chaos} and \eqref{eq:sign} give a bias
+$\delta\theta_{j,H}$ times the orientation and a product of
+bounded factors. It has magnitude at most $\delta$.
+The divergence from the reference law is at most $4N\delta^2$,
+by the chain rule and the Bernoulli bound. This also bounds the
+mutual information between the signs and the data. Independence
+of the signs implies that the sum of their individual mutual
+informations with the data is no larger. By Pinsker's inequality
+for the posterior of each sign, the mean probability of a sign error
+is at least $1/2-\sqrt{2N\delta^2/L}$.
+
+Choose $\delta=c_m\min(r^{-1/2},\sqrt{nr/N})$ for sufficiently small
+$c_m>0$. The mean error stays bounded below by a positive constant.
+Choose $l$ by taking the ceiling of the $p$th root of
+\[
+           r_*=\max\{n^p/R,\min(\sqrt{N/n},n^p)\}
+\]
+and clipping at $\lfloor n/(4p)\rfloor$. Then $r\asymp_m r_*$
+and $a^p\le R$, including at the upper clip where $a=1$
+for sufficiently large $n$. Substituting for $\delta$ gives
+\eqref{eq:spectral}. When $R=1$ the reports are independent
+uniform, so even for this one fixed known law the minimax
+replacement rate is $\sqrt{n/d}\wedge\sqrt{d/N}$ up to
+constants depending on $m$. For $R=n^p$ we obtain the remaining
+depth-$m$ assertion of Theorem~\ref{thm:learn}.
+
+For the lower bound at depth $m-1$ take $r\asymp_m n^p/R$
+by the same rounding, $\delta=c_m/\sqrt r$, and the same
+function $f$ for every pair with all moment signs positive.
+In two worlds draw a \emph{single} sign $H_0$ per person with
+conditional positive probability $1/2\pm f(S)$. Use paired
+outcomes $\one\{X_i=1\}(1+\xi_i H_0)/2$ and leave all other
+entries unchanged. Every complete subset of $m-1$ items has
+the same law in both worlds. If it sees any of these paired
+items it misses a probe group, making $H_0$ fair given its reports
+by oddness. Other outcomes are independent noise given their
+reports. The objective in \eqref{eq:tilt} uses one outcome per
+term and hence is unchanged up to a global sign. The two
+objectives cancel for any common decision, yet each optimum
+has the asserted order. This concludes both theorems.
+\hfill$\square$
+
+\subsection{Scope of the population comparison}
+
+The spectral restriction is a worst-case class description.
+Two laws with the same $\lambda$ need not offer the same
+improvement. Suppose $m$ divides $n$. With probability
+$\rho=p!/n^p$ use a fixed balanced assignment with a uniform
+permutation of its symbols. Otherwise assign every item the
+same random symbol. The active $hh^\top$ is fixed, with trace
+$(n/m)^m$. Thus $\lambda=\rho(n/m)^m/n=\alpha$ just as for
+independent uniform reports. But every possible gain is at most
+$\rho$, since inactive tables permit no movement.
+This is smaller than the order $n^{-p/2}$ attainable with
+independent uniform reports. Even the same single-item
+marginals and spectral parameter can leave different room
+for changes.
+
+At the opposite extreme, the preceding lower construction can
+be mixed half and half with the independent report and conditionally
+fair reference. This gives full support on all binary tables
+obeying the gate, without changing any rate. The reference adds
+zero objective, the spectral cap is preserved by convexity and
+the divergence bound survives by joint convexity conditional on
+each preceding history.
+
+\subsection{Beyond a uniform baseline}
+
+Let $L_0=(n)_m=n!/(n-m)!$. Suppose the specified baseline is
+known and at each distinct-report prefix $h$, for each ordered
+list $i$ without repeats,
+\[
+                 a/L_0\le p^0_h(i)\le b/L_0,\qquad
+                       0<a\le1\le b .
+\]
+Here $a,b$ are coverage constants. At $T=m$ the feasible set of
+replacement cycles contains $a\mathcal C_U$ and is contained
+in $b\mathcal C_U$, by the separate capacities in
+\eqref{eq:baseline}. Consequently Theorems~\ref{thm:learn}
+and \ref{thm:lambda} keep their orders, with extra dependence on
+$a,b$, when this baseline replaces the uniform rule in the
+deployment and training requirements.
+
+For training that must match the baseline, sample the baseline
+itself, use $V/(L_0 p_h^0(i))$ on distinct-report prefixes
+and zero otherwise. The altered observation is bounded by
+$1/(2a)$ and gives the correct \emph{uniform-list} expectation
+after multiplication by any function of the queried set, by
+cancellation of path probabilities. All replacement upper bounds
+and the precommitted discovery bound follow as before. The
+squared term in the fitting objective is evaluated over the
+known uniform law on sets. It is not estimated from the
+possibly nonuniform sample of sets. In the sparse discovery
+lower bound each informative path now has mass at most $2b/L_0$
+by alternation.
+
+For the dense lower bound the oracle earns at least $a$ times
+the original optimum. The expected reward of any learned choice
+is at most $b$ times the original optimum times
+$\sqrt{8N\delta^2/L}$, with $L$ the number of hidden signs.
+Indeed each signed average used to round a coordinate is now
+bounded by $b$. Given the data its expected signed contribution
+is at most $b$ times the magnitude of the posterior sign mean.
+Average these magnitudes and apply Pinsker and the same
+information bound. Choose the constant in $\delta$ small enough.
+The two-world argument at depth $m-1$ only uses the lower inclusion.
+These coverage conditions are sufficient. Sampling a uniform
+unordered pair and sorting it in a fixed strict order already
+shows why a lower bound on the unordered set probabilities alone
+is insufficient.
+
+Even full support can fail to give a vanishing replacement
+benchmark under exchangeable reports. Let $m=2$ with independent
+fair reports and only $Y_2=X_2 X_3$ nonzero.
+With probability $1/2$ the baseline draws a uniform ordered
+pair, otherwise it chooses uniformly among $12,23,31$.
+In this second component only, reverse the triangle following
+a first yes. The replacement matches and gains
+$\E[(X_3-X_1)X_2X_3]/6=1/48$.
+The lower coverage constant is $1/2$, but the upper coverage
+constant grows with the catalog.

@@ -1,0 +1,90 @@
+\section{What is lost between decision and evaluation?}
+
+In many experiments the decision maker sees more than a score
+uses. A search rule can remember whom it queried, while the
+evaluation compares the sequence of answers. A user--item
+matrix with identities still attached can retain some of the
+information this evaluation discards. These distinctions concern
+what the procedure reads, what the log retains and what the score
+actually uses.
+
+Suppose someone has met three people and recorded yes or no
+on each. Choose one uniformly, then move clockwise around the
+three after yes and counterclockwise after no. Compare with the
+rule exchanging the two directions. For each possible table,
+the two rules produce the same ordered answer distribution.
+Indeed, a repeated answer is unchanged by swapping the two
+corresponding names, and the swap exchanges the two rules.
+Yet if the answers are yes, yes, no and only one yes is
+reciprocated, the probability of finding mutual interest can
+differ by two thirds. The directions can be fixed before
+consulting any of the three records. Learning which direction
+to prefer in a population requires other information.
+
+The requirement in this paper is equality of laws on every
+table. It is stronger than equality after averaging over people
+with a specified distribution. It is also stronger than equality
+on one selected table. On the single table $(0,0,1)$ the lists
+$13$ and $23$ give the same word with different first items.
+If policies could inspect the table in advance, they could
+always start at opposite members of a pair known to have equal
+answers. Neither argument applies to a rule which must act
+before seeing the answers and must work on every table.
+
+We ask what changes remain feasible, how much they can move a
+specific result and how a learner can discover them.
+Theorem~\ref{thm:flow} reduces the first possible difference
+to a linear program on sets of only $m$ items, where $m$ is
+the report alphabet size. In the binary case one reverses
+directed cycles of query mass. A baseline always placing the
+higher item first in a fixed strict order is rigid, even if it
+samples the unordered pair at random.
+Theorem~\ref{thm:mass} computes exactly how much probability
+can move inside each answer class. Theorems~\ref{thm:learn}
+and \ref{thm:lambda} distinguish the data needed to learn a
+large contrast from the data needed for replacement, and bound
+the size of the opportunity itself. Finally Section~\ref{sec:app}
+tests policies chosen without the focal answers on three fixed
+archives, and asks whether a scoring rule using a single
+additional feature already detects a difference.
+
+\paragraph{Antecedents.}
+Treating complete deterministic policy trees and tables as the
+actions of two players gives the indistinguishability criterion
+of Hillas and Liu \cite[Definition 8]{hillas}. In a generic
+signal matrix the observable linear functionals are exactly in
+the row span. The associated optimization over two hidden
+distributions is finite linear programming duality.
+The benchmark-symmetry argument of Rowe and Vose
+\cite[Theorem 3]{rowe} already proves the three-item example
+by taking a singleton benchmark and a transposition separately
+for each table. Determinantal identities are also classical
+\cite{procesi}. Our question requires the feasible \emph{sizes}
+of the changes under sequential information constraints,
+including the capacities of a fixed policy.
+
+The statistical upper bounds use completion and bandit arguments
+with known precedents. The lower bounds need one joint law for
+all outcomes and reports, even under adaptive inspection.
+For example, the packing construction in
+\cite[Lemma 28]{ghadermarzy} stacks a matrix under a restriction
+on the available side length. The family here has up to order
+$\binom{n}{m}$ independent signs and preserves their relevance
+after projecting onto feasible decisions.
+In reciprocal recommendation, Vitale et al.\ \cite{vitale}
+already study sequential searches of fixed bilateral preferences.
+Yang et al.\ \cite[Figure 4]{yang} exhibit conventional metrics
+that can agree after exchanging known hits while reciprocal
+metrics change. Here the policy pair must be specified without
+access to the focal responses and must protect the entire answer
+law for any possible values of those responses.
+
+\paragraph{A distinction about the first position.}
+The onset concerns one-position marginal probabilities.
+With four symbols and four items, take $12$ or $21$ with equal
+probabilities. If the answers differ, both policies then choose 3.
+When they coincide let one policy choose 3 after $12$ and 4
+after $21$, and the other exchange those choices.
+All report words have the same probabilities on every table.
+Yet the action after a particular identity history can be
+different already at step three.

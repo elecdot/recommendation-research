@@ -7,7 +7,9 @@ The researcher makes $m$ distinct queries per person. Each query
 reveals its report and the last one also yields the separately
 measured outcome $Y_{I_m}$. The researcher can use all earlier people
 and the reports so far on the current person to choose the next unused
-item. All chosen identities are known. Deployment sees reports only.
+item. The researcher sees all queried identities. A deployed policy sees
+its own choices and the corresponding reports. The protected score
+can use the ordered reports only.
 Throughout this section $n\ge m+1$.
 
 We study two objectives for a new person from the same population.
@@ -73,56 +75,75 @@ incur large constants, including factorials.
 \subsection{What one person's record estimates}\label{sec:face-est}
 
 Choose $F$ of size $m$ and order it uniformly. Let $\sigma$ be
-the sign of the order relative to increasing order. The observation
+the sign of the order relative to increasing order, $h$ the first
+$m-1$ reports and $\epsilon_h$ as in Theorem~\ref{thm:flow}.
+Center the report columns of the determinant at $1/m$ and the
+outcome column at $1/2$. Denote the resulting determinant array
+by $\widetilde w(x,y)$ and its mean by $\widetilde w$. This change
+does not affect any cycle contraction, because a constant column
+contributes zero. Use the statistic
 \[
- V=m!\,\sigma\,Y_{I_m}
-       \prod_{k=1}^{m-1}\one\{X_{I_k}=k\}
+                 V=\sigma\epsilon_h(Y_{I_m}-1/2).
 \]
-has conditional expectation $w_F$ by expansion of the determinant.
-Thus a single outcome suffices. For uniform independent sets across
-people, use the entrywise estimates
+It has conditional expectation $\widetilde w_F$ given $F$ and
+absolute value at most $1/2$. Indeed the centered report minor in
+the queried order is $\epsilon_h/m$. For the standard prefix
+$1,\ldots,m-1$ its determinant equals
+$\det(I-\one\one^\top/m)=1/m$. The possible centered rows sum
+to zero, so swapping the missing symbol with an included one
+reverses the sign. Repeated symbols give zero. Given the terminal
+item, a permutation of the earlier items changes both parity
+factors together. Averaging over the $m$ terminal possibilities
+now gives the expansion in the last column.
+
+For independent uniform sets across people use the entrywise estimates
 $\widehat w_F=dN^{-1}\sum_{s=1}^N\one\{F_s=F\}V_s$.
-The variance is at most $(m!)^2 d/N$.
-Optimizing for $\widehat w$ in place of $w$ incurs regret at most
-twice the expected supremum of $|\langle c,\widehat w-w\rangle|$.
-For $\mathcal C_U$ this gives $O_m(\sqrt{d/N})$ by averaging absolute
+The variance is at most $d/(4N)$.
+Optimizing for $\widehat w$ incurs regret at most
+twice the expected supremum of
+$|\langle c,\widehat w-\widetilde w\rangle|$.
+For $\mathcal C_U$ this gives $O(\sqrt{d/N})$ by averaging absolute
 errors. For $\mathcal C_D$ the maximum absolute error suffices.
 Bernstein's inequality and a union bound give
-$O_m(\sqrt{d\log d/N}+d\log d/N)$ in expectation.
+$O(\sqrt{d\log d/N}+d\log d/N)$ in expectation.
 All objectives have bounded range.
 
 For better replacement at smaller sample sizes, let $\mathcal W$ be
-the convex hull of the arrays $w(x,y)$ for deterministic reports
-and binary outcomes. Linearity in the outcome column puts every
-population $w$ in this hull. There are at most $(2m)^n$ vertices, each
-bounded by one in absolute value. A nonzero determinant either
-selects a single outcome or a difference of two outcomes.
-Minimize empirical squared error for $V$ given $F$ over $\mathcal W$.
-With $P$ the joint sampling law and $P_N$ its empirical counterpart,
+the convex hull of the centered arrays for deterministic reports
+and binary outcomes. Affinity in the outcome column puts every
+population $\widetilde w$ in this hull. There are at most $(2m)^n$
+vertices with all coordinates bounded by $1/2$.
+Minimize over $u\in\mathcal W$
 \[
- \E\, d^{-1}\|\widehat w-w\|_2^2
- \le 2\E\sup_{u\in\mathcal W} |(P_N-P)(u_F^2-2V u_F)|
- \le C_m\sqrt{n/N}.
+          d^{-1}\|u\|_2^2-2N^{-1}\sum_{s=1}^N V_s u_{F_s}.
 \]
-The first inequality follows by empirical optimality after canceling $V^2$.
-The linear term takes its supremum on vertices, and $u_F^2$
-is a convex combination of pairwise products of vertex coordinates.
-Apply the bounded-variable maximal inequality to at most $(2m)^{2n}$
-such products and $(2m)^n$ linear terms. Taking the square root and
-using the uniform capacity gives the fourth root in the theorem.
+Its population version is a constant plus
+$d^{-1}\|u-\widetilde w\|_2^2$. Hence the minimizer satisfies
+\[
+ \E\,d^{-1}\|\widehat w-\widetilde w\|_2^2
+ \le 4\E\sup_{u\in\mathcal W}
+    \left|N^{-1}\sum_s V_s u_{F_s}-d^{-1}\langle u,\widetilde w\rangle\right|
+ \le C\sqrt{n\log(2m)/N}.
+\]
+The first step uses empirical optimality, and the second uses the
+bounded-variable maximal inequality over the vertices. Taking the
+square root and using the uniform capacity gives the fourth root
+in the theorem.
 
-This use of bounded products is closely related to
-max-norm matrix completion \cite{cai} and sign tensor completion
-\cite{ghadermarzy,onebit}. For $m=2$, the least-squares step can
-be relaxed to a polynomial-size semidefinite program. Each array
-$xy^\top-yx^\top$ has matrix max-norm at most two, by factoring
-through two columns of row norms at most $\sqrt{2}$. The ball of
-radius two is contained in $2K_G$ times the convex hull of rank-one
-sign matrices by Grothendieck's inequality \cite[Eq.~(2.3)]{cai}.
-Restricting to increasing pairs and repeating the finite-product bound
-therefore preserves the rate. The Gram matrix formulation bounds
-both sets of diagonal entries by two. For general $m$ we make no
-computational claim for fitting over $\mathcal W$.
+This is related to max-norm matrix completion \cite{cai}
+and sign tensor completion \cite{ghadermarzy,onebit}.
+Expanding a determinant into products already places the mean
+array in a scaled convex hull of sign tensors on increasing tuples.
+At $m=2$ the fitting step can be relaxed to a polynomial-size
+semidefinite program. Each centered array has form
+$xy^\top-yx^\top$ with $x,y$ of absolute coordinates at most
+$1/2$, hence matrix max-norm at most $1/2$ by factoring through
+two columns. The ball of radius $1/2$ is contained in $K_G/2$
+times the convex hull of rank-one sign matrices by Grothendieck's
+inequality \cite[Eq.~(2.3)]{cai}. Restricting to increasing pairs
+and repeating the finite-class estimate therefore preserves the
+rate. For general $m$ we make no computational claim for fitting
+over $\mathcal W$.
 
 \subsection{Adaptive discovery}
 
@@ -132,8 +153,8 @@ $\partial(p_+-p_-)=0$, and take $c=2(p_+-p_-)$.
 Positive and negative parts plus equal slack show this is onto.
 Each round draw a signed set $(F,e)$ according to $p$, query its
 items as in Section~\ref{sec:face-est} and use loss
-$\ell=(1-eV/m!)/2\in[0,1]$. The mean loss is
-$1/2-\langle c,w\rangle/(4m!)$.
+$\ell=(1-2eV)/2\in[0,1]$. The mean loss is
+$1/2-\langle c,w\rangle/2$.
 This is a linearly constrained bandit \cite{carlsson}.
 For completeness we give a short argument using the standard
 half-Tsallis regularizer \cite{tsallis}.
@@ -209,7 +230,15 @@ requires distinct first $m-1$ reports. For every such forced history
 Lemma~\ref{lem:last} bounds the probability of each ordered list by
 twice its uniform probability, since a swap changes the sign of
 the perturbation. This bound holds conditional on the previous people,
-for every table. Hence $\KL(P_F\|P_0)\le C N\delta^2/d$ for each $F$,
+for every table. Here the cap concerns the randomized rule
+conditional on past observations, without freezing its private
+randomness. For fixed observed histories the likelihood factors
+into the chance of action choices on those inputs and the table
+likelihoods of the observed answers. Hence the same conditional
+rule applies in both worlds.
+Summing over the orders ending in the designated item
+bounds informative exposure for a given set by $2/(md)$ per
+person. Hence $\KL(P_F\|P_0)\le C N\delta^2/d$ for each $F$,
 now in the forward direction. With the hidden index uniform, the mutual
 information is at most this bound. If a list of size $L$ succeeds with
 probability $s$, the entropy bound conditional on success or failure gives
@@ -225,130 +254,17 @@ Consequently the forward divergence bound just used holds after
 averaging over $F$, even without matching during collection.
 This average suffices for the same information argument.
 
-\subsection{A dense family that forces replacement regret}\label{sec:dense}
 
-A lower bound for generic noisy tensor estimation need not apply
-to decisions here. First, the observations must come from a single
-joint law on a person's table. Second, even a large error can lie in
-the row space of $\partial$ and have no effect on any feasible choice.
-We build a joint law with many free signs that can all be exploited
-simultaneously by an exactly matched replacement.
-
-Put $p=m-1$. Take $p$ disjoint groups $A_1,\ldots,A_p$ and a final
-group $B$, in this order. Each $A_k$ has $l$ blocks, each with $a$
-copies of each of two orientations $\xi=\pm1$. For
-$1\le l\le\lfloor n/(4p)\rfloor$ take $a=\lfloor n/(4pl)\rfloor$.
-In $B$ put $b=\lfloor n/4\rfloor$ pairs of opposite orientations,
-and assign all leftover items to $B$ as unpaired items.
-For each person draw independent fair signs $S_{kh}$,
-$1\le k\le p$, $1\le h\le l$. An $A_k$ item in block $h$ has
-report $k$ if $\xi S_{kh}=1$ and zero otherwise, and has outcome zero.
-Every $B$ item has report 1.
-Let $r=l^p$, $L=br$ and let $\theta_{j,H}$ be $L$ freely chosen
-signs indexed by pairs $j\le b$ and $H\in[l]^p$.
-For each $j$ we will use a function $f_j(S)\in[-1/4,1/4]$ with
-\begin{equation}\label{eq:chaos}
- \E[f_j(S)\mid S_{1h_1},\ldots,S_{ph_p}]
-   =\delta\theta_{j,H}\prod_{k=1}^p S_{kh_k},
- \qquad \delta\le 3^{-p/2}/(4\sqrt r),
-\end{equation}
-odd under flipping any whole group of signs.
-The outcomes in $B$ are conditionally independent coins, with
-mean $1/2+\xi f_j(S)$ for an item in pair $j$ and mean $1/2$ for an
-unpaired item.
-
-\paragraph{Existence of the simultaneous biases.}
-Write $\chi_H=\prod_k S_{kh_k}$. For
-$U=\sum_H u_H\chi_H$, orthogonality gives
-$\E U^2=\|u\|_2^2$ and
-$\E U^4\le3^p\|u\|_2^4$.
-For the latter, condition on the last $p-1$ groups, write the sum as
-$\sum_h S_{1h}U_h$, and bound its conditional fourth moment by
-$3(\sum_h U_h^2)^2$ by expansion. Apply Cauchy--Schwarz to
-each $\E U_h^2U_k^2$ and induct from $p=0$.
-Interpolation gives $\E|U|\ge3^{-p/2}\|u\|_2$.
-The compact convex image
-$\{(\E f\chi_H)_H:\|f\|_\infty\le1/4\}$
-therefore has support function at least
-$3^{-p/2}\|u\|_2/4$ in every direction. It contains the Euclidean
-ball of this radius, by separation. This supplies the required moments
-$\delta\theta_{j,H}$. Antisymmetrizing over the two possible signs
-of each group preserves all these moments and the bound on $f$.
-Given one sign from each group, the conditional mean is odd in each
-of those signs, proving \eqref{eq:chaos}.
-
-\paragraph{What placement can earn.}
-Relative to the law with $f=0$, only sets containing one item from
-each $A_k$ and one paired $B$ item have a change in $w_F$.
-A missing group integrates the change to zero by oddness.
-On such a set, indexed by $(j,H)$, direct expansion gives
-\begin{equation}\label{eq:tilt}
- w_F-w_F^0=2^{-p}\delta\theta_{j,H}\xi_B\prod_k\xi_k .
-\end{equation}
-The factors $2^{-p}$ come from requiring all selected $A_k$ items
-to report $k$. The reference $w^0$ is invisible to cycles. Indeed
-the determinant at the reference can be averaged row by row.
-Two items from the same $A_k$ have collinear rows even before
-averaging. With at most one per such group the rows are independent.
-In the resulting mean rows the final column is the sum of the other
-columns minus the constant $1/2$, so contraction with any cycle is zero.
-
-The sign pattern of \eqref{eq:tilt}, extended by zero off these sets,
-is itself a cycle. Fix all but one item. Either there is no completion
-or all completions cancel in opposite-orientation pairs.
-Thus the best replacement can choose $c_F$ equal to that pattern
-divided by $d$. Each hidden sign affects the same $M=2(2a)^p$ sets.
-The fraction $LM/d$ is bounded below by a positive constant depending
-only on $m$, since $la\ge n/(8p)$ and $b\ge n/8$.
-Given any learned feasible $c$, average $d c_F\xi_B\prod_k\xi_k$
-over the $M$ sets for each sign. The average lies in $[-1,1]$.
-Rounding to a sign, with arbitrary ties, makes a mistake only when
-the corresponding regret contribution is at least
-$2^{-p}\delta M/d$. Consequently the expected regret is at least a
-constant times $\delta$ times the expected fraction of sign mistakes.
-
-\paragraph{What one record can reveal.}
-Draw the hidden signs independently and uniformly once for the
-population. All reports are independent of this parameter.
-For the terminal outcome to give information the earlier queries
-must have probed one block per group and the final item must be
-in a pair of $B$. Otherwise a whole group of fresh signs was unseen
-and the conditional bias vanishes, or the outcome is deterministic
-or an unpaired fair coin. Adaptive query decisions add no information
-given the responses already supplied. More explicitly, conditional
-on the past, the random tape and a particular path, consistency of
-the path restricts only the signs read on it. Thus even on an
-adaptive path the bias at the informative step is exactly
-$\pm\delta\theta_{j,H}$ by \eqref{eq:chaos}.
-The divergence from the reference law is at most $4N\delta^2$,
-by the chain rule and the Bernoulli bound. This also bounds the
-mutual information between the signs and the data. Independence
-of the signs implies that the sum of their individual mutual
-informations with the data is no larger. By Pinsker's inequality
-for the posterior of each sign, the mean probability of a sign error
-is at least $1/2-\sqrt{2N\delta^2/L}$.
-
-Choose $\delta=c_m\min(r^{-1/2},\sqrt{nr/N})$ for sufficiently small
-$c_m>0$. The mean error stays bounded below by a positive constant.
-Taking $l$ so that
-$r=l^p$ is within constants depending on $m$ of
-$\max(1,\min\{\sqrt{N/n},n^p\})$ now gives the asserted risk.
-This is possible by truncating $l$ to the stated range and rounding.
-With fewer than $m$ queries the data law is the reference law for
-every parameter. Taking $l=1$ and a small constant $\delta$ gives
-constant replacement regret.
-For the stronger assertion allowing paired readings at every query,
-take $l=1$ and either all $+$ or all $-$ parameters. Use one fair sign
-per group $A_k$ as before. Replace the outcome coins on paired items
-in $B$ by a single shared sign $H$ per person with
-$\Pr(H=1\mid S)=1/2\pm\delta\prod_k S_{k1}$, setting each paired
-outcome to $(1+\xi H)/2$ and keeping all other entries unchanged.
-The last-position objectives still depend on only one outcome per term,
-so \eqref{eq:tilt} still holds. The joint law on any $m-1$ items is
-identical across these worlds. Either it omits all information about $H$
-or at least one whole group is unobserved, leaving $H$ conditionally
-fair. Probabilities of adaptive transcripts inherit equality by fixing
-each path. For either objective the best values in the two worlds are
-bounded below by a constant depending only on $m$, whereas averaging
-the worlds gives zero contrast for every common decision.
-This completes the proof of Theorem~\ref{thm:learn}.
+There is also a separate obstruction for \emph{each} pair of
+distinct projected decisions $c,c'$. Pick $F$ with
+$(c-c')_F\ne0$ and compare positive and negative versions
+of the sparse change above. The laws on any $m-1$ complete
+items agree, even when $j$ is among them. A missing input
+integrates out the entire change, so the two worlds agree
+also along adaptive paths. Yet the differences in values are
+$\pm a_m\delta(c-c')_F$. For discovery take a simplex boundary
+with the indicated constant coefficient. The best value is then
+bounded below in both worlds, whereas the two objectives of
+any common decision average to zero. A single coordinate would
+cost only $O(1/d)$ in replacement regret. The following construction
+is needed for the stronger replacement assertion.

@@ -25,14 +25,31 @@
 Two sequential policies must give the same ordered feedback distribution
 for every assignment of $m$ possible reports to items.
 We ask when they can select different items and change a separately
-assessed outcome. Under sampling without replacement, the first possible
-position is $m$ and at least $m+1$ items are needed. We give the exact
+assessed outcome. Under sampling without replacement, the first position at
+which the marginal distribution of the chosen item can differ is
+$m$, requiring at least $m+1$ items. We give the exact
 set of attainable differences in item probabilities at this position
-and an optimization for replacing a given baseline.
+and the precise constraint on replacing a specified baseline.
+In the binary case a fixed strict ordering permits no replacement
+of this kind. With $m$ fixed and $n$ items, training on $m$
+reports and one terminal outcome per person, a small constant
+worst-case regret costs order $n$ people for a uniform-baseline
+replacement and order $\binom nm$ for learning a free pair under
+adaptive collection. Under item-exchangeable reports the
+uniform-baseline replacement benchmark vanishes as the catalog grows.
+Across three archives of bilateral decisions, two prespecified
+rules that match feedback for each participant differ by 7.76
+percentage points on finding a mutual approval. Replacing a
+specified randomized baseline changes this probability by 1.08
+points. A direct policy relaxing the constraint performs better.
+The results concern retrieval of fixed records.
 \end{abstract}
+\input{intro}
 \input{onset}
 \input{marginal}
 \input{learning}
+\input{spectrum}
+\input{application}
 \begin{thebibliography}{99}
 \bibitem{koller}
 D. Koller, N. Megiddo and B. von Stengel.
@@ -67,5 +84,53 @@ E. Carlsson, D. Basu, F. D. Johansson and D. Dubhashi.
 J. Zimmert and Y. Seldin.
 \href{https://proceedings.mlr.press/v89/zimmert19a.html}{An optimal algorithm for stochastic and adversarial bandits}.
 \emph{AISTATS}, 2019.
+\bibitem{hillas}
+J. Hillas and M. Liu.
+\href{https://econwpa.ub.uni-muenchen.de/econ-wp/game/papers/9605/9605001.pdf}
+{Repeated games with partial monitoring: The stochastic signaling case}.
+\bibitem{rowe}
+J. E. Rowe and M. D. Vose.
+\href{https://groups.csail.mit.edu/EVO-DesignOpt/gecco2011Proceedings/proceedings/p2035.pdf}
+{Unbiased black box search algorithms}. GECCO, 2011.
+\bibitem{procesi}
+C. Procesi. \href{https://arxiv.org/abs/2011.10820}
+{Tensor fundamental theorems of invariant theory}. Theorems 1.4 and 1.5.
+\bibitem{lap}
+O. Parzanchevski, R. Rosenthal and R. J. Tessler.
+\href{https://doi.org/10.1007/s00493-014-3002-x}
+{Isoperimetric inequalities in simplicial complexes}. Proposition 3.1.
+\bibitem{khintchine}
+D. N\'u\~nez-Alarc\'on and D. M. Serrano-Rodr\'iguez.
+\href{https://arxiv.org/abs/1704.01029}{The best constants in
+the multiple Khintchine inequality}.
+\bibitem{vitale}
+F. Vitale, N. Parotsidis and C. Gentile.
+\href{https://proceedings.neurips.cc/paper_files/paper/2018/hash/97af07a14cacba681feacf3012730892-Abstract.html}
+{Online reciprocal recommendation with theoretical performance
+guarantees}. NeurIPS, 2018.
+\bibitem{yang}
+C. Yang et al.
+\href{https://arxiv.org/abs/2408.09748}{Revisiting reciprocal
+recommender systems: Metrics, formulation, and method}. KDD, 2024.
+\bibitem{order}
+S. Bhargava and R. Fisman.
+\href{https://business.columbia.edu/sites/default/files-efs/pubfiles/6090/BhargavaFisman2011_final.pdf}
+{Contrast effects in sequential decisions: Evidence from speed dating}.
+\bibitem{mix}
+D. Kras.
+\href{https://github.com/dankras/mixmosa-anonymized-data/tree/48676f40689fe5f41faa9d875e18320880725633}
+{Mixmosa anonymized data}. Release used for these analyses.
+\bibitem{columbia}
+R. Fisman, S. S. Iyengar, E. Kamenica and I. Simonson.
+\href{https://business.columbia.edu/sites/default/files-efs/pubfiles/867/fisman\%20iyengar.pdf}
+{Gender differences in mate selection: Evidence from a speed dating
+experiment}. Data from the
+\href{https://sites.stat.columbia.edu/gelman/arm/examples/speed.dating/}
+{Columbia teaching archive}. The analytic cohorts differ.
+\bibitem{kluger}
+A. N. Kluger et al.
+\href{https://doi.org/10.1177/25152459241279522}{The social-relations
+model for asymmetric-block-design data: A tutorial with R}.
+\href{https://osf.io/vuen2/}{Replication archive}.
 \end{thebibliography}
 \end{document}

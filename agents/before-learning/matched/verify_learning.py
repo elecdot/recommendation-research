@@ -1,4 +1,8 @@
-"""Deterministic checks for the constructions in learning.tex."""
+"""Checks for the original learning constructions (a82f5e0).
+
+The current proof strengthens the joint-law construction and centers the
+estimator. See verify_spectrum.py, verify_coverage.py and referee-learning.md.
+"""
 
 import json
 from collections import Counter

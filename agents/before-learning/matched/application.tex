@@ -1,0 +1,260 @@
+\section{Two queries for a mutual approval}\label{sec:app}
+
+A contrast can show a failure of an evaluation rule even if one
+would never impose that rule as a deployment constraint. We use
+fixed archives of choices after face-to-face encounters.
+The task is to locate at least one existing mutual approval in
+two queries of a participant's own answers. A display that changes
+how somebody responds would require a different experiment.
+In particular previous encounters can matter in these settings
+\cite{order}. Both parties take turns as the focal participant.
+No new introductions or disclosures were made.
+
+\subsection{Design before opening the reserved responses}
+
+Let $X_j$ be the focal answer about $j$, $Z_j$ the counterpart
+answer and $Y_j=X_j Z_j$. Each rule makes both $X$ queries even
+after a yes. A final lookup of $Z_j$ is needed only for queried
+yes answers. By Corollary~\ref{cor:mutual} the contrast on finding
+at least one mutual approval is $q_2(X)^\top Y$.
+Each matched pair preserves all four word probabilities and
+hence the entire law of the number of such reverse checks,
+separately for each person.
+
+The policy can first see the roster of usable pairs and
+reference counts from the same event. Remove \emph{both} answers
+on every pair involving the focal participant. From the remaining
+pairs of $j$, form the fractions of approvals received and given,
+$a_j$ and $b_j$, adding one to the numerator and two to the
+denominator in each. The independent Bernoulli working model with
+these rates has edge score
+\[
+              w_{ij}=a_i a_j(b_j-b_i).
+\]
+It selects the policies. Evaluation uses the actual joint answers,
+including any dependence. No personal attributes or numeric
+identifiers enter prediction.
+
+\paragraph{Discovery.}
+Find a directed cycle of maximum mean score. Start uniformly on
+it. Following a yes, go forward in one arm and backward in the
+other. Following a no, reverse the convention. Equal-count
+candidates are grouped and sampled uniformly within a type.
+A shortest maximizing positive cycle is simple. With no positive
+score use the same uniform ordered pair on both sides.
+This is the free-pair solution of Theorem~\ref{thm:flow}
+for the working model, with an exact integer tie convention
+specified in the protocol.
+
+\paragraph{Replacement.}
+The specified baseline takes the first candidate with probability
+proportional to $a_j b_j$, then does the same on the remaining
+candidates. Solve \eqref{eq:baseline} separately after each first
+answer by a capacitated circulation, retaining the baseline as
+the comparator. Symmetrization within identical count types keeps
+the working objective and feasibility. We used integer costs and
+capacities before conversion for scoring. This baseline is different
+from the uniform one used in Theorem~\ref{thm:learn}.
+In particular the theorem does not give a uniform lower bound on
+the probabilities used in the archive.
+
+\paragraph{Archives.}
+We used the largest connected component of Mixmosa events sharing
+participants for development, with 271 participant-events.
+Local commit \texttt{79eaf1c} fixed the protocol and scoring code
+before evaluating the reserved archives. These were public data
+with some prior published summaries. No external registration or
+blinding is claimed. Include all focal participants with at least
+two consistent bilateral records. Pair both directions within
+the event, verify duplicated answers and match indicators when
+present, and exclude missing answers rather than imputing them.
+The retained 37 events contain 5,773 pairs. The interpretation
+of approval differs across archives, from a willingness to meet
+again to an interest in sharing contact information.
+The Mixmosa release \cite{mix} covers 210 of the 258 registrations
+in its reserved events. Columbia \cite{columbia} has ten unlinked
+directional records. We cannot detect missing answers already
+encoded as no before release.
+
+Average the exact probabilities over focal participant-events
+in each group, then equally over groups within a source, then
+equally over the three sources. Groups are attendee-connected
+components for Mixmosa, calendar nights for the selected Columbia
+events and individual events for Northwestern \cite{kluger}.
+We evaluated expectations over policy randomization by enumeration.
+At each focal table we checked nonnegativity, normalization, the
+skew differences and zero row sums, all four word probabilities
+and the two ways to calculate the success contrast within $10^{-9}$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+ & People-events & Groups & Backward & Forward & Baseline & Replacement\\
+\midrule
+Mixmosa       &210&6&26.69&31.48&32.99&33.46\\
+Columbia      &474&12&32.35&41.60&40.33&41.96\\
+Northwestern  &187&8&42.93&52.16&46.11&47.26\\
+\midrule
+Equal sources &871&26&33.99&41.75&39.81&40.89\\
+\bottomrule
+\end{tabular}
+\caption{Probability of finding at least one mutual approval,
+in percent. Each comparison keeps the focal report law fixed.
+Differences in the text use unrounded numbers.}\label{tab:archive}
+\end{table}
+
+\subsection{Results and attempts to explain them away}
+
+The differences in Table~\ref{tab:archive} are 7.76 percentage
+points for discovery and 1.08 for replacement. The differences
+are positive in each source and in 22 of the 26 groups, with
+the same four negative groups in both comparisons.
+The participant-event counts of positive, negative and zero
+changes were $(153,32,686)$ and $(373,181,317)$, respectively.
+A common predictor of discovery success using only the focal
+person, fixed context and report word must miss at least one
+of the two archive means by at least 3.88 points up to rounding.
+The changing quantity is the set of prior approvals retrieved.
+The archive rates do not give the effect of intervening on
+encounters or an individual guarantee of improvement.
+
+\paragraph{Inference.}
+The finite archive means do not require independent groups.
+The prespecified sign analysis additionally treats the groups
+as independent Bernoulli trials for a positive change, with
+possibly different success probabilities. Under a mean of
+these probabilities at most $1/2$, the largest chance of at
+least 22 successes is $0.000267$ after rounding.
+Indeed take a maximizer with the fewest interior probabilities
+at total sum 13. At fixed sum of two entries the tail is affine
+in their product. If two interior entries are unequal the product
+lies strictly between its possible endpoints, so the objective
+must be flat and one entry can be moved to the boundary.
+Enumerating the number of ones and equal interior probabilities
+therefore suffices. Bonferroni correction for two comparisons
+gives $0.000534$ each. This tests the frequency of positive groups.
+With one common fair sign shock per source, independent across the
+three sources, the same event can have probability $1/8$.
+The 26-group inference requires its additional assumption.
+Even the direction within one source can be sensitive. Removing
+two groups in Mixmosa can bring the replacement contrast down
+to $-0.30$ percentage points.
+
+\paragraph{Reference cost and choice among optima.}
+A focal evaluation uses 140.5 other bilateral records on average
+before reuse. A prespecified alternative using one reference
+participant reduces the two differences to 1.38 and 0.26 points.
+In a subsequent check we split each side in halves, using only
+one half as reference and the other for testing within that batch,
+then exchanged roles. Averaging 32 random splits gave 6.45
+and 0.96 points, with Monte Carlo standard errors 0.116 and 0.020
+points conditional on the archive. Pairs can be reused between
+batches. A separate adversary selected the least favorable
+working-model optima among all policies symmetric within count
+types, using actual focal outcomes to break ties. The two
+worst-case differences rounded to 7.71 and 1.00 points.
+
+\paragraph{A cheap change to the score.}
+Integrating both sides of each focal pair under the working
+model gives contrasts of 10.26 and 1.57 points. In a post hoc check, keep the
+actual focal answers, add just $b_j$ at the second position
+and keep both policies unchanged. With $q=q_2(X)$,
+\[
+ \Delta=\sum_j q_j X_j Z_j
+       =\underbrace{\sum_j q_j X_j b_j}_{\Delta_b}
+           +\sum_j q_j X_j(Z_j-b_j).
+\]
+The first term is the contrast in the score $X_{I_2} b_{I_2}$.
+Equivalently draw $U$ uniformly on $[0,1]$ independently of
+the table and path, log the bit $\one\{U\le b_{I_2}\}$
+and use its product with the second report, paying extra variance.
+With no reverse lookups on focal pairs this gives contrasts of
+8.64 and 1.27 points, also positive in each source.
+Among the 185 and 554 participant-events with nonzero true
+contrasts, the corresponding signs were reversed in 20 and 137
+cases and zero in three cases each. The residual need not measure
+a unique dyadic attraction. The ranking and this score share
+the same reference features.
+
+There is also a population-independent quantitative statement.
+Let $D_0,D_1$ be the skew path differences after the two possible
+first answers, $C=D_1-D_0$. Then $q_2(x)^\top=x^\top C$ by
+the zero column sums. The working-model gap is
+$a^\top C(a\odot b)$, with $\odot$ denoting entrywise multiplication.
+For a second-position tag of mean $t_j$ on item $j$, let
+$\eta_t$ be the largest joint word-and-tag TV over all tables.
+A binary tag with $t=b$ gives $|a^\top C(a\odot b)|\le\eta_b$ by averaging the score contrast
+$\Delta_b$ over independent focal answers of means $a_i$.
+A tag with $t=a$ instead gives $|a^\top C(a\odot b)|\le\eta_a$.
+Indeed the
+change in its probability of one is $x^\top C a$. Average now
+over tables with means $a\odot b$ and use skew symmetry.
+Thus either tag would remove \emph{all} working-model advantage
+if the entire augmented law had to agree on every table.
+This comparison can use different tables for different scores.
+Neither bound controls actual mutual approval without a link
+between the rates and the replies. For the three-item cycle
+$1\to2\to3\to1$ take
+$a=(1/2+\epsilon,1/2,1/2)$ and
+$b=(1/2,1/2+\epsilon,1/2)$, $0<\epsilon<1/2$.
+The preferred orientation has model gap $\epsilon^2/3$.
+Both tagged variations are at most $\epsilon$, since conditional
+on any word the means in either arm lie in an interval of length
+$\epsilon$. Yet at $x=(1,1,0)$, $y=(0,1,0)$ the gap is $2/3$.
+
+\paragraph{A stronger competitor.}
+The prespecified policy retaining the first draw and choosing
+the highest remaining product achieved $49.29\%$ success
+at 1.131 reverse lookups on average.
+A separate post hoc policy retained the baseline first draw, used
+two focal queries, and checked at most one reverse answer at the end.
+After a no choose the highest remaining $a_j b_j$.
+After a yes at $i$ choose the largest $a_j(b_j-b_i)_+$, then
+check the affirmative candidate with largest $b$. Mix uniformly
+at ties. This may miss one of two affirmative choices.
+It confirmed a mutual approval in $47.82\%$ of cases,
+with $0.766$ reverse checks on average. The matched replacement
+found $40.89\%$ with $0.839$ checks even when prioritizing the
+larger $b$ and stopping reverse lookups on success.
+The direct policy changes the report law. This comparison limits
+the case for preserving that law as an operational requirement.
+The load on individual counterparties also changes.
+
+If the goal is the \emph{contrast} alone, reverse checks on
+double yes can be omitted. The unordered pair mass on double
+yes agrees by skew symmetry after the first yes. Any symmetric
+outcome on that pair cancels. Double no cannot succeed.
+Verifying just the sole yes, if present, retains the entire
+contrast and costs 0.452 and 0.399 reverse checks per arm,
+respectively. Absolute rates and statistical precision are
+different questions.
+
+\paragraph{Later outcomes.}
+Columbia's subsequent date counts attach to participants, with
+substantial missingness. They do not identify which pairs met again.
+As a sensitivity analysis, introduce a binary date indicator on
+each mutual edge and require its incident sum at each vertex to lie
+in the range allowed by interpretable counts. Both endpoints
+share the indicator. Each participant's contrast remains linear
+in these indicators by the same cancellation as in
+Corollary~\ref{cor:mutual}, since a date in this model is possible
+only after mutual approval. Maximizing and minimizing this
+linear functional with each indicator in $[0,1]$ gives attainable
+endpoints under the imposed bounds. The edge--vertex incidence
+matrix is totally unimodular by bipartiteness, and all bounds
+are integral. For the Columbia source the intervals, in points,
+were $[-4.79,12.53]$ and $[-1.52,2.82]$.
+Both contain zero. Even this model of consistent reporting
+does not settle the direction of later outcomes.
+
+\paragraph{Reproducibility.}
+The accompanying \texttt{application} directory contains cohort
+rules and source checksums, the frozen protocol and optimizers
+(\texttt{79eaf1c}), aggregate primary results
+(\texttt{87c6564}), independent implementations and the
+follow-up constraints (\texttt{4f1d69e}), and the feature
+decomposition (\texttt{8aaa507}). Raw answers and individual
+predictions are excluded. No transfer from these archival
+predictions to the minimax rates of Section~\ref{sec:learning}
+is assumed.
