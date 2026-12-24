@@ -47,14 +47,14 @@ class ReaderTests(unittest.TestCase):
         self.assertEqual(event, {0: {1: (1, 0)}, 1: {0: (0, 1)}, 2: {}})
         self.assertEqual(
             counts,
-            dict(
-                unlinked_rows=1,
-                structural_dyads=3,
-                missing_decision=1,
-                failed_copy_check=1,
-                accepted_dyads=1,
-                empty_participant_events=1,
-            ),
+            {
+                "unlinked_rows": 1,
+                "structural_dyads": 3,
+                "missing_decision": 1,
+                "failed_copy_check": 1,
+                "accepted_dyads": 1,
+                "empty_participant_events": 1,
+            },
         )
         self.assertEqual(cards.cluster_labels("columbia", waves=(3, 4, 5)), [0, 0, 1])
 
