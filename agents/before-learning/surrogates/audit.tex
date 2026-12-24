@@ -28,7 +28,7 @@
 \newcommand{\ab}[1]{\left|#1\right|}
 \newcommand{\norm}[1]{\left\|#1\right\|}
 \title{\vspace{-2em}Testing personalized comparisons of experiments\\with unequal replication budgets}
-\author{Research draft for \emph{Before learning}}
+\author{Research manuscript}
 \date{25 December 2026}
 \begin{document}
 \maketitle
@@ -55,8 +55,10 @@ A local polynomial test combines one-sided extrapolation with positive smoothing
 For monotone binary decoders and $s\ge t$ the replication terms instead
 become $(tL_t^3)^{-1}\vee(tsL_tL_s)^{-1/2}$.
 For two actions without an orientation constraint, we also give
-finite score tables and an exact identification threshold with two
-or three target readings.
+finite score tables. With $s\ge2$ target readings, the first
+source budget at which the largest exactly hidden mean square
+equals its known-source value has order $s^2$. It is exactly
+ten for $s=2,3$.
 The theorem is a statement about distinguishability.
 Constants depend on alphabet sizes, and the estimator in the proof need not
 be practical at moderate panel sizes.
@@ -192,6 +194,16 @@ The rates also hold when the smaller budget consists entirely of paired
 observations among the larger budget, and unused components can be discarded.
 \end{theorem}
 
+When pairing is optional, the minimax separations actually
+coincide with those using distinct draws for every component.
+A test in the full model works on the independent-coupling
+submodel. Simulate that test with a fresh draw for every requested
+component, including the second component if requested adaptively.
+The resulting observation law depends only on the marginals and
+agrees with the original test under independence. The two
+marginal losses are unchanged. The reverse comparison follows
+by inclusion.
+
 For the last assertion, split the paired observations between the two readings
 and keep the remaining single readings.
 This gives at least a constant fraction of each budget for disjoint draws
@@ -262,6 +274,20 @@ Hermite polynomials. Our target calculation has the same underlying
 one-sided geometry. The bounded experiment uses products of distinct
 readings, and every polynomial degree is capped by the available replicates.
 At fixed budgets its observation law can agree exactly across hypotheses.
+
+The geometry in \cite[Section S2.7]{zyw} is also close to the
+monotone two-action case. For source and target contrasts $u,v$
+the loss $G_\uparrow$ is the distance from $v$ to the interval
+joining zero and $u$. Its square is
+\[
+    \min\{v_+^2,(v-u)_+^2\}
+           +\min\{(-v)_+^2,(u-v)_+^2\}.
+\]
+Each minimum occurs in the hitting cost of a witness consisting
+of two singleton blocks in their model. Here the two components
+in the first minimum share a target contrast, and the two
+channels have separate finite trial counts. The Gaussian
+comparison does not supply the mixed term of our joint bound.
 
 The joint issue is how to retain that one-sided resolution when
 the feasible polytope moves with another noisy channel.
@@ -689,8 +715,9 @@ The contamination argument is unchanged.
 
 \input{orientation}
 \input{finite}
+\input{saturation}
 
-\section{What the result does and does not settle}
+\section{Revealed channels and practical limits}
 
 \paragraph{One channel revealed in Theorem~\ref{th:main}.}
 Here the worst case still ranges over both channels, including the
@@ -772,6 +799,12 @@ binomial data}. arXiv:2504.13977.
 D.~Kim.
 \href{https://arxiv.org/abs/2608.10294}{Testing sign agreement}.
 arXiv:2608.10294.
+
+\bibitem{kw}
+P.~Kline and C.~Walters.
+\href{https://eml.berkeley.edu/~pkline/papers/Kline\%20Walters\%20RD\%20EMA21\%20plus\%20supp.pdf}
+{Reasonable doubt: Experimental detection of job-level employment
+discrimination}. \emph{Econometrica}, 89, 765--792, 2021.
 
 \bibitem{raginsky}
 M.~Raginsky.

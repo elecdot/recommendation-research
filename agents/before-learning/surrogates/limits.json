@@ -1,0 +1,170 @@
+[
+  {
+    "claim": "bounds only",
+    "first_source_budget_bounds": [
+      10,
+      10
+    ],
+    "hidden_both_unknown": [
+      "0.06324931772042",
+      "0.25000000000000"
+    ],
+    "hidden_given_source": [
+      "0.06250000000000",
+      "0.06250000000000"
+    ],
+    "hidden_given_target": [
+      "0.02594184121857",
+      "0.02594184121858"
+    ],
+    "source_readings": 9,
+    "target_readings": 2
+  },
+  {
+    "claim": "equals known-source limit",
+    "first_source_budget_bounds": [
+      10,
+      10
+    ],
+    "hidden_both_unknown": [
+      "0.06250000000000",
+      "0.06250000000000"
+    ],
+    "hidden_given_source": [
+      "0.06250000000000",
+      "0.06250000000000"
+    ],
+    "hidden_given_target": [
+      "0.01693198561319",
+      "0.01693198561320"
+    ],
+    "source_readings": 10,
+    "target_readings": 2
+  },
+  {
+    "claim": "equals known-target limit",
+    "first_source_budget_bounds": [
+      44,
+      264
+    ],
+    "hidden_both_unknown": [
+      "0.09016994374947",
+      "0.09016994374948"
+    ],
+    "hidden_given_source": [
+      "0.00091001494150",
+      "0.00091001494151"
+    ],
+    "hidden_given_target": [
+      "0.09016994374947",
+      "0.09016994374948"
+    ],
+    "source_readings": 4,
+    "target_readings": 8
+  },
+  {
+    "claim": "bounds only",
+    "first_source_budget_bounds": [
+      14,
+      68
+    ],
+    "hidden_both_unknown": [
+      "0.00961894323342",
+      "0.06250000000000"
+    ],
+    "hidden_given_source": [
+      "0.00961894323342",
+      "0.00961894323343"
+    ],
+    "hidden_given_target": [
+      "0.00535949302390",
+      "0.00535949302391"
+    ],
+    "source_readings": 18,
+    "target_readings": 4
+  },
+  {
+    "claim": "equals known-source limit",
+    "first_source_budget_bounds": [
+      14,
+      68
+    ],
+    "hidden_both_unknown": [
+      "0.00961894323342",
+      "0.00961894323343"
+    ],
+    "hidden_given_source": [
+      "0.00961894323342",
+      "0.00961894323343"
+    ],
+    "hidden_given_target": [
+      "0.00037964078232",
+      "0.00037964078233"
+    ],
+    "source_readings": 68,
+    "target_readings": 4
+  },
+  {
+    "claim": "equals known-source limit",
+    "first_source_budget_bounds": [
+      28,
+      150
+    ],
+    "hidden_both_unknown": [
+      "0.00253584590247",
+      "0.00253584590248"
+    ],
+    "hidden_given_source": [
+      "0.00253584590247",
+      "0.00253584590248"
+    ],
+    "hidden_given_target": [
+      "0.00007807181120",
+      "0.00007807181121"
+    ],
+    "source_readings": 150,
+    "target_readings": 6
+  },
+  {
+    "claim": "equals known-source limit",
+    "first_source_budget_bounds": [
+      44,
+      264
+    ],
+    "hidden_both_unknown": [
+      "0.00091001494150",
+      "0.00091001494151"
+    ],
+    "hidden_given_source": [
+      "0.00091001494150",
+      "0.00091001494151"
+    ],
+    "hidden_given_target": [
+      "0.00002520687872",
+      "0.00002520687873"
+    ],
+    "source_readings": 264,
+    "target_readings": 8
+  },
+  {
+    "claim": "equals known-source limit",
+    "first_source_budget_bounds": [
+      68,
+      410
+    ],
+    "hidden_both_unknown": [
+      "0.00039779891653",
+      "0.00039779891654"
+    ],
+    "hidden_given_source": [
+      "0.00039779891653",
+      "0.00039779891654"
+    ],
+    "hidden_given_target": [
+      "0.00001045136971",
+      "0.00001045136972"
+    ],
+    "source_readings": 410,
+    "target_readings": 10
+  }
+]

@@ -1,0 +1,231 @@
+\subsection{When a finite source budget reaches the known-source limit}
+\label{sec:saturation}
+
+The threshold at ten source readings suggests a more general
+question. Can a finite number of measurements be just as informative
+about the largest hidden loss as knowing the whole source?
+We settle the order of the first such budget for all target caps.
+The result concerns exact identification in the two-action sign
+experiment and its equivalent worst case for $G$.
+
+This section assumes access to separate draws.
+Write $d=\lfloor t/2\rfloor$ and $e=\lfloor s/2\rfloor$.
+Throughout, $e$ denotes the integer target degree.
+Denote the largest hidden mean square by $M_{d,e}$,
+so $M_{d,1}=M_d$ above.
+These two integer indices suffice. Averaging over independent
+sign flips of $u,v$ preserves validity and loss, and leaves
+exactly the moments of $(z,w)=(u^2,v^2)$ of degrees at most
+$d,e$ separately. Conversely such matching moments, with independent
+fair orientations, match the entire pair of sign banks. The banks
+simulate every permitted policy in the symmetric submodel.
+
+\begin{theorem}[Finite saturation]\label{th:saturation}
+For $e\ge1$ the largest hidden value with the source known
+exactly is
+\[
+ A_e=\max_{x\ge0}(1-\operatorname{sech}x)^2
+                         \operatorname{sech}^2(e x)
+             \asymp e^{-4}.
+\]
+With an unknown source,
+\[
+           \min\{d\ge0:M_{d,e}=A_e\}\asymp e^2
+\]
+with absolute constants. Explicitly $d\ge 8e^2+e$ suffices for $e\ge2$.
+In the other direction, let $d\ge1$. The largest hidden value
+with the target known is
+\[
+ C_d=\max_{x\ge0}\tanh^2 x\,\operatorname{sech}^2(dx)
+                 \asymp d^{-2}.
+\]
+One has $M_{d,e}=C_d$ for every $e\ge2d$. We do not
+determine the first such $e$ in general.
+\end{theorem}
+
+\begin{proof}
+We first evaluate the obstruction for a known source.
+Write
+\[
+     Q_j(a)=\frac{1+T_j(2a-1)}{2},\qquad Q_0=1,
+\]
+where $T_j$ is the Chebyshev polynomial of the first kind.
+For $a\in[0,1]$ the value $Q_j(a)$ lies in $[0,1]$. For $a=\cosh^2 x\ge1$
+we have $Q_j(a)=\cosh^2(jx)$. Hence for $0<z<w\le1$
+\begin{equation}\label{eq:A}
+ \frac{(\sqrt w-\sqrt z)^2}{Q_e(w/z)}
+  =w(1-\operatorname{sech}x)^2\operatorname{sech}^2(e x)
+       \le A_e,\qquad x=\operatorname{arcosh}\sqrt{w/z}.
+\end{equation}
+If $z$ is given, use this degree-$e$ polynomial in $w$ conditionally.
+Indeed its moments through degree $e$ agree conditional on the
+revealed source, by weighting the observable products by arbitrary
+bounded functions of that source.
+When $z=0$ the observable first moment of $w$ already forces it
+to vanish under equivalence to a valid law.
+The upper bound follows. For equality choose a maximizer $x_e$,
+put $z=z_e=\operatorname{sech}^2 x_e$ and extrapolate from
+$[0,z_e]$ to $w=1$ at the $e+1$ rescaled Chebyshev extrema.
+The signed evaluation weights are positive at the nodes with
+$Q_e(w/z_e)=1$ and negative at the other nodes, as is seen from
+the product formula for Lagrange weights. This is the
+one-sided extrapolation argument in \cite[Eqs.~(41)--(43)]{jn}. The positive weights
+sum to $Q_e(1/z_e)$ by interpolation of this polynomial.
+Divide both sides by this sum, putting the positive weights under
+validity and the absolute negative weights with the unit atom
+at $w=1$ on the other side. The resulting two probabilities match
+moments through degree $e$. The risk in the second is exactly
+$A_e$ by \eqref{eq:A}. The random target orientation can be used
+even with a common known signed source. Finally $A_e\asymp e^{-4}$
+follows by evaluating at $1/e$ and using
+$1-\operatorname{sech}x\le Cx^2$ for the upper bound.
+
+Conversely when the target is known, put $a=1-w,b=1-z$.
+Validity means $b\le a$. For $b>a>0$, set
+$x=\operatorname{arcosh}\sqrt{b/a}$. Then
+\[
+       (\sqrt w-\sqrt z)^2\le b-a=b\tanh^2 x.
+\]
+The polynomial $Q_d(b/a)$ thus gives the upper bound $C_d$.
+At $a=0$ validity forces $b=0$ which is detected by its first
+moment. Equality is attained at a maximizing $x$ by the same
+extrapolation from $[0,a]$ to $b=1$ with
+$a=\operatorname{sech}^2 x$ and a fair source orientation.
+Taking $x=1/d$ and using $\tanh x\le x$ gives the stated order.
+With either degree zero the hidden risk can be one by varying
+a sign with fixed zero mean in that channel, against a valid
+population. More precisely, with $e=0$ take $u=0$ and $v=0$
+versus fair $v=\pm1$. With $d=0$ take $v=1$ and fair $u=\pm1$
+versus $u=0$. Combining the two oracle lower bounds shows that
+$d=\Omega(e^2)$ is necessary to attain $A_e$, and
+$e=\Omega(\sqrt d)$ is necessary to attain $C_d$.
+
+\paragraph{Certificates for the two finite budgets.}
+Put $g=(\sqrt w-\sqrt z)_+^2$. To prove equality to an
+oracle value $M$, it suffices to give a polynomial $P(z,w)$
+of degrees at most $d,e$ respectively with
+\[
+ P\le1\quad (w\le z),\qquad M P\ge g\quad (0\le z,w\le1).
+\]
+Indeed its expectation is the same under the two matching laws.
+Taking $M=A_e$, the case $e=1$ has already been treated exactly
+in Theorem~\ref{th:ten}. Let $e\ge2$ and
+$B(x)=(1-\operatorname{sech} x)^2\operatorname{sech}^2(e x)$.
+Write $Z(x)=\operatorname{sech}^2 x$ and $r=Z(x_e)$.
+The derivative
+\[
+       (\log B)'(x)=2\{\coth(x/2)-\tanh x-e\tanh(e x)\}
+\]
+decreases strictly from positive infinity to a negative limit,
+and decreases as $e$ grows. Hence $x_e$ is unique and
+$r\ge z_2=4-2\sqrt3$. To check $z_2$ maximize
+$y^2(1-y)/(2-y^2)$ in $y=\operatorname{sech}x$.
+Also $e^4 A_e\ge16A_2>3/20$. Indeed
+$(1-\operatorname{sech}x)/x^2$ decreases for $x>0$ by integrating
+$x[\operatorname{sech}x\tanh(x)/x]$ with decreasing bracket.
+Evaluate $B$ at $2x_2/e$.
+
+The curvature gives a useful uniform slack. We have
+\[
+ (\log B)''(x)=-\operatorname{csch}^2(x/2)-2Z(x)
+              -2e^2\operatorname{sech}^2(e x)
+          \le-10Z(x)\le-5|Z'(x)| .
+\]
+The first inequality uses $\cosh^2 x\ge4(\cosh x-1)$.
+Integrating twice from $x_e$, using $|Z'|\le1$ in the second
+integral, gives $\log(A_e/B(x))\ge(5/2)(Z(x)-r)^2$.
+Consequently $1-B(x)/A_e\ge(1-\exp(-5/2))(Z(x)-r)^2$.
+For any $0<w'\le1$ with $z=w'Z(x)$, convexity of the square yields
+\begin{equation}\label{eq:slack}
+             1-w'B(x)/A_e\ge(9/10)(z-r)^2 .
+\end{equation}
+
+Set $J=8e$ and use
+\[
+\begin{aligned}
+ F_J(z)&=\left(\frac{\sin(J\arcsin\sqrt z)}{J\sqrt z}\right)^2,
+ &R(z)&=(1-z/r)^2 F_J(z),\\
+ p(z)&=\frac{1-R(z)}z,
+ &P(z,w)&=Q_e(1+(w-z)p(z)).
+\end{aligned}
+\]
+Here $F_J(z)=(1-T_J(1-2z))/(2J^2 z)$ has degree $J-1$,
+$F_J(0)=1$ by continuation, and $0\le F_J\le1$.
+As $r\ge1/2$, $0\le R\le1$. Thus $p$ is a polynomial and
+$P$ has degrees at most $e(J+1),e$. The argument lies in $[0,1]$
+for $w\le z$, giving the first half of the certificate.
+
+For $J^2 z\le2$ put $\theta=\arcsin\sqrt z$. Then
+$J\theta\le4/\sqrt7<\pi/2$, and the squared geometric sum gives
+\[
+ 1-F_J(z)=\frac4{J^2}\sum_{i=1}^{J-1}(J-i)\sin^2(i\theta)
+       \ge\frac{4(J^2-1)}{3\pi^2}z\ge J^2z/8.
+\]
+For $2\le t'=J^2z\le8$, use $1-F_J(z)\ge1-1/t'\ge7t'/64$.
+Hence $p(z)\ge7e^2$ whenever $J^2 z\le8$.
+On violations $Q_e(1+y)\ge1+e^2 y$ for $y\ge0$, by
+$\sinh(e u)\ge e\sinh u$. Thus $A_e P\ge w-z\ge g$
+in this region, including $z=0$.
+
+If $J^2 z\ge8$, use $r^{-2}<32/9$ and $F_J\le1/(J^2z)$
+to get $2R(z)\le(8/9)(z-r)^2$.
+On violations set $w'=z+(1-R(z))(w-z)$, so $P=Q_e(w'/z)$.
+Then $\sqrt{w'}-\sqrt z\ge(1-R(z))(\sqrt w-\sqrt z)$
+by rationalizing the differences. Let
+$x=\operatorname{arcosh}\sqrt{w'/z}$. Equations~\eqref{eq:A}
+and \eqref{eq:slack} imply
+\[
+        \frac{g}{A_e P}\le \frac{w'B(x)}{A_e(1-R(z))^2}
+                    \le1,
+\]
+since $(1-R(z))^2\ge1-2R(z)$. This proves the first equality
+for finite source budgets.
+
+\paragraph{The reverse certificate.}
+Use $M=C_d$. Let $w_*=\tanh^2 x_*$ at the maximizing point
+and let $r=1-w_*$. Half the logarithmic derivative is
+$\coth x-\tanh x-d\tanh(dx)$, strictly decreasing,
+so $w_*\le1/2$ by comparison with $d=1$. Define
+\[
+    k(w)=\frac{1-2w_*+w}{(1-w_*)^2},\qquad
+    P(z,w)=Q_d(1+(w-z)k(w)).
+\]
+It has degrees at most $d,2d$. Since $k(w)\ge0$ and
+$1-(1-w)k(w)=(w-w_*)^2/r^2$, the argument lies in $[0,1]$
+on the valid triangle. For $w>z$ put $y=w-z$. By monotonicity,
+\[
+       P(z,w)\ge q(y)=Q_d(1+y k(y)).
+\]
+This polynomial is convex on $[0,1]$. Indeed $Q_d(1+x)$
+has nonnegative coefficients by expanding
+$\cosh^2(d\operatorname{arcsinh}\sqrt x)$ as the square of
+$\sum_j\binom d{2j}(1+x)^{(d-2j)/2}x^j$.
+All products have nonnegative integer powers of $1+x$.
+
+At $y=w_*$ the linear function $k$ matches $1/(1-y)$ in value
+and derivative. Thus $q$ is tangent there to
+$q_0(y)=Q_d(1/(1-y))$. Since $y/q_0(y)$ reaches its interior
+maximum $C_d$ at $w_*$, the common tangent line is $y/C_d$.
+Convexity proves $C_d P\ge y\ge g$ on violations, completing
+the proof. For $d=1$ one can take the smaller budget $e=1$
+using $4w(1-z)$ as certificate, since $g\le w(1-z)$ and $C_1=1/4$.
+\end{proof}
+
+\paragraph{From identification to testing with fixed budgets.}
+At any fixed $t,s$, the separation for $G^2$ converges to
+$M_{d,e}$ as $N$ tends to infinity, for both the population
+and the roster model. Indeed form the convex hull of pairs
+consisting of the two sign-count probability vector and the
+squared loss, over all $u,v\in[-1,1]$. This set is compact.
+Above the maximum hidden value the projection to count laws of
+the part with risk at least the proposed threshold is disjoint
+from the projected zero-risk slice. A strictly separating
+hyperplane gives a bounded score with a fixed gap, so the
+empirical mean works also for independent heterogeneous counts.
+Conversely, sample independently from a pair of matching laws
+in the symmetric submodel. For every threshold strictly below
+their alternative risk, conditioning the alternative roster on
+exceeding that threshold changes its law by $o(1)$. Thus the
+two experiments cannot be distinguished with both required
+errors. This argument gives no uniform speed for growing caps.
+The certificates may have large coefficients.

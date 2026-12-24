@@ -1,0 +1,241 @@
+\subsection{When a finite source budget reaches the known-source limit}
+\label{sec:saturation}
+
+The threshold at ten source readings suggests a more general
+question. Can a finite number of measurements be just as informative
+about the largest hidden loss as knowing the whole source?
+We settle the order of the first such budget for all target caps.
+The result concerns exact identification in the two-action sign
+experiment and its equivalent worst case for $G$.
+
+Write $d=\lfloor t/2\rfloor$, $e=\lfloor s/2\rfloor$. Denote the
+largest hidden mean square by $M_{d,e}$, so $M_{d,1}=M_d$ above.
+These two integer indices suffice. Averaging over independent
+sign flips of $u,v$ preserves validity and loss, and leaves
+exactly the moments of $(z,w)=(u^2,v^2)$ of degrees at most
+$d,e$ separately. Conversely such matching moments, with independent
+fair orientations, match the entire pair of sign banks. The banks
+simulate every permitted policy in the symmetric submodel.
+
+\begin{theorem}[Finite saturation]\label{th:saturation}
+For $e\ge1$ the largest hidden value with the source known
+exactly is
+\[
+ A_e=\max_{x\ge0}(1-\operatorname{sech}x)^2
+                         \operatorname{sech}^2(e x)
+             \asymp e^{-4}.
+\]
+With an unknown source,
+\[
+           \min\{d\ge0:M_{d,e}=A_e\}\asymp e^2
+\]
+with absolute constants. Thus once the source budget is large enough, increasing it
+further leaves the exact hidden value unchanged.
+\end{theorem}
+
+We first evaluate the obstruction for a known source.
+Write
+\[
+     Q_j(a)=\frac{1+T_j(2a-1)}{2},\qquad Q_0=1,
+\]
+where $T_j$ is the Chebyshev polynomial of the first kind.
+On $[0,1]$ its range lies in $[0,1]$. For $a=\cosh^2 x\ge1$
+we have $Q_j(a)=\cosh^2(jx)$. Hence for $0<z<w\le1$
+\begin{equation}\label{eq:A}
+ \frac{(\sqrt w-\sqrt z)^2}{Q_e(w/z)}
+  =w(1-\operatorname{sech}x)^2\operatorname{sech}^2(e x)
+       \le A_e,\qquad x=\operatorname{arcosh}\sqrt{w/z}.
+\end{equation}
+If $z$ is given, use this degree-$e$ polynomial in $w$ conditionally.
+When $z=0$ the observable first moment of $w$ already forces it
+to vanish under equivalence to a valid law.
+The upper bound follows. For equality choose a maximizer $x_e$,
+put $z=z_e=\operatorname{sech}^2 x_e$ and extrapolate from
+$[0,z_e]$ to $w=1$ at the $e+1$ rescaled Chebyshev extrema.
+The signed evaluation weights are positive at the nodes with
+$Q_e(w/z_e)=1$ and negative at the other nodes, as is seen from
+the product formula for Lagrange weights. The positive weights
+sum to $Q_e(1/z_e)$ by interpolation of this polynomial.
+Divide both sides by this sum, putting the positive weights under
+validity and the absolute negative weights with the unit atom
+at $w=1$ on the other side. The resulting two probabilities match
+moments through degree $e$. The risk in the second is exactly
+$A_e$ by \eqref{eq:A}. The random target orientation can be used
+even with a common known signed source. Finally $A_e\asymp e^{-4}$
+follows by evaluating at $1/e$ and using
+$1-\operatorname{sech}x\le Cx^2$ for the upper bound.
+
+A lower bound on the source budget follows by fixing the target
+at $v=1/(2(d+1))$. Validity requires $z\in[v^2,1]$.
+Extrapolate to $z=0$ as above with the polynomial
+$Q_d((1-z)/(1-v^2))$. With a fair source orientation the
+resulting hidden risk is
+\[
+   v^2\operatorname{sech}^2(d\operatorname{arctanh}v)
+       \ge c/(d+1)^2.
+\]
+At $d=0$ one can in fact hide risk one with $v=1$ and $u=0$
+versus $u=\pm1$. Since $A_e\le A_1=1/16$, this gives the
+claimed necessary order, adjusting the constant for small $e$.
+
+\paragraph{Strategy for the converse.}
+We will construct a polynomial $P(z,w)$ of degrees $O(e^2),e$
+in its two arguments, respectively, satisfying
+\begin{equation}\label{eq:exactcert}
+ \begin{split}
+   0\le P(z,w)&\le 1\quad (0\le w\le z\le1),\\
+   A_e P(z,w)&\ge (\sqrt w-\sqrt z)_+^2\quad(0\le z,w\le1).
+ \end{split}
+\end{equation}
+Taking expectations under the two moment-matched populations
+then proves exact equality. The problem is to remove the denominators
+in $Q_e(w/z)$ without losing any slack at its active contact.
+We use a separate certificate near $z=0$.
+
+\begin{lemma}\label{lem:low}
+For every integer $L\ge1$ there are nonnegative polynomial
+weights on $j=0,\ldots,L$ depending on $z\in[0,1]$, of degree
+at most $L$, with the $j$th weight divisible by $z^j$.
+They sum to one. If $J$ has these weights then
+\[
+       \E\min(J,e)^2\ge c\min(L^2 z,e^2)\quad(e\ge1).
+\]
+\end{lemma}
+
+\begin{proof}
+Set $B_L(x)=(L+1)^{-1}\sum_{a=0}^L T_{|L-2a|}(x)$.
+Use the cosine coefficients of
+$B_L(1-z+z\cos\theta)$ as weights, with no extra factor on
+the constant. The stated divisibility follows by expanding
+powers of $z(\cos\theta-1)$ and the sum follows at $\theta=0$.
+
+To check positivity set
+\[
+ U_\theta=\begin{pmatrix}
+ \sqrt{1-z}&\sqrt z\,e^{i\theta}\\
+ -\sqrt z\,e^{-i\theta}&\sqrt{1-z}
+ \end{pmatrix}.
+\]
+The unitary matrix $U_0^* U_\theta$ has determinant one and
+half-trace $1-z+z\cos\theta$. Its eigenvalues are
+$e^{\pm i\phi}$ where $\cos\phi$ equals the half-trace.
+Acting on the symmetric subspace of $(\mathbb C^2)^{\otimes L}$,
+its $L$th tensor power has eigenvalues $e^{i(L-2a)\phi}$
+for $0\le a\le L$, one per symmetrized product of eigenvectors.
+Thus its normalized trace equals $B_L(\cos\phi)$.
+Also $U_\theta=D_\theta U_0 D_\theta^*$ with
+$D_\theta=\diag(e^{i\theta},1)$. In the corresponding
+orthonormal symmetric tensor basis, the conjugating matrix
+has entries $e^{i j\theta}$ on its diagonal, $0\le j\le L$.
+Writing $V$ for $U_0^{\otimes L}$ restricted to that subspace,
+the normalized trace is
+\[
+             (L+1)^{-1}\sum_{a,b=0}^L |V_{ab}|^2
+                                      e^{i(a-b)\theta}.
+\]
+Its cosine coefficients are nonnegative, as claimed.
+
+Differentiating twice and four times at zero gives, with
+$h=\E J^2$,
+\[
+ h=z B'_L(1)=z L(L+2)/3,\qquad
+ \E J^4=h+3z^2 B''_L(1)\le h+C h^2 ,
+\]
+using $T_j'(1)=j^2$, $T_j''(1)=j^2(j^2-1)/3$ from the
+cosine expansion. Cauchy--Schwarz gives
+\[
+ h^2\le \E\min(J,e)^2\left(h+\E J^4/e^2\right).
+\]
+This proves the claim, including the trivial case $h=0$.
+\end{proof}
+
+Choose $L=\lceil C_0 e^2\rceil$ and define
+\[
+ P_0(z,w)=\E Q_{\min(J,e)}(w/z)
+\]
+with the weights of Lemma~\ref{lem:low}. The divisibility makes
+this a polynomial of degrees at most $L,e$. It lies in $[0,1]$
+on the valid triangle and is nonnegative everywhere on the square.
+For $w>z>0$ the inequality $\sinh(jx)\ge j\sinh x$ gives
+\[
+  P_0(z,w)\ge \E\min(J,e)^2\,(w/z-1).
+\]
+Since $(\sqrt w-\sqrt z)^2\le w-z$, the certificate works if
+$A_e\E\min(J,e)^2\ge z$. This holds for all
+$z\le c_0/e^2$ by choosing $C_0$ large and $c_0>0$ small.
+Continuity includes $z=0$.
+
+\paragraph{A contact-preserving polynomial away from zero.}
+For $B(x)=(1-\operatorname{sech}x)^2\operatorname{sech}^2(e x)$
+we have
+\[
+ (\log B)'(x)=2\{\coth(x/2)-\tanh x-e\tanh(e x)\}.
+\]
+It decreases strictly from a positive divergence to a negative
+limit. Thus $x_e$ is unique and $x_e\le x_1=\operatorname{arcosh}2$,
+so $z_e\ge1/4$. On $0<x\le x_1+1$ the second derivative
+of $\log B$ is at most an absolute negative constant.
+By monotonicity past this interval,
+\[
+           1-B(x)/A_e\ge c\min\{1,(x-x_e)^2\}.
+\]
+Because $z=w\operatorname{sech}^2 x$ on the violating triangle,
+and $1-wB(x)/A_e$ dominates both $1-w$ and $1-B(x)/A_e$,
+\begin{equation}\label{eq:slack}
+            1-wB(x)/A_e\ge c'(z-z_e)^2
+\end{equation}
+with an absolute $c'>0$.
+
+Take $J_0=\lceil C_1 e\rceil$, $\theta=\arcsin\sqrt z$, and set
+\[
+ R(z)=(1-z/z_e)^2
+       \left(\frac{\sin(J_0\theta)}{J_0\sin\theta}\right)^2 .
+\]
+This is a polynomial of degree at most $J_0+1$ with $R(0)=1$.
+For example the squared ratio is
+$(1-T_{J_0}(1-2z))/(2J_0^2 z)$.
+It is bounded by both $1$ and $1/(J_0^2 z)$ on $(0,1]$.
+On $0\le z\le2 z_e$ the first factor is at most one.
+For $z\ge c_0/e^2$, the second bound shows
+$R(z)\le 16(z-z_e)^2/(C_1^2 c_0)$.
+Taking $c_0\le1/4$ and $C_1$ large enough therefore gives
+$0\le R\le1$ everywhere on the interval, with
+$2R(z)\le c'(z-z_e)^2$ for $z\ge c_0/e^2$.
+
+Use the binomial probability
+\[
+       a(z)=\Pr\{\operatorname{Bin}(2e,1-R(z))\ge e\}.
+\]
+It is a polynomial divisible by $z^e$ since $1-R(0)=0$.
+Markov's inequality on the failure count gives $1-a(z)\le2R(z)$.
+Finally let
+\[
+           P(z,w)=a(z)Q_e(w/z)+(1-a(z))P_0(z,w).
+\]
+Its degrees are $O(e^2),e$. On the valid triangle it is a convex
+combination of two scores in $[0,1]$. For $0<z\le c_0/e^2$
+both scores obey the lower certificate on violations. For
+$z\ge c_0/e^2$ on violations,
+$a(z)\ge w B(x)/A_e$ by \eqref{eq:slack}. The first summand alone
+therefore suffices by \eqref{eq:A}. Continuity covers $z=0$,
+proving \eqref{eq:exactcert} and Theorem~\ref{th:saturation}.
+\hfill$\square$
+
+\paragraph{From identification to testing with fixed budgets.}
+At any fixed $t,s$, the separation for $G^2$ converges to
+$M_{d,e}$ as $N$ tends to infinity, for both the population
+and the roster model. Indeed form the convex hull of pairs
+consisting of the two sign-count probability vector and the
+squared loss, over all $u,v\in[-1,1]$. This set is compact.
+Above the maximum hidden value the projection to count laws of
+the part with risk at least the proposed threshold is disjoint
+from the projected zero-risk slice. A strictly separating
+hyperplane gives a bounded score with a fixed gap, so the
+empirical mean works also for independent heterogeneous counts.
+Conversely, sample independently from a pair of matching laws
+in the symmetric submodel. For every threshold strictly below
+their alternative risk, conditioning the alternative roster on
+exceeding that threshold changes its law by $o(1)$. Thus the
+two experiments cannot be distinguished with both required
+errors. This argument gives no uniform speed for growing caps.
+The certificates may have large coefficients.
