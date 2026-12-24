@@ -30,15 +30,16 @@ For testing whether all personal coin biases vanish, we show that fully
 adaptive testing costs order $\rho^{-1}\log(1/\rho)$.
 With $R$ rounds of sample allocation the cost has an additional factor
 of the $R$-fold iterated logarithm of $1/\rho$, truncated below at one.
-For a finite roster the logarithms saturate at its size. A stopped-likelihood
+At constant error on a finite roster the logarithms saturate at its size. A stopped-likelihood
 argument charges information at many scales to the same sample path.
 We also study whether each person's proxy experiment can simulate their
 outcome experiment. Imposing an individual cap introduces a second, sharp
 obstruction. The combined bound quantifies when pooling the budget changes
 what can be tested. We transfer testing lower bounds to best-arm
 identification in a reservoir, with the same product of optimal mass
-and squared gap on every hard instance. For a fixed number of batches
-we give matching rates also when the required error tends to zero.
+and squared gap on every hard instance. The identification bounds allow the number of batches and the
+confidence requirement to vary together. We give a separate
+recursion when both the mass and gap bounds are known.
 \end{abstract}
 
 \section{Experiments}
@@ -66,7 +67,9 @@ unit of budget. We require both errors at most $1/4$.
 For the channel experiment, each person has row-stochastic matrices
 $P,Q$ on a common fixed set of $K\ge2$ actions. Their row lengths
 $m,\ell\ge2$ are also fixed. A fresh draw at action $a$ has these two
-marginals $P_a,Q_a$, with any fixed personal coupling.
+marginals $P_a,Q_a$, with any fixed personal coupling. Different
+fresh draws are conditionally independent given personal parameters
+and current actions in the generative sense.
 Read either component, or both at a cost of two. One may wait to see
 one component before requesting the other. Actions may be chosen using
 past data. We test $F=0$ almost surely versus $\E F^2\ge\rho$ for
@@ -90,7 +93,8 @@ marginal distributions. Reactions altered by earlier queries,
 voluntary attrition, simultaneous capacity limits across participants,
 and the choice of which outcome to value are outside this model.
 
-A budget $B$ means a hard upper bound, on every path. With $R\ge1$
+All finite budgets, caps and roster sizes are positive integers.
+A budget $B$ means a hard upper bound on every path. With $R\ge1$
 rounds the researcher allocates the next batch of counts by person
 at its start. Counts can be randomized using all previous batches.
 Even when actions and components are chosen adaptively within a batch,
@@ -98,12 +102,12 @@ the number of paid readings per person for that batch must be decided
 before seeing its data. Reserved slots count in full against the budget,
 even if their outcomes are ignored. All lower bounds allow arbitrary interleaving
 within that rule. With unlimited rounds every single read can be
-reallocated. A cap $T$ limits each person's total across batches.
+reallocated. A cap $T$ limits each person's total across batches. We can take
+$T\le B$, with $T=B$ representing no individual restriction.
 
 Put $\La_1(u)=\max\{1,\log u\}$ for $u\ge1$ and
 $\La_{i+1}(u)=\La_1(\La_i(u))$, using natural logarithms.
-Put $\La_\infty=1$. All orders below are uniform in the number of
-rounds. Constants can depend on the fixed channel dimensions.
+Put $\La_\infty=1$. The testing rates are uniform in the number of rounds. Constants can depend on the fixed channel dimensions.
 
 \begin{theorem}[A common scale law]\label{th:scale}
 With no individual cap, let $u=M\wedge \rho^{-1}$.
@@ -166,5 +170,6 @@ is not a bound on the organizational cost of follow-up.
 \input{highcap}
 \input{coins}
 \input{identification}
+\input{joint-selection}
 \input{related}
 \end{document}

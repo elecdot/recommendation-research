@@ -1,0 +1,399 @@
+\section{How the two known scales interact with the round limit}
+\label{sec:known}
+
+We now prove bounds with constants independent of the number of
+rounds. This includes the extension of part 3 of
+Theorem~\ref{th:bai} to simultaneous variation of all its parameters.
+The shorter fixed-round proof in the preceding section avoids
+the allocation lemma below.
+
+\begin{theorem}[Two scale bounds supplied]\label{th:known}
+In the infinite reservoir experiment suppose the rule is given
+$q\ge2$ and $0<d\le1/4$ with $p\ge 1/q$, $\Delta\ge d$.
+Put $H=\log(1/\delta)\ge\log4$, $D=H+\log q$ and
+\[
+ a_1(b)=b,\quad
+ a_{j+1}(b)=\min\{\exp(a_j(b)),\, qb\,a_j(b)\},\qquad
+ b_*=\min\{b\ge2:a_R(b)\ge D\}.
+\]
+The minimum hard budget to identify an optimal arm with failure
+probability at most $\delta$ in $R$ batches is
+\[
+                  \asymp H q b_*/d^2 .
+\]
+The lower bound uses just two Bernoulli means $1/2,1/2+d$
+at exact top mass $1/q$. The upper bound works also for
+$q\ge1$, $p\ge1/(2q)$, $0<d\le1$, without knowing the best mean.
+\end{theorem}
+
+For example at three batches and $H=q^2$ one has
+$b_*\asymp\log q$. Indeed $a_3\le qb e^b$ and $b=2\log q$
+suffices for large $q$. In particular the three expressions $\La_R(q)$,
+$\La_{R-1}(H)$ and $(qH)^{1/R}/q$ would give only
+$O(\log\log q)$ even if added together.
+For $q=2$, $b_*\asymp H^{1/R}$ uniformly, using
+$a_R\le 2^{R-1} b^R$ and, for large $b$, $e^b\ge2b^2$.
+
+\subsection{Lower bound in Theorem~\ref{th:known}}
+
+Put $x=4d^2$ and convert the observations to signs.
+First include the latent Bernoulli labels in the analysis both
+in the true experiment and in a reference giving every arm fair
+signs. Under the reference the output has top label with
+probability $1/q$. Under truth it does so with probability at
+least $1-\delta$. The chain rule and binary data processing give
+\[
+ cH\le {\rm kl}(1/q,1-\delta)
+ \le (B/q)\,{\rm kl}(1/2,1/2+d)\le C Bx/q.
+\]
+Apply next the forcing experiment of \eqref{eq:force}.
+The record has changed. Only labels explicitly revealed at
+forcing are included. A latent label used to generate the stream
+before forcing under the comparison is private to that simulation.
+The learner never sees any labels. Force the final output if
+necessary. Writing $Q$ for this comparison law and $P$ for truth,
+\[
+ H\le\KL(Q\Vert P)=\E_Q\sum_{\rm forced}\ell_t,\qquad
+              \ell_t=\log(1+L_t/(q-1)).
+\]
+Here $L_t$ is the likelihood ratio at the forcing depth on that arm
+and $L_0=1$. A never-pulled arm may be named, and can be assigned
+slot $B+1$.
+
+\paragraph{Stopped moments.}
+Before forcing, let $W_t=S_t-Zt\sqrt x$ be the cumulative centered
+sum given the latent label $Z$. Set $V_t=\exp(W_t^2/(8t))$,
+$V_0=1$. At each batch boundary the original depths $\tau_i$,
+stopped at forcing if earlier, satisfy
+$\sum_i\E_Q\tau_i V_{\tau_i}\le CB$.
+Indeed condition on the labels, all other original streams,
+independent replacement streams and the algorithm's seed.
+The personal depth is a bounded stopping time. As in
+Lemma~\ref{lem:stop}, at $t\ge1$, $z=W_t^2/t$, $\eta=1/8$,
+\[
+ \frac{\E[(t+1)V_{t+1}\mid W_t,Z]}{tV_t}
+ \le(1+1/t)\exp\!\left(
+       \frac{4\eta-\eta z}{t+1}+\frac{2\eta^2 zt}{(t+1)^2}\right)
+ \le e^{(C-cz)/t}.
+\]
+Here the centered increment is at most two in magnitude and
+has support of length two. The upward drift is bounded, also
+at the initial step.
+
+With $s=xt$, any $M_0\ge2$ and an absolute $C$ we have
+\begin{equation}\label{eq:force-lr}
+ |L_t-1|^2\le C s e^{Cs} V_t,\qquad
+ \ell_t\le\log(1+2M_0 e^{Cs}/q)+C s V_t/M_0^2 .
+\end{equation}
+The first follows as for \eqref{eq:lr}, using
+$|\log L_t|\le\sqrt x |W_t|+Cs$. For the second use that
+$\log(1+e^u)$ is 1-Lipschitz. If
+$h=\sqrt x |W_t|>8s+\log M_0$, then $z=h^2/s\ge32\log M_0$,
+so $M_0^2\le e^{z/16}$ and $h\le sz/\log2\le C s e^{z/8}/M_0^2$.
+The case $t=0$ is immediate.
+
+\paragraph{Forcing thresholds.}
+For large absolute $K_0$ set $A_1=b\ge2$,
+$A_j=\min\{e^{K_0 A_{j-1}},qb A_{j-1}\}$.
+At the start of batch $j$, force unforced arms that are about to
+reach depth at least $A_j/x$. Write $B_j$ for the additional
+number of pulls reserved in that batch. The first batch costs at
+most $2 Bx/(qb)$ in divergence. The thresholds at least double.
+
+If $A_j=e^{K_0 A_{j-1}}$, at most $Bx/A_j$ arms are forced.
+Use $\ell_t\le2L_t/q$, expand $L_t=1+(L_t-1)$ and apply
+Cauchy--Schwarz over arms and data together with
+\eqref{eq:force-lr} at $s<A_{j-1}$. The expected charge is at most
+\[
+          \frac{C Bx}{q}\left(\frac1{A_j}+
+                         \frac{e^{C A_{j-1}}}{\sqrt{A_j}}\right).
+\]
+For $K_0>2C+2$ the sum is $O(Bx/(qb))$.
+If $A_j=qb A_{j-1}$, use
+$M_0=\sqrt{qb}\exp(A_{j-1})$ in \eqref{eq:force-lr}.
+Here $\log(qb)\le K_0 A_{j-1}$. The logarithmic term costs
+$O(A_{j-1})$ per forced arm, and at most $2x B_j/A_j$ such
+arms are newly forced. Summation uses $\sum_j B_j\le B$.
+The other term costs at most $C Bx e^{-2A_{j-1}}/(qb)$
+in expectation in this batch. Forcing the output at depth
+$t<A_R/x$ if needed, with $M_0=\sqrt{qb}$, now gives
+\[
+     H\le C_1 Bx/(qb)+\log(1+2\sqrt{b/q}\,e^{C_2 A_R}).
+\]
+Take $b=C_3 Bx/(qH)$ so that $b\ge2$ and the first term is at
+most $H/2$, using the initial comparison. Then
+$H+\log q\le C_4 A_R$ since $\log b\le A_R$ and $H\ge\log4$.
+For a sufficiently large absolute $C_5\ge C_4$,
+$a_j(C_5 b)\ge C_5 A_j$ by induction, using
+$e^{C_5 v}\ge C_5 e^{K_0 v}$ for $v\ge2$.
+Thus $b_*\le C_5 b$, as required.
+
+\subsection{A schedule allowing candidate losses}
+
+The next lemma is a version of the deletion schedule in
+\cite[Lemma 4 and Appendix A]{verify}. We give the details to
+make the dependence on the number of batches explicit.
+
+\begin{lemma}\label{lem:weights}
+Let $X\ge4$. Start with $\lceil2X\rceil$ candidates each of
+weight one. A request to increase a weight $w$ to $v>w$ costs
+$v-w$. It succeeds or removes the candidate at a loss of $w$.
+In $r\ge1$ batches, with at most one request per candidate per
+batch, a schedule ensures either some weight reaches $X$ or
+the total loss is at least $X/2$. The total cost on every path,
+including failed requests, is $O(X^{1+1/r})$ with an absolute
+constant.
+\end{lemma}
+
+\begin{proof}
+Preserve the initial order of survivors. Put
+$a=3X^{1+1/r}/r$, $f_k(u)=X(u_+/a)^k/k!$ for $k\ge1$,
+and $f_0(u)=X\one_{\{u>0\}}$. With $k$ batches left, let
+$y$ be $X$ minus all losses and $z_i$ the total weight preceding
+candidate $i$ among survivors. Maintain
+\[
+               \sum_i w_i\ge2y,\qquad w_i\ge f_k(y-z_i/2).
+\]
+Initially this follows from $r!\ge(r/e)^r$.
+Stop on meeting either goal. Otherwise $y>X/2$.
+Let $l=\min(y,2a)$. For $z_i<l$ request increment
+\[
+              \min(w_i,l-z_i)+g(z_i),\qquad
+                     g(z)=f_{k-1}(y-z).
+\]
+For a survivor let $D$ be the total loss this batch, $D_i$
+the loss before it, and $I_i$ the increments of earlier
+survivors. The intervals preceding it cover a length
+$\min(z_i,l)$ in $[0,l]$, paid in increments or losses.
+Consequently
+\[
+ y'-z_i'/2=y-z_i/2-D+D_i/2-I_i/2
+          \le y-(z_i+\min(z_i,l))/2 .
+\]
+Inside the prefix $g(z_i)$ now suffices. Outside it, the new
+argument is nonpositive if $l=y$, otherwise use
+$f_k(u)\ge f_{k-1}(u-a)$ by the binomial expansion.
+The total remaining weight is at least $2y-D\ge2y'$.
+At $k=0$ the first survivor has weight at least $X$ if the
+loss condition has not held earlier.
+
+In a batch the first terms of all requests sum to at most $2a$.
+For all requested candidates other than the first,
+\[
+ g(z_i)\le (2ka/y)(1-z_i/(2y))^{k-1}w_{i-1},
+\]
+by the invariant and $1-t\le(1-t/2)^2$ on $[0,1]$.
+These terms are bounded by the integral of the corresponding
+decreasing function on $[0,y]$, at most $4a$.
+
+Before the last batch actually executed, successful increments
+at the first position sum to at most $3X/2$. Such a candidate
+stays first until removal, and at most one is still first
+on entering the last batch. Charge the first position on
+each earlier removal and on the last batch, regardless of
+its outcome, by
+\[
+                  g(0)=ka f_k(y)/y\le (2ra/X) w_1 .
+\]
+Those old weights sum to less than $X/2+X$. This last bound is
+on pre-request weights, since the final requested increase can
+itself exceed $X$. The total request cost is at most
+$9ra+3X/2\le12ra$.
+\end{proof}
+
+\subsection{Construction and certification}
+
+Put $b=b_*$ and write $a_j=a_j(b)$. Let $s$ be the first
+index satisfying $a_s\ge D$ or $e^{a_s}\ge qb a_s$ or $s=R$.
+Take $W=\min(H,a_s)$, $c_j=a_j$ for $j<s$, and
+$c_s=\min(a_s,2D)$. Then $c_1\ge2$, the $c_j$ at least double
+and $c_s\ge\max(W,\log q)$. If $W<H$, the multiplicative
+branch must apply from $s$ onward since $e^a/a$ increases.
+Thus in this case
+\begin{equation}\label{eq:remain}
+              r=R-s\ge1,\qquad (H/W)^{1/r}\le qb .
+\end{equation}
+
+\paragraph{A candidate.}
+Take a large absolute $A$ and $\epsilon=d/8$.
+Draw $N=\lceil C A W q\rceil$ fresh arms.
+At batch $j\le s$ use $\lceil C'A c_j/\epsilon^2\rceil$
+fresh measurements per surviving arm. After batch $j<s$ keep
+the best $\lceil N e^{-2c_j}+4W/c_j\rceil$ by this batch's
+mean, or all if fewer remain. Take the final winner and its
+last estimate. Under the asserted mass and gap conditions
+the probability of a suboptimal winner or of absolute error
+above $\epsilon$ at the winner is at most $e^{-AW}$.
+
+Indeed, the initial number of optimal arms is at least $2W$
+except with probability $e^{-4AW}$ by a binomial tail.
+Set $c_0=1$. Given at least $2W/c_{j-1}$ optimal arms, use
+$\mu_*-d/2$ as a threshold in the analysis.
+With suitable constants each arm is misclassified with probability
+at most $e^{-C''A c_j}$. At least half the optimal arms score
+high and at most $Ne^{-2c_j}+2W/c_j$ other arms score high,
+with combined exception probability at most
+$2e^{-4A\max(W,c_j)}$. For the first event use the ceiling of
+half the actual optimal count. For the second, the ratio of the
+mean to the threshold is at most $\exp(-(C''A-2)c_j)$.
+The tail bound $(e\mu/a)^a$ at the integer threshold $a$
+above the mean $\mu$ gives the claims also when the displayed
+counts are smaller than one. This retains at least $2W/c_j$
+optimal arms, since the precisions double. The exceptions
+are summable uniformly in $s$. There are only $O(\log(eW))$
+indices with $c_j\le W$, then the exponents grow geometrically.
+Union bound the final fresh means over all survivors, costing
+at most $2N e^{-2 C'A c_s}$. Since $c_s\ge\max(W,\log q)$
+this proves the stated probability, adjusting constants.
+
+The cost divided by $W q/d^2$ is at most a constant times
+\[
+ c_1+\sum_{j<s}\left(c_{j+1}e^{-2c_j}
+                 +\frac{c_{j+1}}{q c_j}+\frac{c_{j+1}}{qW}\right).
+\]
+The exponential terms sum to a constant. Up to the switch
+$e^{a_j}/a_j$ increases by a factor at least $e^2/2$ per step
+and is bounded by $qb$ for $j<s$. Thus the middle terms
+sum to $O(b)$. Rounding costs at most $2c_s/(qW)=O(1)$
+using the last precision cap when $W=H$. This proves the
+budget $O(Wqb/d^2)$. When $W=H$ we are done.
+
+\paragraph{Verification.}
+Suppose $W<H$, set $X=4H/W$ and $m=\lceil2X\rceil$.
+Independently generate $m$ candidates and another $m$ for a
+pilot median $\widehat\mu$ of the winning estimates, all in
+parallel in the first $s$ batches. The median has error at most
+$\epsilon$ except with probability $2^m e^{-AWm/2}$.
+Fix any accurate pilot value. Discard the raw competition data,
+retaining only handles indexed by the independent repetitions.
+The candidates are independent and each has initial probability
+at most $e^{-AW}$ of being suboptimal. Subsequent choices use
+only the retained history. The independent pilot, median and
+pass/fail verification strategy follow \cite[Appendices A--B]{verify}.
+
+In the remaining $r$ batches apply Lemma~\ref{lem:weights}.
+In addition to the scheduled weight $w$, maintain a number
+$u\ge w$, initially one, certifying conditional probability of
+suboptimality at most $e^{-AWu}$ given the retained data.
+When raising the weight to $v>w$, pass automatically if $v\le u$.
+Otherwise take $\lceil C A W v/d^2\rceil$ fresh observations,
+passing when the mean exceeds $\widehat\mu-d/2$.
+Retain just the pass bit. There is a margin of at least $3d/8$
+on each side, so conditional misclassification probabilities
+are at most $e^{-4AWv}$. Thus deletion has probability at most
+$2e^{-AWu}$. After passing, the suboptimal probability is at
+most $2e^{-4AWv}$ by Bayes' rule and we can update $u$ to $2v$.
+Conditional independence of candidates is preserved because
+the requests are determined before observing the new bits.
+
+Let $Z$ be total deleted weight. At parameter $AW/2$ a paid
+request has conditional exponential moment of its contribution
+at most $1+2e^{-AWu/2}$. The certificates at successive paid
+requests for a candidate at least double. Iterating the
+conditional bounds, or dividing the exponentials by their
+predictable bounds to form a supermartingale, gives
+\[
+ \Pr(Z\ge X/2)\le
+ \exp\left(-AWX/4+2m\sum_{j\ge0}e^{-AW2^j/2}\right)
+ \le e^{-cAH}.
+\]
+Return the first candidate in a fixed order reaching $X$,
+or report failure if none does. Its conditional probability
+of suboptimality given that retained record is at most
+$e^{-AWX}$. The paid targets $v$ for a candidate more than
+double, hence sum to at most twice the last such target.
+Even on failure, that target is bounded by one plus all
+scheduled increments for that candidate. Lemma~\ref{lem:weights}
+bounds the verification cost by
+\[
+          O(WX^{1+1/r}/d^2)
+          =O((H/d^2)(H/W)^{1/r})=O(Hqb/d^2)
+\]
+by \eqref{eq:remain}. The initial $2m$ competitions fit the
+same budget. Taking $A$ large proves Theorem~\ref{th:known}.
+\hfill$\square$
+
+\subsection{Only the product bound supplied}
+
+\begin{corollary}\label{cor:uniform}
+The constants in part 3 of Theorem~\ref{th:bai} can be taken
+independent of $R$.
+\end{corollary}
+
+\begin{proof}
+For $R=1$ the previous proof applies. For $R\ge2$ the
+lower bound follows from \eqref{eq:baibase} and Theorem~\ref{th:known}
+at $q=2,d=\sqrt{2\rho}$, with the exact product in both constructions.
+For sufficiency run the procedure in Theorem~\ref{th:known} in parallel
+at $q=1,2,4,\ldots\le1/\rho$ with $d=\sqrt{\rho q}$.
+The largest $q\le1/p$ satisfies $p>1/(2q)$ and $d\le\Delta$.
+Take large fixed constants so this bracket fails with probability
+at most $\delta/2$.
+
+Use an estimate of the winning mean at precision $d/8$ in
+each bracket. Even in a bracket violating its assumptions,
+the probability of reporting an arm with an inaccurate final
+estimate can be made at most $e^{-2H}q^{-2}$.
+If $W=H$, the union bound for the final fresh estimates is
+valid without a correct bracket. Otherwise, whenever a request
+targets at least $X$, including automatic passes, reserve in that
+batch a separate $\lceil C A H/d^2\rceil$ final block. A candidate
+receives at most one such request because passing stops the
+procedure and failure discards the candidate. The count of such
+requests is at most $[m+O(X^{1+1/r})]/X$ by
+Lemma~\ref{lem:weights}, so the same order of budget suffices.
+The selection within this bracket ignores these final blocks,
+making the chosen estimate fresh. Here $H>W\ge\log q$, giving the
+asserted error. These reservations require no extra batch.
+
+Across reported arms use the largest estimate minus its bracket's
+$d/8$, returning any arm if all fail. If the correct bracket
+succeeds and all final intervals are valid, its lower bound is
+at least $\mu_*-d/4$, above every suboptimal mean. The extra
+failure probability is at most $4\delta^2/3\le\delta/3$.
+
+It remains to show, for $L=\log(1/\rho)$ and $w=H^{1/R}$,
+\begin{equation}\label{eq:bsum}
+            \sum_{q=2^i\le1/\rho} b_*(q,H,R)
+             \le C[L\La_R(1/\rho)+w].
+\end{equation}
+The budget per bracket is at most a constant times $(H/\rho)b_*$.
+
+For $q>H$, $D\le2q$. Taking $b=\max(2,\La_{R-1}(D))$
+works. If the multiplicative branch intervenes it reaches at
+least $qb^2\ge D$, otherwise the exponentials suffice.
+This range costs $O(L\La_{R-1}(H+L))$ in the sum.
+For $x,y\ge1$, $\La_1(xy)$ and $\La_1(x+y)$ are both bounded
+by $\La_1(x)+\La_1(y)$, which propagates through iteration.
+Also $\La_{R-1}(H)\lesssim\La_{R-1}(w)$ uniformly. For $R=2$
+this is direct. For $R\ge3$ apply $R-2$ iterates to
+$R\La_1(w)$ and use $\La_{R-2}(R)=O(1)$, since
+$\La_1(t)\le t/2$ for $t\ge2$.
+If $w\le L^2$ the resulting term is $O(\La_{R-1}(L))$.
+If $w>L^2$, use $L\log(e w)\lesssim w$. This proves the
+required estimate in the first range.
+
+For $q\le H$ set $u=\max(2,(qH)^{1/R})$ and work backwards
+from $c_R=H$ with
+\[
+              c_j=\max(2,c_{j+1}/u,\log c_{j+1}).
+\]
+Taking $b=2\max(c_1,u/q)$ gives $a_j(b)\ge2c_j$ by induction,
+so $a_R\ge2H\ge D$. The sum of $u/q$ over dyadic $q$ in this
+range is $O(w)$ since $R\ge2$. Terms with $c_1=2$ cost $O(L)$.
+In the other cases the lower cutoff never binds and each backwards
+step at least halves the current value. If only division is used
+then $c_1=H/u^{R-1}\le u/q$. Otherwise let $j$ be the first index
+from the end where a logarithm is taken. We have
+\[
+       e^{c_j}\le u c_j,\qquad
+       1\le c_{j+1}=H/u^{R-j-1}\le u^{j+1}/q .
+\]
+Thus $c_j\le2\log u$ and for $q=2^i$, using $u\le2w^2$,
+\[
+     c_1\le 2^{2-j}\log u
+       \le C\log(e w)\exp[-c i/\log(e w)] .
+\]
+This sums to $O(\log^2(e w))=O(w)$.
+This proves \eqref{eq:bsum} and completes the proof.
+\end{proof}

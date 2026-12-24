@@ -14,10 +14,12 @@ and the Lipschitz constant.
 This specialization of the localized polynomial argument
 in \cite{personal} does not require different resolutions on the
 two channels. Each channel loss here is Lipschitz by minimization
-over bounded decoders. Extend $F$ with the same Lipschitz constant
-$L_0$ to the full coordinate box using
-$\inf_x\{F(x)+L_0\|x-\cdot\|_\infty\}$ over feasible $x$.
-Rescale so readings are in $[0,1]$. For fixed dimension $s$ take
+over bounded decoders. First rescale the readings into $[0,1]$,
+and write $s$ for the dimension and $L_0$ for a Lipschitz bound
+in these coordinates. Extend $F$ to all of $\mathbb R^s$ by
+$\inf_x\{F(x)+L_0\|x-\cdot\|_\infty\}$ over feasible $x$,
+clipped to $[0,1]$. This keeps the same Lipschitz bound and permits
+smoothing beyond the original box even for boundary pilots. Take
 $\lfloor H/(2s)\rfloor$ independent readings per coordinate for a pilot
 and as many independent validation readings. All counts are chosen
 in advance. We can assume $H$ larger than any fixed constant by increasing
