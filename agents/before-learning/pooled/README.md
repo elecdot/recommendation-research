@@ -63,4 +63,4 @@ mkdir -p /tmp/before-pooled
 (cd "$d" && latexmk -pdf -interaction=nonstopmode -halt-on-error -outdir=/tmp/before-pooled paper.tex)
 ~~~
 
-[分批选择的复核](referee-batches.md)找到了提前结束时的费用反例和一处估计截断歧义，现已修正。[完整回应](response.md)列出精确重放、保留的量词与新的研究边界。下一步优先检查测量不稳定或两类询问成本不同时的适用性。[二结果 Pauli 测量推论](pauli.md)还需要单独检查物理可行性及其最接近的已发表版本，暂不从论文标题推断适用范围。
+[分批选择的复核](referee-batches.md)找到了提前结束时的费用反例和一处估计截断歧义，现已修正。[完整回应](response.md)列出精确重放、保留的量词与新的研究边界。下一步优先检查测量不稳定或两类询问成本不同时的适用性。[二结果 Pauli 测量推论](pauli-result.md)的物理可行性与额外测量权限已经三轮核查，仍缺一份期刊全文来判定重合程度。
