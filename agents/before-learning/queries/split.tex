@@ -1,0 +1,163 @@
+\section{A split that changes no marginal exposure}\label{sec:split}
+
+For the rest of this section put $l=N/2$ and $h=M/2$.
+We first give the lower bounds and the exact-null and learning
+algorithms in Theorem~\ref{th:split}. Section~\ref{sec:upper}
+supplies the estimation algorithm.
+
+\subsection{Testing whether any split can help}
+
+On any four entries of a rectangle define the mixed difference
+\[
+             C_{ii',jj'}=A_{ij}-A_{i'j}-A_{ij'}+A_{i'j'}.
+\]
+It is zero everywhere exactly when $A$ is a sum of a row and a
+column term. In that case every balanced contrast vanishes.
+Conversely, if $D=0$ then every contrast is zero by symmetry of
+the signs. The balanced sign vectors span the zero-sum subspace,
+since swapping two unequal signs yields each difference of unit
+vectors up to scaling. Applying this on both sides gives $C=0$
+on every rectangle.
+
+For independent uniform $i,i',j,j'$ and any balanced signs,
+$\E[x_i y_j C_{ii',jj'}]=(NM)^{-1}\sum A_{ij}x_i y_j$.
+Thus $D\le\E|C|$ and $|C|\le2$. Under $D\ge\eps$ a uniform
+rectangle witnesses failure with probability at least $\eps/2$.
+A constant times $\eps^{-1}$ independent trials suffice.
+This is an exact arithmetic test with noiseless reads.
+If all row and column means are $1/2$, additivity forces the
+constant $1/2$ table. This is why we allow real entries for
+the exact-null lower bound with fixed margins.
+
+For necessity, arrange both sides in pairs labelled $\eta,\theta=\pm1$
+and start with the constant table $1/2$. Choose
+$\lceil2\eps lh\rceil$ distinct pair blocks uniformly and change
+their entries to $(1+\eta\theta)/2$ in each $2\times2$ block.
+Both sets of margins remain fixed and $x=\eta,y=\theta$ give
+gain at least $\eps$. Until touching a changed block a strategy
+follows the null path. At $B$ reads the probability of doing so
+is at most $B\lceil2\eps lh\rceil/(lh)$ by a union bound along
+that path. This implies the required lower bound in the stated
+range. For a binary version without prescribed margins start with
+zeros and put ones at $\lceil\eps NM\rceil$ random cells having
+equal signs in a fixed balanced split. The same argument works.
+Without the gap, testing zero against every positive improvement
+requires $\Omega(NM)$ entries, by changing just one pair block
+in the real-valued construction.
+
+\subsection{Testing a small improvement and estimating the value}
+
+We use the following embedding. Let $q\le\min(l,h)$ and group
+the $l$ row pairs and $h$ column pairs as evenly as possible into
+$q$ nonempty groups on each side. Write $p_i$ and $r_j$ for the
+respective fractions of pairs in their groups. Then
+$1/(2q)\le p_i,r_j\le2/q$.
+For a given sign matrix $Y\in\{\pm1\}^{q\times q}$ use
+\begin{equation}\label{eq:embed}
+       A_{(i,\eta),(j,\theta)}=(1+\eta\theta Y_{ij})/2
+\end{equation}
+on every copy in that block. Every row and column is exactly
+half ones. The gain equals
+\begin{equation}\label{eq:biform}
+           D(A)=\frac12\max_{v,w\in\{\pm1\}^{q}}
+                        \sum_{ij}p_i r_jY_{ij}v_iw_j .
+\end{equation}
+In fact, taking half the difference of the two assigned signs
+in each pair, then averaging over its group, gives vectors $v,w$
+in the two unit boxes. The constant term disappears by balance.
+A bilinear maximum over the boxes occurs at signs, which can be
+implemented by assigning the desired sign to every plus copy and
+the opposite to every minus copy. These assignments are balanced.
+
+Use as $Y$ the $q\times q$ matrix between the two halves of the
+experiment in Theorem~\ref{th:matrix} on $2q$ vertices. Every
+table query uses at most one fresh sign. Under $P_0$, a union
+bound over at most $4^q$ choices and
+$\sum_{ij}p_i^2 r_j^2\le4/q^2$ give
+$D\le C_0/\sqrt q$ with probability $1-e^{-\Omega(q)}$.
+Under $P_1$ choose the signs of the two vectors of latent variables.
+Their value has conditional mean
+\[
+         \frac{a}{2\sqrt{2q}}
+             \left(\sum_i p_i|z_i|\right)
+             \left(\sum_j r_j|z_{q+j}|\right)
+\]
+and conditional variance at most $1/q^2$. As in the graph
+construction, $D\ge c_0 a/\sqrt q$ with probability $1-o(1)$.
+
+Take $q=\lceil C_1\eps^{-2}\rceil$ for sufficiently large $C_1$
+and choose $a$ still larger, both absolute constants.
+The null lies below $\eps/4$ and the alternative above $3\eps$
+with probability $1-o(1)$. Testing or estimation therefore requires
+$\Omega(\eps^{-4})$ fresh entries by Theorem~\ref{th:matrix}.
+To apply a promise tester, cap its tree at the specified budget
+on every path, giving arbitrary answers on histories with no
+promised completion. Use the unconditioned priors. An off-promise
+event costs $o(1)$ in the success probability. With expected cost
+the same truncation argument is applied on promised inputs.
+To extend the estimation bound to smaller square tables, take
+$q=\min(l,\lfloor\eps^{-2}\rfloor)$ with $l=h$ instead. The
+ranges are separated by more than $2\eps$ for large enough $a$.
+This proves the claimed truncated order in that case.
+
+\subsection{Learning all assignments}
+
+Draw uniform independent cells with replacement and store each fresh
+value. The empirical mean of $A_{ij}x_i y_j$ estimates the gain for
+a proposed split. A bounded-mean tail bound and a union over at most
+$2^{N+M}$ splits show that $C(N+M)/\eps^2$ draws suffice for
+uniform error at most $\eps/2$. Return an empirical maximizer.
+Reading the entire table is another upper bound.
+
+For the converse suppose $l\ge h$. Use the rectangular version
+of \eqref{eq:embed} with one copy of each of $l$ row pairs and
+$h$ column pairs. Draw independent fair signs $\sigma_i$ for the
+rows. Given them the $Y_{ij}$ are independent signs of mean
+$\rho\sigma_i$, with
+$\rho=C_2\max(\eps,h^{-1/2})\le1/2$ for sufficiently small $\eps$
+and large $h$. With probability at least $0.99$ the noise term
+satisfies
+\[
+     \sup_{|v_i|,|w_j|\le1}
+      \left|\frac1{2lh}\sum_{ij}(Y_{ij}-\rho\sigma_i)v_i w_j\right|
+       \le C_3/\sqrt h .
+\]
+This follows by separate linearity and the same union bound, since
+$l\ge h$. The signs $\sigma_i$ and the all-positive column signs
+attain conditional mean gain $\rho/2$. On the noise event any
+$\eps$-optimal split therefore has
+\[
+       \left(\frac1l\sum_i \sigma_i v_i\right)
+       \left(\frac1h\sum_j w_j\right)\ge 1/2
+\]
+by taking $C_2$ sufficiently large relative to $C_3$.
+Here the split itself can yield fractional pair differences.
+
+Thus the output gives numbers $\widehat v_i=v_i\sgn(\sum_j w_j)$
+of absolute value at most one with average correlation at least
+$1/2$ with the hidden signs, with probability at least $2/3-0.01$.
+Break a zero tie arbitrarily. Under the product of the sign
+prior and the marginal transcript law including all algorithmic
+randomness, this event has probability at most $e^{-l/8}$.
+Data processing for the indicator gives $I(\sigma;T)=\Omega(l)$.
+Against a common fair-sign reference the divergence given the
+parameter is at most $B\rho^2$ for $B$ cell queries by the chain
+rule. Indeed only the first query in a block adds information.
+Averaging bounds the mutual information by the same quantity.
+Consequently
+\[
+             B\gtrsim l/\rho^2
+                    \asymp \min(NM,(N+M)/\eps^2).
+\]
+For $h$ below the fixed threshold needed for $\rho\le1/2$,
+instead set $Y_{ij}=\sigma_i$ deterministically. Then $D=1/2$
+and success forces decoded correlation at least $1-2\eps$.
+Each answer gives at most one bit, so the same tail argument
+requires $\Omega(l)$ queries, which suffices as a lower bound
+for bounded $h$. If both sizes are bounded, opposite constant
+choices of the row signs require at least one query with
+probability $1/3$, since without queries no output can succeed
+in both. Transposition covers the other aspect ratio. The argument permits
+arbitrary adaptive allocation. The lower bound concerns naming the
+parts for the original table, including users and items that the
+algorithm did not read.

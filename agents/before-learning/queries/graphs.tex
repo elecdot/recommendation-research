@@ -1,0 +1,110 @@
+\section{Cuts in graphs of one known degree}\label{sec:graphs}
+
+\begin{proof}[Lower bounds in Theorem~\ref{th:cut}]
+Put $l=\lfloor N/2\rfloor$ and
+$q=\min(l,\lfloor\eps^{-2}\rfloor)$. Use $l$ pairs of vertices,
+putting the pairs into $q$ groups of sizes $h_1,\ldots,h_q$ as equal
+as possible. Thus $l/(2q)\le h_i\le 2l/q$. An odd leftover vertex
+is isolated. Label the two members of a pair by $+$ and $-$.
+There are no edges within a pair. Between any two pairs use a
+perfect matching. For pairs in different groups $i,j$, match
+opposite labels if $Y_{ij}=1$ and identical labels if $Y_{ij}=-1$.
+For pairs in the same group always use the first matching.
+All paired vertices have degree $l-1$. The total number of edges
+is $l(l-1)$, deterministic. One base sign suffices to answer
+every graph query about its two groups. We can even disclose the
+pairing, group assignments and matching convention.
+
+Write $x_{r,+},x_{r,-}\in\{\pm1\}$ for the cut signs of pair $r$,
+and $u_r=(x_{r,+}+x_{r,-})/2$, $v_r=(x_{r,+}-x_{r,-})/2$.
+Two pairs $r,s$ contribute exactly
+\[
+                         1-u_ru_s+Y_{ij}v_rv_s
+\]
+crossing edges, using $Y_{ii}=1$ inside a group.
+Since $-\sum_{r<s}u_ru_s\le l/2$, and the number of within-group
+pair combinations is at most $l^2/q$, the maximum is at most
+\begin{equation}\label{eq:graphupper}
+ \binom l2+l/2+l^2/q+
+        \max_{|w_i|\le1}\sum_{i<j}h_i h_j Y_{ij}w_iw_j .
+\end{equation}
+Here $w_i$ is the average of the $v_r$ in group $i$.
+The maximum of the last expression is attained at signs by
+separate linearity. Under $P_0$, a tail bound and a union over
+$2^q$ choices give, with probability $1-e^{-\Omega(q)}$,
+\[
+                    \mc(G)\le\binom l2+C_0 l^2/\sqrt q .
+\]
+Indeed $\sum_{i<j}h_i^2h_j^2\le 2l^4/q^2$.
+
+Under $P_1$ put $u_r=0$, $v_r=\sgn(z_i)$ for every pair in group
+$i$. This is a bisection on the paired vertices. Its excess over
+$\binom l2$, conditional on the latent variables, has mean at least
+\[
+                  \beta\sum_{i<j}h_i h_j |z_i z_j|
+                   \ \ge\ c_0 a l^2/\sqrt q
+\]
+with probability tending to one. For the last inequality use the
+law of large numbers on $\sum_i |z_i|$ and $h_i\ge l/(2q)$.
+The truncated absolute mean is bounded below by a positive absolute
+constant for $K\ge2$. The removed diagonal terms in the squared sum
+are at most $qK^2$. The conditional variance is at most $2l^4/q^2$,
+so the realized excess is at least $c_0 a l^2/(2\sqrt q)$ with
+probability tending to one.
+
+Choose the fixed $a$ large enough that the two ranges are separated
+by more than $2\eps N^2$, using $\eps\sqrt q\le1$ and $N\le3l$.
+The minimum deletions to bipartiteness equal the edge count minus
+the maximum cut, so that problem has the same separation. For even
+$N$ the lower witness is balanced and the upper bound holds for
+all cuts. This also gives the maximum bisection separation.
+
+If a procedure succeeded on every graph, thresholding its estimate
+would distinguish the two sign experiments with TV at least
+$1/3-o(1)$, because the ranges hold with probability $1-o(1)$.
+By Theorem~\ref{th:matrix} this needs $\Omega(q^2)$ reads. The
+simulation caches signs, so reading any other edges in the same
+block cannot increase the number of distinct sign queries.
+All constants are independent of $N,\eps$ once $a$ is chosen.
+To handle a worst-case expected budget, truncate at a sufficiently
+large constant times that budget, losing at most $1/24$ in each
+success probability. The same testing argument applies.
+\end{proof}
+
+\paragraph{An exact identity for the construction.}
+In fact the maximum cut on the paired graph is exactly
+\begin{equation}\label{eq:exactcut}
+ \binom l2+\sum_i\binom{h_i}2+
+       \max_{w\in\{\pm1\}^q}\sum_{i<j}h_i h_jY_{ij}w_iw_j .
+\end{equation}
+If $b$ pairs are unsplit, their total excess through the $u$
+terms is at most $\lfloor b/2\rfloor$. Match them into
+$\lfloor b/2\rfloor$ disjoint twosomes and split each pair.
+Within each twosome choose the first orientation fairly and the
+second to give contribution $Y_{ij}v_r v_s=1$. Use independent
+coins across twosomes and on any leftover pair. All other terms
+involving the newly split pairs have zero expected excess.
+Hence some optimum splits every pair. Writing $V_i$ for the sum
+of orientations in group $i$, the within-group terms become
+$(V_i^2-h_i)/2$, and the objective is separately convex in every
+$V_i$. An optimum occurs at endpoints $V_i=\pm h_i$, proving
+\eqref{eq:exactcut}. Thus the two optima actually coincide
+with and without the bisection constraint on every even-size
+graph in the construction.
+
+The construction also gives a lower bound for dense Max-$r$CSP
+for every fixed $r\ge2$ in the convention of a bounded payoff table
+per unordered $r$-set. Use Boolean labels and the average of the
+edge cut indicators among the $\binom r2$ pairs of that set.
+The average over $r$-sets equals the fraction of all unordered
+pairs that are edges cut by the assignment. An entire payoff table
+costs at most $\binom r2$ adjacency queries. Thus even revealing the
+complete local table costs order $\eps^{-4}$ such requests at
+$N\ge C_r\eps^{-2}$ in the worst case. This uses bounded real
+payoffs. For a Boolean predicate construction partition the vertices
+into an active graph and $r-2$ equal auxiliary groups, each of
+size proportional to $N$. Require one vertex from each auxiliary
+group and two active vertices. On such a set use the edge cut
+predicate on the active pair, ignoring the other labels, and use
+zero elsewhere. The optimum scales by a known constant-order
+factor depending on $r$.

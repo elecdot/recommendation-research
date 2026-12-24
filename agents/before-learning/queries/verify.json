@@ -1,0 +1,97 @@
+{
+  "graph": {
+    "graphs": 1168,
+    "max_cut_histogram": {
+      "4": 4,
+      "6": 4,
+      "10": 4,
+      "12": 20,
+      "14": 360,
+      "16": 504,
+      "18": 184,
+      "20": 24,
+      "22": 16,
+      "26": 32,
+      "28": 8,
+      "30": 8
+    }
+  },
+  "personalization": {
+    "tables": 1552,
+    "assignments": 11839360,
+    "gains": {
+      "1/2": 104,
+      "1/3": 8,
+      "11/30": 192,
+      "13/30": 96,
+      "2/5": 160,
+      "3/10": 320,
+      "5/18": 192,
+      "7/18": 288,
+      "7/20": 128,
+      "9/20": 64
+    }
+  },
+  "binary_experiment": {
+    "q": 5,
+    "beta": "1/4",
+    "states": 59049,
+    "results": [
+      {
+        "entries": 0,
+        "fixed_tv": "0",
+        "adaptive_tv": "0"
+      },
+      {
+        "entries": 1,
+        "fixed_tv": "0",
+        "adaptive_tv": "0"
+      },
+      {
+        "entries": 2,
+        "fixed_tv": "0",
+        "adaptive_tv": "0"
+      },
+      {
+        "entries": 3,
+        "fixed_tv": "1/128",
+        "adaptive_tv": "1/128"
+      },
+      {
+        "entries": 4,
+        "fixed_tv": "1/128",
+        "adaptive_tv": "1/128"
+      },
+      {
+        "entries": 5,
+        "fixed_tv": "9/1024",
+        "adaptive_tv": "9/1024"
+      },
+      {
+        "entries": 6,
+        "fixed_tv": "19/2048",
+        "adaptive_tv": "49/4096"
+      },
+      {
+        "entries": 7,
+        "fixed_tv": "767/65536",
+        "adaptive_tv": "2209/131072"
+      },
+      {
+        "entries": 8,
+        "fixed_tv": "1759/131072",
+        "adaptive_tv": "297/16384"
+      },
+      {
+        "entries": 9,
+        "fixed_tv": "4253/262144",
+        "adaptive_tv": "77/4096"
+      },
+      {
+        "entries": 10,
+        "fixed_tv": "688387/33554432",
+        "adaptive_tv": "688387/33554432"
+      }
+    ]
+  }
+}

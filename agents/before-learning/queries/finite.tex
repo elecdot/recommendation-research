@@ -1,0 +1,56 @@
+\section{A finite advantage for feedback}\label{sec:finite}
+
+Matching asymptotic orders leave room for strict improvements on
+small inputs. To isolate the issue consider the binary-label
+version of the sign experiment used in \cite{he}, with $q=5$.
+Under the alternative the latent variables are independent fair
+signs and $\beta=1/4$. We compute the maximum transcript TV
+against independent fair observations, optimizing over all policies
+at a fixed query budget. This finite example concerns the two
+distributions. It is separate from worst-case estimation on graphs.
+
+\begin{center}
+\begin{tabular}{@{}rcc@{}}
+\toprule
+Pairs read & Best fixed-set TV & Best adaptive TV\\
+\midrule
+2 & 0 & 0\\
+3 & $1/128$ & $1/128$\\
+5 & $9/1024$ & $9/1024$\\
+6 & $19/2048$ & $49/4096$\\
+7 & $767/65536$ & $2209/131072$\\
+8 & $1759/131072$ & $297/16384$\\
+10 & $688387/33554432$ & $688387/33554432$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On a revealed set $S$ with signs $y$, the likelihood ratio against
+the null is
+\[
+ Z(S,y)=\E_\sigma \prod_{ij\in S}(1+\beta y_{ij}\sigma_i\sigma_j)
+       =\sum_{\substack{F\subseteq S\\\text{all degrees even}}}
+                         \beta^{|F|}\prod_{e\in F} y_e .
+\]
+Here the subset sum includes $S$ itself when eligible.
+Every factor with an odd power of a latent sign vanishes.
+Thus the first two observations have zero TV, and the first
+possible signal is a triangle product. A fixed tree of queries
+has transcript TV equal to the null expectation of
+$|Z-1|/2$ at its leaves. Backwards induction assigns this terminal
+value and at an earlier state maximizes the average of the two
+children over unobserved edges. Stopping early cannot improve
+the value by conditional Jensen. Randomizing the tree cannot
+increase the optimum. The fixed-set comparator instead maximizes
+the average over all observations from the same set.
+
+The accompanying program \texttt{verify.py} uses integers and rational
+numbers throughout these calculations. It enumerates all $3^{10}$
+partial tables and checks the full likelihood both by averaging
+over spins and by the even-degree sum. The companion tests check
+\eqref{eq:exactcut} by enumerating all cuts of 1,168 paired graphs,
+and \eqref{eq:biform} against direct evaluation of 11,839,360
+balanced assignments on 1,552 binary tables. These are deterministic
+checks of the constructions, including unequal numbers of copies.
+No tuning constants for the asymptotic bounds are inferred from
+these sizes.

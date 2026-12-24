@@ -1,0 +1,135 @@
+\section{Scope and precedents}\label{sec:related}
+
+\paragraph{What adaptivity buys.}
+The results are minimax statements. They leave open substantial
+savings on a restricted family of tables. A recommendation log may
+also constrain which entries can be requested. The observation
+model here allows samples across both axes and exact access to every
+chosen cell. In particular the two-by-two test relies on exact equality.
+It would have to be redesigned for noisy repeated responses or
+feedback affected by earlier queries.
+
+Uniform item exposure and two equally large groups impose an explicit
+notion of improvement. If exposures could change, a good policy
+could get credit for simply concentrating on popular items.
+The hard instances here already have equal row and column averages.
+Even so, their pairings can hide very different optima.
+A successful split establishes a pattern in the specified table.
+Its value for a new population, for future behavior, or for a different
+measure of welfare would require further evidence.
+
+\paragraph{Direct comparisons.}
+The recent graph results are particularly close.
+He \cite[Theorems 4.1, 6.1 and 7.1]{he} gives the nonadaptive
+order and a cubic adaptive lower bound, the latter stated at
+success probability $0.99$. Constant amplification relates the
+two success criteria. Bender and Krauthgamer \cite{bk} also give
+the inverse-square sample order for maximum cut and a procedure
+to recover an approximately optimal cut with additional queries.
+Bei and Wu \cite[Theorems 3--4 and Section 8]{bei} obtain the
+nonadaptive query order for both graph values, the adaptive vertex
+lower bound and optimal vertex dependence for dense constraints
+of fixed arity and alphabet. The fourth power in our adaptive
+\emph{pair} lower bound does not follow from a lower bound on
+the number of distinct vertices examined.
+
+For a fixed observation graph, the sign experiment in this paper
+is no harder to simulate than a two-valued latent partition with
+edge correlation $\beta K^2$. Given the binary-label observations,
+draw independent absolute magnitudes from the truncated prior.
+For every new pair multiply the observed sign by a private sign
+with mean $|z_i z_j|/K^2$. This gives exactly our null and
+alternative laws, and the simulation even works adaptively.
+Consequently the nonadaptive part already follows from the earlier
+binary-label argument for fixed large $a,K$ at this scaling.
+The direction of the simulation matters. The hardness of estimating
+the graph value can use any valid input prior. Establishing the
+same adaptive transcript bound for binary latent variables requires
+a separate argument. Appendix~\ref{sec:binary} gives one, using
+a discrete variance inequality \cite{anari} after integrating
+conditionally independent spins.
+
+The observation that a predictable set of distinct pairs can be
+charged to terminal posterior correlations is due to He
+\cite[Lemma 7.5 and Remark 7.6]{he}. The additional step in our
+argument is a uniform variance estimate for the posteriors on
+the paths that remain after the guard, followed by a bound on the
+unguarded divergence. In particular we do not use an independence
+assumption conditional on the observed query graph.
+
+\paragraph{Other forms of testing.}
+Tolerant bipartiteness testing near zero deletion cost
+\cite{ghosh} has different promise regions from estimating the cost
+on every input. Our regular graphs have deletion counts of order
+$N^2$. Query bounds for outputting partitions, and for estimating
+their cost under restricted memory or random queries, include
+\cite{garg}. The use of hidden signs for our assignment lower
+bound follows this established approach. Here the construction
+also enforces a fixed margin on each side of a rectangular response
+table. Computing a full sample optimum in any of the upper bounds
+can take exponential time in the sample size.
+
+\paragraph{Adaptive signal detection.}
+Detecting a planted clique by probing cells \cite{racz} can require
+hitting a rare part of the matrix. The alternative in
+\eqref{eq:law} has weak bias on almost every pair conditional on
+the latent variables. Bounds for fixed linear sketches of a noisy
+rank-one perturbation \cite{li} or adaptive sampling for an entire
+spectrum under Frobenius normalization \cite{menand} concern
+different access or error models. The proof needs control of
+conditional quadratic statistics through arbitrarily many
+answer-dependent rounds.
+
+\section*{Verification}
+Section~\ref{sec:finite} and the independent checks in
+\texttt{referee-spike.md} cover the exact reductions and small
+adaptive trees. They do not substitute for the analytic prefix
+estimates and the variance bounds.
+
+\begin{thebibliography}{99}
+\bibitem{he}
+S. He.
+\href{https://arxiv.org/abs/2611.00682v2}
+{Testing MAX-CUT in the adjacency matrix model: Tight non-adaptive bounds
+and a cubic adaptive lower bound}. Preprint, 2026.
+\bibitem{bk}
+I. Bender and R. Krauthgamer.
+\href{https://arxiv.org/abs/2611.03205}
+{Optimal sample complexity for Max-Cut}. Preprint, 2026.
+\bibitem{bei}
+X. Bei and W. Wu.
+\href{https://arxiv.org/abs/2611.03468}
+{The optimizer's windfall: Bounding hindsight gain under random
+restrictions}. Preprint, 2026.
+\bibitem{km}
+A.~V. Kolesnikov and E. Milman.
+\href{https://arxiv.org/abs/1310.2526}
+{Brascamp--Lieb type inequalities on weighted Riemannian manifolds with
+boundary}. Theorem 3.1(1).
+\bibitem{garg}
+S. Garg, S. He and P.~A. Papakonstantinou.
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2026.67}
+{Query lower bounds for correlation clustering under memory constraints}. ITCS, 2026.
+\bibitem{ghosh}
+A. Ghosh, G. Mishra, R. Raychaudhury and S. Sen.
+\href{https://arxiv.org/abs/2204.12397}
+{Tolerant bipartiteness testing in dense graphs}.
+\bibitem{racz}
+M.~Z. Rácz and B. Schiffer.
+\href{https://arxiv.org/abs/1903.12050}
+{Finding a planted clique by adaptive probing}.
+\bibitem{li}
+Y. Li and D.~P. Woodruff.
+\href{https://arxiv.org/abs/2202.09797}
+{Tight bounds for sketching the operator norm, Schatten norms, and
+subspace embeddings}.
+\bibitem{menand}
+N. Menand, E. Waingarten and D.~P. Woodruff.
+\href{https://arxiv.org/abs/2612.02178}
+{Dimension-free $\ell_2^2$-sampling algorithms for eigenvalue estimation}. Preprint, 2026.
+\bibitem{anari}
+N. Anari, V. Jain, F. Koehler, H.~T. Pham and T.-D. Vuong.
+\href{https://arxiv.org/abs/2307.10466v1}
+{Universality of spectral independence with applications to fast
+mixing in spin glasses}. Theorem 33(1).
+\end{thebibliography}

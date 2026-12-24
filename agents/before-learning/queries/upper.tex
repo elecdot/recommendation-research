@@ -1,0 +1,136 @@
+\section{Upper bounds by matching averages}\label{sec:upper}
+
+We give short proofs that also handle the balance constraints.
+They use the support-function comparison \cite{he,bei} and
+symmetrization with a common set of sample locations \cite{bk}.
+For maximum cut alone the query order is already known.
+
+\subsection{The same population on both axes}
+
+Let $P$ be uniform on the vertices and let $S$ be the empirical
+probability measure of $s$ independent uniform draws. Write $A$
+for the symmetric adjacency matrix. For $\mu=P,S$ and
+$x$ with $|x|\le1$, put
+\[
+    f_{\mu,x}(j)=\sum_i\mu_i x_i A_{ij},\quad
+    Q_\mu(x)=\sum_j \mu_j x_j f_{\mu,x}(j),\quad
+    K_\mu=\{(\mu x,f_{\mu,x}):|x|\le1\}.
+\]
+Here $\mu x=\sum_i\mu_i x_i$. When a vertex is sampled repeatedly
+one may assign each copy a separate sign. For fractional labels,
+averaging over copies gives the identical set and quadratic values.
+Use the common space $\R\oplus L^2(P+S)$ on both sets and let
+$\Delta$ be their Hausdorff distance. If two points are within
+$\Delta$, their masses differ by at most $\Delta$ and
+\begin{equation}\label{eq:match}
+ |Q_P(x)-Q_S(y)|
+  =\left|\sum_j(P_jx_j+S_jy_j)(f_{P,x}(j)-f_{S,y}(j))\right|
+  \le\sqrt2\,\Delta .
+\end{equation}
+The identity uses symmetry. Both sets are compact and convex,
+so the support-function formula for Hausdorff distance gives
+\[
+ \Delta=\sup_{\|u\|\le1}
+       \left|(P-S)\big|\langle u,\phi(i)\rangle\big|\right|,
+     \qquad \phi(i)=(1,A_{i\cdot}).
+\]
+Indeed inclusion in the other set plus a ball is equivalent to
+the support inequalities in all unit directions.
+
+The norm in this expression depends on the sample. Conditional on
+$S$ introduce an independent copy $S'$ in place of $P$ in the signed
+average only, bounding the expectation by Jensen. Now enlarge the
+class by using $\R\oplus L^2(P+S+S')$ instead. Each old linear
+score is available with no larger norm: multiply the second
+component of $u$ by the density $(P+S)/(P+S+S')$ pointwise.
+All inner products agree and the norm can only decrease.
+The new class is invariant under independent swaps of corresponding
+draws in the two lists. Insert independent signs on their differences,
+use the triangle inequality for the two lists, and contract the
+absolute value. In the enlarged space $\|\phi(i)\|\le2$, so
+\[
+       \E\Delta\le\frac4s\E\left\|\sum_{t=1}^s
+                                \sigma_t\phi(i_t)\right\|
+                       \le\frac8{\sqrt s}.
+\]
+For the contraction, split the absolute supremum into the sum of two
+one-sided suprema, each nonnegative because zero is feasible. Hold
+all other signs fixed. Twice the expected supremum of
+$c_u+\sigma|a_u|$ over the remaining sign is
+$\sup_{u,v}(c_u+c_v+|a_u|-|a_v|)$, at most
+$\sup_{u,v}(c_u+c_v+a_u-a_v)$ by swapping $u,v$ if needed.
+Iterate to obtain the linear bound.
+
+On a uniform population of $b$ positions, the best fractional
+objective subject to zero mass is within $O(1/\sqrt b)$ of the best
+balanced sign objective when $b$ is even. Indeed round independently
+to signs of the prescribed means. The expected quadratic value is
+unchanged by the zero diagonal. The expected number of sign changes
+needed for balance is at most $\sqrt b/2$. Each change costs at most
+$4/b$ in the objective. Conversely a fractional point of mass
+magnitude at most $\Delta$ can first be made mass zero by changing
+its coordinates within the box by average absolute amount at most
+$\Delta$, at cost at most $2\Delta$ in the quadratic. For
+unconstrained minima no repair is needed.
+
+It follows by \eqref{eq:match} in both directions that the normalized
+minimum quadratic values differ in expectation in absolute value by
+$O(1/\sqrt s)$ if $s\le N$, with or without balance.
+The same rate for the constant all-positive assignment follows
+from the variance bound for a pair average. Its bias is at most
+$1/s$ and changing one sampled position changes the average by
+at most $2/s$. The maximum cut and deletion distance divided by
+$N^2$ are respectively
+$(Q_P(\one)-\min Q_P)/4$ and $(Q_P(\one)+\min Q_P)/4$.
+Use the constrained minimum for bisection. Thus taking an even
+$s$ of order $\eps^{-2}$ with a large enough constant and inspecting
+the induced pairs works by Markov's inequality. If $s>N$ read all
+pairs. This proves the upper bounds in Theorem~\ref{th:cut}.
+
+\subsection{Different row and column populations}
+
+Draw independent samples of $s$ rows and $s$ columns with replacement,
+$s$ even, and optimize \eqref{eq:split} on their subtable.
+For a fixed assignment on one side, write $f_i$ for the response
+averaged against its signs at row $i$. On a distribution $P$ over
+rows, maximizing over $|x_i|\le1$, $P x=0$ gives
+\begin{equation}\label{eq:median}
+                   \min_{-1\le t\le1}P|f-t|.
+\end{equation}
+Indeed subtracting a constant does not affect such linear scores.
+Take a median of $f$ and choose the signs of the deviations, splitting
+ties to give zero mass. For an even number of equally weighted
+positions this can be done with signs. Separate linearity therefore
+also gives the same optimum for the two-sided fractional relaxation.
+
+Compare the population row distribution and its empirical version,
+keeping a fixed column law $Q$. The absolute change in the optimum
+is bounded by the supremum of the absolute empirical error of
+\eqref{eq:median}'s integrand over all column labels and $t$.
+The linear scores inside the absolute value are inner products
+of $(A_{i\cdot},1)$ with $(y,-t)$ in $L^2(Q)\oplus\R$, both of norm
+at most $\sqrt2$. The preceding symmetrization and contraction give
+expected error at most $8/\sqrt s$. Substitute the empirical column
+distribution in a second step, conditioning on the sampled rows.
+Independence gives the same bound. The expected error is at most
+$16/\sqrt s$ in total. With $s$ of order $\eps^{-2}$ this suffices,
+with a larger constant to distinguish $\eps/4$ from $\eps$.
+At most $s^2$ entries are needed. Full observation is always possible.
+This proves the remaining assertions of Theorem~\ref{th:split}.
+
+\paragraph{Higher arity.}
+For bounded dense Max-$r$CSP, the sample theorem of \cite[Theorem 3]{bei}
+already gives $O_{r,k}(\eps^{-2})$ vertices for fixed arity $r$ and
+alphabet size $k$. Use the stated retention normalization and abort
+on oversized samples as in that result. Conditional on the sampled
+vertices, estimate each assignment's normalized payoff by the same
+uniform random list of local tables. A union bound over $k^{O_{r,k}
+(\eps^{-2})}$ assignments and a bounded-mean inequality require
+$O_{r,k}(\eps^{-4})$ tables. For the retention normalization the
+conversion factor between the average over sampled tuples and the
+target rescaling is bounded by a constant depending on $r$ on
+the retained event. Missing constraints are zero. Constant
+amplification and a split of the error budget suffice. The sampling
+and table requests can all be made before any answers. Together with
+Section~\ref{sec:graphs} this gives the adaptive query order for
+fixed arity and alphabet at sufficiently large $N$.

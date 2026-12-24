@@ -1,0 +1,57 @@
+\section{A sign experiment}\label{sec:experiment}
+
+Fix a constant $a>0$. For a size $q$ let $\beta=a/\sqrt q$.
+Under the null $P_0$, all $\binom q2$ signs $Y_{ij}=Y_{ji}$, $i<j$,
+are independent and fair. Under $P_1$ draw independent standard
+normal variables $z_i$, each conditioned to lie in $[-K,K]$. Given
+$z$, the signs are independent with probabilities
+\begin{equation}\label{eq:law}
+          P_1(Y_{ij}=y\mid z)=\tfrac12(1+y\beta z_i z_j),
+                        \qquad y=\pm1 .
+\end{equation}
+Choose $K=K(a)$ a sufficiently large fixed constant. We take $q$
+large enough that $\beta K^2\le1/2$. All variables and all signs
+can be drawn in advance. Only the requested signs are seen.
+In particular neither the signs nor the magnitudes of the $z_i$
+are given to the algorithm.
+
+\begin{theorem}[Transcript bound]\label{th:matrix}
+For every fixed $a>0$, suitable $K$ and all sufficiently large $q$,
+any strategy requesting at most $B\le c_a q^2$ pairs adaptively
+has transcript laws $P_1^T,P_0^T$ satisfying
+\begin{equation}\label{eq:kl}
+                 \KL(P_1^T\|P_0^T)\le C_a B/q^2 .
+\end{equation}
+The transcript may include the independent strategy tape and the
+requested indices. In particular, for any prescribed constant
+$\delta>0$, taking $B\le c_{a,\delta}q^2$ keeps TV below $\delta$,
+uniformly in the strategy.
+\end{theorem}
+
+It suffices to fix the tape and pad after any early termination by
+dummy symbols. The tape has a common distribution and the conditional
+bounds are uniform. Repeated requests are simulated from memory.
+Thus each new pair is predictable from the preceding transcript
+and no pair is read twice. The same theorem controls rectangular
+experiments on two disjoint sets of vertices by ignoring within-set
+pairs. The latent variables here are continuous. The original binary
+latent model has a separate proof in Appendix~\ref{sec:binary}.
+
+\paragraph{Why posterior regularity is useful.}
+Let $\cF_t$ be the history through query $t$. The matrix
+$A_t=\E_1[zz^\top\mid\cF_t]$ is a martingale. At a new pair
+$(i,j)$ the prediction of its sign is $\beta(A_{t-1})_{ij}$.
+Only its square enters an upper bound for one step of divergence.
+The predictable-index argument of He \cite[Lemma 7.5]{he}
+allows all these past predictions to be charged to a single
+terminal squared norm. A bound on the posterior variance of
+$z^\top Wz$ for every $\|W\|_{\mathrm F}=1$ then bounds the
+growth of that norm. We will obtain this variance bound along a
+guarded process and transfer the result to the original experiment.
+
+To see the obstruction to a direct log-concavity proof, consider a
+fully observed star. At zero the posterior log density has Hessian
+$-I+\beta M$, where $M$ is the signed star adjacency matrix.
+Its largest eigenvalue is $-1+\beta\sqrt{q-1}$, positive for
+large $q$ if $a>1$. The argument must allow arbitrary fixed $a$
+to separate graph optima beyond the null fluctuations.

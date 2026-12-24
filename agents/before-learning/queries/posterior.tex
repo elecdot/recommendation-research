@@ -1,0 +1,146 @@
+\section{A posterior inequality with high-degree vertices}\label{sec:posterior}
+
+Under $P_1$, for a fixed compatible transcript prefix with observed
+edge set $E$ and sign matrix $M$, the posterior density on
+$[-K,K]^q$ is proportional to $\exp F(z)$, where
+\begin{equation}\label{eq:post}
+ F(z)=-\tfrac12\|z\|^2+\sum_{ij\in E}\log(1+\beta Y_{ij}z_i z_j).
+\end{equation}
+Indeed the choice of each edge is fixed by the previous signs and
+the tape. Compatibility contributes no further likelihood factor.
+
+We will use the Poincar\'e inequality for a density proportional to
+$e^f$ on a box. If $f$ is smooth up to the boundary and
+$\nabla^2 f\preceq-\lambda I$ everywhere for $\lambda>0$, then
+\begin{equation}\label{eq:bl}
+                \Var(g)\le\lambda^{-1}\E\|\nabla g\|^2 .
+\end{equation}
+This is the strongly log-concave case of the Brascamp--Lieb
+inequality on convex domains \cite[Theorem 3.1(1)]{km}.
+One can use the smooth convex interiors of
+$\sum_i(z_i/K)^{2r}<1$ and let the integer $r$ tend to infinity,
+by bounded convergence on the box. All functions used below
+are smooth on a neighborhood of the relevant compact box. For
+a one-dimensional box one can also adjoin an independent coordinate
+with potential $\lambda x^2/2$ on a compact interval.
+
+\begin{lemma}[Uniform variance control]\label{le:var}
+For each fixed $a>0$, choose the constants in
+Lemma~\ref{le:noise}, $K$ large enough and $c_a>0$ small enough.
+At every prefix of at most $c_a q^2$ observations satisfying the
+three estimates, the law in \eqref{eq:post} satisfies
+\[
+  \Var(g)\le C_a\E\|\nabla g\|^2,\qquad
+  \|\E zz^\top\|\le C_a,\qquad
+  \Var(z^\top W z)\le C'_a\|W\|_{\mathrm F}^2 .
+\]
+All expectations are conditional on the given prefix under $P_1$.
+\end{lemma}
+
+\begin{proof}
+Write $F_{IJ}$ for a block of the Hessian of $F$.
+Partition vertices into $H=\{i:d_i>\gamma q\}$ and $R=H^c$.
+Each diagonal entry and each off-diagonal entry on a read pair are
+\begin{align}
+ F_{ii}&=-1-\beta^2\sum_{j\sim i}
+                  \frac{z_j^2}{(1+\beta Y_{ij}z_i z_j)^2},\label{eq:diag}\\
+ F_{ij}&=\frac{\beta Y_{ij}}{(1+\beta Y_{ij}z_i z_j)^2}.
+\end{align}
+All other off-diagonal entries are zero. The off-diagonal part
+differs from $\beta M$ in operator norm by at most
+$C\beta^2 K^2\sqrt{|E|}$ by the Frobenius bound.
+
+\paragraph{Choice of constants.}
+Let $0<\xi<1/4$ be small depending only on $a$, to be fixed below.
+First choose $K\ge2$ so the truncated normal has second moment
+at least $1-\xi/3$. Then choose the noise tolerance $\eta$ with
+$a\eta\le\xi/2$, $a^2\eta\le\xi/2$. Decrease $\gamma,\alpha$
+if needed so
+$e^{-2\gamma a^2 K^4}\ge1-\xi/3$ and $a^2\alpha\le\xi/2$.
+Choose $2c_a\le\alpha\gamma$ and $C a^2 K^2\sqrt{c_a}\le\xi/2$
+for the preceding off-diagonal estimate. Then $|H|\le\alpha q$
+since degrees sum to $2|E|$. Finally let $q$ be large enough that
+$(1+\beta K^2)^{-2}\ge1-\xi$ and $\beta K^2\le1/2$.
+
+\paragraph{The low-degree conditional distribution.}
+The second noise estimate and the diagonal sign show that
+$F_{RR}\preceq-(1-\xi)I$, uniformly in $z_H$. Consequently
+\eqref{eq:bl} holds conditionally on $z_H$ with $\lambda=1-\xi$.
+We also have
+\begin{equation}\label{eq:second}
+                \E[z_j^2\mid z_H]\ge1-\xi\qquad(j\in R).
+\end{equation}
+To see this condition first on every other coordinate.
+The density of $z_j$ is its prior, times a linear exponential tilt
+$\exp(z_j\beta\sum_{i\sim j}Y_{ij}z_i)$, times a factor in
+$[\exp(-2\gamma a^2K^4),1]$ before normalization. This uses
+$-2t^2\le\log(1+t)-t\le0$ for $|t|\le1/2$.
+A linear tilt of the symmetric prior can only increase its second
+moment. It reweights the absolute variable by an increasing
+hyperbolic cosine, which has nonnegative covariance with its square
+in the sense that $\Cov(|z_j|^2,\cosh(h|z_j|))\ge0$.
+The residual factor decreases the second moment by at most the
+multiplicative factor $e^{-2\gamma a^2K^4}$. Thus the conditional
+second moment is at least $(1-\xi/3)^2$. Averaging gives
+\eqref{eq:second}.
+
+\paragraph{Curvature after integration.}
+Set $Q=\beta M_{HR}$ and
+$D=\beta^2\diag(d_{H\to R})$, using counts of low-degree
+neighbors at each high-degree vertex. Then
+\begin{equation}\label{eq:cancel}
+ \|Q\|\le Ca,\quad \|F_{HR}-Q\|\le\xi,\quad
+ QQ^\top\preceq D+\xi I,\quad 0\preceq D\preceq a^2 I .
+\end{equation}
+For the third inequality use
+$M_{HR}M_{RH}=(M^2)_{HH}-M_{HH}^2$, the last noise estimate,
+and the fact that at most $\alpha q$ neighbors of a high-degree
+vertex can be high-degree. The off-diagonal bound on $H$,
+\eqref{eq:diag} and \eqref{eq:second} give
+\begin{equation}\label{eq:min}
+ \E[F_{HH}\mid z_H]\preceq
+                 -(1-\xi)I-(1-\xi)^2D .
+\end{equation}
+The log marginal on $H$ is, up to a constant,
+$G(z_H)=\log\int\exp(F(z))\,dz_R$ over a fixed box.
+Differentiating under the integral gives
+\[
+ \nabla^2G=\E[F_{HH}\mid z_H]+\Cov(\nabla_H F\mid z_H).
+\]
+For any unit vector $w$ on $H$, the positive covariance term
+in that direction is bounded by
+\begin{equation}\label{eq:score}
+ \Var(w^\top\nabla_H F\mid z_H)
+ \le \frac{\E[\|F_{RH}w\|^2\mid z_H]}{1-\xi}
+ \le \frac{w^\top D w+\xi+2Ca\xi+\xi^2}{1-\xi},
+\end{equation}
+by the conditional variance inequality and \eqref{eq:cancel}.
+Combining with \eqref{eq:min}, the two terms involving $w^\top D w$
+cancel up to $O(a^2\xi)$. More explicitly the resulting upper
+bound on $w^\top\nabla^2 G w$ is
+\[
+  -(1-\xi)+\frac{\xi+2Ca\xi+\xi^2}{1-\xi}
+          +a^2\left(\frac1{1-\xi}-(1-\xi)^2\right).
+\]
+This is at most $-1/2$ for sufficiently small $\xi$ depending
+only on $a$. Thus \eqref{eq:bl} applies on the marginal of $H$
+as well. If $H$ is empty the first conditional argument suffices.
+
+\paragraph{Reassembling the variance.}
+For $g$ under the full posterior, differentiation of its conditional
+mean gives
+\[
+ \nabla_H\E[g\mid z_H]=\E[\nabla_H g\mid z_H]
+                             +\Cov(g,\nabla_HF\mid z_H).
+\]
+By \eqref{eq:score} and Cauchy--Schwarz, the norm of the covariance
+vector is at most $C_a\sqrt{\Var(g\mid z_H)}$. Apply the marginal
+variance inequality to this conditional mean, add the expected
+conditional variance and use the conditional inequality on $R$.
+This gives the asserted full variance bound, without requiring
+global concavity of $F$. Global sign reversal leaves \eqref{eq:post}
+unchanged, so $\E z=0$. Applying the bound to linear functions gives
+the second-moment estimate. Applying it to $z^\top W z$ and using
+$\E\|(W+W^\top)z\|^2\le C_a\|W+W^\top\|_{\mathrm F}^2$ proves
+the final assertion.
+\end{proof}

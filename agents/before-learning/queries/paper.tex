@@ -1,0 +1,162 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,tikz}
+\definecolor{ink}{RGB}{13,64,112}
+\definecolor{accent}{RGB}{0,118,105}
+\definecolor{oxide}{RGB}{175,72,26}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\mc}{\operatorname{mc}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\cF}{\mathcal F}
+\title{Adaptive queries for maximum cut\\and the value of personalization}
+\author{Research manuscript}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can an algorithm learn how much a partition is worth by choosing
+each new entry of a matrix after seeing the previous ones?
+We prove an $\Omega(\eps^{-4})$ adaptive adjacency-query lower
+bound for estimating the maximum cut value of a dense graph to
+additive error $\eps N^2$. It matches the known nonadaptive upper
+bound. The lower bound holds even on regular graphs and transfers
+to maximum bisection and distance to bipartiteness.
+For user--item tables a related decision is whether to replace
+uniform recommendation by a split into two equally sized audiences
+and two equally exposed item groups. Even with identical row and
+column averages, estimating its best improvement takes order
+$\eps^{-4}$ reads in large tables. Testing an improvement of at least $\eps$ against an exact zero
+null is easier. Learning the actual assignments
+can cost much more. The lower bounds follow from a posterior
+variance estimate for adaptively revealed signs with a weak latent
+rank-one mean. The estimate allows a procedure to read entire rows
+and to choose which rows to revisit. We give separate proofs for
+bounded continuous and binary latent variables.
+\end{abstract}
+
+\section{A choice at each reading}
+
+A static table has one bounded entry for each pair of objects. An
+algorithm may request any entry, see its exact value, and choose the
+next request using all observations. Entries remain fixed on
+revisits. We count distinct entries, with no restriction on computation.
+This is a strong observation model. A random sample of logged
+interactions need not provide this access.
+
+In the first problem the table is the adjacency matrix of an
+undirected simple graph on $N$ vertices. A query reveals the bit
+on one unordered pair. Write $\mc(G)$ for the largest number of
+edges crossing a two-part partition. An estimate must be within
+$\eps N^2$ with probability at least $2/3$ on every graph.
+We use worst-case query budgets. The lower bounds also apply up to
+constants to worst-case expected budgets by truncation.
+
+\begin{theorem}[Dense graph queries]\label{th:cut}
+For sufficiently small $\eps>0$ and sufficiently large $N$, the
+adaptive and nonadaptive query complexities are both
+\[
+                     \Theta\big(\min(N^2,\eps^{-4})\big).
+\]
+The same holds for the minimum number of edge deletions needed for
+bipartiteness. For even $N$ it holds for maximum bisection as well.
+In all three cases on even $N$ the lower bound holds on graphs with
+every degree exactly $N/2-1$, even when the algorithm knows this.
+\end{theorem}
+
+The nonadaptive order for maximum cut was established by
+He \cite{he} and Bei and Wu \cite{bei}, with a related sampling
+upper bound by Bender and Krauthgamer \cite{bk}. He \cite{he} obtained an adaptive
+$\Omega(\eps^{-3})$ lower bound. Bei and Wu explicitly ask whether
+an adaptive algorithm can use $o(\eps^{-4})$ queries. Theorem~\ref{th:cut}
+answers that question in the negative. It concerns additive error in
+the dense adjacency model. It requires neither the output of a cut
+nor an approximation ratio on sparse graphs.
+
+\subsection{A user--item formulation}
+
+Let $A\in[0,1]^{N\times M}$ be a fixed table, with $N,M$ even.
+The baseline selects a user uniformly, then an item uniformly.
+Give a sign to each user and item, exactly half of each sign on
+each side. Given the user, choose uniformly among items with the
+same sign. All item exposures remain uniform after averaging over
+users. The best improvement in expected response is exactly
+\begin{equation}\label{eq:split}
+ D(A)=\max_{\substack{x\in\{\pm1\}^N,\ \sum x_i=0\\
+                      y\in\{\pm1\}^M,\ \sum y_j=0}}
+        \frac1{NM}\sum_{i,j} A_{ij}x_i y_j .
+\end{equation}
+Indeed the selected pair has probability $(1+x_i y_j)/(NM)$.
+The statistic addresses whether one bit of segmentation on each
+side can help while preserving both margins. The choice of outcome
+and of the family of allowed changes is fixed before learning.
+
+\begin{theorem}[Detecting, measuring and using a split]\label{th:split}
+At success probability $2/3$ and sufficiently small $\eps>0$ the
+following orders hold for $N,M\ge C\eps^{-2}$.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Task & Distinct entries required\\
+\midrule
+$D=0$ versus $D\ge\eps$ & $\Theta(1/\eps)$\\
+$D\le\eps/4$ versus $D\ge\eps$ & $\Theta(\eps^{-4})$\\
+Estimate $D$ to error $\eps$ & $\Theta(\eps^{-4})$\\
+Return a split with gain at least $D-\eps$ &
+ $\Theta((N+M)/\eps^2)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All upper bounds are nonadaptive and all lower bounds allow full
+adaptation. The last three lower bounds hold on binary tables with
+every row and column average equal to $1/2$. The first lower bound
+holds on real tables with those margins and also on binary tables
+without the margin restriction.
+\end{theorem}
+
+When $N=M$ the estimation order for all sufficiently large sizes
+is $\Theta(\min(N^2,\eps^{-4}))$. The construction for learning a
+split gives $\Theta(\min(NM,(N+M)/\eps^2))$ even when the two
+dimensions grow at different rates. We do not claim a complete
+estimation formula for short rectangular tables.
+
+\paragraph{Mechanism.}
+The same lower bound works for two different problems because
+the transcript can hide weak correlations even if there is a large
+gain from splitting the population using their latent signs.
+Every individual base sign is marginally fair. Feedback makes
+the observation graph random and dependent on the answers.
+An algorithm might concentrate many queries at a few vertices,
+so a bound valid only for low maximum degree would miss permitted
+strategies. Our main lemma integrates out the less observed vertices.
+A conditional variance term that could destroy curvature at the
+high-degree vertices is canceled, to sufficient precision, by the
+normalization in the observation likelihood.
+
+\input{experiment}
+\input{noise}
+\input{posterior}
+\input{transcript}
+\input{graphs}
+\input{split}
+\input{upper}
+\input{finite}
+\input{related}
+\input{binary}
+\end{document}

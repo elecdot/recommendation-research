@@ -1,0 +1,118 @@
+\section{Noise on an adaptively chosen graph}\label{sec:noise}
+
+Under the null, write $M_t$ for the symmetric matrix of signs
+observed by time $t$, zero on unobserved entries and on the
+diagonal. Let $d_i(t)$ be the degree of vertex $i$ in that prefix.
+Use $\|\cdot\|$ for the Euclidean or induced operator norm.
+Bounds in this section apply along the path of any fixed strategy.
+We do not condition on the final query graph.
+
+\begin{lemma}[Three simultaneous estimates]\label{le:noise}
+For every $\eta>0$ there are $\gamma,\alpha,c>0$ and an absolute
+$C$ such that with null probability at least $1-e^{-c q}$,
+the following hold at all prefixes. Suppress the time index.
+\begin{enumerate}
+\item $\|M\|\le C\sqrt q$.
+\item For $R=\{i:d_i\le\gamma q\}$, $\|M_{RR}\|\le\eta\sqrt q$.
+For every $S$ with $|S|\le\alpha q$, $\|M_{SS}\|\le\eta\sqrt q$.
+\item For every $S$ with $|S|\le\alpha q$,
+\[
+             \|(M^2-\diag(d))_{SS}\|\le\eta q .
+\]
+\end{enumerate}
+Here $\gamma,\alpha$ may be decreased after the other estimates
+are established.
+\end{lemma}
+
+\begin{proof}
+For a predictable real coefficient $b_t$ and the new sign $Y_t$
+at step $t$, write $U_t=\sum_{s\le t}b_s Y_s$ and
+$V_t=\sum_{s\le t}b_s^2$. Put $b_t=0$ after stopping.
+The exponential process
+$\exp(\theta U_t-\theta^2 V_t/2)$ is a nonnegative supermartingale
+for each fixed $\theta$ by the fair-sign moment generating
+function. Stopping on a crossing, with $\theta=u/v$ and its
+negative, gives for $u,v>0$
+\begin{equation}\label{eq:cross}
+ P_0\{\exists t: |U_t|\ge u,\ V_t\le v\}
+                   \le 2\exp(-u^2/(2v)).
+\end{equation}
+For a fixed pair of unit vectors $x,y$, the coefficient for
+$x^\top M_t y$ at edge $ij$ is $x_i y_j+x_j y_i$. Distinctness
+bounds its total squared sum by $2$. A $1/4$-net of the unit ball
+of size at most $9^q$ on each side and \eqref{eq:cross} prove
+the first assertion. We use the usual volume estimate for a
+$\zeta$-net inside a subset of the unit ball. A maximal separated
+subset has size at most $(1+2/\zeta)^q$.
+
+\paragraph{The light submatrix.}
+For vectors supported on sets of at most $\lambda q$ entries each,
+the net counting cost in the logarithm is at most
+$C\lambda\log(e/\lambda)q$ for $1/4$-nets on all such supports.
+Thus the operator norm between any two such coordinate sets is
+at most $\eta\sqrt q/4$ with exponentially high probability, by
+choosing $\lambda$ small. This proves the assertion for $S$ upon
+taking $\alpha\le\lambda$.
+
+For the assertion on $R$, split each unit vector into its coordinates
+of magnitude above $1/\sqrt{\lambda q}$ and the rest.
+The large-large term is covered by the sparse bound.
+For a term with $x$ supported in $R$ and
+$\|y\|_\infty\le1/\sqrt{\lambda q}$, both vectors of norm at
+most one, the squared coefficient sum at that prefix satisfies
+\[
+ \sum_{ij\ {\rm read},\,i<j}(x_i y_j+x_j y_i)^2
+      \le 2\sum_i x_i^2\sum_{j\sim i} y_j^2\le 2\gamma/\lambda .
+\]
+Use \eqref{eq:cross} on nets of mesh $\zeta$ for every
+candidate support of $x$ and a net inside the restricted ball
+for $y$. The total size is at most $2^q(1+2/\zeta)^{2q}$.
+The variance restriction is part of the crossing event,
+even when a support depends on past signs. The extension error
+is at most $2C\zeta\sqrt q$ on the first event.
+Choose $\zeta$ small and then $\gamma$ small enough to make each
+such term at most $\eta\sqrt q/4$ after extension, with exponentially
+small failure probability. Symmetry covers the other terms.
+
+\paragraph{Removing the diagonal of the square.}
+Fix a unit vector $x$. Write $Z_j(t)=(M_t x)_j$ and
+$Z_j^*=\max_t|Z_j(t)|$. We first prove that
+\begin{equation}\label{eq:maxima}
+                   \sum_j (Z_j^*)^2\le C_0 q
+\end{equation}
+except with probability at most $e^{-c_0 q}$.
+Fix nonnegative integer thresholds $r_j$ and signs $\sigma_j$.
+Stop each $\sigma_j Z_j$ separately upon reaching $r_j$, starting
+at time zero when the threshold is zero.
+For the sum of the stopped processes weighted by $r_j$,
+the squared coefficient sum is at most $2\sum_j r_j^2$.
+At edge $ij$ the two possible contributions are
+$r_i\sigma_i x_j$ and $r_j\sigma_j x_i$, each included only when
+its process is still running. Their inclusion is predictable.
+If every threshold is reached, the final sum is at least
+$\sum_j r_j^2$. By the one-sided version of \eqref{eq:cross} this
+event has probability at most $\exp(-\sum_j r_j^2/4)$.
+Union over signs and integer vectors with $\sum r_j^2\ge Dq$ costs
+at most
+\[
+            2^q e^{-Dq/8}\left(\sum_{l\ge0}e^{-l^2/8}\right)^q .
+\]
+Take $D$ large and round each maximum down to an integer, using
+$x^2\le2+2\lfloor x\rfloor^2$ for $x\ge0$, to prove
+\eqref{eq:maxima}. This argument uses no independence of maxima.
+
+The process $x^\top(M_t^2-\diag(d(t)))x$ is a martingale.
+At $ij$ the increment is
+$2Y_{ij}(x_j Z_i(t-1)+x_i Z_j(t-1))$, since the two squared
+terms added are exactly the new diagonal correction.
+The sum of squared coefficients is at most
+$8\sum_j (Z_j^*)^2$ by distinctness.
+Applying \eqref{eq:cross} at threshold $\eta q/2$ and adding
+the failure probability of \eqref{eq:maxima} gives probability at
+most $\exp(-c_\eta q)$ for that crossing, for large $q$.
+Take a $1/4$-net on every support of size at most $\alpha q$,
+decreasing $\alpha$ enough for the sparse entropy bound.
+For each symmetric square submatrix the supremum of the absolute
+quadratic form is at most twice its supremum on this net.
+This proves the last assertion.
+\end{proof}

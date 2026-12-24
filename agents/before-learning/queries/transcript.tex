@@ -1,0 +1,62 @@
+\section{Information accumulated along a path}\label{sec:information}
+
+\begin{proof}[Proof of Theorem~\ref{th:matrix}]
+Guard the procedure by stopping immediately \emph{after} the
+first prefix violating Lemma~\ref{le:noise}. Include the stop flag.
+Write $\cF_t$ for this guarded filtration, padded with dummy symbols,
+and $A_t=\E_1[zz^\top\mid\cF_t]$. The deterministic matrix $A_0$
+is a scalar multiple of the identity. On a request $ij$ put
+$h=\beta z_i z_j$. Given its answer $y$,
+\[
+ \langle W,A_t-A_{t-1}\rangle_{\mathrm F}
+      =\frac{y\,\Cov_1(z^\top Wz,h\mid\cF_{t-1})}
+              {1+y\,\E_1[h\mid\cF_{t-1}]} .
+\]
+Every actual request has a good predecessor, including the request
+that might trigger the guard. Since $|h|\le\beta K^2\le1/2$,
+Lemma~\ref{le:var} and duality give
+$\|A_t-A_{t-1}\|_{\mathrm F}\le C_a\beta$.
+There is no increment on a dummy step. Orthogonality of martingale
+increments yields
+\begin{equation}\label{eq:energy}
+      \E_1\|A_B-A_0\|_{\mathrm F}^2\le C_a B\beta^2.
+\end{equation}
+
+Under the alternative the next sign has mean
+$\beta(A_{t-1})_{ij}$. Its divergence from a fair sign is
+at most its squared mean by the chi-squared bound. The indicator
+$I_{t,ij}$ of reading $ij$ at step $t$ is $\cF_{t-1}$-measurable.
+Conditional Jensen and distinctness give
+\begin{align*}
+ \sum_{t,i<j}\E_1[I_{t,ij}(A_{t-1})_{ij}^2]
+  &\le \sum_{t,i<j}\E_1[I_{t,ij}(A_B)_{ij}^2] \\
+  &\le \tfrac12 \E_1\|A_B-A_0\|_{\mathrm F}^2 .
+\end{align*}
+Thus the guarded transcript divergence is at most
+$C_a B\beta^4=C'_a B/q^2$. This application of predictability is
+the step shared with the binary-label argument of
+\cite[Section 7]{he}. The posterior variance bound controls
+the extra factor of $\beta^2$ in \eqref{eq:energy}.
+
+For the unguarded statement denote by $p_i$ the probability of a
+guard failure under law $i$. It is the same whether we stop at
+the failure or continue. By Lemma~\ref{le:noise}, $p_0\le e^{-c q}$.
+Data processing on the flag gives
+\[
+       p_1 \log(1/p_0)-\log 2
+         \le \KL(\operatorname{Ber}(p_1)\|
+                    \operatorname{Ber}(p_0))\le C'_a B/q^2 .
+\]
+Thus $p_1\le C''_a/q$, also true if $p_0=0$ by common support.
+After a failure, the divergence of any fresh answer from a fair
+sign is still at most $\beta^2K^4$. By the chain rule the extra
+divergence is at most $p_1 B\beta^2K^4=O_a(B/q^2)$.
+This proves \eqref{eq:kl} and the TV conclusion follows by Pinsker.
+\end{proof}
+
+The bound is uniform over stopping and allocation rules, including
+ones that repeatedly query the neighborhoods of a handful of
+highly selected vertices. It is a distributional testing bound
+for \eqref{eq:law}. To use it for worst-case graphs or response
+tables we will show that almost every draw on each side falls
+into a separate value range.
