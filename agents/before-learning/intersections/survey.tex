@@ -1,0 +1,202 @@
+\section{A finite decision audit on recorded rankings}\label{sec:survey}
+
+The worst-case examples leave a practical question. For a given
+summary, can we certify whether it suffices to estimate or to choose
+a split? We report a finite-population check in both directions.
+
+\subsection{Data and tasks}
+
+We used the 2016 release of the SUSHI survey \cite{sushi},
+taking only the ranking of the same ten items on menu A.
+We reused the 2,000 development respondents of an earlier analysis,
+selected by the first 2,000 indices of a permutation of 5,000
+from NumPy's \texttt{default\_rng(461903)}.
+For $k=1,\ldots,9$ define a positive entry to mean a rank in the top
+$k$. The nine analyses are separate. Each row has exactly $k$ ones.
+The value of a uniformly random recommendation is $k/10$.
+The gain measures inclusion in this recorded top set. The data do
+not measure purchasing, acceptance of a new recommendation or the
+effect of changing a deployed system.
+
+The design for the walk test and for maximizing the gain over possible
+completions was recorded at repository commit \texttt{a654dde}
+before computing these projection results. The rankings had been
+used before. The minimum and decision games below are subsequent
+analyses. No testing-set or population-inference claim is made.
+Counts and witnesses are processed locally. The stored results are
+aggregate.
+
+\paragraph{Both projections.}
+For every $k$, both $H$ and the matrix with columns
+$H^j\one$, $j=1,\ldots,10$, have rank ten.
+We verified the ranks by exact rational elimination and independently
+by a nonzero determinant modulo 65,537. By \eqref{eq:walk} the two
+exact labeled projections determine the entire binary table
+uniquely. This certification uses only the rank test. It does not
+require constructing any person's record from the projections.
+These data need not be half-regular. The labeled user projection
+alone has four million entries compared with 20,000 in the original
+binary table, so this comparison promises no storage saving.
+
+\paragraph{Only the item projection.}
+Retain $H$, the number of rows and the rule that every row has
+$k$ positives. Let $w$ denote any compatible population, allowing
+repeated rows. An item partition $j$ fixes one half of the items.
+Let $Z_i$ be the number of positives of respondent $i$ in that half.
+For that partition, grant an optimal assignment of users after
+seeing $w$. The resulting gain in basis points is
+\begin{equation}\label{eq:med}
+ F_j(w)=\frac{2\cdot10^4}{NM}\min_c\sum_i |Z_i-c|
+            =\min_{c\in\{0,\ldots,k\}}\sum_i |Z_i-c| .
+\end{equation}
+Indeed the signed row score is $2Z_i-k$. Put the upper half of
+these scores in one user group and the lower half in the other.
+Subtract any median between the two halves. Here $NM=20{,}000$.
+There are $\binom{10}5/2=126$ distinct item splits up to reversal.
+
+The four quantities of interest are
+\begin{align*}
+ d_0 &=\max_j\min_w F_j(w),&
+ R &=\max_{\pi}\min_w\sum_j\pi_j F_j(w),\\
+ T &=\min_w\max_j F_j(w),&
+ U &=\max_w\max_j F_j(w).
+\end{align*}
+In $R$ a distribution $\pi$ on item splits is announced and a
+compatible population is chosen before the random draw. In $T$
+the population is known before choosing the item split. In all
+three decision settings one can still assign the users optimally
+after the item split and population are known. If both sets of
+individual assignments have to be chosen using only $H$ and the
+common row size, a random permutation of the rows leaves the summary
+unchanged and makes the expected gain of any proposed balanced
+assignment zero. The randomized guarantee in that case is exactly
+zero, achieved by mixing any user assignment and its negative.
+
+\begin{table}[ht]
+\centering
+\caption{Gains above the uniform baseline in basis points.
+Observed is the optimum on the actual table. The last two
+columns give the smallest and largest compatible optima.
+$L$ and $B$ are certified lower and upper bounds for the lottery
+$R$. Upper bounds are rounded up to a hundredth of a basis point.}
+\label{tab:survey}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$k$ & Observed & $d_0$ & $L$ & $B$ & $T$ & $U$\\
+\midrule
+1 & 981 & 981 & 981 & 981 & 981 & 981\\
+2 & 1211 & 1211 & 1211 & 1211 & 1211 & 1211\\
+3 & 1360 & 1143 & 1173 & 1222.56 & 1239 & 1424\\
+4 & 1519 & 1127 & $3514/3$ & 1281.82 & 1297 & 1618\\
+5 & 1440 & 1138 & $3521/3$ & 1265.99 & 1281 & 1779\\
+6 & 1542 & 1184 & $3701/3$ & 1290.88 & 1299 & 1615\\
+7 & 1340 & 1114 & 1144 & 1204.40 & 1220 & 1547\\
+8 & 1250 & 1250 & 1250 & 1250 & 1250 & 1250\\
+9 & 999 & 999 & 999 & 999 & 999 & 999\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The independent checker under \emph{Reproduction} in
+\texttt{referee-survey.md} includes the modular rank test and
+the $L$ certificates, alongside a second verification of the
+other bounds.
+
+When $k=1,2$ the item Gram determines the multiset of rows by
+singleton or pair counts. The complementary thresholds $8,9$
+have the same property. At every interior threshold
+$3\le k\le7$, the certificates give the strict separation
+\begin{equation}\label{eq:sep}
+                  d_0<L\le R\le B<T .
+\end{equation}
+At $k=5$, for example, every compatible population admits a split
+gaining at least $12.81$ percentage points. Any fixed item split
+can guarantee at most $11.38$ points, and even a lottery can
+guarantee at most $12.6599$. The endpoints for the optimum differ
+by $4.98$ points. Therefore the exact minimax absolute error in
+estimating the optimum from this summary is $2.49$ points. The
+midpoint attains it and the two endpoints force it, even in
+expected absolute loss. This does not require the set of attainable
+values between the endpoints to be an interval.
+
+\subsection{How the certificates work}
+
+Index possible row patterns by $a$, a subset of $k$ items.
+The vector $w$ of pattern counts is nonnegative integral, satisfies
+$\sum w_a=N$, and matches each observed singleton and pair count.
+Write these equalities as $Cw=b$. At $k\ge2$ the pair counts
+already imply the other equalities by summing over incident pairs.
+With the known margins we can equivalently work on complementary
+patterns when $k>5$. Let $f_{jc}(a)$ denote the absolute deviation
+from center $c$ of the number of selected items in the indicated
+half on pattern $a$. Then $F_j(w)=\min_c f_{jc}^\top w$.
+
+For any integral prices $v$, cost $f$ and positive scale $S$,
+every feasible $w$ satisfies
+\begin{equation}\label{eq:price}
+ S f^\top w\ge v^\top b-
+          N\max(0,\max_a[(C^\top v)_a-S f(a)]) .
+\end{equation}
+Negate the cost to get an upper bound. These inequalities and
+direct checks of integer witnesses suffice, irrespective of the
+numerical solver's reported precision. Each integer-center cost
+has parity $\sum_i Z_i\bmod 2$, because $N$ is even. The item
+diagonal determines this sum. We can thus round valid bounds in
+the appropriate direction to the next feasible parity.
+
+\paragraph{Maximum.}
+For a fixed split and fixed center, the first two moments of $Z$
+are known. An extreme distribution under these two moments and
+the mass constraint uses at most three support points, by linear
+dependence of any four columns of the constraint matrix.
+Maximize the center cost over this finite list then minimize over
+real centers for an upper bound on the best attainable $F_j$.
+On each unit interval the upper envelope is piecewise affine, so
+endpoints and line intersections suffice. Where needed improve
+the bound by finding a convex combination of center costs and
+applying \eqref{eq:price} to its negative. This works because
+a minimum is bounded above by any average. An integer completion
+attaining the best certified bound establishes $U$.
+
+\paragraph{Minimum.}
+An upper cap $F_j(w)\le t_j$ for every split requires one affordable
+center for each. Use \eqref{eq:price} and parity to exclude
+unaffordable centers. When only one remains for a split, impose
+its linear inequality. Branch on a still violated split, trying
+all its remaining centers. A branch with chosen inequalities
+$Pw\le g$ is impossible if a nonnegative integer combination of
+their costs has a price lower bound exceeding the same combination
+of $g$. At threshold $T-1$, after parity rounding the split caps,
+every branch closes with such a certificate. At threshold $T$ a
+feasible integer witness is checked on all 126 splits. This verifies
+the candidate value even when the branch ordering and the candidate
+were selected after inspecting data.
+
+\paragraph{Choosing before observation.}
+For a fixed split, lower-bound every center cost by prices.
+The best such guarantee is attained as a worst case: for each
+item split we check an integer completion on which it earns at
+most $d_0$. The randomized lower certificate at each interior
+threshold uses a uniform lottery on just three splits. The minimum
+over $w$ of their mean payoff can be written as
+\[
+       \frac13\min_{(c_1,c_2,c_3)}
+             \min_w \sum_{i=1}^3 f_{j_i c_i}^\top w .
+\]
+Apply \eqref{eq:price} and parity to every triple of centers before
+dividing by three. This proves the displayed lower bounds and
+improvement of at least 30 basis points over $d_0$.
+For an upper certificate use a distribution on checked feasible
+populations. The largest expected payoff of any pure split against
+that distribution bounds $R$ from above by linearity.
+Both mixtures are checked by integer arithmetic after scaling.
+Neither certificate requires solving the full randomized game.
+
+\paragraph{Interpretation.}
+The worst-case guarantees refer to one observed item projection at
+a time. They do not assign probabilities to its possible completions.
+A witness for one threshold need not respect the other thresholds.
+The full decision uses all users' top sets on that same table.
+Its value does not test an algorithm on unseen users. The purpose
+of the calculation is to localize exactly which restriction on
+observations changes this particular decision problem.

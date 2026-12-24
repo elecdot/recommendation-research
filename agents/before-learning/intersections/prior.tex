@@ -1,0 +1,127 @@
+\section{Interpretation and related work}
+
+\paragraph{What the summary commits us to.}
+The bipartite adjacency matrix
+$\left(\begin{smallmatrix}0&X\\X^\top&0\end{smallmatrix}\right)$
+has square $\diag(G,H)$. Every even power, and any common
+postprocessing of those powers alone, agrees on Gram mates.
+In the half-regular examples, symmetric degree normalization merely
+introduces fixed factors. A model using the original user--item
+links, odd powers, or separately learned features can have additional
+information. Our theorem imposes no ceiling on such a model.
+The observations in Section~\ref{sec:survey} also show that the
+summary itself can preserve substantially more than a particular
+method extracts from it.
+
+\paragraph{A check for less distortion.}
+Let $\lambda$ be the top singular value of the centered sign kernel,
+with multiplicity $r$. From the two Grams one knows the diagonal
+profiles $a(x)=r^{-1}\sum_{i\le r}u_i(x)^2$ and
+$c(y)=r^{-1}\sum_{i\le r}v_i(y)^2$ of the corresponding spectral
+projections, using probability-normalized orthonormal functions.
+For any compatible $A$ the paired singular vectors give
+\[
+     \frac{\lambda}{K\sqrt{\max a\max c}}\le D(A)\le\lambda .
+\]
+Indeed test the vector form of \eqref{eq:fact}'s rounding bound
+on the row vectors $(u_i(x))_i/\sqrt{r\max a}$ and the analogous
+column vectors. The two projections need not provide the pairing
+to certify this inequality. Both profiles integrate to one.
+Separate transitive permutation symmetries of the Grams force
+both to be constant, giving a comparison within $K$ for $D$.
+Compare the result for vertex-transitive matrices in
+\cite[Theorem 2.2]{conlon}. Constant degrees alone do not imply
+such symmetry.
+
+\paragraph{Two-mode data and identifiability.}
+The dual-projection approach and its reconstruction question appear
+in \cite{everett,kirkland}. Kim and Kirkland \cite{kim} characterize
+when two binary matrices with equal Grams differ by singular-value
+sign choices. The repeated singular space in \eqref{eq:geom}
+allows a cyclic permutation. A restriction to independent sign
+choices would omit this mechanism. Other downstream quantities
+are already known to distinguish Gram mates, including tensor
+centralities in \cite[Section 4.2.3]{aksoy}. LaRock and Lambiotte
+\cite{larock} enumerate realizations of one projection and discuss
+nonuniqueness on observed hypergraphs. Our question is the sharp
+relationship between the attainable values of one decision,
+allowing repeated rows. A collision probability for two independent
+random matrices does not give the probability that a particular
+summary admits a second realization. Neither a worst-case theorem
+nor a rank test on one survey estimates that probability.
+
+\paragraph{Operator comparisons.}
+The spectral and cut norms of a single bounded kernel are linked
+by classical inequalities \cite{nikiforov,janson}. The elementary
+one-Gram comparison \eqref{eq:basic} is consistent with those
+results. The improvement uses the same left and right squared
+operators in fixed coordinates. Singular values without those
+coordinates do not give the corner identity. Our normalization
+uses the size of the entire table, not the size of a chosen
+subrectangle. We have not established the optimal universal leading
+constant in \eqref{eq:main}.
+
+\section*{Verification and boundaries}
+The rational and integer checks in \texttt{verify.py} use only
+synthetic tables. The three \texttt{survey\_*.py} programs and
+the independent certificate code in \texttt{referee-survey.md}
+require a local copy of the 2016 archive. We provide no raw records
+or individual assignments from the survey.
+The exact summary model assumes identified rows and columns, all
+diagonal counts, and both projections when stated. In particular
+a matrix of cosine similarities with unknown norms need not provide
+the same observation.
+
+\begin{thebibliography}{99}
+\bibitem{everett}
+M.~G. Everett and S.~P. Borgatti.
+\href{https://doi.org/10.1016/j.socnet.2012.05.004}
+{The dual-projection approach for two-mode networks}. Social Networks, 2013.
+\bibitem{kirkland}
+S. Kirkland.
+\href{https://server.math.umanitoba.ca/~kirkland/actor_event_paper_revised.pdf}
+{Two-mode networks exhibiting data loss}. Journal of Complex Networks, 2018.
+\bibitem{kim}
+S. Kim and S. Kirkland.
+\href{https://arxiv.org/abs/2304.07868}
+{Gram mates, sign changes in singular values, and isomorphism}. Linear Algebra and its Applications, 2022.
+\bibitem{aksoy}
+S.~G. Aksoy, I. Amburg and S.~J. Young.
+\href{https://sinanaksoy.com/publication/aksoy-2023-scalable/aksoy-2023-scalable.pdf}
+{Scalable tensor methods for nonuniform hypergraphs}. SIAM Journal on Mathematics of Data Science, 2024.
+\bibitem{larock}
+T. LaRock and R. Lambiotte.
+\href{https://arxiv.org/abs/2506.01479}
+{Exploring the non-uniqueness of node co-occurrence matrices of
+hypergraphs}.
+\bibitem{groth}
+S. Friedland, L.-H. Lim and J. Zhang.
+\href{https://arxiv.org/abs/1711.10595}
+{An elementary and unified proof of Grothendieck's inequality}.
+\bibitem{tropp}
+J.~A. Tropp.
+\href{https://arxiv.org/abs/0806.4404}
+{Column subset selection, matrix factorization, and eigenvalue
+optimization}. Theorem 5.3.
+\bibitem{conlon}
+D. Conlon and Y. Zhao.
+\href{https://arxiv.org/abs/1603.03025}
+{Quasirandom Cayley graphs}.
+\bibitem{nikiforov}
+V. Nikiforov.
+\href{https://arxiv.org/abs/0912.0336}
+{Cut-norms and spectra of matrices}.
+\bibitem{janson}
+S. Janson.
+\href{https://arxiv.org/abs/1009.2376}
+{Graphons, cut norm and distance, couplings and rearrangements}.
+\bibitem{walk}
+F. Liu and J. Siemons.
+\href{https://arxiv.org/abs/1911.00062}
+{Unlocking the walk matrix of a graph}.
+\bibitem{sushi}
+T. Kamishima.
+\href{https://www.kamishima.net/archive/2003-p-kdd.pdf}
+{Nantonac collaborative filtering: Recommendation based on order
+responses}. KDD, 2003. We used the \href{https://www.kamishima.net/sushi/}{SUSHI preference data sets, 2016 release}.
+\end{thebibliography}

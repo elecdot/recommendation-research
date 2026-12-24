@@ -1,0 +1,77 @@
+[
+  {
+    "k": 3,
+    "observed_bp": 1360,
+    "minimum_bp": 1239,
+    "lower_certificate": {
+      "branches": 1,
+      "dual_leaves": 2
+    },
+    "witness_search": {
+      "branches": 2,
+      "dual_leaves": 1,
+      "integer_witness": 1
+    },
+    "fixed_split_guarantee_at_least_bp": 1143
+  },
+  {
+    "k": 4,
+    "observed_bp": 1519,
+    "minimum_bp": 1297,
+    "lower_certificate": {
+      "branches": 14,
+      "dual_leaves": 15
+    },
+    "witness_search": {
+      "branches": 19,
+      "dual_leaves": 10,
+      "integer_witness": 1
+    },
+    "fixed_split_guarantee_at_least_bp": 1127
+  },
+  {
+    "k": 5,
+    "observed_bp": 1440,
+    "minimum_bp": 1281,
+    "lower_certificate": {
+      "branches": 8,
+      "dual_leaves": 9
+    },
+    "witness_search": {
+      "branches": 12,
+      "dual_leaves": 5,
+      "integer_witness": 1
+    },
+    "fixed_split_guarantee_at_least_bp": 1138
+  },
+  {
+    "k": 6,
+    "observed_bp": 1542,
+    "minimum_bp": 1299,
+    "lower_certificate": {
+      "branches": 16,
+      "dual_leaves": 17
+    },
+    "witness_search": {
+      "branches": 18,
+      "dual_leaves": 11,
+      "integer_witness": 1
+    },
+    "fixed_split_guarantee_at_least_bp": 1184
+  },
+  {
+    "k": 7,
+    "observed_bp": 1340,
+    "minimum_bp": 1220,
+    "lower_certificate": {
+      "branches": 3,
+      "dual_leaves": 4
+    },
+    "witness_search": {
+      "branches": 4,
+      "dual_leaves": 1,
+      "integer_witness": 1
+    },
+    "fixed_split_guarantee_at_least_bp": 1114
+  }
+]

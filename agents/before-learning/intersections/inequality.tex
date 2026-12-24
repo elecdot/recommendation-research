@@ -1,0 +1,238 @@
+\section{Why a second Gram changes the order}\label{sec:inequality}
+
+Let the row and column probability measures be $\mu,\nu$.
+Use $\|\cdot\|$ for the induced $L^2$ operator norm.
+The action is $(Ag)(x)=\int A(x,y)g(y)\,d\nu(y)$, with
+the analogous adjoint integrating against $\mu$. In particular
+$\|A\|_{\HS}^2=\iint |A(x,y)|^2\,d\mu(x)\,d\nu(y)$.
+For uniform finite measures the singular values here are the
+ordinary singular values divided by $\sqrt{NM}$, and equality
+of both Gram operators is precisely equality of the two ordinary
+matrices. We work in these probability units throughout.
+
+Set $\alpha=D(A)$ and $b=D(B)>0$. With both Gram identities we have
+\begin{equation}\label{eq:basic}
+ b\le\|B\|=\|A\|\le\sqrt\alpha .
+\end{equation}
+Indeed the $\infty\to\infty$ norm of $AA^*$ is at most
+$\|A\|_{1\to\infty}\|A^*\|_{\infty\to1}\le\alpha$, which bounds
+its spectral radius. The middle equality requires only one Gram.
+To extract the logarithm we will use both identities at each of a
+range of row and column thresholds.
+
+\subsection{A factorization and a corner estimate}
+
+We use the classical real Grothendieck factorization \cite{groth,tropp}.
+There are nonnegative densities $r,c$ with $\int r\,d\mu=\int c\,d\nu=1$
+and a contraction $C$ such that
+\begin{equation}\label{eq:fact}
+              A=K\alpha\,r^{1/2} C c^{1/2},
+               \qquad K=\frac{\pi}{2\operatorname{arsinh}(1)}<1.8 ,
+\end{equation}
+where densities denote multiplication operators.
+For completeness, the finite argument uses Gaussian rounding and
+separation. Write $a_{ij}=\mu_i\nu_j A_{ij}$.
+Given unit vectors $u_i,v_j$, the odd tensor powers of degree
+$2k+1$ with coefficients
+$\sqrt{s^{2k+1}/(2k+1)!}$, $s=\operatorname{arsinh}(1)$, define
+unit vectors in their direct sum since $\sinh s=1$. Include the
+sign $(-1)^k$ on the second side. The new cross inner products
+are $\sin(s\langle u_i,v_j\rangle)$. A random hyperplane on their
+finite span gives signs of expected product
+$2s\langle u_i,v_j\rangle/\pi$ by the angle formula.
+Hence $|\sum a_{ij}\langle u_i,v_j\rangle|\le K\alpha$.
+Vectors in the unit ball can be padded on orthogonal coordinates.
+
+Now consider block matrices with diagonal blocks
+$K\alpha\diag(p)$ and $K\alpha\diag(q)$ for probability vectors
+$p,q$, and off-diagonal blocks $-a,-a^\top$. If this compact convex
+set missed the positive semidefinite cone, strict separation and
+self-duality would give a positive semidefinite witness with strictly
+negative trace pairing on the entire set. Write the witness as a
+Gram matrix of vectors $u_i,v_j$. Maximizing the pairing over $p,q$
+would imply
+\[
+  K\alpha(\max_i\|u_i\|^2+\max_j\|v_j\|^2)
+                 < 2\sum a_{ij}\langle u_i,v_j\rangle ,
+\]
+contradicting the previous bound after rescaling each side by its
+maximum norm. Evaluating the resulting positive quadratic form on
+$(t f,t^{-1}g)$ and optimizing over $t>0$ gives \eqref{eq:fact}
+with $r_i=p_i/\mu_i$, $c_j=q_j/\nu_j$. Null-weight points can be
+deleted. A zero-density row or column vanishes for $A$ by the
+factorization, and for $B$ by its Gram. We use the positive supports
+without changing their original weights.
+
+\begin{lemma}[Opposite corners]\label{le:corners}
+Let $P,Q$ be orthogonal row and column projections. Write
+\[
+ E=PAQ,\quad W=PBQ,\quad F=(I-P)B(I-Q).
+\]
+Let $\Pi$ be the left singular projection of $PA$ on singular
+values at least $\tau>0$. Then
+\begin{equation}\label{eq:corners}
+              \|W\|^2-\tau^2\le
+                      \|F\|_{\HS}^2+\|\Pi E\|_{\HS}^2 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+Write $X=PA(I-Q)$, $Y=PB(I-Q)$ and $Z=(I-P)A(I-Q)$.
+The two Gram compressions satisfy
+\begin{align*}
+ M&=PAA^*P=EE^*+XX^*=WW^*+YY^*,\\
+ T&=(I-Q)A^*A(I-Q)=X^*X+Z^*Z=Y^*Y+F^*F .
+\end{align*}
+For a positive operator $S$, let $h(S)=\tr(S-\tau^2 I)_+$,
+the sum of positive parts of eigenvalue excesses. This is
+$\max_L\tr L(S-\tau^2I)$ over orthogonal projections $L$.
+The maximizing projection $\Pi$ for $M$ yields
+$h(M)\le h(XX^*)+\|\Pi E\|_{\HS}^2$, while
+$h(T)\ge h(X^*X)=h(XX^*)$.
+In the other representation, enlarge a maximizing subspace for
+$YY^*$ by a leading left singular vector of $W$. This costs at
+most $\tau^2$ and captures at least $\|W\|^2$, giving
+$h(M)\ge h(YY^*)+\|W\|^2-\tau^2$. Also
+$h(T)\le h(Y^*Y)+\|F\|_{\HS}^2$. Subtract and compare.
+\end{proof}
+
+A trace identity without truncation would charge every small
+singular direction in $E$. Many of those directions can be
+irrelevant to a large gain. The truncation is what permits
+localization.
+
+\subsection{Localizing the singular projection}
+
+Take $\tau=b/4$. Let $t,s>0$ be any thresholds with
+\[
+             ts=L,\qquad L=\left(\frac{\tau}{2K\alpha}\right)^2.
+\]
+Put $\rho=r/t$, $\eta=c/s$, and take $P,Q$ to be the respective
+projections onto $\rho\le1$, $\eta\le1$. To record how much mass
+lies near each threshold define
+\[
+ w(z)=e^{-|\log z|/4},\qquad
+ H(t)=\int r\,w(r/t)\,d\mu,\qquad
+ J(s)=\int c\,w(c/s)\,d\nu,\qquad
+ \delta^2=H(t)J(s)/L .
+\]
+In particular $\delta^2=\iint\rho\eta\, w(\rho) w(\eta)\,d\mu\,d\nu$.
+
+\begin{lemma}[A bound at each scale]\label{le:scale}
+With these thresholds and the notation of Lemma~\ref{le:corners},
+\[
+                    \|F\|_{\HS}\le\delta,\qquad
+                    \|\Pi E\|_{\HS}\le\delta .
+\]
+\end{lemma}
+\begin{proof}
+The first bound follows from $|B|\le1$ and
+$\rho\eta\,w(\rho)w(\eta)\ge1$ on the opposite corner.
+Split the entries of $A$ into
+\[
+            D=\frac{A}{1+\rho\eta},\qquad
+            G=\frac{\rho\eta A}{1+\rho\eta}.
+\]
+Here $\rho\eta$ means $\rho(x)\eta(y)$ at a row and column.
+We will use
+\begin{align}
+  \|\rho^{1/4}D\eta^{1/4}\|,\quad
+  \|\rho^{-1/4}D\eta^{-1/4}\|&\le\tau/2,\label{eq:op}\\
+  \|P\rho^{1/4}G\|_{\HS},\
+  \|PG\eta^{-1/4}\|_{\HS}&\le\delta .\label{eq:hsloc}
+\end{align}
+In \eqref{eq:op}, after factoring out $K\alpha\sqrt L=\tau/2$,
+the contraction in \eqref{eq:fact} is multiplied entrywise by
+$(\rho\eta)^p/(1+\rho\eta)$, $p=1/4$ or $3/4$.
+To see why this preserves its norm bound, put $a=\rho(x)$
+and $z=1/\eta(y)$. The multiplier equals
+\[
+   \frac{a^p z^{1-p}}{a+z}
+    =\int_0^\infty (u a)^p e^{-u a}
+                 (u z)^{1-p} e^{-u z}\,\frac{du}{u}.
+\]
+Each integrand multiplies the operator by a function on the left
+and another on the right. Test against unit vectors, use
+$\|C\|\le1$ and apply Cauchy--Schwarz in $du/u$.
+The factor is at most
+$\sqrt{\Gamma(2p)\Gamma(2-2p)/4}=\sqrt{\pi/8}<1$,
+since integrating $(ua)^{2p}e^{-2ua}$ against $du/u$ is independent
+of $a$. An entrywise bound alone would not give this operator estimate.
+
+For \eqref{eq:hsloc}, on $\rho\le1$ write $h=-\log\rho\ge0$,
+$k=\log(\rho\eta)$. Dividing the squared weighted kernel bounds by
+$\rho\eta$ and using $|A|\le1$ gives at most
+\[
+       \max(\rho^{1/2},\eta^{-1/2})
+             \frac{\rho\eta}{(1+\rho\eta)^2}
+       \le e^{-(h+|k|)/2}\le w(\rho)w(\eta)
+\]
+since $|\log\eta|=|h+k|\le h+|k|$. Integrate the bounds.
+
+Write $U,V$ for the isometries of left and right singular vectors
+of $PA$ at singular values at least $\tau$. Thus $\Pi=UU^*$,
+$PAV=U\Sigma$, $A^*PU=V\Sigma$ and $\Sigma\ge\tau I$.
+The result is immediate for empty $U$. Otherwise put
+\[
+            u=\|\rho^{1/4}U\|_{\HS},\qquad
+            v=\|\eta^{-1/4}V\|_{\HS}.
+\]
+Equations \eqref{eq:op}--\eqref{eq:hsloc} in the two singular
+vector equations give
+$\tau u\le(\tau/2)v+\delta$ and $\tau v\le(\tau/2)u+\delta$.
+For instance, factor $\rho^{1/4}PDV$ into
+$P(\rho^{1/4}D\eta^{1/4})(\eta^{-1/4}V)$,
+and bound $\|\rho^{1/4}PGV\|_{\HS}$ by $\delta$ using $\|V\|=1$.
+The adjoint equation uses the negative powers. Hence
+$\max(u,v)\le2\delta/\tau$. Since $PU=U$, \eqref{eq:fact} gives
+\[
+   \|\Pi E\|_{\HS}=\|Q A^*U\|_{\HS}
+    \le K\alpha\sqrt L\,\|\rho^{1/2}U\|_{\HS}
+    \le (\tau/2)u\le\delta .
+\]
+\end{proof}
+
+\subsection{Integrating the cost over thresholds}
+
+\begin{proof}[Proof of the bound in Theorem~\ref{th:main}]
+Set $R=\alpha/b^2\ge1$. At $t,s\ge16R$, test $PBQ$ on maximizing
+signs for $B$. By Markov's inequality on the two densities and
+\eqref{eq:basic},
+\[
+        \|W\|\ge b-\sqrt\alpha(t^{-1/2}+s^{-1/2})\ge b/2 .
+\]
+Lemmas~\ref{le:corners} and~\ref{le:scale} imply
+\[
+       3b^2/16\le2H(t)J(L/t)/L,\qquad
+       1\le8K\sqrt{32/3}\, R\sqrt{H(t)J(L/t)} .
+\]
+Each of $H(t)$ and $J(L/t)$ integrates to eight against $dt/t$
+on the positive line. Integrating on $16R\le t\le L/(16R)$ and
+applying Cauchy--Schwarz gives
+\[
+ \left(\log\frac{L}{(16R)^2}\right)_+
+             \le64K\sqrt{32/3}\,R.
+\]
+As $L=(8KRb)^{-2}$,
+$2\log(1/b)\le64K\sqrt{32/3}\,R+4\log R+2\log(128K)$.
+Using $K<1.8$ and $R\ge1$ gives $\log(e/b)\le200R$.
+\end{proof}
+
+\paragraph{Transferring to balanced splits.}
+For half-regular $X,Y$, center to $A=2X-\one\one^\top$ and
+$B=2Y-\one\one^\top$. Both now have zero means in every row
+and column. Each specified Gram equality persists. Let $D_0$
+denote the balanced version of $D$. Then
+$2\Delta(X)=D_0(A)\le D(A)\le4D_0(A)$.
+For the last inequality replace maximizing signs by their centered
+versions divided by two. Zero margins remove the constant parts,
+and the mean-zero slice of the unit box is the convex hull of
+balanced signs. At a vertex at most one coordinate can be fractional,
+and parity excludes even that one. Since $b^2\log(e/b)$ increases
+on $(0,1]$, \eqref{eq:main} implies \eqref{eq:binary}.
+
+If only the column Gram is given, take a balanced column maximizer
+$y$ for $B$. Then $2\Delta(Y)\le\|By\|_2=\|Ay\|_2$.
+Use $Ay$ itself as a feasible fractional row label vector for $A$,
+since it has mean zero and magnitude at most one.
+Thus $2\Delta(X)\ge\|Ay\|_2^2\ge4\Delta(Y)^2$.
+The constructions below prove the sharp orders.

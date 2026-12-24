@@ -1,0 +1,164 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,tikz}
+\definecolor{ink}{RGB}{13,64,112}
+\definecolor{accent}{RGB}{0,117,106}
+\definecolor{oxide}{RGB}{172,71,24}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bD}{\mathcal D}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\title{How much can both Gram matrices hide?\\A sharp bound for the value of a split}
+\author{Research manuscript}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+A binary interaction table is summarized by all labeled user overlaps
+and all labeled item overlaps. What can one still infer about the
+value of personalization? We study the gain from dividing both
+sides into two equal groups and recommending uniformly within
+corresponding groups. If this gain is $b$ on one table, every
+half-regular table with the same two Gram matrices has gain at least
+of order $b^2\log(e/b)$. This is sharp, even with the same optimal
+partition given in advance. The logarithm disappears when only the
+item Gram is retained. The proof compares opposite matrix corners
+using a truncated spectral trace, then integrates a localized bound
+over pairs of thresholds. A construction with sign matrices preserves
+the Gram identities and both optimal values exactly. We also give
+conditions for learning a split with a small number of new entries
+and exhibit a survey in which the two summaries suffice for exact
+identification despite substantial ambiguity on one side alone.
+\end{abstract}
+
+\section{What gets lost on the way to two similarity matrices?}
+
+Given a binary $N\times M$ table $X$, the matrices
+\[
+              G=XX^\top,\qquad H=X^\top X
+\]
+record all user and item overlaps. The diagonal entries are the
+individual counts. Keep the order and identities on each axis
+fixed. An algorithm may use these matrices without any restriction
+on computation. Without an additional observation it cannot
+distinguish two inputs giving exactly the same $(G,H)$, known as
+Gram mates \cite{kirkland,kim}. This does not by itself imply that
+the algorithm faces different decisions or different optimal values.
+
+Suppose $N$ and $M$ are even, and a user is drawn uniformly. The
+baseline recommends an item uniformly. An alternative assigns
+balanced signs $x$ to users and $y$ to items, then recommends uniformly
+from the half of the catalogue with the user's sign. Every item has
+the same overall exposure as before. A cell is selected with
+probability $(1+x_i y_j)/(NM)$. The maximum gain in the recorded
+outcome is
+\begin{equation}\label{eq:value}
+ \Delta(X)=
+   \max_{\substack{x\in\{\pm1\}^N,\ \sum x_i=0\\
+                    y\in\{\pm1\}^M,\ \sum y_j=0}}
+       \frac{x^\top X y}{NM}.
+\end{equation}
+This is the value of one binary distinction on each side.
+It is also a two-group optimization on a bipartite graph with
+a fixed size constraint. We study a static table. A blank in a
+log need not be a known zero and an observed response need not
+be invariant to a change in exposure.
+
+\input{example}
+
+\subsection{Results}
+
+Call a binary table \emph{half-regular} when every row and column
+has mean $1/2$. This excludes differences in average activity and
+popularity, and keeps the gain above the same baseline.
+
+\begin{theorem}[Two labeled projections]\label{th:binary}
+Let $X,Y$ be half-regular binary tables of the same dimensions
+and let $b=\Delta(Y)>0$.
+\begin{enumerate}
+\item If $X^\top X=Y^\top Y$, then $\Delta(X)\ge2b^2$.
+This order is sharp with only that equality.
+\item If in addition $XX^\top=YY^\top$, then
+\begin{equation}\label{eq:binary}
+             \Delta(X)\ge \frac{b^2}{400}
+                        \left(1+\log\frac1{2b}\right).
+\end{equation}
+For every sufficiently small positive rational $b$ there are
+finite examples with $\Delta(Y)=b$ and
+$\Delta(X)\le C b^2\log(e/b)$ with an absolute $C$.
+The same split can be uniquely optimal up to reversing both signs.
+The two tables can even agree on
+the joint counts of all triples of rows and of all triples of columns.
+\end{enumerate}
+\end{theorem}
+
+Thus neither the pair of projections nor the name of a maximizing
+split determines the gain to a fixed relative factor on all input
+sizes. Absolute error has a different interpretation. The largest
+value compatible with a small gain $a$ tends to zero, at most of
+order $\sqrt{a/\log(e/a)}$ under both projections.
+We give a quantitative version for approximately matching
+normalized Grams as well.
+
+The key estimate concerns a general sign optimization. For any real
+kernel $A$ on two finite uniform spaces of sizes $N,M$ write
+\[
+       D(A)=\max_{x_i,y_j\in\{\pm1\}}\frac{x^\top A y}{NM}
+                    =\|A\|_{\infty\to1},
+\]
+using probability normalization and allowing unbalanced signs.
+The same definition works for nonuniform probability measures,
+with the corresponding weights inside the sum. All logarithms
+are natural.
+
+\begin{theorem}[Two-Gram inequality]\label{th:main}
+Let $A,B$ be real kernels of magnitude at most one between the same
+two finite probability spaces. If $AA^*=BB^*$ and $A^*A=B^*B$,
+then, writing $b=D(B)>0$,
+\begin{equation}\label{eq:main}
+               D(A)\ge\frac{b^2}{200}\log(e/b).
+\end{equation}
+The order is optimal even for sign matrices with zero means
+in every row and column.
+\end{theorem}
+
+For binary data the sign kernel is $2X-\one\one^\top$.
+The unrestricted sign norm of the raw nonnegative matrix $X$
+alone would be its density. Balancing or centering is essential.
+
+\paragraph{Which decisions can be repaired?}
+If both Gram matrices are given exactly, one extra answer can
+sometimes settle a remaining ambiguity. At the other extreme
+there are families on which learning a split to additive error
+$\eps$ still requires at least order $\eps^{-2}$ new entries, even when
+all positive singular values are simple. Section~\ref{sec:repair}
+gives a nearly matching bound for simple spectra, an exact
+certainty test for some tables, and a general rule using spectral
+multiplicities. Section~\ref{sec:survey} applies the distinction
+to the same 2,000 recorded rankings under nine thresholds.
+We distinguish the existence of a profitable split, its value,
+and the ability to choose it from a given summary.
+
+\input{inequality}
+\input{lift}
+\input{stability}
+\input{repair}
+\input{survey}
+\input{prior}
+\end{document}

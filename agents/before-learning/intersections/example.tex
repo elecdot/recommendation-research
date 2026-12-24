@@ -1,0 +1,74 @@
+\subsection{One optimal policy, two different values}
+
+Figure~\ref{fig:mates} gives a pair of tables with every row and
+column sum equal to six. The only change is to complement the
+top left six-by-six block. Within the block there are two
+complementary types of rows. Outside it, the top six entries of
+each column have the same sum in the first three positions as in
+the next three, and the analogous identity holds for the first six
+entries of the remaining rows. These facts give
+$XX^\top=YY^\top$ and $X^\top X=Y^\top Y$ directly. For instance
+a bottom row has the same overlap with either type of top row
+on the changed columns.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=3.3mm,y=3.3mm,font=\scriptsize]
+\begin{scope}[xshift=0cm]
+  \fill[black!4] (0,0) rectangle (12,12);
+  \foreach \i/\j in {3/11,4/11,5/11,8/11,9/11,11/11,3/10,4/10,5/10,6/10,8/10,11/10,3/9,4/9,5/9,6/9,7/9,10/9,0/8,1/8,2/8,6/8,10/8,11/8,0/7,1/7,2/7,8/7,9/7,11/7,0/6,1/6,2/6,6/6,7/6,8/6,0/5,2/5,3/5,5/5,7/5,9/5,2/4,4/4,7/4,9/4,10/4,11/4,0/3,5/3,7/3,8/3,9/3,10/3,0/2,1/2,4/2,5/2,6/2,10/2,1/1,2/1,3/1,4/1,6/1,7/1,1/0,3/0,8/0,9/0,10/0,11/0}{
+       \fill[ink] (\i,\j) rectangle ++(1,1);
+  }
+  \draw[white,line width=.42pt,step=1] (0,0) grid (12,12);
+  \draw[oxide,line width=1.2pt] (0,6) rectangle (6,12);
+  \foreach \i in {1,...,12}{
+      \node[text=black!68,anchor=north] at (\i-.5,-.34) {\i};
+      \node[text=black!68,anchor=east] at (-.3,12.5-\i) {\i};
+  }
+  \foreach \i in {3,4,6,8,10,11}
+        \fill[accent] (-.27,12.5-\i) circle (1.2pt);
+  \foreach \i in {2,3,5,7,8,11}
+        \fill[accent] (\i-.5,-.22) circle (1.2pt);
+  \node[font=\small,text=ink] at (6,13) {$X$\qquad $50/72$};
+\end{scope}
+\begin{scope}[xshift=5.95cm]
+  \fill[black!4] (0,0) rectangle (12,12);
+  \foreach \i/\j in {0/11,1/11,2/11,8/11,9/11,11/11,0/10,1/10,2/10,6/10,8/10,11/10,0/9,1/9,2/9,6/9,7/9,10/9,3/8,4/8,5/8,6/8,10/8,11/8,3/7,4/7,5/7,8/7,9/7,11/7,3/6,4/6,5/6,6/6,7/6,8/6,0/5,2/5,3/5,5/5,7/5,9/5,2/4,4/4,7/4,9/4,10/4,11/4,0/3,5/3,7/3,8/3,9/3,10/3,0/2,1/2,4/2,5/2,6/2,10/2,1/1,2/1,3/1,4/1,6/1,7/1,1/0,3/0,8/0,9/0,10/0,11/0}{
+       \fill[ink] (\i,\j) rectangle ++(1,1);
+  }
+  \draw[white,line width=.42pt,step=1] (0,0) grid (12,12);
+  \draw[oxide,line width=1.2pt] (0,6) rectangle (6,12);
+  \foreach \i in {1,...,12}{
+      \node[text=black!68,anchor=north] at (\i-.5,-.34) {\i};
+      \node[text=black!68,anchor=east] at (-.3,12.5-\i) {\i};
+  }
+  \foreach \i in {3,4,6,8,10,11}
+        \fill[accent] (-.27,12.5-\i) circle (1.2pt);
+  \foreach \i in {2,3,5,7,8,11}
+        \fill[accent] (\i-.5,-.22) circle (1.2pt);
+  \node[font=\small,text=ink] at (6,13) {$Y$\qquad $48/72$};
+\end{scope}
+\end{tikzpicture}
+\caption{Two synthetic tables. Dark squares are ones. The outlined
+block changes. Green dots indicate one group on each axis.
+Recommending within the corresponding groups assigns equal weight
+to 72 cells. The displayed fractions are success rates for the
+same split, optimal in both tables.}
+\label{fig:mates}
+\end{figure}
+
+Enumerating the $\binom{12}{6}^2=853{,}776$ labeled splits gives
+maximum gains $28/144$ and $24/144$ respectively.
+A maximizer for both takes rows $3,4,6,8,10,11$ and columns
+$2,3,5,7,8,11$ as the positive groups. The remaining users and items
+form the other groups. In particular any estimator based on the two
+projections has absolute error at least $1/72$ on one table, in
+expectation even if randomized. Disclosing this common optimizer
+would still leave that lower bound. The example was found by
+searching balanced block switches. Its verification is exhaustive.
+The positive singular values are simple in this finite example.
+With $v=(1,1,1,-1,-1,-1,0,\ldots,0)^\top$ one has
+$Y=X+vv^\top$ and $Xv=X^\top v=-3v$. Thus just one singular
+direction reverses. After removing three zero roots, the
+characteristic polynomial of $X^\top X$ is square-free modulo 13,
+as checked by the code in \texttt{referee-final.md}.

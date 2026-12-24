@@ -1,0 +1,99 @@
+\section{Stability and the range of the result}\label{sec:stability}
+
+The logarithmic improvement survives a level of uncertainty in both
+Grams. Use normalized operators and put
+\[
+ E_r=BB^*-AA^*,\qquad E_c=B^*B-A^*A,\qquad
+ e_*=\max(\|E_r\|,\|E_c\|),\qquad T=\log(e/b).
+\]
+Here $\|\cdot\|_{S_1}$ is the sum of singular values.
+
+\begin{theorem}[Perturbed projections]\label{th:stable}
+The conclusion $D(A)\ge b^2 T/200$ of Theorem~\ref{th:main}
+still holds if either
+\[
+       \|E_r\|_{S_1}+\|E_c\|_{S_1}\le b^2/256
+       \qquad\text{or}\qquad e_*\le b^2/(256T^2).
+\]
+The trace-norm tolerance has optimal order. We do not claim a
+sharp operator-norm tolerance.
+\end{theorem}
+\begin{proof}
+Suppose to the contrary $\alpha<b^2 T/200$. Since
+$b\le\|B\|\le\sqrt{\alpha+e_*}$ and $e_*\le b^2/256$, we have
+$\alpha>0$ and $R=(\alpha+e_*)/b^2\ge1$. Mix the factorization
+densities with $0.005$ times the uniform density, keeping $0.995$
+of each original. This ensures positivity and permits $K=1.8$ in
+\eqref{eq:fact}. Use $\tau=b/4$ and $L=(8KRb)^{-2}$. The estimates
+in Lemma~\ref{le:scale} still hold since
+$K\alpha\sqrt L\le\tau/2$.
+
+In the corner proof now distinguish $M_A,M_B$ and $T_A,T_B$
+for the compressed Grams on each side. The extra term on the
+right of \eqref{eq:corners} is at most
+\[
+                h(M_B)-h(M_A)+h(T_A)-h(T_B).
+\]
+Using maximizing projections for $M_B$ and $T_A$ bounds this by
+the sum of trace norms or by $e_*$ times the sum of their ranks.
+For the second alternative the ranks are each bounded by the
+number of singular values of $A$ at least $z=\tau/\sqrt2$,
+by compression and $e_*\le\tau^2/2$.
+
+For clarity this count is at most $K^2\alpha^2/z^4$.
+Indeed write $A=K\alpha\,r^{1/2} C c^{1/2}$ with $\|C\|\le1$
+and set $D=r^{1/2} A c^{1/2}$. We have $\|D\|_{\HS}\le1$.
+By cyclicity of trace,
+\[
+        \sum_i \sigma_i(A)^4
+         =\tr(AA^* AA^*)=(K\alpha)^2\tr(CD^* CD^*)
+         \le (K\alpha)^2 .
+\]
+Here the last inequality follows from
+$|\tr(W^2)|\le\|W\|_{\HS}^2$ and $\|CD^*\|_{\HS}\le1$.
+For the chosen $z$, the rank sum is at most
+$2048K^2\alpha^2/b^4<T^2$.
+Thus in either case the extra cost in \eqref{eq:corners} is at
+most $b^2/256$. The density tail argument works with
+$\sqrt{\alpha+e_*}$. Replacing $3/16$ by $47/256$ in the integration
+gives
+\[
+       T\le [32(1.8)\sqrt{512/47}+3+\log(128\cdot1.8)]R<199R.
+\]
+But $\alpha\ge(255/256)R b^2$, contradicting the assumption.
+\end{proof}
+
+\paragraph{Necessity of trace accuracy.}
+Even for signs, errors of order $b^2$ can permit arbitrarily
+small values of the other objective. Start with the one-cell
+kernels $A=0$, $B=b$, $0<b\le1$ rational. Use the construction
+\eqref{eq:lift} with $\theta=1$. Its Gram calculation before
+setting the difference to zero gives
+\[
+ UU^*-VV^*
+   =(AA^*-BB^*)\otimes(\one\one^\top-ZZ^*)
+                         \otimes(\one\one^\top)
+\]
+with the last constant kernel on the remaining new coordinates,
+and analogously on columns. The middle factor has trace norm two,
+since the constant projection and $ZZ^*$ have orthogonal supports
+and trace one each. Thus the trace-norm sum of the differences
+is $4b^2$. For $2\delta<b$ the exactness argument applies to the positive
+kernel $B$ on its own. The larger sign objective is exactly $b$
+and the other is at most $2\delta$ for arbitrarily small $\delta$.
+Doubling with signs preserves these norms and makes all margins
+zero. The tolerance order is sharp, though its constant is open.
+
+\paragraph{Measurable kernels.}
+The exact bound extends to measurable kernels with
+$|A|,|B|\le1$ almost everywhere on probability spaces, taking
+the supremum over measurable signs. For any common essential bound
+$L_0>0$ the rescaled conclusion is
+$D(A)\ge b^2\log(eL_0/b)/(200L_0)$. Approximate both in $L^2$ by conditional expectations on the
+same finite product partitions. The entry bounds persist. The sign
+objectives converge by Cauchy--Schwarz and the Gram errors converge
+to zero in operator norm by multiplication of bounded operators.
+For $b>0$ the second condition of Theorem~\ref{th:stable} eventually
+holds for the approximations. Pass to the limit. Equality of the
+original Grams alone need not imply equality after averaging over
+the partition cells.

@@ -1,0 +1,31 @@
+{
+  "exact_example": {
+    "policies": 853776,
+    "joint_maximizers": 2,
+    "positive_rows": [
+      3,
+      4,
+      6,
+      8,
+      10,
+      11
+    ],
+    "positive_columns": [
+      2,
+      3,
+      5,
+      7,
+      8,
+      11
+    ],
+    "X_success": "50/72",
+    "Y_success": "48/72",
+    "X_gain": "28/144",
+    "Y_gain": "24/144",
+    "X_optima": 2,
+    "Y_optima": 226
+  },
+  "geometric_families": 63,
+  "lift_dimension": 384,
+  "orientation_tables": 16
+}

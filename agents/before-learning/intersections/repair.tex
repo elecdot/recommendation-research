@@ -1,0 +1,152 @@
+\section{How much new information repairs the decision?}\label{sec:repair}
+
+Both projections can sometimes determine every cell. Even when
+they do not, the unresolved directions can have much smaller
+dimension than the table. Here $X$ denotes the raw binary table,
+without the half-regularity requirement. Its two ordinary count
+matrices $G,H$ are supplied exactly. A query returns one actual
+entry of $X$, with no noise. Take $N,M$ positive and even and
+$0<\eps\le1$. We place no limit on computation. We seek a balanced
+split whose gain is at least $\Delta(X)-\eps$, with probability
+at least $2/3$ over the procedure's randomness separately on every
+input.
+
+\subsection{Known directions}
+
+The vectors $r=X\one=\diag G$ and $c=X^\top\one=\diag H$ are
+known, interpreting the diagonal as a vector. For integers $j\ge0$,
+\begin{equation}\label{eq:walk}
+ XH^j\one=G^j r,\qquad XH^j c=G^{j+1}\one .
+\end{equation}
+The identities follow by associativity. If the positive powers
+$H\one,\ldots,H^M\one$ have rank $\rk H$, the first identities
+determine $X$ on $\operatorname{ran} H$. It is zero on $\ker H$.
+This is a sufficient test. A rank deficit alone need not imply
+ambiguity among binary matrices. The procedure is related to
+reconstruction from walk matrices \cite{walk}. It uses exact
+integers and can be ill conditioned in floating point.
+
+Use probability-normalized singular values $\lambda$ of $X$, with
+positive multiplicities $d_\lambda$. Let $P_\lambda,Q_\lambda$
+be the corresponding left and right projections, determined by
+$G,H$. The two sides carry uniform probability measures.
+On the right define
+\[
+    V_\lambda=\Span\{Q_\lambda\one,Q_\lambda c\},\qquad
+    m_\lambda=d_\lambda-\dim V_\lambda .
+\]
+The action on $V_\lambda$ is known by \eqref{eq:walk} or by
+$XQ_\lambda=P_\lambda X$ in ordinary matrix notation. Its image
+is also known. Between the remaining spaces the unknown action is
+$\lambda$ times an isometry, because the two Grams determine the
+squared singular values. The conversion between the ordinary
+matrix and the probability operator just divides each row action
+by $M$ and each adjoint action by $N$. In particular, no approximate
+spectral computation is needed in the rank test.
+
+\begin{theorem}[Supplementary entries]\label{th:repair}
+No more than $\sum_\lambda m_\lambda^2$ preselected entries suffice
+to determine the table exactly. Alternatively, with
+$m_*=\max_{\lambda>\eps/4}m_\lambda$, at most
+\[
+                  C\eps^{-2}\big(m_*+\log(2/\eps)\big)
+\]
+uniform entry queries suffice for an $\eps$-optimal split. Empty
+maxima are zero. If all the indicated $m_\lambda$ vanish, no
+queries are needed for this accuracy.
+For every sufficiently small $\eps$ there is a single pair of Grams
+and a family of compatible half-regular binary tables with simple
+positive singular values on which any such method requires
+$\Omega(\eps^{-2})$ additional entries in the worst case.
+The lower bound allows arbitrary adaptive queries.
+\end{theorem}
+\begin{proof}
+The unknown part belongs to a known linear subspace of dimension
+$\sum m_\lambda^2$ before imposing the isometry or binary constraints.
+Coordinate functionals span its dual. Select a basis of these
+functionals, read the indicated entries and solve the linear system.
+
+For approximation it suffices to control the operator norm of
+the error, since balanced signs have unit $L^2$ norm. There are
+at most $16/\eps^2$ singular values above $\eps/4$, counting
+multiplicities, since $\|X\|_{\HS}\le1$. In the two remaining spaces
+of each such block take $1/4$-nets of the unit spheres of size at most
+$9^{m_\lambda}$ each. For unit vectors $f,g$ in the two nets,
+a uniform independent entry $(i,j)$ gives a scalar
+$f(i)X_{ij}g(j)$ with mean $\langle f,Xg\rangle$ and second
+moment at most $\E f(i)^2\,\E g(j)^2=1$.
+
+Use the same independent draws for all tests, reusing any repeated
+cell. Split into $C(m_*+\log(2/\eps))$ groups of
+$C'\eps^{-2}$ draws each. By Chebyshev's inequality, a group average
+fails to reach additive error $\eps/16$ with probability at most
+$1/8$ for sufficiently large $C'$. For each test the median of
+group averages thus has exponentially small failure probability
+by the binomial tail bound. A union bound gives simultaneous accuracy
+with probability at least $2/3$.
+
+In each unknown block choose any matrix matching the estimated
+net scores to $\eps/16$. On success this is feasible. Otherwise
+permit arbitrary output. Each block error on its net is at most
+$\eps/8$, hence at most $\eps/4$ in operator norm by net extension.
+Combine these matrices with the known parts and discard the smaller
+singular blocks. Orthogonality on both axes makes the combined
+operator error at most $\eps/4$. An optimal split for that estimate
+loses at most $\eps/2$ in true gain. This proves the upper bounds.
+
+\paragraph{A lower bound with simple spectrum.}
+Take $d$ user groups with fractions
+$p_i=(d+i)/\sum_{j=1}^d(d+j)$, $1\le i\le d$, realized by
+$d+i$ opposite pairs per group. Take items indexed by $(j,\tau)$,
+where $j$ ranges over $h$ positions and $\tau=\pm1$.
+Use $d$ orthonormal sign functions $g_i(j)$ on the uniform $h$
+points. For example take $h$ the smallest power of two at least $d$
+and use rows of the sign array constructed by starting at $(1)$
+and replacing $W$ by $\bigl(\begin{smallmatrix}W&W\\ W&-W\end{smallmatrix}\bigr)$.
+For each user in group $i$ of orientation $\eta=\pm1$, put
+\[
+             X_{(i,\eta),(j,\tau)}
+                 =\tfrac12(1+\eta\tau\,\sigma_i g_i(j))
+\]
+on all copies, where $\sigma_i$ are independent fair hidden signs.
+Every margin is half. The constant part gives singular value $1/2$
+and the remaining ones are $\sqrt{p_i}/2$, all distinct for $d>1$.
+Both Grams are independent of $\sigma$ since the sign functions on
+both sides are orthogonal across groups. Observing a cell reveals
+just the sign of its user group.
+
+For any fixed signs $\sigma$, take user labels $\eta\sigma_i z_i$
+for independent auxiliary signs $z_i$. Optimize the item labels by
+splitting every complementary pair in the better direction. Averaging
+over $z_i$ gives
+\[
+       \Delta(X)\ge \tfrac12\E\left|\sum_i p_i z_i\right|
+            \ge \|p\|_2/(2\sqrt3)\ge 1/(2\sqrt{3d}).
+\]
+For the middle bound use the second and fourth moments of the sum,
+with fourth moment at most three times the squared second, and
+interpolate. The optimum is constant over all $\sigma$ by row
+permutations.
+
+After $k$ adaptive queries, every unqueried group's sign is still
+conditionally fair. Given the history, the row labels give an
+average oriented coefficient in $[-1,1]$ per group. For any output,
+the expected gain is thus at most
+$\tfrac12(\sum_{i\ {\rm seen}}p_i^2)^{1/2}\lesssim\sqrt k/d$
+by orthogonality of the $g_i$ and Cauchy--Schwarz.
+A method successful with probability $2/3$ on every input has
+expected gain at least $\Delta(X)/3-2\eps/3$, since any gain is
+at least $-\Delta(X)$ by sign symmetry.
+Take $d=\lfloor c/\eps^2\rfloor$ with a sufficiently small constant.
+Then $k=\Omega(d)$ is necessary.
+\end{proof}
+
+The example attains the lower order with the exact linear-system
+upper bound on that family. In general the logarithmic gap for
+simple spectra is left open. In the absence of any new entries,
+$X$ and $\one\one^\top-X$ already show that no uniform positive
+gain can be guaranteed on half-regular inputs. They have identical
+Grams and opposite improvements for every fixed balanced split.
+That last example gives equal optimal values. The two-Gram
+inequality concerns the distinct question of how much the optimal
+values themselves can differ.

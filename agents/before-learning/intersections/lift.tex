@@ -1,0 +1,234 @@
+\section{Matching examples with binary entries}\label{sec:lift}
+
+\subsection{A chain of scales}
+
+Use $d\ge2$ groups of rows and columns with respective masses
+$p_i=p_0 4^{-i}$ and $q_i=p_{d-1-i}$ for $0\le i<d$,
+$p_0=3/[4(1-4^{-d})]$. Realize rational masses by replication.
+Let $f_i,g_i$ be their respective $L^2$-normalized indicators and set
+$\lambda=p_0 2^{-d}$. Consider
+\begin{equation}\label{eq:geom}
+ A=\lambda\sum_{i=0}^{d-1} f_i g_i^\top,\qquad
+ B=\lambda\left(f_0g_{d-1}^\top+
+                         \sum_{i=1}^{d-1} f_i g_{i-1}^\top\right).
+\end{equation}
+Here $f g^\top$ denotes the kernel with entries $f(x)g(y)$.
+Orthonormality gives identical Gram operators on both sides.
+The pairing of the two bases within the same singular space has
+changed. On occupied blocks $A$ equals $1/2$,
+while $B$ equals $2^{-d}$ on its largest block and one on the rest.
+All these blocks are disjoint between $A$ and $B$.
+The constant signs maximize both objectives. Since
+$\sqrt{p_iq_i}=2\lambda$ and $\sqrt{p_i q_{i-1}}=\lambda$ for $i\ge1$,
+\begin{equation}\label{eq:values}
+      D(A)=2d\lambda^2,\qquad
+      b_d=D(B)=p_0\lambda+(d-1)\lambda^2 .
+\end{equation}
+Thus $D(A)\asymp b_d^2\log(e/b_d)$. In fact for any rational
+$0<b\le9/64$, take $d=\lfloor\log_2(9/(16b))\rfloor\ge2$,
+so $b_d\ge b$ and $2^{-d}\le32b/9$. Scale both matrices by the
+same rational factor $b/b_d$. This gives $D(B)=b$ exactly and
+$D(A)\le C b^2\log(e/b)$.
+
+It remains to realize this example with binary interactions.
+Independent random rounding would ordinarily perturb the two
+Gram identities. We need both identities to hold entry by entry,
+including the axes on which the rounding randomness lives.
+
+\subsection{A sign construction preserving both projections}
+
+\begin{lemma}[Regular sign blocks]\label{le:blocks}
+Given a finite list of rational numbers $a\in[-1,1]$ and
+$\delta>0$, there are sign matrices $F_a$ of common size $h\times h$
+with every row and column mean $a$ and
+$\|F_a-a\one\one^\top\|\le\delta$ in probability normalization.
+\end{lemma}
+\begin{proof}
+Take $h$ a large common multiple of the denominators of $(1+a)/2$.
+Form a circulant matrix $F_a(x,y)=\xi_{y-x\bmod h}$.
+For independent signs $\xi$ of mean $a$, the event of exactly
+$h(1+a)/2$ positive signs has probability at least $1/(h+1)$ since
+an integer binomial mean is a mode. The normalized singular values
+are the absolute normalized discrete Fourier coefficients.
+Hoeffding's bounded sum inequality applied to the real and imaginary
+parts puts the probability of any nonconstant coefficient exceeding
+$\delta$ at most $4h e^{-h\delta^2/4}$. This is smaller than the
+probability of the exact count for large enough $h$. Fix each
+required matrix separately, including a mean-zero one.
+\end{proof}
+
+\begin{lemma}[Lifting to signs]\label{le:lift}
+For rational bounded kernels $A,B$ on finite uniform spaces with
+the two Gram identities, choose a positive rational $\theta$ such
+that $\theta(|A_{ij}|+|B_{ij}|)\le1$ everywhere. For every
+$\delta>0$ there are sign kernels $U,V$ on enlarged spaces with
+both Gram identities and
+\[
+ 0\le D(U)-\theta D(A)\le2\delta,\qquad
+ 0\le D(V)-\theta D(B)\le2\delta .
+\]
+When $A,B$ are nonnegative and all their row and column means
+are strictly positive, both errors can be made exactly zero.
+\end{lemma}
+\begin{proof}
+Set $L=\theta(A+B)$, $R=\theta(A-B)$. Then
+\[
+                    LR^*+RL^*=0,\qquad L^*R+R^*L=0 .
+\]
+Extend a row $i$ by three independent uniform coordinates $(u,x,x')$,
+and a column $j$ by $(v,y,y')$, each in $[h]$.
+At their intersection set
+\[
+  Z=F_0(u,v),\quad P=(1+Z)/2,\quad Q=(1-Z)/2,\quad
+  F=F_{L_{ij}}(x,y),\quad G=F_{R_{ij}}(x',y').
+\]
+The values on the two sign tables are
+\begin{equation}\label{eq:lift}
+                      U=PF+QG,\qquad V=PF-QG .
+\end{equation}
+The mask selects just one of two regular signs.
+
+Fix two fine rows, with mask coordinates $u,\widetilde u$.
+Since the mask is common to all base cells and has zero mean,
+\[
+ \E_v P(u,v) Q(\widetilde u,v)
+     =\E_v Q(u,v)P(\widetilde u,v)
+     =\tfrac14(1-\E_v Z(u,v)Z(\widetilde u,v)).
+\]
+In the difference of the two row Grams only the two cross products
+survive. The means of $F$ and $G$ in each such product factor over
+$y,y'$ at fixed rows. Therefore this difference is twice the
+displayed coefficient times the corresponding entry of
+$LR^*+RL^*$. It vanishes. Integrating instead over $u,x,x'$
+proves column equality. Notice that the two cross products need
+not vanish separately.
+
+The fine rows and columns of each block have means
+$\theta A_{ij}$ or $\theta B_{ij}$, respectively. In $U$ the
+residual about that block mean is
+\[
+      P(F-L_{ij})+Q(G-R_{ij})+\theta B_{ij} Z ,
+\]
+and in $V$ it is $P(F-L_{ij})-Q(G-R_{ij})+\theta A_{ij}Z$.
+Each product is a tensor product on separate coordinates.
+The masks $P,Q$ have norm $1/2$ by their row and column sums,
+so each block residual has operator norm at most $2\delta$.
+The same is true globally by applying the block estimates to
+conditional $L^2$ norms and then Cauchy--Schwarz on each base set.
+The block-constant parts have norms $D$ equal to those of the
+corresponding base kernels after scaling. Extending a maximizing
+pair of signs constantly over each block kills the residual.
+These observations give the stated errors.
+
+For exactness let $C$ be a nonnegative scaled base kernel, with
+minimum row and column means $d_0,e_0>0$, and let $T$ be the
+corresponding residual. For signs $f,g$ write $f_0,g_0$ for the
+conditional means on the base indices. Using
+$1-ab\ge(2-a^2-b^2)/2$ gives
+\begin{align*}
+ D(C)-\langle f_0,Cg_0\rangle
+  &\ge \tfrac12 d_0\|f-f_0\|_2^2+\tfrac12 e_0\|g-g_0\|_2^2\\
+  &\ge\sqrt{d_0 e_0}\,\|f-f_0\|_2\|g-g_0\|_2 .
+\end{align*}
+By the within-block margins,
+$\langle f,Tg\rangle=\langle f-f_0,T(g-g_0)\rangle$.
+Choose $2\delta\le\sqrt{d_0 e_0}$ for both kernels. Then the
+residual can never outweigh this loss. Constant signs attain
+equality simultaneously.
+\end{proof}
+
+In \eqref{eq:geom} the supports are disjoint, so $\theta=1$ works.
+Apply the exact construction before balancing. Now double each side
+with independent orientations $\sigma,\tau\in\{\pm1\}$ and set
+$U'=\sigma\tau U$, $V'=\sigma\tau V$. Both have zero margins and
+the two Gram identities persist. Any sign test on the doubled table
+induces the half-differences of its two labels on each original
+position, thus lies in the original test boxes. Opposite signs on
+the copies realize all original sign tests. Hence $D(U')=D(U)$ and
+$D(V')=D(V)$, with balanced maximizers $x=\sigma,y=\tau$ common to
+both tables.
+
+Finally take $X=(1+U')/2$, $Y=(1+V')/2$ entrywise. The two ordinary
+Gram identities follow by zero margins and the sign identities.
+We have $\Delta(X)=D(A)/2$ and $\Delta(Y)=D(B)/2$. This proves
+the sharp orders for signs and binary tables, applying the
+construction at twice the requested binary gain. For any fixed
+triple of rows, products of one or three sign entries average to
+zero over columns by the paired column orientations. The three
+pair products are given by their row Gram. Expanding the eight
+indicator products shows the entire triple law agrees. The column
+statement follows identically. This proves the extra assertion in
+Theorem~\ref{th:binary}.
+
+\subsection{Eliminating ties at the optimum}
+
+We can even make the entire set of maximizing splits identical,
+with just two labelings related by simultaneous reversal. In the
+normalized bases of \eqref{eq:geom}, let $P$ denote the cyclic
+permutation and let $J$ have all entries one. For $t=2^{-d}$
+replace the two coefficient matrices by
+\[
+                     \lambda(I+tJ),\qquad\lambda(P+tJ).
+\]
+Their products on either side are
+$\lambda^2[I+(2t+dt^2)J]$ since $PJ=JP=J$.
+Both kernels are now strictly positive. In ordinary entries the
+common addition is $\lambda t/\sqrt{p_i q_j}\le1/4$.
+The sum of the two entries in any cell is at most $3/2$.
+Each sign optimum increases by
+\[
+          s=\lambda t\left(\sum_i\sqrt{p_i}\right)^2
+                            =4\lambda^2(1-t)^2 .
+\]
+For rational binary target $0<b\le9/256$ take
+$d=\lfloor\log_2(9/(64b))\rfloor$, so $b_d+s\ge4b$.
+Scale both kernels by $2b/(b_d+s)\le1/2$ before lifting with
+$\theta=1$. After doubling and passing to binary tables the larger
+gain is exactly $b$ and the smaller is
+$b(2d\lambda^2+s)/(b_d+s)=O(b^2\log(e/b))$.
+
+In Lemma~\ref{le:lift} take the residual norms strictly below the
+respective $\sqrt{d_0e_0}$. If either within-cell variance is
+positive, the lost base value strictly exceeds any residual
+contribution. Thus any maximizing sign pair is constant on each
+fiber. Strict positivity of all the base entries forces the two
+sign vectors to be the same global constant.
+This persists after doubling. The two half-difference vectors
+are in the sign boxes, so they can be realized as means of two
+independent random sign vectors on opposite sides. A maximizing
+value forces every pair in this product support to maximize.
+The two simultaneous constant pairs contain no product set of
+size greater than one. Thus both vectors are fixed simultaneous
+constant signs, forcing exactly the stated balanced labelings.
+Knowing all maximizers leaves the value ambiguity intact.
+
+\subsection{One projection is different}
+
+Take $m$ complementary item pairs and users indexed by sign words
+$z\in\{\pm1\}^m$. Each user approves the item of sign $z_j$ in
+pair $j$. Use distributions invariant under $z\mapsto-z$.
+All rows and columns are half positive. For each item split the
+row contrasts are symmetric, so a balanced choice of user signs
+can realize their mean absolute value. The maximum gain is
+\[
+             \tfrac12\max_{u\in\{\pm1\}^m}
+                        \E|\langle u,z\rangle|/m .
+\]
+Indeed the half-differences of the item labels suffice and the
+extrema are attained by splitting every pair.
+
+Fix a small rational $t>0$ and an arbitrarily large even $m$ with
+$tm$ even. One population is a mixture of mass $t^2$ on the two
+constant words and remaining mass on uniform balanced words.
+A second is uniform on words with $|\sum z_i|=tm$.
+Both have the same pair correlations by exchangeability and the
+same value $t^2$ of $\E(\sum z_i/m)^2$. Replicate to the same
+integer population size. The ordinary item Grams agree.
+In the second law the common off-diagonal correlation is
+$(mt^2-1)/(m-1)\ge0$ for large $m$, so the all-positive signs
+maximize the second moment in the displayed formula and attain its
+root in first moment. The gain is $t/2$. For the first law the
+balanced component contributes at most $1/\sqrt{m-1}$ before
+the factor $1/2$, by its covariance. Thus its gain approaches
+$t^2/2$ as $m$ grows, attaining the one-sided bound arbitrarily
+closely.
