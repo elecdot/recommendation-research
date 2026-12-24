@@ -1,0 +1,90 @@
+\section{Binary costs without a fixed tolerance}\label{sec:binarycost}
+
+\begin{theorem}[Binary allocation]\label{th:binarycost}
+Under the assumptions of Theorem~\ref{th:precise}, uniformly for
+$0<\epsilon\le c_0$, the optimal hard total cost is of order
+\[
+  \begin{array}{ll}
+   \text{common depth} &
+      n^{3/2}/[\epsilon^2(1+\epsilon\log n)],\\[2pt]
+   \text{unequal preassigned or fully adaptive depths} &
+      n/\epsilon^2 .
+  \end{array}
+\]
+\end{theorem}
+
+\begin{proof}
+For the first upper bound use complete tables if
+$\epsilon\log n\le1$. Otherwise choose
+$k=\lceil n/(1+c\epsilon\log n)\rceil$ with a small constant $c$,
+so that \eqref{eq:eps} gives the full-record sample order.
+
+For the lower bound split at $k_0=c' n/(1+\epsilon\log n)$.
+At $k\le k_0$ and $\epsilon\ge C_0/n$, the moment pair of
+Section~\ref{sec:precision}, chosen with ratio above
+$(1+\epsilon)^{16}$, has equal laws through $c''\sqrt{n/\epsilon}$
+and TV at most $n^{-6}$ per person up to $k_0$ by choosing $c'$
+small enough. Indeed the exponent $(n-k)/(k\epsilon)$ above the
+matching depth is at least a large constant times $\log n$.
+Even the proposed total cost is $O(n^{7/2})$ in this range.
+When $\epsilon<C_0/n$ use the pair for $C_0/n$ and take $c'$
+so small that the two laws agree exactly up to $k_0$.
+For $k>k_0$ use the rare balanced mixture with probabilities
+$(1+j C\epsilon)/\sqrt n$, $0\le j\le7$. For large fixed $C$ and
+small enough $c_0$ the intervals are disjoint, while
+$o(\sqrt n/\epsilon^2)$ people give vanishing TV by the divergence
+bound. Taking a sufficiently small fixed multiple also keeps TV
+below $1/20$. Interpolating the first pair into eight hypotheses
+and using the randomized-design argument of Section~\ref{sec:allocation}
+proves the first lower bound.
+
+\paragraph{A sum of corrections.}
+Estimate $g=\E F_n$ at relative tolerance $\epsilon/2$. Use the
+increasing depths $1,2,4,\ldots$ up to $n$, appending $n$ if needed.
+At each depth $l>1$ take an independent group of people. For each
+such person take a uniform ordered $l$-sample and use its prefix
+for the preceding depth $l'$. Let
+$G_l=G(n t_l/l)$ for the sampled yes count $t_l$, with $G$ as
+in Section~\ref{sec:precision}. Use the increment $G_l-G_{l'}$
+and include $F_n(s)-G_n$ in the final increment. The expectations
+sum to $g$ since $G_1=0$ and $G_n=G(s)$.
+This is a multilevel sampling construction \cite{giles}.
+
+Conditional on $s$ one has $\E G_l^2\lesssim r$ and
+$\E(G_l-G(s))^2\lesssim n/l$. For the latter put $p=s/n$ and
+$\widehat p=t_l/l$, and apply
+$|\sqrt{\widehat p}-\sqrt p|\le|\widehat p-p|/\sqrt p$
+to both square-root factors, using
+$\operatorname{Var}(\widehat p)\le p(1-p)/l$.
+Since $l'\ge l/2$ and the final correction is bounded by
+\eqref{eq:stirling}, each increment has conditional second moment
+\[
+        O(r\wedge(n/l))\le C\sqrt{n/l}\, F_n(s).
+\]
+Use $N_l=\lceil C_1\epsilon^{-2}(n/l)^{3/4}\rceil$ people for that
+increment. The variance of the sum of the group averages is at most
+$C\epsilon^2 g\sum_l(l/n)^{1/4}/C_1$, which suffices since
+$g\gtrsim1$. The total cost $\sum lN_l$ is $O(n/\epsilon^2)$.
+
+\paragraph{Even adaptive sampling costs this much.}
+Mix the counts $s=1$ and $s=3$ with probabilities for the latter
+of $1/2$ versus $1/2+C\epsilon$. By \eqref{eq:steps} the ratio
+$F_n(3)/F_n(1)$ tends to $3/2$. Thus a large enough constant
+separates the intervals for all sufficiently small $\epsilon$.
+Take independent fair outcomes. Every fixed partial history
+of one person has likelihood ratio $1+O(\epsilon)$, since the
+mixture weights have these ratios. This holds also for any
+extension. Before half the table is read, both predictive yes
+probabilities are at most $6/n$ and, when positive, have ratio
+$1+O(\epsilon)$. Their Bernoulli divergence is $O(\epsilon^2/n)$
+by the chi-squared bound. If zero, they are zero together.
+At $\lceil n/2\rceil$ readings give the learner the true count
+of that person as well. Its posterior probabilities also have
+ratios $1+O(\epsilon)$ on their common support, so this costs
+$O(\epsilon^2)$ divergence, after which the remaining readings
+cost none. There are at most $2B/n$ such disclosures at budget $B$.
+Independence of people allows arbitrary interleaving in the chain
+rule. For a fixed learner tape and observed path the likelihood
+factors by person. The total divergence is $O(B\epsilon^2/n)$,
+which proves necessity.
+\end{proof}

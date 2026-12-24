@@ -1,0 +1,174 @@
+\section{Interpretation and related work}\label{sec:prior}
+
+\paragraph{What would an audit learn?}
+If the auditor can commit to a fixed outcome, a separate measurement
+on the last item can identify the relevant signed comparisons.
+The worst additional outcome in \eqref{eq:phi} can depend on the
+complete report table. Its sign may switch even between people who
+would give exactly the same sequence of answers. Uncertainty about
+that dependence is deliberate. Restricting outcomes to depend only
+on the report of the chosen item would give zero discrepancy.
+The distinction matters when treating any observed response, including
+a purchase or an approval, as definitive evidence about the quality
+of a decision.
+
+A design may have reasons to cap the burden on every person, even
+when total cost would be lower without the cap. The lower bounds
+quantify this tension. The upper bounds assume static responses,
+independent people and access to any item on request. They ignore
+waiting, missingness, recruitment costs and changes in later answers
+caused by asking earlier questions. They give no general recipe for
+online deployment. All exchangeable values are $O_m(n^{-p/2})$
+by Proposition~\ref{prop:scale}, so a fixed absolute tolerance would
+eventually be vacuous. The choice of scale is substantive.
+
+\paragraph{Decision and value estimation.}
+There is a separate literature on estimating the optimal value of a
+policy before learning an attaining policy, for example \cite{kong}.
+Our decision analysis concerns specified outcomes and includes an
+estimator of that optimum. It is the supremum over conditional
+outcome laws, a functional of the reports alone, that has the larger
+depth requirement. The policy geometry and the oriented sign
+constructions come from the companion work \cite{matched}.
+The independent-sign inequality underlying simultaneous tilts has
+a long history \cite{khintchine}.
+
+\paragraph{Partial observations.}
+Linial and Nisan \cite{linial} obtained a multiplicative transition
+at square-root depth for approximating a union. Polynomial moment
+duality and attenuation of high degrees are well established
+\cite{polyanskiy,bmtw,khare,williamson}. For binary symmetric laws,
+Corollary 1.3 of \cite{williamson} already gives the transfer from
+exact low-order matching to approximate higher-order matching used
+in the lower bound. In binomial mixtures, Vinayak et al.\
+\cite{vinayak} obtain a related effective degree of order
+$\sqrt{k\log N}$ in a range of sample sizes under Wasserstein loss.
+The present high-precision depth result comes from the exact
+alternating increments of the achievable policy objective. Its
+degree proof uses methods from approximation of symmetric Boolean
+functions \cite{paturi,sherstov}.
+
+\paragraph{Estimation and sampling.}
+Polynomial estimation in small cells, plug-in estimators elsewhere,
+and Jackson kernels are established tools \cite{wuyang,musco}.
+Even a threshold of order $n/\log n$ occurs in estimating distinct
+elements in one urn \cite{distinct}. Here the conditional objectives
+must be approximated uniformly over feasible cycles with a budget
+of distinct entries in each separate table. The cell envelopes in
+Section~\ref{sec:local} and the binary residual lift in
+Section~\ref{sec:precision} keep the polynomial part of the sample
+bound at the full-record rate. The Gaussian comparison builds on
+invariance methods \cite{moo,filmus,multislice}. The absolute counts
+of the retained colors, after contracting rare ones, control our
+error even for proportions tending to zero. Variable sampling in
+coin populations, simulation of square-root probabilities and
+telescoping sampling are also established \cite{lee,mendo,giles}.
+The allocation results concern the relative cost of recovering one
+operational maximum over the same finite-population model.
+
+\section*{Reproducibility}
+The accompanying program \texttt{exact\_binary.py} constructs both
+extremal populations and polynomial upper certificates using rational
+arithmetic. The file \texttt{finite.json} records the examples and
+the scope of the checks. The analytic bounds do not depend on a
+simulation or an empirical choice of tuning constants.
+
+\begin{thebibliography}{99}
+\bibitem{matched}
+Companion manuscript.
+\emph{Changing a recommendation while preserving every user's
+feedback distribution}. Repository directory \texttt{../matched/}.
+\bibitem{kong}
+W. Kong, E. Brunskill and G. Valiant.
+\href{https://proceedings.mlr.press/v108/kong20b.html}
+{Sublinear optimal policy value estimation in contextual bandits}. AISTATS, 2020.
+\bibitem{khintchine}
+D. Núñez-Alarcón and D.~M. Serrano-Rodríguez.
+\href{https://arxiv.org/abs/1704.01029}
+{The best constants in the multiple Khintchine inequality}.
+\bibitem{haagerup}
+U. Haagerup.
+\href{https://www.isibang.ac.in/~soumyashant/misc/collected-works-of-haagerup/1980s/1982_The_best_constants_in_the_Khintchine_inequality.pdf}
+{The best constants in the Khintchine inequality}. Section on
+Szarek's result.
+\bibitem{linial}
+N. Linial and N. Nisan.
+\href{https://research.ibm.com/publications/approximate-inclusion-exclusion--1}
+{Approximate inclusion-exclusion}. STOC, 1990.
+\bibitem{polyanskiy}
+Y. Polyanskiy and Y. Wu.
+\href{https://arxiv.org/abs/1902.05616}
+{Dualizing Le Cam's method for functional estimation, with applications
+to estimating the unseens}.
+\bibitem{bmtw}
+A. Bogdanov, N.~S. Mande, J. Thaler and C. Williamson.
+\href{https://doi.org/10.4230/LIPIcs.APPROX-RANDOM.2019.71}
+{Approximate degree, secret sharing, and concentration phenomena}. APPROX/RANDOM, 2019.
+\bibitem{khare}
+K. Khare and H. Zhou.
+\href{https://arxiv.org/abs/0906.4242}
+{Rates of convergence of some multivariate Markov chains with polynomial
+eigenfunctions}. Theorem 4.5.
+\bibitem{williamson}
+C. Williamson.
+\href{https://arxiv.org/abs/2605.13771}
+{Symmetric bounded indistinguishability: Hypergeometric smoothing and
+Hahn polynomials}. Preprint, 2026.
+\bibitem{vinayak}
+R.~K. Vinayak, W. Kong, G. Valiant and S.~M. Kakade.
+\href{https://arxiv.org/abs/1902.04553}
+{Maximum likelihood estimation for learning populations of parameters}.
+\bibitem{paturi}
+R. Paturi.
+\href{https://cseweb.ucsd.edu/~paturi/myPapers/pubs/Paturi_1992_stoc.pdf}
+{On the degree of polynomials that approximate symmetric Boolean
+functions}. STOC, 1992.
+\bibitem{sherstov}
+A.~A. Sherstov.
+\href{https://arxiv.org/abs/1801.04607}
+{Algorithmic polynomials}.
+\bibitem{wuyang}
+Y. Wu and P. Yang.
+\href{https://arxiv.org/abs/1407.0381}
+{Minimax rates of entropy estimation on large alphabets via best
+polynomial approximation}.
+\bibitem{musco}
+C. Musco, C. Musco, L. Rosenblatt and A.~V. Singh.
+\href{https://arxiv.org/abs/2408.12385}
+{Sharper bounds for Chebyshev moment matching, with applications}.
+\bibitem{distinct}
+Y. Wu and P. Yang.
+\href{https://arxiv.org/abs/1612.03375}
+{Sample complexity of the distinct elements problem}.
+\bibitem{moo}
+E. Mossel, R. O'Donnell and K. Oleszkiewicz.
+\href{https://arxiv.org/abs/math/0503503}
+{Noise stability of functions with low influences: Invariance and
+optimality}.
+\bibitem{filmus}
+Y. Filmus and E. Mossel.
+\href{https://arxiv.org/abs/1507.02713}
+{Harmonicity and invariance on slices of the Boolean cube}.
+\bibitem{multislice}
+M. Braverman, S. Khot, N. Lifshitz and D. Minzer.
+\href{https://arxiv.org/abs/2110.10725}
+{An invariance principle for the multi-slice, with applications}.
+\bibitem{hoeffding}
+W. Hoeffding.
+\href{https://doi.org/10.1080/01621459.1963.10500830}
+{Probability inequalities for sums of bounded random variables}. JASA, 1963, Theorem 4.
+\bibitem{lee}
+J.~C.~H. Lee and P. Valiant.
+\href{https://arxiv.org/abs/1904.09228}
+{Uncertainty about uncertainty: Optimal adaptive algorithms for
+estimating mixtures of unknown coins}. SODA, 2021.
+\bibitem{mendo}
+L. Mendo.
+\href{https://arxiv.org/abs/1612.08923}
+{An asymptotically optimal Bernoulli factory for certain functions that
+can be expressed as power series}. Algorithm 1 and Theorem 2.
+\bibitem{giles}
+M.~B. Giles.
+\href{https://doi.org/10.1287/opre.1070.0496}
+{Multilevel Monte Carlo path simulation}. Operations Research, 2008.
+\end{thebibliography}

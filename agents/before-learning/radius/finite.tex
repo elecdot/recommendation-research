@@ -1,0 +1,106 @@
+\section{Finite certificates for a known policy}\label{sec:finite}
+
+How large can the disagreement be between two populations with the
+same exact laws for every $k$-sample? Table~\ref{tab:binary} gives
+the answer for several binary catalogues, rounded only for display.
+The square root of each entry is the smallest two-sided factor
+achievable uniformly over possible exact marginal laws. No fitted parameters enter the
+calculation.
+
+\begin{table}[ht]
+\centering
+\caption{Greatest ratio of the two operational maxima at depth $k$.}
+\label{tab:binary}
+\small
+\begin{tabular}{@{}rrrrrrrrr@{}}
+\toprule
+$n$ & $k=1$ & $2$ & $4$ & $6$ & $8$ & $12$ & $16$ & $24$\\
+\midrule
+31 & 2.278 & 1.232 & 1.231 & 1.203 & 1.169 & 1.115 & 1.075 & 1.025 \\
+64 & 3.256 & 1.270 & 1.226 & 1.219 & 1.199 & 1.156 & 1.119 & 1.070 \\
+255 & 6.389 & 1.528 & 1.287 & 1.253 & 1.252 & 1.242 & 1.221 & 1.177 \\
+1024 & 12.782 & 1.970 & 1.481 & 1.331 & 1.276 & 1.253 & 1.252 & 1.240 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For $n=31$ and $k=2$ put $z=s(31-s)$. Normalize by $F_{31}(1)$.
+The ratio $R=965/783$ is certified by
+\[
+ \frac{F_{31}(s)}{F_{31}(1)}
+   \ \le\ P(z)=1+\frac{13(z-30)}{29\cdot54}
+   \ \le\ R\frac{F_{31}(s)}{F_{31}(1)}
+                 \qquad(1\le s\le15).
+\]
+The inequalities follow by substitution in \eqref{eq:steps}.
+The left constraint binds at one and three and the right at two.
+Equality of depth-two observations fixes $\E z$.
+For the populations in the introduction the counts of yes answers
+on any two items have respective probabilities
+$(407/930,58/465,407/930)$ for zero, one and two, in both worlds.
+Their distributions attain the two sides of the certificate.
+
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.65cm,y=2.1cm,font=\small]
+ \foreach \y in {1,1.5,2,2.5} {
+   \draw[black!13] (.6,\y) -- (15.4,\y);
+   \node[anchor=east,text=black!80] at (.55,\y) {\y};
+ }
+ \foreach \x in {1,2,3,5,7,9,11,13,15}
+   \node[anchor=north] at (\x,.72) {\x};
+ \node[anchor=north] at (8,.49) {Minority count};
+ \draw[accent,thick,domain=1:15,samples=35,smooth]
+   plot (\x,{1+13*(\x*(31-\x)-30)/1566});
+ \draw[oxide,thick,domain=1:15,samples=35,smooth,dashed]
+   plot (\x,{(1+13*(\x*(31-\x)-30)/1566)*783/965});
+ \draw[ink,line width=.45pt,opacity=.5]
+   plot coordinates {(1,1) (2,1) (3,1.4482759) (4,1.4482759)
+   (5,1.7432950) (6,1.7432950) (7,1.9524904) (8,1.9524904)
+   (9,2.1010495) (10,2.1010495) (11,2.2010995) (12,2.2010995)
+   (13,2.2590231) (14,2.2590231) (15,2.2780065)};
+ \foreach \x/\y in {1/1,2/1,3/1.4482759,4/1.4482759,5/1.7432950,
+    6/1.7432950,7/1.9524904,8/1.9524904,9/2.1010495,10/2.1010495,
+    11/2.2010995,12/2.2010995,13/2.2590231,14/2.2590231,15/2.2780065}
+   \fill[ink] (\x,\y) circle (1.85pt);
+ \node[text=accent,anchor=west] at (15.1,2.74) {$P$};
+ \node[text=oxide,anchor=west] at (15.1,2.08) {$P/R$};
+ \node[anchor=west,text=ink] at (.6,2.75) {Normalized discrepancy};
+\end{tikzpicture}
+\caption{A two-item audit identifies the means of both bounding
+curves. It need not identify the mean of the points between them.
+The light segments join discrete values only for readability.}
+\label{fig:steps}
+\end{figure}
+
+\paragraph{How to reproduce the exact ratios.}
+Averaging each law with its reflection under $s\leftrightarrow n-s$ preserves their
+objective and equality of moments. The symmetric polynomials
+through degree $k$ reduce to polynomials of degree $a=\lfloor k/2\rfloor$
+in $z_s=s(n-s)$, as seen by centering at $n/2$. The folded grid
+is $1\le s\le\lfloor n/2\rfloor$. If it has at most $a+1$ points,
+interpolation identifies the value. Otherwise take any $a+2$
+points. The weights
+$w_s=1/\prod_{t\ne s}(z_s-z_t)$ on them annihilate degrees through
+$a$ by Lagrange interpolation. Normalize positive and negative parts
+to get matched laws, choosing the overall sign for a ratio at least
+one. With
+$e=\sum_s w_s F_n(s)/\sum_s |w_s| F_n(s)$, the corresponding
+polynomial $P_0$ of degree at most $a$ interpolates
+$F_n(s)(1-e\,\sgn w_s)$ on all these points: the leading coefficient
+vanishes by the definition of $e$.
+
+If $|1-P_0(z_s)/F_n(s)|\le e$ on the full folded grid, rescaling
+$P_0$ by $1/(1-e)$ certifies optimality at ratio $(1+e)/(1-e)$.
+Otherwise insert a violating point and delete one old point to
+keep the error signs alternating. When $e=0$, use the formal
+signs of the weights. Delete the neighbor of like sign
+or, on an already alternating extension, the far endpoint.
+The absolute weighted average of these old signed errors under
+the new alternating weights with masses proportional to
+$|w_s| F_n(s)$ exceeds $e$, since one magnitude increased and the
+rest equal $e$. It is the new alternation error by annihilation.
+Thus the search terminates on the finite grid. The accompanying
+implementation verifies each answer again with the original
+hypergeometric probabilities and a polynomial inequality at every
+count.

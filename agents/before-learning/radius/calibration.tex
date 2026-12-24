@@ -1,0 +1,138 @@
+\section{A comparison chosen before seeing any tables}\label{sec:calibration}
+
+A further consequence of the replacement argument is a uniform
+calibration of the maximum possible discrepancy. It distinguishes
+choosing a policy to reveal a possible difference from choosing
+one with good value for a specific $Y$.
+
+\begin{theorem}[One policy for all exchangeable report laws]\label{th:calibration}
+For each sufficiently large $n$, a single cycle $c_*$, independent
+of $P$, satisfies simultaneously for every active histogram
+\begin{equation}\label{eq:interval}
+ \frac{1}{2\sqrt2}-o_m(1)\ \le\ a_{c_*}(s)
+       \ \le\ \max_{c\in\cC} a_c(s)\ \le\ \frac12 .
+\end{equation}
+Both endpoint constants are sharp even for the middle maximum.
+For any $K\ge2$, on all histograms with at least two counts
+greater than or equal to $K$, both middle quantities are
+\begin{equation}\label{eq:normal}
+                 \frac12\sqrt{2/\pi}+O_m(K^{-1/6}).
+\end{equation}
+Consequently the bounds apply also to
+$d\,\Phi(P)/(\sqrt n\,\mu)$ on any mixture of the corresponding
+histograms. The cycle realizes at least a fraction $1/\sqrt2-o_m(1)$
+of the best possible TV in \eqref{eq:phi}, for every such population.
+\end{theorem}
+
+\begin{proof}
+Consider $W_j=d\sqrt{n/A}\,q_{c,j}$. From \eqref{eq:cov},
+\[
+     \E_s W_j^2=dn\|c_j\|_2^2/m,\qquad
+     n^{-1}\sum_j \E_s W_j^2=d\|c\|_2^2\le1.
+\]
+This proves the general upper bound as before. When at least two
+counts reach $K$, the Gaussian polynomial constructed in
+Lemma~\ref{le:inv} contains at least one Gaussian column. Conditional
+on everything except one such column it is centered Gaussian, by
+linearity. Thus its absolute first moment is at most $\sqrt{2/\pi}$
+times its root second moment by Jensen. Its second moment does
+not exceed $\E_s W_j^2$. Indeed, conditional on the contracted
+array, replacing fixed frequent counts by independent draws
+multiplies the second moment by $(N_0)_\ell/N_0^\ell\le1$ by
+\eqref{eq:cov} and multinomial moments. Independent Gaussian
+replacement preserves second moments by multilinearity.
+Use the absolute first moment error of Lemma~\ref{le:inv} and
+average over $j$ to obtain the upper side of \eqref{eq:normal}.
+
+\paragraph{A random construction.}
+In increasing-face coordinates let $\Pi=I-\partial_m^\top\partial_m/n$
+be the orthogonal projection onto cycles. Indeed, the boundary is
+contraction with the all-ones vector up to sign. Choosing this
+direction as first orthonormal basis vector shows that the subtracted
+operator projects onto wedges containing that direction.
+Take independent fair signs $R_F$. With probability at least
+$1-n^{-4}$,
+$\|\Pi R\|_\infty\le1+\eta$ for
+$\eta=C_m\sqrt{\log n/n}$, since each boundary entry sums at most
+$n$ independent signs and we can use a union bound.
+First use $c'=\Pi R/d$ without clipping.
+
+For fixed $X,j$, $W_j$ under $c'$ is a linear form in $R$ with
+coefficient vector, up to sign,
+\[
+ \sqrt{n/A}\left(\bigwedge_{a\ne b}
+       (\one_{\{X=a\}}-s_a\one/n)\right)\wedge(e_j-\one/n).
+\]
+Here $b$ is any omitted color and $e_j$ is in item space.
+Indeed projecting the determinant test vector projects every
+column off the constant direction. The Gram determinant of the
+first $m-1$ projected columns is $A/n$ by the determinant lemma.
+The squared residual length of the last vector after removing
+their span is $1-1/s_{X_j}$, since the color indicators span the
+vectors constant within each color. Thus the coefficient vector
+has squared norm $1-1/s_{X_j}$ and largest absolute entry
+$O_m(\sqrt{n/A})$.
+
+Every sign sum $U$ obeys $\E|U|\ge(\E U^2)^{1/2}/\sqrt2$
+by the sharp Khintchine inequality \cite{haagerup}. For this
+case, expand $|U|$ in products of the signs. It is even, so each
+nonconstant coefficient enters the sum of squared discrete
+derivative norms at least twice. The half-difference in each
+coordinate is bounded by the magnitude of the corresponding
+coefficient of $U$. By orthogonality,
+$2\operatorname{Var}(|U|)\le\E U^2$, as required.
+Moreover with two counts at least $K$, $A/n\ge K/m$.
+Replacing signs by independent Gaussians in the smoothed absolute
+value as in Lemma~\ref{le:inv} costs $O_m(K^{-1/6})$.
+The sum of cubes of absolute coefficients is at most their
+maximum times their squared norm. Averaging over $j$ uses
+\[
+          n^{-1}\sum_j\sqrt{1-1/s_{X_j}}\ge1-m/n .
+\]
+This proves the desired lower bounds in expectation over $R$.
+
+\paragraph{Simultaneity.}
+For every $s$, $R\mapsto a_{\Pi R/d}(s)$ is convex and
+$1/(2\sqrt d)$-Lipschitz in Euclidean norm, by the second moment
+calculation applied to differences. Its variance is $O(1/d)$.
+Indeed the variance of any function of independent signs is at most
+the sum of the expected squared half-differences by the same
+orthogonal expansion. Each full squared difference has expectation
+twice that of its squared positive part. By convexity, every
+positive difference at a point is at most twice the corresponding
+absolute coordinate of a single subgradient there. Its squared norm
+is bounded by the squared Lipschitz constant. This proves the
+variance bound. There are $O_m(n^p)$ histograms. Chebyshev's
+inequality and a union bound put all deviations within $n^{-1/6}$
+with probability $1-O_m(n^{-2/3})$. Intersect with the coefficient
+event and take $c_*=\Pi R/[d(1+\eta)]$. The rescaling and
+the simultaneous error are $O_m(K^{-1/6})$ for $K\le n$.
+
+\paragraph{Sharpness.}
+For counts $(1,\ldots,1,n-p)$ the coefficient vector for a majority
+item above is within $O_m(n^{-1/2})$ in Euclidean norm of a single
+signed basis vector. Indeed all nonmajority indicators are coordinate
+vectors, and projecting them and $e_j$ changes each by $1/\sqrt n$.
+Hence $\E_R a_{c'}(s)=1/2+o_m(1)$. For counts with one two,
+$m-2$ ones and the remaining count $n-m$, condition on the singleton
+positions. The scaled column $d q_{c,j}$ is, up to sign, the sum of
+two entries sampled without replacement in a zero-sum vector with
+entries in $[-1,1]$. Use the uncentered indicators omitting the
+majority color, treating repetitions of $j$ as zero. If $j$ is a
+fixed singleton, the whole column vanishes. Otherwise
+$|u+v|\le1+uv$ for both sampled entries and $\E uv\le0$.
+Consequently $\max_c a_c(s)\le\sqrt{n/(n-m)}/(2\sqrt2)$,
+which proves sharpness.
+\end{proof}
+
+The same construction now gives a direct way to interpret
+Proposition~\ref{prop:scale}. The coarse proxy needs a calibration
+depending on the minority counts. With at least two large counts
+a single constant suffices asymptotically. With very few minority
+items the optimal constant can move across the whole interval in
+\eqref{eq:interval} in the sense that both endpoints occur.
+The same limit \eqref{eq:normal} holds for mixtures whenever the
+second largest count diverges in probability under the reweighted
+law $\sqrt A\,dP/\mu$, by splitting at fixed $K$ and then increasing
+$K$. This says nothing about attaining high value on a fixed outcome
+by drawing a random cycle.

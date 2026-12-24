@@ -1,0 +1,224 @@
+\section{The cost of moving readings between people}\label{sec:allocation}
+
+We now prove Theorem~\ref{th:cost}. Its estimation target and
+success criterion are unchanged. All three designs have a hard
+budget on the total number of distinct entries.
+
+\subsection{A common depth}
+
+The upper bound follows by taking $k=\lceil C n/\log n\rceil$
+and $N\asymp n^{p/2}$ in Theorem~\ref{th:depth}.
+For a deterministic choice of $k$, that theorem gives the lower
+bound by splitting at $k_0=c_0 n/\log n$ with $c_0$ small. At
+$k\le k_0$ even a number of people exceeding the proposed total
+budget by a polynomial factor can be insufficient. Above $k_0$
+the full-record lower bound suffices.
+
+Here is a detail allowing a randomized choice of common depth.
+Suppose the budget is at most $\delta n^{1+p/2}/\log n$.
+On the event $k\le k_0$, use the moment-matched pair of
+Section~\ref{sec:invert}, with a sufficiently large fixed ratio.
+The conditional transcript TV is at most $1/20$ for large $n$,
+uniformly over designs, by choosing $c_0$ small. On the event
+$k>k_0$ use instead the rare balanced pair of that section. The
+number of people is at most $(\delta/c_0)n^{p/2}$, so the same
+bound holds for sufficiently small $\delta$. In either comparison
+take eight fixed mixtures along the segment between the two laws
+with disjoint factor-$L$ success intervals. They exist by continuity
+of $\Phi$ after choosing the endpoint ratio above $(2L^2)^8$.
+The same TV bounds to a common endpoint hold for the mixtures by
+one-person coupling. On its respective event, average success for
+the uniform prior on these eight laws is at most $1/8+1/20$.
+The event is independent of the law. Uniform success $2/3$ would
+require each of the two complementary events to have probability
+less than $1/2$, a contradiction. One may add the common component
+of Section~\ref{sec:invert} before interpolation, with a smaller
+fixed weight to maintain the required endpoint separation.
+
+\subsection{Unequal depths chosen in advance}
+
+By Lemma~\ref{le:inv}, for a sufficiently large fixed integer $K$
+we may approximate $a_c(s)$ by its value on one representative
+of each nonempty $\tau_K$ class. This incurs at most $\eta\mu$
+error in every objective $\E_P g_c$, for any prescribed fixed
+$\eta>0$. It thus suffices to estimate the finitely many masses
+\begin{equation}\label{eq:mass}
+            M_z=\E[\sqrt A\,\one\{\tau_K(s)=z\}]
+\end{equation}
+in total absolute error $O(\eta\mu)$. The number of classes is at
+most $K^m$, independent of $n$.
+
+Write $u=\min_i s_i$. For dyadic $a=1,2,\ldots,2^{\lceil\log_2 n\rceil}$
+use weights $\phi_a(u)=(1-|\log_2(u/a)|)_+$ for $u>0$ and zero
+at zero. They sum to one on $[1,n]$. On a fresh group at scale $a$,
+read $l=\min(n,\lceil C_0 n/a\rceil)$ uniformly chosen items per
+person. Set $\widehat s_i=n t_i/l$ from the observed counts $t_i$,
+$\widehat u=\min_i\widehat s_i$, $\widehat A=\prod_i\widehat s_i$.
+Use the nonnegative score
+\[
+                       \sqrt{\widehat A}\,\phi_a(\widehat u).
+\]
+If $l=n$, allocate it to the exact bin $z$. Otherwise allocate it to
+the bin with every coordinate capped at $K$.
+Choose $C_0>4K$ sufficiently large. A nonzero approximate score
+then has $\widehat u\ge a/2>K$. The all-capped bin exists for
+large $n$.
+
+\paragraph{Bias across scales.}
+We show that, conditional on any $s$, summing over all scales
+gives total absolute bias at most $\eta\sqrt A$ for the vector of
+masses. Factorial moments give
+$\E_s\widehat A=A(n/l)^m(l)_m/(n)_m\le A$, and for $l<n$,
+\[
+       \operatorname{Var}_s(\widehat s_i/s_i)
+                   \le n/(l s_i)\le a/(C_0 s_i).
+\]
+Full samples are exact. Fix $D>4e$. For $u/D\le a\le Du$,
+if all relative errors are at most $\gamma<1/4$, the scalar
+error is $O_m(\gamma)\sqrt A$ by the log-Lipschitz weights.
+Whenever either score is positive on this event and $l<n$, the
+true bin is all capped. The exceptional event has probability at
+most $mD/(C_0\gamma^2)$, and its error in expectation is bounded
+by twice $\sqrt A$ times the square root of this probability by
+Cauchy--Schwarz. There are $O(\log D)$ such scales.
+
+For $a>Du$, a nonzero score requires the sampled count for a
+minimum color to be at least $r=\lceil la/(2n)\rceil\ge C_0/2$.
+The factorial moment bound gives probability at most
+$\binom lr(u/n)^r\le(2eu/a)^r$ (zero if $r>l$).
+For $a<u/D$ a nonzero score requires downward relative error of at
+least $1/2$ for some count, with probability at most
+$4ma/(C_0u)$. In both tails use Cauchy--Schwarz again and sum the
+geometric bounds. Choose $\gamma$ small and then $C_0$ large.
+This proves the asserted uniform bias.
+
+\paragraph{Variance and cost.}
+Each score is at most $\sqrt{2a}\,n^{p/2}$ and has mean at most
+$\mu$. At scale $a$ use
+\[
+ N_a=\left\lceil C_1(1+\log a)^4\sqrt a\,n^{(p-1)/2}\right\rceil
+\]
+people and average their score vectors. The sum over bins of
+expected absolute deviations for this scale is at most
+$K^{m/2}\sqrt{\sqrt{2a} n^{p/2}\mu/N_a}$, by Cauchy--Schwarz.
+Since $\mu\gtrsim_m\sqrt n$, summing over scales gives at most
+$\eta\mu$ with $C_1$ sufficiently large. The cost is bounded by
+\[
+ \sum_a l N_a\lesssim_{m,\eta}
+ n^{1+(p-1)/2}\sum_{a\ {\rm dyadic}} (1+\log a)^4/\sqrt a
+   \lesssim_{m,\eta} n^{m/2}.
+\]
+Maximizing the approximate objective and using Markov's inequality
+as before proves sufficiency.
+
+\paragraph{Lower bound.}
+Let $\pi=n^{-(m-2)/2}$. Outside a component of mass $\pi$ use
+counts $(1,\ldots,1,n-m+1)$. In the component put one count equal
+to either one or a large fixed $D$ and spread the remaining counts
+as evenly as possible over the other $m-1$ colors.
+All placements are uniform. The two means $\mu$ have arbitrarily
+large fixed ratio for $D$ large enough, since
+$\pi n^{p/2}=\sqrt n$. Thus the $\Phi$ intervals are disjoint by
+Proposition~\ref{prop:scale}. For $m=2$ this uses $\pi=1$.
+A preassigned depth $l$ has TV at most $C_D\pi l/n$ by aligning
+all but $O(D)$ positions in that component and shuffling together.
+For adaptive choices of identities use the shuffled sequence in
+order of new reads. With common fair outcomes and preassigned
+depths the total TV is at most $C_D\pi B/n$ at budget $B$,
+even after averaging over preassigned randomness.
+This forces $B\gtrsim n^{m/2}$.
+
+\subsection{Allocation after observing answers}
+
+The upper bound uses a random test that accepts a person with
+probability proportional to $\sqrt A$. Both its acceptance
+probability and its expected cost depend on the person. This
+dependence is useful.
+
+\paragraph{A square-root coin.}
+Draw independent uniform item indices with replacement, reusing
+stored replies on revisits. Conditional on a fixed table, membership
+in a color with proportion $v$ gives independent Bernoulli$(v)$
+draws. To make a coin with success probability $\sqrt v$, draw a
+positive integer $J$ with probability generating function
+$1-\sqrt{1-z}$ and test up to $J$ times, stopping on the first
+success \cite{mendo}. The coefficients are nonnegative and sum
+to one. Success has probability $\sqrt v$, and expected draws
+are $\sqrt v/v=1/\sqrt v$ by the geometric sum.
+Only $v>0$ occurs here.
+
+\paragraph{One attempt.}
+Put $v_i=s_i/n$ and $f=\sqrt{A/n}$. We want acceptance probability
+$\prod_i\sqrt{v_i}=f/n^{p/2}$. For $m=2$ run the two independent
+square-root coins and require both to succeed. Their total expected
+cost is at most $2\sqrt n\lesssim\sqrt n f$.
+
+For $m\ge3$, first draw one report and choose by a fixed rule two
+distinct colors $i,j$ different from that report. With $w=v_i+v_j$,
+require a fresh draw to lie in this pair. If it does, run two
+independent square-root coins for $r=v_i/w$ and $1-r=v_j/w$,
+using rejection sampling from the original table to produce draws
+within the pair. Require both to succeed. The probability through this
+stage given the chosen pair is $w\sqrt{r(1-r)}=\sqrt{v_i v_j}$.
+The expected draws through this stage given the pair are at most
+\[
+       2+w\cdot w^{-1}(r^{-1/2}+(1-r)^{-1/2})
+          \lesssim 1+\sqrt{s_i/s_j}+\sqrt{s_j/s_i}.
+\]
+This is $O_m(f)$ if the pair avoids a fixed largest color:
+the product in $f^2$ includes that largest count divided by $n$
+and both selected counts. Otherwise the bound is $O(\sqrt n)$
+but this case occurs with probability at most $(m-1)s_{(2)}/n$,
+where $s_{(2)}$ is the second largest count. Its contribution is
+$O_m(\sqrt{s_{(2)}})=O_m(f)$.
+
+On success through the pair run independent square-root coins for
+all remaining colors and require success in all. These cost at most
+$m\sqrt n$ in conditional expectation and are reached with
+probability $\sqrt{s_i s_j}/n\le f/\sqrt n$. The full acceptance
+probability is as required, independent of the first choice.
+For all $m$ read the entire table upon acceptance, at additional
+cost at most $n$. Counting even simulated draws as new reads bounds
+the expected cost of one attempt on this table by
+\[
+                  C_m f\,(1\vee n^{1-p/2}).
+\]
+
+\paragraph{From attempts to a hard budget.}
+Use fresh people until a large fixed number $b$ of acceptances.
+The success probability per attempt is $\alpha=\mu/n^{m/2}$.
+The number of attempts $T$ has mean $b/\alpha$ and relative variance
+at most $1/b$. Thus $b/T$ estimates $\alpha$ to small fixed relative
+error with high constant probability. The accepted histograms are
+independent with law weighted by $\sqrt A$, giving probabilities
+$M_z/\mu$ for the bins in \eqref{eq:mass}. Their empirical frequencies
+estimate this finite vector to small total absolute error with high
+constant probability by taking $b$ sufficiently large. Together
+these estimates suffice by Lemma~\ref{le:inv}.
+
+The expected total cost before stopping is the per-attempt mean
+times $b/\alpha$, since reaching each attempt depends only on
+previous people. This is $O_{m,b}(n^{p/2}\vee n)$. Abort before
+exceeding a sufficiently large constant multiple of this bound.
+The additional probability of error is small by Markov's inequality.
+All success probabilities can be chosen to leave total failure at
+most $1/3$. Private sampling is free in this model. For example
+the heavy-tailed $J$ can also be generated by sequential continuation
+probabilities without forming a large integer in advance.
+
+\paragraph{Adaptive lower bound.}
+The rare balanced pair still forces $B\gtrsim n^{p/2}$, since at
+most $B$ people can be touched. For the other obstruction, take one
+color of count one versus a large fixed $D$, give $m-2$ other
+colors one item each, and give all remaining items to the last
+color. Proposition~\ref{prop:scale} separates the two values for
+large enough $D$. Until seeing any nonmajority report, each new
+read sees such a report with probability at most
+$(D+m-2)/(n-B)$ when $B<n$. Couple both transcripts to a common
+all-majority path with fair outcomes. At $B=o(n)$ the TV tends to
+zero and the same calculation excludes a sufficiently small
+constant times $n$. All the lower bounds in this section also
+permit the common positive-optimum construction above: on common
+people couple every reading identically, and on residual people
+the same bounds apply even if that designation is revealed.
+This concludes the proof of Theorem~\ref{th:cost}.

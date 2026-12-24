@@ -1,0 +1,255 @@
+\section{When only an affirmative response can count}\label{sec:gate}
+
+A candidate may be useful only if the person approves. In a bilateral
+choice, for example, the outcome can be the product of two approval
+indicators, with only one direction in the recorded report. Consider
+now $Y_j=0$ unless $X_j=1$, with the remaining conditional outcome law
+arbitrary in $[0,1]$. Denote the maximum over such laws by $\Phi_1$.
+Require $s_1\ge2$ and every other color present. With a single
+affirmative item no policy satisfying the report constraint can
+change that item's terminal probability. Arbitrarily rare eligible
+tables would therefore obstruct any finite uniform relative guarantee.
+
+\begin{theorem}[One eligible report level]\label{th:gate}
+In this model the preceding fixed-accuracy problems, with $\Phi$
+replaced by $\Phi_1$, have the following orders at fixed $m$.
+\begin{enumerate}
+\item The number of people to learn at $m$ reads with one terminal
+outcome is $\Theta_m(n^{5m/2})$ for any sufficiently small fixed
+fractional tolerance. Below $m$ reads the problem is impossible.
+\item At any fixed factor $L>1$ the depth threshold for exact
+marginals is of order $\sqrt n$ and at $k\ge C\sqrt n$,
+\[
+ c(n^{(m+1)/2}+e^{cn/k})\le N_*(k)\le
+ C(n^{(m+1)/2}+e^{Cn/k}).
+\]
+\item Optimal hard total costs for the estimation problem, in order
+of common, unequal preassigned, and fully adaptive allocation, are
+\[
+       n^{(m+3)/2}/\log n,\qquad n^{(m+2)/2},\qquad n^{(m+1)/2}
+\]
+up to constant factors. In particular the binary case now separates
+all three designs.
+\end{enumerate}
+\end{theorem}
+
+\subsection{The conditional objective}
+
+Write $t=s-e_1$ on $n-1$ items, $A'=\prod_i t_i$,
+$f'=\sqrt{A'/(n-1)}$, and $v=s_1/n$. Within each color the changes
+in item probabilities sum to zero. Thus the best eligible outcome
+for a cycle counts just the positive changes of affirmative items.
+Condition on the report of each possible terminal item to obtain
+\[
+ \Phi_1(P)=\frac{\sqrt n}d\max_{c\in\cC}\E[v\,g'_c(t)],\qquad
+ g'_c(t)=\frac d{2\sqrt n}\sum_j
+                \E^{(-j)}_t |q_{c,j}(X)|.
+\]
+Here $X_j=1$ and the other $n-1$ reports are uniformly shuffled.
+The slice $c_j$ is a cycle on the $n-1$ other positions. We have
+\begin{equation}\label{eq:gated}
+ 0\le g'_c(t)\lesssim_m\sqrt{A'},\qquad
+ \Phi_1(P)\asymp_m d^{-1}\E[s_1 f'].
+\end{equation}
+For the first bound use \eqref{eq:cov} at size $n-1$, with the
+same sum of squared slice norms as before. The lower bound follows
+from the random projection in Theorem~\ref{th:calibration}.
+For an affirmative item the squared coefficient norm in the
+normalization $\sqrt{n/A'}$ is exactly
+$(1-1/s_1)A/A'=1$. The first-moment bound for random signs and
+the negligible contribution of the discarded event by
+Cauchy--Schwarz give the result. A common policy works after
+averaging over the population. For binary reports the same circle
+as in \eqref{eq:binary} is optimal, by the vertex argument on
+the $n-1$ remaining items conditional on an affirmative terminal
+item.
+
+The modulus \eqref{eq:mod} holds for $g'_c$ with counts $t$, since
+the coupling and \eqref{eq:cov} apply separately on each complement,
+at cost $\sqrt{d/\binom{n-1}m}$. Lemma~\ref{le:inv} holds for
+$g'_c/\sqrt{A'}$ with the same rate. Indeed its proof is per slice
+with zero sums and bounded scaled coefficients. Changing the size
+from $n$ to $n-1$ in that proof just multiplies the final
+normalization by $\sqrt{n/(n-1)}$.
+
+\subsection{Learning with one terminal outcome}
+
+The statistic in Section~\ref{sec:policy} is still valid. Since
+$f'\gtrsim_m1$ and $A\le C_m n^{m/2}s_1 f'$ (use $s_1\ge2$ and
+$\prod_{a\ne1}s_a\le n^{m-1}$), the error relative to
+\eqref{eq:gated} is $O_m(d n^{m/4}/\sqrt N)$.
+
+For necessity we construct a mixture. A constant fraction of people
+has counts
+\[
+                 s_1=2,\qquad s_2=\cdots=s_p=1,\qquad s_0=n-m .
+\]
+Call this the signal component. Use the pair groups of
+Proposition~\ref{prop:scale}, with the last group designated for
+terminal outcomes. On a terminal pair member $i$ of orientation
+$\xi$ in pair $j$ with $X_i=1$ tilt its coin mean from $1/2$ by
+\begin{equation}\label{eq:sparsegate}
+          \frac{\xi}{4}\sum_H \theta_{j,H} U_H ,
+\end{equation}
+using the probe determinants in that proposition and independent
+population signs $\theta_{j,H}$. Other eligible coins stay fair.
+All coins can be taken conditionally independent given the reports.
+On the complement of item $i$, each nonzero color occurs exactly
+once. Nonzero determinants require all these marks, one in each
+probe group. Thus at most one $H$ contributes and the tilt is bounded.
+
+In the uncentered determinant representation with color zero
+omitted, a nonzero change in the outcome column requires one probe
+in each group. A missing group permits swapping the two members of
+all pairs there, preserving the observed reports and negating the
+tilt. On a transversal with one terminal member, the determinant of
+the probe indicators is nonzero just when the selected probes carry
+all nonzero colors. Its sign then cancels the sign
+of the report permutation in $U_H$. Hence the coefficient on this
+face, conditional on the signal component, is
+\[
+       \frac{2p!}{4(n)_m}\,\xi\theta_{j,H}\prod_{a=1}^p \xi_a .
+\]
+As before the sign pattern is feasible after scaling by $1/d$.
+The oracle has value of order $1/d$, encoding $\Theta_m(d)$
+independent choices.
+
+Add the following components, with fair eligible coins, leaving
+the remaining probability to the signal component. Use uniformly
+shuffled tables throughout. Fix a small constant $c_m$.
+\begin{itemize}
+\item Give mass $c_m n^{-(m-2)/2}$ to counts with $s_1=2$ and
+all remaining counts as equal as possible.
+\item For each $b\ne1$ give mass $c_m n^{-m/2}$ to counts with
+$s_b=1$ and the rest as equal as possible.
+\end{itemize}
+Coincident histogram components are allowed. Together they keep
+$\E[s_1 f']=O_m(1)$. For the first type $s_1 f'=O_m(n^{(m-2)/2})$,
+for the second it is $O_m(n^{m/2})$.
+
+The extra people make every potentially informative word more
+common. Such a word has terminal symbol one and a distinct prefix
+missing one symbol $b$. Indeed a repeated prefix either lacks a
+probe group, has an impossible repetition of a nonzero mark, or
+has at least two zero probes. Swapping an unqueried pair
+negates its own determinant in the conditional average, so only
+the tuple of queried pairs can contribute. For that tuple with
+two zero probes, swapping the reports of their mates negates the
+determinant. For $b=1$ the first added component gives probability
+at least $c'_m n^{-m/2}$ to each distinct-prefix word ending in
+one with this omission, after weighting. For $b\ne1$ the
+corresponding second component gives the same bound.
+
+For every specified informative path the joint signed mass of a
+tilt is $O_m(1/d)$. Indeed the terminal mark and the remaining
+$p$ marks are prescribed on their positions or on a choice of
+pair mates. There are only $O_m(1)$ such placements and each
+has probability $O_m(1/d)$. The conditional bias is the
+signed mass divided by the full word probability. Summing the
+squared bias times that probability gives divergence to the
+reference at most $C_m n^{m/2}/d^2$ per person. Fixing the
+learner's tape and history is legitimate since reports precede
+the sole outcome and the report law is common. Keep the mixture
+indicator hidden. For interleaved observations the likelihood on
+a compatible branch factors by person given the tape and parameter.
+Thus the predictive bias at a terminal reading depends only on the
+local prefix and terminal report. To average this person's chain
+rule terms, fix all other tables under the true parameter, obtaining
+a local tree with at most $O_m(1)$ leaves. Each leaf contributing
+an outcome costs at most four times the squared signed mass divided
+by the word probability. Average back over the other tables. The information
+argument of Section~\ref{sec:policy} gives the lower bound
+$d^3/n^{m/2}\asymp_m n^{5m/2}$.
+
+For fewer than $m$ reads keep just the signal component, choose
+all signs equal and use the common latent bit construction of
+Section~\ref{sec:policy}. In detail, use conditional probability
+$1/2\pm\sum_H U_H/4$ for a positive bit whenever an eligible terminal
+member exists, and $1/2$ otherwise. The sum is bounded by one on
+the indicated event. A paired eligible member's outcome is the bit
+in its own orientation. A subset containing any such member misses
+a group and the group swap makes the bit conditionally fair. This
+proves impossibility even with all queried outcomes.
+
+\subsection{Estimating the maximum and allocating entries}
+
+\paragraph{Fixed depth.}
+Query a uniform first item. On a negative eligibility test output
+zero. On a positive test the other $n-1$ items have counts $t$ in
+uniform order. Use the construction of Section~\ref{sec:local} on
+them at depth $k-1$ for the function $g'_c$. Specifically put $d'=\binom{n-1}m$. The normalized objective
+is bounded by $\tfrac12\sqrt{d/d'}$, which can exceed $1/2$.
+Apply the clipped construction to $\sqrt{d'/d}\,g'_c$ and rescale
+its estimate by $\sqrt{d/d'}$. The modulus and envelope then have
+the required bounds. Its bias is now
+bounded by $\eta\mu'$ where
+$\mu'=\E[v\sqrt{A'}]\gtrsim_m1/\sqrt n$.
+The two sums of envelopes have the same upper bounds as before,
+and their expectations use $\mu'$ because nonzero contributions
+require the positive first test. Thus it suffices to take
+\[
+    N\ge C\left(n^{(m+1)/2}+n^{m/2}\exp(C n/k)\right).
+\]
+As in Section~\ref{sec:local} the mixed term can be absorbed into
+the first term plus $\exp(C' n/k)$ by weighted arithmetic-geometric
+mean.
+
+For necessity put counts $s_0=z$, $s_1=n-m+2-z$ and every other
+count one, with $1\le z\le\lfloor(n-m+2)/2\rfloor$.
+Then $s_1 f'\asymp_m n\sqrt z$. The one-dimensional dual pairs of
+Section~\ref{sec:invert} give any required fixed separation for
+$\Phi_1$ by \eqref{eq:gated}, with equal moments through
+$c\sqrt n$. The same spectral contraction proves the exponential
+lower bound after combination with the following full-table
+obstruction. Compare the signal histogram of
+\eqref{eq:sparsegate} to a mixture adding a nearly balanced
+histogram with mass $C n^{-(m+1)/2}$. The two scales $s_1 f'$
+are of orders one and $n^{(m+1)/2}$, respectively.
+As before all readings can include the outcome. Start with
+independent fair eligible coins, giving zero improvement. This
+proves the fixed-depth result, and the same common-depth proof
+as in Section~\ref{sec:allocation} applies with the new full-record
+power.
+
+\paragraph{Unequal preassigned depths.}
+Again require an affirmative first draw to use the remaining table,
+charging the reserved slots on all people. Apply the dyadic mass
+estimator to $t$ with every group size multiplied by $n$. The
+mean mass is now $\mu'$ and the variance argument needs just this
+extra factor since its lower bound is $1/n$ times the old one.
+Indeed the variance sum at scale $a$ is bounded by
+$C\sqrt a\,n^{p/2}\mu'$ per person, because the scores are zero
+on ineligible first draws. The one added draw per person is also
+covered by the resulting $O(n^{(m+2)/2})$ cost.
+
+For the converse start with the same signal histogram. On a
+component of mass $\pi=n^{-m/2}$ let $s_0$ be one versus a large
+fixed $D$, and spread the other counts as evenly as possible.
+Here $s_1 f'\asymp_m n^{m/2}\sqrt{s_0}$ on the component.
+The ratio of the maxima can be made arbitrarily large and the
+preassigned coupling costs at most $C_D\pi B/n$ in TV. Thus
+$B\gtrsim n^{(m+2)/2}$.
+
+\paragraph{Adaptive allocation.}
+The full-record pair already forces $B\gtrsim n^{(m+1)/2}$.
+On a positive first test apply the acceptance procedure of
+Section~\ref{sec:allocation} to the remaining items, reading
+them all if accepted. Conditional on $s$, acceptance has probability
+\[
+       \frac{s_1 f'}{n(n-1)^{p/2}} ,
+\]
+with expected cost at most
+$1+C_m v f'(1\vee n^{1-p/2})\le C'_m s_1 f'$.
+Thus the expected cost to get a sufficiently large fixed number of
+accepted tables is $O(n^{(m+1)/2})$ even when $m=2$.
+The accepted counts estimate the required bins weighted by
+$s_1 f'$ and the number of attempts estimates their total as
+before. Truncation gives the hard budget.
+
+One may require the actual optimum to reach at least a common
+positive fraction of $\Phi_1$ throughout the estimation lower bounds, by adding
+the common high-law component of Section~\ref{sec:invert} with its
+optimal eligible outcome. The construction uses the freedom of
+the second side to depend on the entire first-side table. It
+does not require, or establish, that this occurs in a particular
+bilateral market.

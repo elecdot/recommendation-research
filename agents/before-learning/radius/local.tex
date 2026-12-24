@@ -1,0 +1,191 @@
+\section{Estimating the operational maximum at fixed depth}\label{sec:local}
+
+It remains to attain \eqref{eq:Ns}. Estimating $\mu$ accurately
+would still leave the comparison constants in
+Proposition~\ref{prop:scale}. We estimate the entire objective
+$\E_P g_c$ with the same observations, uniformly in $c$.
+We need error $\eta\mu$ for an arbitrarily small fixed $\eta>0$.
+A pilot and a second random subset localize the approximation to
+small counts, in the spirit of \cite{wuyang}. Keeping the large
+counts out of the unstable inversion will be important.
+
+\subsection{A uniform modulus and a polynomial}
+
+Align two tables with histograms $s,t$ so as to agree on
+$\min(s_i,t_i)$ positions of color $i$ and shuffle both together.
+The signed rainbows $h_F$ coincide on every set of representatives
+from the common copies. Thus
+\[
+ \E(h_F(X)-h_F(X'))^2
+ \le 2[A(s)+A(t)-2A(s\wedge t)]/d ,
+\]
+where the minimum is coordinatewise. Equation~\eqref{eq:cov} for
+the difference and Cauchy--Schwarz give
+\begin{equation}\label{eq:mod}
+ |g_c(s)-g_c(t)|\le C_m\sqrt{A(s)+A(t)-2A(s\wedge t)}.
+\end{equation}
+For $\Delta=\max_i|\log s_i-\log t_i|\le1$, all the product ratios
+on the right are within $O_m(\Delta)$ of one, meaning their absolute
+differences from one are at most $C_m\Delta$. On dividing by
+$\sqrt{A(s)}$ and accounting for the change in the denominator,
+\[
+             |a_c(s)-a_c(t)|\le C_m\sqrt{\Delta}.
+\]
+Boundedness covers $\Delta>1$. Extend $a_c$ with this modulus to
+$[1,n]^m$ by the minimum of $a_c(t)+C_m\sqrt{\Delta}$ over all
+active integer histograms $t$, clipped to $[0,1/2]$.
+The square root of the log-distance is a metric, and the extension
+is continuous in $c$.
+
+\begin{lemma}[Weighted approximation]\label{le:angular}
+Fix some coordinates of the extension at arbitrary $b_i\in[1,n]$.
+For the remaining coordinates $i\in S$ and $1\le M\le n$, write
+$H(x)=a_c(b,x)$ and $A_S(x)=\prod_{i\in S}x_i$. For every
+$\epsilon>0$ there is a polynomial $P_{c,b,S}$, continuous in $c$
+coefficientwise, of degree at most $C_{m,\epsilon}\sqrt M$ in each
+variable with
+\[
+ |P_{c,b,S}(x)-H(x)\sqrt{A_S(x)}|
+ \le\epsilon\sqrt{A_S(x)}
+ \qquad (x\in[1,M]^S).
+\]
+Written in powers of $x_i/M$, its sum of absolute coefficients is at
+most $\exp(C_{m,\epsilon}\sqrt M)$.
+\end{lemma}
+\begin{proof}
+When $S$ is empty use the true constant. Otherwise set
+$x_i=M\sin^2(\theta_i/2)$ and $\bar x_i=\max(1,x_i)$.
+Convolve $H(\bar x)/\sqrt{A_S(\bar x)}$ on the torus with independent
+copies of the probability density proportional to
+\[
+                \left(\frac{\sin(lu/2)}{\sin(u/2)}\right)^{2h},
+                  \qquad -\pi\le u\le\pi ,
+\]
+where $h$ is an integer with $2h>m+1$. The convolution is even in
+each angle and has coordinate degrees at most $h(l-1)$, hence is
+polynomial in the $x_i$. Multiply by $A_S(x)$.
+For $u$ under this density, $\E|u|^a\le C_h l^{-a}$ for
+$a=1/2,m$. Indeed the ratio in absolute value is at most
+$\min(l,\pi/|u|)$, and at least $c l$ on $|u|\le1/l$.
+
+For $x_i\ge1$, let $y$ denote the clipped counts after the angular
+displacements and set $D=\max_i|\sqrt{x_i}-\sqrt{y_i}|$.
+Then $D\le\sqrt M\max_i|u_i|$. For $D\le1$,
+$|\log x_i-\log y_i|\le2D$, and
+$\sqrt{A_S(x)/A_S(y)}=1+O_m(D)$. For $D>1$ the ratio of square
+roots is at most $(1+D)^m$. The relative error of the displaced
+integrand after multiplication is therefore bounded by
+$C_m(\sqrt D+D^m)$. Choose $l=\lceil C_{m,\epsilon}\sqrt M\rceil$.
+The two moment bounds yield the asserted accuracy.
+
+The polynomial is bounded by $M^{|S|}$ on $[0,M]^S$.
+Its product Chebyshev coefficients are at most $2^{|S|}$ times
+this bound. In the variable $x_i/M$, a shifted Chebyshev polynomial
+$T_j(2z-1)$ has coefficient sum at most $7^j$ in absolute value by
+the recurrence. Summing over all degrees gives the stated
+exponential bound. The construction preserves continuity.
+\end{proof}
+
+\subsection{A depth-capped observation}
+
+Write $q=k/(4n)$ and $M=K/q^2$. The constant $K$ is chosen after
+the desired approximation tolerance, and the lower cutoff on
+$k/\sqrt n$ is chosen last so that $M\le n$. Independently mark
+every item with probability $q$ in each of two masks.
+If their union exceeds $k$, assign the person score zero. Otherwise
+read the union, reusing entries in the overlap. Before censoring,
+conditional on the histogram, the two vectors of color counts $Z,W$
+are independent with independent $\operatorname{Bin}(s_i,q)$
+coordinates.
+
+Let $S=\{i:Z_i\le qM/3\}$. For $i\notin S$ use
+$b_i=Z_i/q$ clipped to $[1,n]$ and rounded down on the grid of
+powers of $1+\gamma$, including one. Fix $0<\gamma<1/4$.
+Except on an event of probability at most
+$C_m\exp(-c_\gamma K/q)$, all counts below $M/8$ are declared small,
+and $Z_i/q$ is within relative error $\gamma$ for every
+$s_i\ge M/8$, by binomial tail bounds. On this good pilot event all
+small coordinates have $s_i\le M$ and all others have
+$|\log(b_i/s_i)|\le C\gamma$.
+
+Use the polynomial of Lemma~\ref{le:angular} on the small coordinates.
+For each power $(s_i/M)^a$ substitute
+\begin{equation}\label{eq:tuple}
+ B_a(W_i)=M^{-a}\sum_{u\in[W_i]^a}q^{-|\operatorname{range}u|}
+   =M^{-a}\sum_{j=0}^a \left\{\genfrac{}{}{0pt}{}{a}{j}\right\}(W_i)_j q^{-j},
+\end{equation}
+with $B_0=1$, using Stirling numbers of the second kind.
+Every ordered tuple of $a$ items, repeats allowed, is included with
+probability $q$ to the number of its distinct entries, proving
+unbiasedness. Products across colors are unbiased as well.
+Multiply the resulting polynomial estimate by $\prod_{i\notin S}
+\sqrt{b_i}$. Discard the entire score, setting it to zero, if any
+$W_i>4qM$ for $i\in S$.
+
+\paragraph{Bias.}
+First ignore the two discards. On a good pilot, conditional on $Z$,
+the error of the conditional mean is at most
+$C_m(\epsilon+\sqrt\gamma)\sqrt{A(s)}$ by the modulus, the product
+ratios and Lemma~\ref{le:angular}. Choose $\epsilon,\gamma$ small.
+On this event, conditional on the inclusion of any particular
+tuple with $j$ distinct entries in a small coordinate,
+$W_i$ has law $j+\operatorname{Bin}(s_i-j,q)$. The degree is
+at most $C_{m,\epsilon}\sqrt K/q\le qM$ for sufficiently large $K$.
+Thus the validation discard costs at most $C_m e^{-c K/q}$ times
+the nonnegative expectation of each monomial, by a union bound.
+Each normalized true monomial is at most one. Summing absolute
+coefficients costs $\exp(C_{m,\epsilon}\sqrt K/q)$.
+
+With the validation cutoff in place,
+$B_a(W_i)\le(W_i/(qM))^a\le4^a$ on retained observations.
+For nonempty $S$ the absolute score is at most
+\begin{equation}\label{eq:env}
+        \exp(C_{m,\epsilon}\sqrt K/q)\prod_{i\notin S}\sqrt{b_i}.
+\end{equation}
+For empty $S$ the product alone suffices.
+Since $b_i\le s_i/q$, a bad pilot or a union overflow costs in
+relative bias at most
+\[
+ C_m q^{-m/2}\exp(C_{m,\epsilon}\sqrt K/q)
+          \left(e^{-c_\gamma K/q}+e^{-ck}\right).
+\]
+Here the expected union size is at most $k/2$. No independence
+after censoring was used. Choose $K$ large and then the constant
+in $k\ge C\sqrt n$ large, since $kq=k^2/(4n)$.
+The bias is at most $\eta\sqrt{A(s)}$ for any prescribed fixed
+$\eta>0$, uniformly in $c$.
+
+\paragraph{One sample for all policies.}
+Retain as a cell $v$ just the small index set, the rounded large
+estimates and the small validation counts, plus a discard cell with
+zero envelope. Let $b_v$ be the bound in \eqref{eq:env}, omitting
+the exponential for empty $S$. With $p_v$ the cell probabilities,
+\[
+\begin{array}{c|cc}
+ &\sum b_v &\sum p_v b_v\\ \hline
+ S=\varnothing & C n^{m/2} & C\mu\\
+ S\ne\varnothing & n^{p/2}\exp(C/q) & \mu\exp(C/q)
+\end{array}
+\]
+gives upper bounds. The first column uses a geometric sum of square
+roots in each large coordinate, with $O(K/q)$ possibilities for
+each small count. For the second, drop restrictions for each fixed
+$S$ and apply Jensen to independent $Z_i$, using $b_i\le Z_i/q$
+on large coordinates and $s_i\ge1$.
+
+On either row the expected uniform error from replacing the cell
+probabilities by empirical frequencies is bounded by
+\[
+ \E\sum_v b_v|\widehat p_v-p_v|
+      \le \sqrt{\Big(\sum_v b_v\Big)\Big(\sum_v p_v b_v\Big)/N}.
+\]
+Since $\mu\gtrsim_m\sqrt n$,
+$N\ge C(n^{p/2}+n^{(p-1)/2}\exp(C n/k))$ suffices to make this
+error at most $\eta\mu$. Weighted arithmetic-geometric mean absorbs
+the second term into $n^{p/2}+\exp(C' n/k)$.
+Use the maximum empirical score over the compact $\cC$, multiplied
+by $\sqrt n/d$. Continuity ensures attainment. Proposition~\ref{prop:scale}
+and Markov's probability inequality give the desired factor with
+probability at least $2/3$, by choosing $\eta$ sufficiently small.
+This proves Theorem~\ref{th:depth}. It gives no guarantee of efficient
+optimization or favorable numerical constants.

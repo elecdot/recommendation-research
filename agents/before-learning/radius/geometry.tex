@@ -1,0 +1,171 @@
+\section{The scale dictated by the query rule}\label{sec:geometry}
+
+\subsection{The feasible changes}
+
+We give the needed reduction from the companion analysis
+\cite{matched} to make the proof independent of that manuscript.
+An alternating array $c$ on ordered $m$-tuples changes sign on swapping
+two arguments and vanishes on repeated indices. Use increasing tuples
+as coordinates. Call $c$ a cycle if for every fixed prefix the sum of
+$c$ over the last argument is zero, equivalently $\partial_m c=0$
+for the simplicial boundary with deletion sign $(-1)^{m-i}$
+at position $i$. Put
+\[
+ \cC=\{c:\partial_m c=0,\ |c_F|\le1/d\}.
+\]
+For each increasing $p$-set $S$ define
+\[
+ \psi_S(x)=\det[\one\{x_i=t\}-1/m]_{i\in S,\ t=1,\ldots,p},
+ \qquad c_j(S)=c(S,j).
+\]
+Write $q_{c,j}(x)$ for the signed change in probability of querying
+$j$ last. Its possible values, simultaneously over all $x$ and $j$, are
+exactly
+\begin{equation}\label{eq:projection}
+              q_{c,j}(x)=\langle c_j,\psi(x)\rangle,\qquad c\in\cC .
+\end{equation}
+
+\begin{proof}
+For a forced sequence $h$ of $p$ reports, let $D_h(i)$ be the change
+from uniform in the probability of an ordered list $i$ when those
+reports are supplied to the policy, regardless of the items it picks.
+On a real table one uses the row supplied by the actual reports.
+If $h$ omits two symbols, give $j$ one of them and change all other
+occurrences of that symbol to the other omitted symbol. The probability
+of $h$ followed by querying $j$ is unchanged by this operation for
+each policy, since all earlier items are distinct and different from $j$.
+The new terminal symbol now uniquely identifies that event.
+Matching makes its difference zero.
+
+If $h$ has distinct symbols, give an arbitrary list its prescribed
+prefix and give its final item the same symbol as its $i$th item,
+$i<m$. Paint all other items the missing symbol. Only two lists
+yield that word. Hence the changes are negatives across every swap
+with the last position, so $D_h$ alternates. Keeping the prefix
+assignments and giving all remaining items the missing symbol proves
+the zero-sum identity. Conversely, adding such cycles to a uniform
+law on ordered lists in the distinct rows, leaving other rows uniform,
+is feasible provided every entry remains nonnegative. Earlier
+probabilities are unchanged, so conditioning at the last query
+implements the specified rows. In a word ending in an earlier
+symbol the perturbation cancels across the two equal-symbol positions.
+The remaining word probability follows by subtraction.
+
+For prefix $h$ with distinct symbols let $\epsilon_h$ be the sign of
+$(h,\text{missing})$ relative to $(1,\ldots,p,0)$, and zero on
+repeats. In an outcome contrast, summing the changes for that row
+gives a contraction of $D_h$ with the determinants having indicator
+columns for $h$ and last column $y$. Any constant column vanishes
+upon contraction with a cycle, by expansion along that column.
+Thus we may center all indicators at $1/m$. These centered columns
+sum to zero across the $m$ symbols. Reordering and substituting the
+omitted column yields exactly the factor $\epsilon_h$ relative to the
+canonical columns. Expand in the last column to obtain
+\eqref{eq:projection} for $c=\sum_h\epsilon_h D_h$.
+For distinct-symbol prefixes, $|D_h|\le1/(m!d)$ by nonnegativity
+for both parities. Conversely take $D_h=\epsilon_h c/m!$ for any $c\in\cC$.
+There are $m!$ nonzero polarities, so this realizes $c$.
+\end{proof}
+
+\subsection{An exchangeability calculation}\label{sec:exchange}
+
+Put $A(s)=\prod_a s_a$ and $\mu=\E_P\sqrt{A(s)}$.
+For an increasing $m$-set $F$ let
+$h_F=(\partial_m^\top\psi)_F$.
+This is the determinant with an appended column of ones.
+Hence $h_F$ is the sign of the color order relative to $(1,\ldots,p,0)$
+if all colors occur and zero otherwise.
+Conditional on count vector $s$, $\E_s h_F^2=A(s)/d$.
+
+For any random alternating $p$-array $Z$ invariant under relabeling of
+the items, let $D=\partial_m$. For any $p$-cycle $v$,
+\begin{equation}\label{eq:cov}
+ \E\langle v,Z\rangle^2=\frac{\|v\|_2^2}{m}
+                              \E[(D^\top Z)_F^2] .
+\end{equation}
+Indeed the second moment matrix has constant diagonal $u$.
+When two $p$-sets differ by at least two replacements,
+transposing two exclusive items negates just one factor,
+so the entry is zero. For a single replacement there is a common
+value $z$ in orientations placing the common items first.
+Consequently the matrix equals $(u-pz)I+z\partial_p^\top\partial_p$,
+where $\partial_1$ is summation. Evaluate on the cycle $D e_F$,
+whose squared norm is $m$. The argument includes $p=1$.
+We use \eqref{eq:cov} with $\psi$ and also with differences of
+two jointly shuffled arrays.
+
+Each $c_j$ is a $p$-cycle by alternation, and
+$\sum_j\|c_j\|_2^2=m\|c\|_2^2\le m/d$.
+Define two functions of a histogram,
+\[
+ g_c(s)=\frac{d}{2\sqrt n}\sum_j \E_s|q_{c,j}(X)|,\qquad
+ a_c(s)=g_c(s)/\sqrt{A(s)}\quad(A(s)>0).
+\]
+Then $\Phi(P)=(\sqrt n/d)\max_{c\in\cC}\E_P g_c(s)$.
+Applying \eqref{eq:cov} and Cauchy--Schwarz gives
+$0\le g_c(s)\le\sqrt{A(s)}/2$. In particular an inactive histogram
+has zero value for every $c$.
+
+\begin{proposition}[Capacity under exchangeability]\label{prop:scale}
+For any exchangeable report law, including mixtures,
+\[
+                 \Phi(P)\asymp_m \frac{\sqrt n}{d}\,\mu .
+\]
+The lower bound uses one common optimization over the population.
+\end{proposition}
+\begin{proof}
+Choose $p$ disjoint groups each containing $l=\lfloor n/(4p)\rfloor$
+pairs and a last group of $\lfloor n/4\rfloor$ pairs. Leave any
+remaining items unused. Label the two members of each pair by $\pm1$.
+For every tuple of one pair per group, give the corresponding block
+of $2^m$ sets coefficient $1/d$ times the product of these orientations,
+times an independent random sign for the block, in group order.
+Set other entries to zero. Opposite members cancel across any missing
+group, so these are cycles.
+
+For a last-group item $j$, $d q_{c,j}$ is, up to its orientation,
+a sign sum with coefficients
+\[
+ U_H=\det[e_{X_{1,H_1,+}}-e_{X_{1,H_1,-}},\ldots,
+                e_{X_{p,H_p,+}}-e_{X_{p,H_p,-}}]_{\rm rows},
+\]
+where $H$ selects one pair in each of the first $p$ groups,
+$e_1,\ldots,e_p$ are the coordinate vectors, and $e_0=0$.
+The differences define edges on the $m$ colors. A cycle of edges
+gives a row dependence, and otherwise the edges form a tree, with
+determinant of magnitude one by expansion at nonroot leaves.
+Let $J$ count the nonzero coefficients.
+Rooting at a most frequent color $b$, the child-end item of each
+other color determines all selected pairs. Thus
+$J\le A(s)/s_b\le m A(s)/n$.
+
+Under a uniform shuffle, a given tuple can form the star at $b$
+with a prescribed order of the leaves and all parent endpoints
+negative. The probability is $(s_b)_p\prod_{a\ne b}s_a/(n)_{2p}$,
+using falling factorials. Since $s_b\ge n/m$ and $l\asymp_m n$,
+$\E_s J\gtrsim_m A(s)/n$. Hence
+$\E_s\sqrt J\gtrsim_m\sqrt{A(s)/n}$.
+A sum of $J$ independent signs has expected absolute value
+at least $\sqrt{J/3}$ by its second and fourth moments.
+Summing over last-group items and averaging over $s$ and the
+random cycles proves the lower bound.
+\end{proof}
+
+\paragraph{A binary example.}
+For $m=2$ the formula for $\Phi$ itself is simple.
+Condition on $s=s_1$ yes answers. Set $a=\lfloor(n-1)/2\rfloor$.
+Let $U,V$ count yes answers in two fixed disjoint groups of size
+$a$ each, under a uniform shuffle of the $s$ yes answers.
+Then
+\begin{equation}\label{eq:binary}
+        \Phi(P)=\frac{n}{2d}\E_P\E_s|U-V|.
+\end{equation}
+For each $j$, $d q_{c,j}$ is a dot product of $X$ with a
+zero-sum vector in $[-1,1]^n$ having zero at $j$.
+Its expected absolute value is convex in that vector.
+At a vertex, at most one free entry is strictly between the endpoints,
+so there are $a$ plus ones, $a$ minus ones and the rest zeros.
+All such vertices have the same value for every $s$.
+Orient a circle of $n$ vertices forward to the next $a$ vertices
+at each point, giving weight zero to the antipodal edges for even
+$n$. This realizes those maxima simultaneously in a skew circulation.

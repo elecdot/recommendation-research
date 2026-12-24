@@ -1,0 +1,153 @@
+\section{Which counts affect the normalized objective?}\label{sec:invariance}
+
+Giving people different depths requires estimating a maximum over
+a common decision set using very few deeply observed people.
+A useful fact is that the shape $a_c=g_c/\sqrt A$ essentially
+depends only on the counts of rare colors. This is stronger than
+the continuity estimate \eqref{eq:mod}. Two large populations need
+not have similar frequencies of the common colors.
+
+\begin{lemma}[Uniform replacement of the frequent colors]\label{le:inv}
+For active integer histograms let
+$\tau_K(s)=(\min(s_i,K))_{i=0}^{m-1}$.
+For $K\ge2$, uniformly over $n,c$ and histograms with the same
+$\tau_K$,
+\[
+                    |a_c(s)-a_c(t)|\le C_m K^{-1/6}.
+\]
+\end{lemma}
+\begin{proof}
+The proof compares both histograms to a common Gaussian
+polynomial, leaving the rare colors untouched.
+Permutation-to-product comparisons and replacement of independent
+inputs are classical \cite{moo,multislice}. We give the details
+because the frequent colors here can have vanishing proportions.
+
+Call the colors of count below $K$ rare, and let $R$ and $L$ be the
+rare and remaining color sets. If $L$ is empty then $s=t$.
+Otherwise put $\ell=|L|$, $h=\ell-1$, $N_0=\sum_{i\in L}s_i$,
+$A_R=\prod_{i\in R}s_i$, $A_L=\prod_{i\in L}s_i$.
+Here $N_0\ge n/m$, and $N_0,A_R,R,L$ are common to both histograms.
+Couple the placements of the rare colors identically, uniformly
+over disjoint sets $C_a$ of their specified sizes. Fix a terminal
+item $j$. The target $a_c$ is the average over $j$ of half the
+absolute first moment of
+\[
+                     d\sqrt{n/A}\ q_{c,j}(X).
+\]
+
+\paragraph{Contract the rare indicators.}
+In \eqref{eq:projection} we may omit any one frequent color, center
+the other indicators by arbitrary constants, and put the rare
+columns first, up to an overall sign. This uses the zero sums of
+$c_j$, as in the derivation of \eqref{eq:projection}.
+Let $I=(i_1,\ldots,i_h)$ denote an ordered list from the remaining
+$N_0$ positions and let
+\[
+ B_I=A_R^{-1/2}
+       \sum_{u_a\in C_a,\ a\in R} d\,c((u_a)_{a\in R},I,j).
+\]
+With empty $R$ use the uncontracted entry. This array is alternating
+and sums to zero in each argument on the remaining positions.
+Indeed the sum over all positions is zero and a sum over any
+previous color set vanishes by exchanging its two occurrences.
+Number the retained frequent colors $1,\ldots,h$ and put
+$\pi_b=s_b/N_0$ in this numbering. The normalized variable is,
+up to sign,
+\begin{equation}\label{eq:contract}
+ \sqrt{n/A_L}\sum_I B_I
+       \prod_{b=1}^h(\one\{X_{i_b}=b\}-\pi_b).
+\end{equation}
+Summation over ordered tuples accounts exactly for the determinant
+expansion. If $h=0$ this variable already has a common law.
+
+For later use, after a uniform enumeration of the remaining positions,
+\begin{equation}\label{eq:B4}
+                      \sup_I \E|B_I|^4\le C_m.
+\end{equation}
+To prove it, define intermediate contractions by the same formula
+for any fixed original indices, even when they belong to earlier
+color sets. Before inserting a new color its slot sums to zero
+over all unallocated positions, by the same exchange argument.
+Given those earlier sets, summing over a uniform sample of $s_a$
+positions and dividing by $\sqrt{s_a}$ has fourth moment at most
+a constant times the average fourth moment of the slot entries.
+Indeed Hoeffding's convex comparison \cite{hoeffding} bounds it by
+the version with replacement, where expansion of the fourth moment
+of the centered sum proves the bound. All remaining population
+sizes are at least $n/m$. Upper bound the average of nonnegative
+fourth powers by $m$ times the full-index average. Iterating gives
+a uniform fourth moment for each fixed original tuple since
+$|d c|\le1$. Uniform enumeration of the remaining positions costs
+at most $(n)_h/(N_0)_h=O_m(1)$ for distinct indices, proving
+\eqref{eq:B4}.
+
+\paragraph{Remove the count constraint.}
+Condition on $B$ and couple the uniform placement on the remaining
+positions with independent categorical colors of probabilities
+$\pi_b$, including the omitted color. Generate the latter's counts
+$u$ by a multinomial draw, align maximal common copies with the
+fixed counts $s_L$, and shuffle together. Write
+$A(u)=\prod_{b\in L}u_b$. By \eqref{eq:cov} at alphabet size $\ell$
+and the common-copy bound used in \eqref{eq:mod}, the mean square
+of the change in \eqref{eq:contract}, conditional on $B,u$, is at most
+\[
+ C_m \frac{n\|B\|_2^2}{A_L\binom{N_0}{\ell}}\,
+      [A_L+A(u)-2A(s_L\wedge u)].
+\]
+Here the norm uses increasing tuples. We have $\E A(u)\le A_L$
+by multinomial factorial moments, and
+\[
+ \E[1-A(s_L\wedge u)/A_L]\le
+      \sum_{b\in L}\E|u_b-s_b|/s_b\le m/\sqrt K.
+\]
+Equation~\eqref{eq:B4} gives $\E\|B\|_2^2\lesssim_m N_0^h$.
+Thus replacing the fixed counts by independent colors changes the
+absolute first moment by $O_m(K^{-1/4})$.
+
+\paragraph{Remove the frequent probabilities.}
+For independent colors the vector of the $h$ centered indicators
+has covariance $\Sigma=\operatorname{diag}(\pi)-\pi\pi^\top$,
+using just the retained coordinates. Its determinant is the product
+of all $\ell$ probabilities, including the omitted one. Whiten the
+vector to $Z_i$ by $\Sigma^{-1/2}$. It has mean zero, covariance
+$I_h$, and norm at most $C_m\sqrt{N_0/K}$. For example the inverse
+covariance is $\operatorname{diag}(1/\pi_b)+
+\one\one^\top/\pi_{\rm omitted}$. Alternation gives the determinant
+factor $\sqrt{\det\Sigma}$ upon changing columns in
+\eqref{eq:contract}. The result is
+\[
+       \sqrt{n/N_0}\, N_0^{-h/2}
+           \sum_I B_I\prod_{b=1}^h Z_{i_b,b}.
+\]
+The array $B$ is independent of these new vectors in the random
+enumeration. Replace the vectors one at a time by independent
+standard Gaussian vectors. The resulting polynomial law has
+no remaining dependence on the frequent counts.
+
+Here is a uniform bound on the replacement error.
+The polynomial is affine in each vector. Let $D_i$ be its vector
+of linear coefficients at one step. Then
+$\E\|D_i\|^4\le C_m N_0^{-2}$. Indeed expand four copies in one
+component. Each has $q=h-1$ remaining indices. A surviving tuple
+has every index repeated at least twice, hence at most $2q$ distinct
+indices. For $v$ such indices the number of terms is $O_m(N_0^v)$.
+The product of the four $B$ entries has absolute expectation
+$O_m(1)$ by \eqref{eq:B4}. The remaining moments are bounded by
+$C_m(N_0/K)^{2q-v}$, since a vector of multiplicity $a=2,3,4$
+costs at most $C_m(N_0/K)^{(a-2)/2}$ by isotropy and the norm
+bound, also valid for Gaussian moments. Multiplying by
+$O_m(N_0^{-2h})$ proves the assertion, including $q=0$.
+
+For a smooth test function, Taylor expansion to second order
+cancels the first two moments conditional on all other vectors.
+Independence of $D_i$ and the new input bounds the summed error by
+\[
+ C_m\|f'''\|_\infty N_0\cdot N_0^{-3/2}\sqrt{N_0/K}
+   =C_m\|f'''\|_\infty K^{-1/2}.
+\]
+Use $f(x)=\sqrt{x^2+\delta^2}$, within $\delta$ of $|x|$,
+with $\|f'''\|_\infty\le C\delta^{-2}$. Taking
+$\delta=K^{-1/6}$ and comparing both histograms to the same
+Gaussian law completes the proof.
+\end{proof}

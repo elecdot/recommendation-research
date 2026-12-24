@@ -1,0 +1,222 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs,mathtools}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,tikz}
+\definecolor{accent}{RGB}{0,118,105}
+\definecolor{oxide}{RGB}{175,72,26}
+\definecolor{ink}{RGB}{13,64,112}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\cC}{\mathcal C}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\vnorm}[1]{\left\|#1\right\|}
+\title{Learning a decision before learning how much\\a feedback metric can miss}
+\author{Research manuscript}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Consider replacing a uniform sequence of queries under the constraint
+that, for every possible person, the entire distribution of reported
+answers must remain unchanged. The items chosen can still change.
+We compare learning a good replacement on a measured outcome to
+estimating the largest improvement possible over all bounded outcomes.
+For exchangeable reports on $n$ items with $m$ fixed answer levels
+all present per person, and arbitrary conditional outcomes,
+$m$ queries per person suffice for the first task, even at accuracy
+proportional to the second quantity. With the same polynomial number of
+people the second task requires and admits order $n/\log n$ queries
+per person. Even exact marginal laws require order $\sqrt n$ depth.
+We give matching bounds on the total number of queries under equal,
+unequal and adaptive allocation. These bounds distinguish a limit on
+the burden placed on one person from a limit on aggregate cost.
+For binary reports a single known policy attains the worst discrepancy for
+every such population. Estimating that maximum to factor
+$1+\epsilon$ from exact marginals requires depth of order
+$\min(n,\sqrt{n/\epsilon})$. A smooth proxy for its scale requires
+only order $\min(n,\sqrt{n\log(1/\epsilon)})$.
+\end{abstract}
+
+\section{Two questions about one audit}
+
+An evaluator can protect the distribution of a person's own answers
+to questions about different items. For example, two queries might
+elicit two yes/no answers, with a second outcome observed only after
+the queries. The evaluator may care about that outcome now, yet have
+reason to reconsider which outcome matters later. A natural question
+is how large an improvement could escape every metric of those answers.
+Is it enough to collect the data required to learn a good decision on
+the outcome currently in use?
+
+For a specified outcome, the same measurements suffice to learn
+a policy and to estimate its optimal value to the stated tolerance.
+Certifying the greatest discrepancy still possible when the outcome
+itself is open to question requires deeper records. We prove this
+even for pairs of populations where the actual optimum attains
+at least a fixed fraction of the largest possible discrepancy and every
+policy's actual expected improvement is already known.
+
+\paragraph{Model.}
+A person has an array of $n$ distinct items with pre-existing reports
+$X_i\in\{0,\ldots,m-1\}$ and outcomes $Y_i\in[0,1]$.
+A policy selects items without replacement and sees each chosen report
+before making its next choice. It uses only private randomness and
+previous identities and reports. We study $m\ge2$ successive queries
+and compare with a uniform random ordered list.
+A replacement is \emph{matched} if, for every deterministic $x$, the
+law of the sequence of reports on that table equals the baseline law.
+This preserves the expected value of every common function of the
+person and the ordered reports. An evaluator observing the ordered
+identities also has other information.
+
+Let $P$ be the report law and $Q$ a conditional outcome law given
+the entire report table. Our two quantities are
+\begin{align}
+ V(P,Q)&=\max_{\pi\ \rm matched}
+          \E_{P,Q}[Y_{I_m^\pi}-Y_{I_m^{\rm unif}}],\label{eq:value}\\
+ \Phi(P)&=\sup_Q V(P,Q)
+      =\max_{\pi\ \rm matched}
+       \TV\!\left({\cal L}_P(X,I_m^\pi),
+                 {\cal L}_P(X,I_m^{\rm unif})\right).
+ \label{eq:phi}
+\end{align}
+The TV identity follows by choosing, for each table $x$, outcome one
+on items whose terminal probability increases and zero elsewhere.
+Only the first $m-1$ replies can influence that choice of item.
+The common benchmark $\Phi$ is a property of the report law.
+It quantifies the worst discrepancy over a specified class of outcomes.
+It does not imply harm on every outcome, or a model for what users value.
+
+We assume $P$ is invariant under permutations of item identities.
+Equivalently the count vector $s=(s_0,\ldots,s_{m-1})$ has an
+arbitrary distribution, and the reports are uniformly placed given $s$.
+Outcomes can break this symmetry completely. If the joint law were
+also item exchangeable, every policy would have the same expected
+terminal outcome. We focus on the class in which $s_a\ge1$ for every
+$a$ almost surely, called active tables. This prevents an arbitrarily
+rare, unknown fraction of observations from carrying all the signal.
+A table missing any level allows no change at position $m$.
+Diluting informative tables with arbitrarily many such records
+precludes a uniform finite relative guarantee.
+
+\paragraph{Data.}
+People are independent with a common law. At depth $k$ the learner
+can read up to $k$ distinct entries per person, choosing adaptively
+within and across people. Reusing an entry reads the same fixed value.
+For learning a policy, the sufficient protocol reads $m$ reports and
+one outcome, on the last of those items. The corresponding learning
+lower bound uses this single terminal measurement, except that the
+impossibility at smaller depths permits both readings everywhere.
+For estimating $\Phi$, the upper bounds use reports alone. The
+lower bounds permit \emph{both} readings at every queried item.
+We also study total cost counting distinct person--item entries,
+without an individual cap below $n$. A preassigned design pays for
+all slots it reserves, including any left unused.
+
+\subsection{Results}
+
+Put $p=m-1$ and $d=\binom nm$. Take $m$ fixed and $n$ sufficiently
+large. Constants may depend on $m$ and on any fixed requested accuracy.
+The regret of a learned policy is $V$ minus its expected improvement
+over uniform on a new person. We average over its training data
+and randomization for an expected-regret guarantee.
+All results are information theoretic.
+
+\begin{theorem}[Learning and evaluation]\label{th:policy}
+For each sufficiently small fixed $\varepsilon>0$, with $m$ reads
+and a single terminal outcome per person the minimax number of people
+needed for expected regret at most $\varepsilon\Phi(P)$ is of order
+\[
+             N_{\rm dec}=\frac{d^2}n\sqrt{\frac dn}.
+\]
+This many also suffice to estimate $V(P,Q)$ to expected absolute
+error $\varepsilon\Phi(P)$.
+No finite number of people suffices to guarantee this regret with
+fewer than $m$ reads per person, even with all queried outcomes.
+These learning and evaluation statements also hold over the larger
+class of all active report laws without item exchangeability.
+\end{theorem}
+
+\begin{theorem}[Estimating the maximum possible discrepancy]\label{th:depth}
+Fix any $L>1$. Require an estimate in
+$[\Phi(P)/L,L\Phi(P)]$ with probability at least $2/3$.
+At $k\le c\sqrt n$ even the exact laws of all $k$-item observations
+do not suffice. At $k\ge C\sqrt n$ the minimum number of people
+$N_*(k)$ satisfies
+\begin{equation}\label{eq:Ns}
+ c\left(n^{p/2}+\exp(cn/k)\right)
+ \le N_*(k)
+ \le C\left(n^{p/2}+\exp(Cn/k)\right).
+\end{equation}
+In particular at the same $N$ of order $N_{\rm dec}$ the required
+depth is of order $n/\log n$. A depth of this order with a sufficiently
+large constant works already at the optimal full-record sample size
+of order $n^{p/2}$. The lower bounds persist if $V(P,Q)\ge c_L\Phi(P)$
+is promised for some sufficiently small fixed $c_L>0$.
+\end{theorem}
+
+\begin{theorem}[When readings can be moved between people]\label{th:cost}
+For the same estimation task, hard total costs have orders
+\[
+\begin{array}{ll}
+ \text{a common depth chosen in advance} & n^{(m+1)/2}/\log n,\\
+ \text{possibly unequal depths chosen in advance} & n^{m/2},\\
+ \text{fully adaptive allocation} & n\vee n^{(m-1)/2}.
+\end{array}
+\]
+In the second line the vector of depths can be randomized before
+any reports or outcomes, with unused slots charged. Full adaptation can choose
+whom to revisit after each reading.
+\end{theorem}
+
+For binary reports Section~\ref{sec:precision} gives the dependence
+on precision as well. Section~\ref{sec:gate} treats outcomes possible
+only after an affirmative answer, as for a mutual approval. Under
+this restriction all three cost orders differ even in the binary
+case. Section~\ref{sec:calibration} constructs a common policy
+approaching the best possible discrepancy on every exchangeable law
+with at least two frequent answers on each table.
+
+The difference between the first two theorems concerns depth.
+In total readings the third theorem makes the opposite comparison
+possible. On a class where
+$V\ge c_L\Phi$, knowing $V$ already brackets $\Phi$ to a loose
+factor depending on $c_L$. We require a prescribed accuracy $L$.
+
+\paragraph{A finite example.}
+Take $n=31$ and two possible answers, yes and no. Let the minority
+color be chosen fairly and place it uniformly, independently of
+its count. In one population its count is always two. In a second
+population it is one with probability $13/27$ and three otherwise.
+Both give precisely the same probability to every answer word on
+any two items, yet the second population's $\Phi$ is $965/783$
+times the first. No larger ratio is possible at this depth.
+Section~\ref{sec:finite} gives rational certificates. Remarkably
+one fixed cyclic policy attains the maximum in both worlds.
+With two answers this is a question about auditing a known rule.
+
+\input{geometry}
+\input{policy}
+\input{inversion}
+\input{local}
+\input{invariance}
+\input{calibration}
+\input{allocation}
+\input{precision}
+\input{binarycost}
+\input{finite}
+\input{gate}
+\input{precedents}
+\end{document}

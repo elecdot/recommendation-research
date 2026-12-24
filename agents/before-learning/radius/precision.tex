@@ -1,0 +1,307 @@
+\section{Binary reports at high precision}\label{sec:precision}
+
+For two colors we can see a difference between the operational
+functional and its smooth approximation that is invisible in fixed
+factor orders. The absolute imbalance in \eqref{eq:binary} increases
+in steps. An audit with a shrinking tolerance must resolve these
+steps, even if both answers occur at least a sufficiently small
+constant times $\min(n,1/\epsilon)$ times on every table.
+Those counts can still be vanishing proportions of $n$.
+
+\begin{theorem}[The cost of resolving the steps]\label{th:precise}
+For active exchangeable binary tables and $0<\epsilon\le c_0$,
+the least $k$ with which exact marginal laws permit a factor
+$1+\epsilon$ estimate of $\Phi$ has order
+\[
+                 n\ \wedge\ \sqrt{n/\epsilon}.
+\]
+For the proxy $\mu$ the corresponding depth is of order
+$n\wedge\sqrt{n\log(1/\epsilon)}$.
+In the range $C_0/n\le\epsilon\le c_0$ and
+$C_1\sqrt{n/\epsilon}\le k\le n$, with sufficiently large fixed
+constants, the number of people required for $\Phi$ satisfies
+\begin{equation}\label{eq:eps}
+ c\left(\frac{\sqrt n}{\epsilon^2}+
+       e^{c(n-k)/(k\epsilon)}\right)
+ \le N_*(k,\epsilon)\le
+ C\left(\frac{\sqrt n}{\epsilon^2}+
+       e^{C(n-k)/(k\epsilon)}\right).
+\end{equation}
+The probability of success is $2/3$, uniformly over the same laws.
+\end{theorem}
+
+In particular, at tolerance $n^{-\alpha}$ for $0<\alpha<1$, exact
+marginals need order $n^{(1+\alpha)/2}$ depth. For any polynomial
+sample size guaranteeing this precision the number of entries left
+unread per person can be at most $O(n^{1-\alpha}\log n)$ in the
+common-depth design. Leaving this many unread, with any fixed
+constant, is possible with some polynomial sample size.
+The distinction already arises with known exchangeability.
+
+\subsection{The finite imbalance function}
+
+Write $F_n(s)=\E_s|U-V|$ in \eqref{eq:binary}.
+For $n=2a+1$, elementary counting gives
+\begin{equation}\label{eq:steps}
+ g_{2j-1}=g_{2j}=\frac{2j\binom aj^2}{\binom{2a+1}{2j}},
+ \qquad 1\le j\le a,\qquad g_s=F_{2a+1}(s).
+\end{equation}
+Indeed, the sum of absolute imbalances over all $z$-subsets of two
+$a$-groups, before including any leftover zero entries, is
+\[
+ R_z=2a\binom{a-1}{\lfloor z/2\rfloor}
+         \binom{a-1}{z-1-\lfloor z/2\rfloor}.
+\]
+Use $u-v=[u(a-v)-v(a-u)]/a$ in the half with $u>v$, $u+v=z$.
+The two terms telescope. Adding the one leftover entry gives
+$(R_s+R_{s-1})/\binom{2a+1}s$ as claimed. For $n=2a+2$ the second
+zero gives
+$F_n(s)=(1-s/n)g_s+(s/n)g_{s-1}$, with endpoints of $g$ zero.
+
+Uniformly for $1\le s<n$, with $r=\min(s,n-s)$, we have
+\begin{equation}\label{eq:stirling}
+ F_n(s)=\sqrt{2/\pi}\sqrt{s(n-s)/n}\,[1+O(1/r)],
+ \qquad F_n(s)\asymp\sqrt r .
+\end{equation}
+For even $s=2j$ in \eqref{eq:steps}, rewrite
+$\binom aj^2/\binom{2a}{2j}$ as
+$\binom{2j}j\binom{2(a-j)}{a-j}/\binom{2a}a$
+and use Stirling's formula with relative error $O(1/j)$
+for the first central coefficient, and correspondingly for the
+others. Symmetry and a one-step change give the other cases, with
+bounded $r$ covered by the formula.
+Moreover there are constants $b,c>0$ such that for $s\le cn$,
+\begin{equation}\label{eq:oscillate}
+ F_n(s+1)^2-F_n(s)^2\
+ \begin{cases}
+       \ge b & s\ {\rm even},\\
+       \le b/4 & s\ {\rm odd}.
+ \end{cases}
+\end{equation}
+The absolute increments of $F_n^2$ are bounded on the entire grid by
+\eqref{eq:stirling}. For \eqref{eq:oscillate} note that
+$g_{2j+2}/g_{2j}-1=(a-2j)/[j(2a+1-2j)]$, of order $1/j$
+up to $2j\le n/5$. For odd $n$ the other increment is zero.
+The smoothing at even $n$ moves an odd-index value by at most
+$O(s/n)$ times its preceding jump, so the change in the squared
+value there is $O(s/n)$, while even-index values stay fixed.
+
+\subsection{Lower bound on the degree}
+
+Suppose $F_n\le P\le(1+\delta)F_n$ on the active integer grid for
+a polynomial $P$ of degree $k$. By moment duality in
+Section~\ref{sec:invert}, this is precisely the question of
+bounding the factor between two consistent expectations.
+A two-sided factor $1+\epsilon$ permits a ratio $(1+\epsilon)^2$
+and is achieved by the geometric mean of the two extrema.
+We may take $\delta=(1+\epsilon)^2-1$, or replace this by any
+sufficiently small quantity of order $\epsilon$ when a larger
+separation is needed.
+
+Set $J=\lfloor c_1\min(n,1/\delta)\rfloor$ with $c_1$ small, and
+take $\delta$ small and $n$ large enough that $J$ exceeds a sufficiently
+large absolute constant. Form the polynomial
+\[
+       Q(x)=[P(x+1)^2-P(x)^2-b/2]\,
+       \frac{J}{x+J}
+       \left(1-\frac{T_l(1-2x/n)}{T_l(1+2J/n)}\right),
+       \qquad l=\lceil\sqrt{n/J}\rceil .
+\]
+The zero at $-J$ removes the apparent pole. The multiplier is
+between $(2/3)J/(x+J)$ and $(4/3)J/(x+J)$ on $[0,n]$.
+On every integer $1\le s\le n-2$, the bracket differs from the
+corresponding true increment minus $b/2$ by at most $C\delta(s+1)$.
+Consequently $|Q(s)|\le C$ on this entire grid, while
+$Q(1),\ldots,Q(J+1)$ alternate in sign with magnitude bounded below
+by a positive constant by \eqref{eq:oscillate}.
+
+We spell out the degree argument to avoid any assumption of
+boundedness between grid points. Let $d_1=\deg Q$. On $[1,n-2]$
+the higher Markov inequality gives
+\[
+ \|Q^{(J)}\|_\infty\le
+       \frac{(2d_1^2/(n-3))^J}{(2J-1)!!}\|Q\|_\infty
+       \le \left(\frac{C d_1^2}{nJ}\right)^J\|Q\|_\infty .
+\]
+If $d_1<J$ alternation is already impossible.
+At a point maximizing the absolute value, interpolate at $J$
+consecutive grid points within distance $J$.
+The Lagrange weights sum in absolute value to at most
+$J^{J-1}2^{J-1}/(J-1)!\le C^J$, and the remainder is at most
+$(J^J/J!)\|Q^{(J)}\|_\infty$. If $d_1\le c_2\sqrt{nJ}$ for small
+enough $c_2$, the latter is at most half the supremum of $|Q|$.
+It follows that $\|Q\|_\infty\le C_2^J$, and hence
+$\|Q^{(J)}\|_\infty\le(C_3 c_2^2)^J$.
+But its $J$th unit forward difference at one has absolute value at
+least $c_3 2^J$ by alternation. This difference is an average of
+the $J$th derivative over a translated unit cube. The contradiction
+shows $d_1\gtrsim\sqrt{nJ}$, and the damping polynomial costs only
+$O(\sqrt{n/J})$ degrees. This proves the lower bound on $k$.
+
+The obstruction does not require the rarest active tables. The same
+argument works on the grid $J+1,\ldots,n-J-2$ using the alternating
+run $J+1,\ldots,2J+1$, with a smaller $c_1$. The damping stays above
+a positive constant on this run and the grid length remains of
+order $n$. Duality therefore supplies hard laws supported entirely
+on tables with at least $J$ copies of both answers.
+
+\subsection{Upper bound on the degree}
+
+Put $J=\lceil C_4/\epsilon\rceil$. If $J\ge n/8$, use all entries.
+Otherwise first approximate $\sqrt{2/\pi}\sqrt{x(n-x)/n}$ on
+$[0,n]$ by a polynomial of degree $O(\sqrt{nJ})$ with absolute
+error $O(1/\sqrt J)$. Indeed under $x=n(1-\cos t)/2$ the function
+is a constant times $\sqrt n|\sin t|$, whose cosine coefficients
+are $O(\sqrt n/(1+j^2))$ by direct integration.
+By \eqref{eq:stirling}, this gives relative error $O(1/J)$
+if $r\ge J$ and bounded absolute error everywhere on the active grid.
+We correct the small counts by localized polynomials, a familiar
+method for approximating symmetric tests \cite{sherstov}.
+
+For each $1\le s\le J$, start with the Lagrange cardinal polynomial
+on the integers $0,\ldots,2J$ taking value one at $s$ and zero
+elsewhere on this grid. At $x>2J$ its magnitude is at most
+$(C x/J)^{2J}$ by the factorial denominators.
+For every threshold $t=2J,4J,8J,\ldots$ strictly below $n$, multiply
+it by
+\[
+     \frac{T_{d_t}(1+2(t-x)/(n-t))}
+          {T_{d_t}(1+2(t-s)/(n-t))},
+        \qquad d_t=\lceil C_5 J\sqrt{n/t}\rceil .
+\]
+Each factor equals one at $s$, has magnitude at most one for
+$x\in[s,n]$, and at most $2e^{-c C_5 J}$ for $x\in[t,n]$
+since $t-s\ge t/2$. The number of active factors for $x>2J$ is
+at least a constant times $1+\log(x/(2J))$, including $x=n$
+when $n$ is a threshold. Thus the product with the cardinal
+polynomial has magnitude at most $e^{-3J}$ everywhere on the
+integer grid except at its own node, by increasing $C_5$.
+The total degree is $O(\sqrt{nJ})$ by geometric summation.
+Use these polynomials and their reflections to add the residuals
+at the first and last $J$ active nodes. Their total leakage is
+$O(J e^{-3J})$. Increasing $C_4$ completes the approximation.
+
+\subsection{Sharp depth for the proxy}
+
+Consider $h(x)=\sqrt{x(1-x/n)}$, which rescales the proxy by a
+known factor. For the upper bound take $J=\lceil C\log(1/\epsilon)\rceil$,
+using full records if $J\ge n/8$. Use the integral of
+Proposition~\ref{prop:ambiguity} with $x,n,v$ replaced by
+$x-J,n-J,J$ to approximate $1/\sqrt x$ on $[J,n]$.
+The denominator Chebyshev value is at least
+$\cosh(c l\sqrt{J/n})$. With $l=\lceil C'\sqrt{nJ}\rceil$
+the relative error is exponentially small in $J$.
+Below $J$, for $0<x<J$, the numerator lies in $[0,1]$, giving
+a nonnegative underestimate. Multiply by $x$, take the product
+with its reflection and divide by $\sqrt n$. The residuals at the
+first and last $J$ active nodes are $O(\sqrt J)$, so the same
+cardinal corrections suffice. This proves the upper bound.
+
+Conversely suppose $h\le P\le(1+\delta)h$ on the active grid.
+Use an odd $J$ of order a sufficiently small constant times
+$\min(n,\log(1/\delta))$. The polynomial
+$Q(x)=(P(x)-P(1))/(x-1)$ is bounded by an absolute constant on
+$2,\ldots,n-1$. Writing $\Delta$ for the unit forward difference,
+\[
+               \Delta^J Q(2)=\Delta^{J+1}P(1)/(J+1)
+\]
+by the binomial coefficients. Now
+$h''(x)=-[x(1-x/n)]^{-3/2}/4$. Represent the two negative powers
+by gamma integrals, with integrand proportional to
+$(uv)^{1/2}\exp[-ux-v(1-x/n)]$, $u,v>0$. The next $J-1$ derivatives
+insert $(u-v/n)^{J-1}$, nonnegative since $J$ is odd.
+Restricting to $1\le u\le2$, $0<v\le1$ shows
+$-h^{(J+1)}(x)\ge c_4^J$ for $1\le x\le J+2$ and an absolute
+$c_4>0$. Thus $|\Delta^{J+1}h(1)|\ge c_4^J$.
+The difference for $P-h$ is at most
+$2^{J+1}\delta\sqrt{J+2}$, negligible at the chosen $J$.
+The preceding grid interpolation and higher Markov argument for
+$Q$ then implies degree $\Omega(\sqrt{nJ})$. This gives the stated
+depth after taking $\delta=(1+\epsilon)^2-1$.
+
+\subsection{The number of people at shrinking tolerance}
+
+We lift an approximation residual instead of lifting the whole
+polynomial. Its small reference norm avoids a polynomial loss in
+sample size when the degree is still well below the available depth.
+Write $G(x)=\sqrt{2/\pi}\,h(x)$. Let $P$ be the approximation to
+$F_n$ above of degree $D\le C\sqrt{n/\epsilon}\le k/2$, chosen
+to relative error at most $\epsilon/4$. Let $P_0$ be just its
+initial cosine approximation, of degree of order $\sqrt{n/\epsilon}$.
+Including $s=0,n$, the construction gives
+\begin{equation}\label{eq:smallres}
+ |P(s)-G(s)|\le C/\sqrt{1+r},\qquad
+ |P_0(x)-G(x)|\le C/\sqrt{1+\min(x,n-x)}\quad(0\le x\le n).
+\end{equation}
+For the second bound use the cosine series of $|\sin t|$.
+The nonconstant coefficients at frequencies $2j$ are
+$-4/[\pi(4j^2-1)]$. Summation by parts bounds the tail, after
+scaling, by $C\sqrt n\min(D^{-1},D^{-2}/|\sin t|)$, adjusting
+constants for the initial degree. The first bound follows on
+corrected nodes from \eqref{eq:stirling}. Elsewhere the summed
+leakage of the cardinal polynomials is at most $C/\sqrt{1+r}$
+since for $x>2J$ the estimate before discarding distance was
+$\exp(-c C_5 J[1+\log(x/(2J))])$. At the grid endpoints all
+nearby cardinal polynomials vanish exactly and the others obey
+this same tail estimate.
+
+For the observed yes count $t$ in a $k$-sample put $H(t)=P_0(nt/k)$
+and $u=n/k$. Then
+\[
+       \E_s H(t)^2\le C(1+r),\qquad
+       |TH(s)-G(s)|\le C u/\sqrt{1+r}.
+\]
+Indeed, with $x=nt/k$ we have $\E x=s$ and
+$\operatorname{Var}(x)\le u r$.
+The second moment bound follows from \eqref{eq:smallres} and
+$G(x)^2\le C\min(x,n-x)$. For $r\ge1$, on $|x-s|\le r/2$ the
+approximation error of $P_0$ is $O(1/\sqrt r)$, and
+$|G''|\le C r^{-3/2}$ on the segment. On the complement, the
+approximation error is bounded by a constant and the Taylor
+remainder satisfies
+\[
+ |G(x)-G(s)-(x-s)G'(s)|\le C(x-s)^2/r^{3/2}
+\]
+since $|G(x)|\le C\sqrt{r+|x-s|}$ and $|G'(s)|\le C/\sqrt r$.
+Chebyshev's probability bound on the exceptional event now suffices.
+The endpoints follow by determinism.
+
+The residual $P-TH$ has degree at most $D$ and $L^2$ norm under
+the uniform histogram reference at most $C u\sqrt{\log(n)/n}$
+by summing \eqref{eq:smallres} and the bias bound.
+Using Section~\ref{sec:invert}, lift it to a function $W$ on
+$k$-histograms satisfying $TW=P-TH$. The minimum-norm lift has
+norm at most $\beta_D^{-1/2}$ times the residual norm by singular
+value decomposition. Its supremum is at most $\sqrt{k+1}$ times
+this norm. The inverse factors in $\beta_j$ equal
+$1+(n-k)(2+2i)/[(k-i)(n+2+i)]$, so with $b=(n-k)/(k\epsilon)$
+we obtain
+\[
+             \|W\|_\infty^2\le C u\log(n)\exp(C b).
+\]
+The estimator averages $H+W$ and scales by $n/(2d)$. Before
+scaling, put $g=\E F_n\gtrsim1$. The squared error about the
+mean of a single score is bounded in expectation by
+$C(\sqrt n g+u\log(n)\exp(C b))$, since
+$r\lesssim\sqrt n F_n$. Chebyshev's inequality proves sufficiency
+at $C\epsilon^{-2}(\sqrt n+u\log(n)\exp(C b))$ people.
+When $b\le c\log n$ for small enough $c$, the second term inside
+parentheses is at most $\sqrt n$ since $u=1+\epsilon b$.
+When $b>c\log n$ all polynomial factors are absorbed by increasing
+the exponential constant, using $\epsilon\ge C_0/n$.
+
+For the converse take the dual pair from the degree lower bound at
+$r_0=\lfloor c\sqrt{n/\epsilon}\rfloor$, with disjoint intervals.
+The spectral contraction gives TV at most
+$C\sqrt n\exp(-c'(n-k)/(k\epsilon))$ per person, since
+$\beta_{r_0+1}\le\exp(-c(n-k)r_0^2/(nk))$.
+Independently, mix a nearly balanced histogram into the
+one-minority histogram with probabilities
+$1/\sqrt n$ and $(1+C\epsilon)/\sqrt n$. For $C$ large and
+$\epsilon$ small the intervals separate by \eqref{eq:stirling},
+and the one-person Bernoulli divergence even for complete records
+is $O(\epsilon^2/\sqrt n)$. Take independent fair outcomes.
+Combining the two lower bounds as in Section~\ref{sec:invert}
+proves \eqref{eq:eps}. At $k=n$ averaging $F_n$ directly gives
+the order $\sqrt n/\epsilon^2$ for all small $\epsilon$ by
+$F_n^2\lesssim\sqrt n F_n$. This proves Theorem~\ref{th:precise}.

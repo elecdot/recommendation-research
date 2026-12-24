@@ -1,0 +1,194 @@
+\section{Uncertainty even with exact observation laws}\label{sec:invert}
+
+Given $s$, the probability of a particular ordered report word with
+count vector $v$ is $\prod_i(s_i)_{v_i}/(n)_{\sum v_i}$. These
+polynomials for words of length at most $k$ span the polynomials
+of total degree at most $k$ on the count simplex. Even an adaptive
+choice of identities can be simulated by supplying the next report
+from a uniform shuffle at each new read. Thus equal depth-$k$ report
+laws amount to equal polynomial moments through degree $k$.
+
+\begin{proposition}[Active ambiguity]\label{prop:ambiguity}
+For $1\le k\le n$, the greatest ratio of $\Phi$ over two active
+exchangeable report laws with identical depth-$k$ observations is
+of order
+\begin{equation}\label{eq:ambiguity}
+        1\ \vee\ (\sqrt n/k)^{p/2}\ \vee\ n^{(m-k)/2} .
+\end{equation}
+The same orders apply to $\mu$. For any prescribed factor $B>1$
+there are pairs with $\Phi$ ratio exceeding $B$ and equal moments
+through degree $\lfloor c_{m,B}\sqrt n\rfloor$.
+\end{proposition}
+
+\begin{proof}
+It suffices to determine orders for $\mu$ by
+Proposition~\ref{prop:scale}. Its greatest ratio equals the least
+$C$ admitting a polynomial $Q$ of degree at most $k$ satisfying
+$\sqrt A\le Q\le C\sqrt A$ on the active integer simplex.
+Indeed, if the polynomial subspace misses this compact box of
+functions, strict separation gives a signed measure annihilating
+the subspace and positive on the box. Its positive and negative
+parts have the same nonzero mass since constants are polynomials.
+Taking the minimizing corner gives the two required probability
+measures upon normalization. The converse follows by integration.
+This finite form of moment duality will also be used in one dimension.
+
+\paragraph{Lower bounds.}
+Let $M=\lfloor n/(2p)\rfloor$. On the grid $1,\ldots,M$ suppose
+$\sqrt z\le Q(z)\le C\sqrt z$. Then $R(z)=(Q(z)-Q(1))/(z-1)$
+is bounded by $4C/\sqrt z$ at integers $2,\ldots,M$.
+If $k^2\le(M-2)/2$ and the maximum absolute grid value there is
+$D$, the supremum on the whole interval is at most $2D$.
+Indeed Markov's polynomial inequality bounds the derivative by
+$2k^2/(M-2)$ times that supremum, and a closest grid point is at
+distance at most $1/2$. Move from a maximizing grid point, if
+necessary, to $2+\lfloor(M-2)/(8k^2)\rfloor$. Some grid point
+of size at least $c M/k^2$ thus has magnitude at least $D/2$.
+Consequently $D\lesssim C k/\sqrt M$. At
+$z=\lceil\sqrt M/k\rceil$ we obtain
+$\sqrt z\le Q(1)+(z-1)D\lesssim C$.
+This forces $C\gtrsim (\sqrt M/k)^{1/2}$. Outside the stated
+range the bound follows from $C\ge1$.
+
+Apply duality to obtain two moment-matched one-dimensional laws
+with that order of separation. Draw $p$ independent copies from each
+respective law and append the count $n-\sum_{i=1}^p z_i$.
+The last count lies in $[n/2,n]$ and is affine in the others.
+All moments through $k$ agree and the first $p$ ratios multiply.
+This gives the middle term in \eqref{eq:ambiguity}.
+
+When $k<m$ one further obstruction comes from faces with few large
+counts. Substitute $s_i=1+(n-m)x_i$ so $\sum_i x_i=1$.
+Homogenize a proposed sandwich polynomial to degree $k$ by
+multiplication of each term by an appropriate power of $\sum_i x_i$.
+Every monomial involves at most $k$ coordinates. Restrict to
+the face on just those coordinates. The polynomial there is
+bounded by $C n^{k/2}$ on the induced lattice since all omitted
+counts are one. Each coefficient of the restriction is
+$O_m(C n^{k/2})$. To see uniformity in $n$, use a fixed unisolvent
+grid of degree $k$ on this face, for instance the points with
+coordinates multiples of $1/k$, and perturb to nearest induced
+lattice points. Inverse evaluation matrices stay bounded by
+continuity. Unisolvence follows from triangular interpolation with
+falling factorials in all but one coordinate and homogeneity.
+Evaluating now at nearly balanced counts forces
+$C\gtrsim_m n^{(m-k)/2}$.
+
+\paragraph{Upper bounds.}
+For $k<m$ order the counts $s_1\ge\cdots\ge s_m$ for this calculation
+only. Write $e_j$ for the $j$th elementary symmetric polynomial.
+Consider
+\[
+       \sqrt n\sum_{a=0}^{k-1}
+                     \frac{e_{a+1}(s)}{n^{1+a/2}} .
+\]
+Since $s_1\asymp_m n$, its ratio to $\sqrt A$ is comparable
+to $n^{-D}$, where $x_i=\log_n s_{i+1}$ and
+\[
+ D=\tfrac12\sum_{i=1}^p x_i-
+         \max_{0\le a\le k-1}\sum_{i=1}^a(x_i-1/2).
+\]
+Here $D\ge0$ since $0\le x_i\le1$. At fixed average $x$ of the
+$x_i$, each ordered partial sum is at least $ax$. Thus
+$D\le px/2-(k-1)(x-1/2)_+\le p/4\vee(m-k)/2$.
+Rescale to obtain the required sandwich.
+
+For $k\ge m$ put $l=\lfloor k/m\rfloor$, $v=n/l^2$. Use the
+degree-$(l-1)$ polynomial
+\[
+ \Pi_l(x)=\frac2\pi\int_0^\infty
+ \frac{1-T_l(1-2x/n)/T_l(1+2(v+t^2)/n)}{x+v+t^2}\,dt.
+\]
+Here $T_l$ is a first-kind Chebyshev polynomial. The numerator
+vanishes at $-v-t^2$. Interpolation at $l$ points justifies
+integration of the coefficients. Since
+$\cosh(lu)-1\ge l^2(\cosh u-1)$, the denominator Chebyshev value
+is at least $3$. Thus $\Pi_l(x)\asymp1/\sqrt{x+v}$ on $[0,n]$.
+Take the product of $(s_i+\sqrt v)\Pi_l(s_i)$ over all colors.
+Relative to $\sqrt{s_i}$ a factor is comparable to
+$(s_i+\sqrt v)/\sqrt{s_i(s_i+v)}$. This is bounded above by two
+and below by a constant times $1\wedge v^{-1/4}$ for $s_i\ge1$,
+using the arithmetic-geometric mean for $s_i\le v$. At least one
+count exceeds or equals $n/m$, giving a constant lower bound for
+that factor. Rescaling completes the proof.
+\end{proof}
+
+The estimate of order one in \eqref{eq:ambiguity} does not ensure
+a ratio close to one. The next section proves that stronger fact
+for the operational functional $\Phi$ itself.
+
+\subsection{Finite observation laws}
+
+We recall a contraction argument, with its proof to specify the
+norms and the experiment. The spectrum is the P\'olya down-up
+spectrum of Khare and Zhou \cite{khare}. Related transfers for
+symmetric binary observations appear in \cite{bmtw,williamson}.
+
+Let $Tg(s)=\E[g(t)\mid s]$ where $t$ counts the reports in a
+uniform $k$-sample. Equip the histogram spaces with uniform
+probability measures on \emph{all} histograms, including inactive
+ones, just as references for the norms. They are consistent laws of
+a P\'olya urn started with one ball per color. The probability of an
+ordered word of length $n$ is proportional to $\prod_i s_i!$, so
+the histogram is uniform. Reversing the reduction to $k$ entries by
+adding the remaining $n-k$ draws with reinforcement gives $T^*$.
+On degree $j$ orthogonal to lower degrees, $TT^*$ has eigenvalue
+\[
+ \beta_j=\prod_{i=0}^{j-1}
+      \frac{(k-i)(n+m+i)}{(n-i)(k+m+i)},\qquad j\le k,
+\]
+and zero above $k$. Indeed in polynomial coordinates omitting one
+color, sampling down multiplies leading terms by $(k)_j/(n)_j$.
+Each reinforcement step from size $u$ multiplies them by
+$1+j/(u+m)$ by the leading first difference. Both maps preserve
+the degree filtration and self-adjointness gives the eigenspaces.
+Degrees through $k$ exhaust the small space by interpolation.
+For $k\le n/2$ each factor is
+$1-(n-k)(m+2i)/[(n-i)(k+m+i)]$, giving
+$\beta_j\le\exp(-c_m j^2/k)$.
+
+Take a pair from Proposition~\ref{prop:ambiguity} with ratio above
+$4L^2$, matching through $r=\lfloor c_{m,L}\sqrt n\rfloor$.
+Start with independent fair outcomes. For $k\le r$ the observation
+laws coincide. For $r<k\le n/2$ the density difference of the two
+histogram laws relative to uniform has norm at most
+$2\sqrt{\binom{n+m-1}{p}}$ in $L^2$ and is orthogonal to degrees
+through $r$. Applying $T^*$, one person's TV is at most
+\[
+          \sqrt{\tbinom{n+m-1}{p}\beta_{r+1}}
+             \lesssim_m n^{p/2}\exp(-c_{m,L}n/k).
+\]
+Given a sampled histogram the order is uniform, so the bound covers
+all observed paths. Even for interleaved sampling we can generate
+independent shuffled records of length $k$ in advance. By coupling,
+$N$ people multiply the bound by at most $N$. Disjoint success
+intervals require TV at least $1/3$.
+
+A second pair, even for complete tables, takes the fixed counts
+$(1,\ldots,1,n-m+1)$ versus a mixture adding a nearly balanced
+histogram of mass $C_{m,L} n^{-p/2}$. Permute all tables uniformly.
+By Proposition~\ref{prop:scale} a large enough constant gives ratio
+above $4L^2$. The two laws couple except on this rare component, so
+$N\gtrsim_{m,L}n^{p/2}$. Taking the geometric mean with the first
+lower bound gives the exponential term in \eqref{eq:Ns}, with a
+smaller constant in its exponent. The polynomial term suffices
+at $k>n/2$.
+
+\paragraph{A common positive optimum.}
+For each hard pair with $\Phi_{\rm hi}\ge4L^2\Phi_{\rm lo}$, add to
+both worlds the same component with probability
+$\theta=1/(4L^2)$, using the high report law with outcomes attaining
+$\Phi_{\rm hi}$. The actual optimum is $\theta\Phi_{\rm hi}$ in both.
+In fact every matched policy has the same expected improvement in
+both worlds, since the residual outcomes are fair. Even supplying
+this whole function of the policy gives no information about which
+world generated the data. In the binary model, one known cyclic
+policy maximizes both the actual improvement and the TV objective
+in both worlds.
+The high report law stays fixed, while the low world's new $\Phi$
+is at most $\Phi_{\rm hi}/(2L^2)$ by convexity. The success intervals
+remain disjoint and the promise holds with $c_L=\theta$. Couple
+these common tables exactly, including every outcome. In the residual
+component the original report coupling suffices, since outcomes
+are independent fair coins. This proves all depth lower bounds in
+Theorem~\ref{th:depth} even under the stated promise.

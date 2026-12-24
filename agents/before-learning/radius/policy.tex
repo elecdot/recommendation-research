@@ -1,0 +1,176 @@
+\section{A specified outcome}\label{sec:policy}
+
+\subsection{An estimator using one outcome}
+
+An exact cancellation is useful. For each deterministic $(x,y)$,
+\begin{equation}\label{eq:star}
+ \sum_j y_j q_{c,j}(x)
+ =\sum_{|F|=m} c_F h_F(x)\sum_{j\in F} y_j .
+\end{equation}
+Expand $h_F$ along its column of ones. A term $\psi_S y_j$ with
+$j\in S$ vanishes after summing over completions of $S$ by the
+cycle condition. The remaining terms give \eqref{eq:projection}.
+
+There is a direct reason for concentrating on sets with distinct
+reports. At any horizon, for a word missing one symbol, the joint
+probability of the word and a specified unordered set of items
+is the same under the matched and the uniform policies.
+Paint all items outside the set in that missing symbol. The event
+of the word now enforces exactly the specified set, and the
+probability of all relevant paths is unchanged. At length $m$ the
+only remaining words have all symbols. For the implementation
+$D_h=\epsilon_h c/m!$, each such set $F$ has change in inclusion as
+a complete set equal to $c_F h_F$, summing the $m!$ orders.
+Earlier positions are unchanged in this implementation.
+Thus an additive reward on the set yields the same contrast
+as the terminal reward.
+
+Draw a uniform $m$-set $F$ per person and choose a uniform member
+$J$ as last. Record the reports and $Y_J$. The statistic
+$T=m h_F(X)Y_J$ has conditional mean $h_F(X)\sum_{i\in F}Y_i$
+given $(X,Y,F)$. Write $w_F$ for the population expectation of
+the latter expression. With $N$ people use
+$\widehat w=(d/N)\sum_{i=1}^N T_i e_{F_i}$. It is unbiased, with
+$\E\|\widehat w-w\|_2^2\le d^2\E T^2/N$
+and $\E T^2\le m^2\E A/d$. Therefore
+\[
+ \E\max_{c\in\cC}|\langle c,\widehat w-w\rangle|
+ \le d^{-1/2}\sqrt{\E\|\widehat w-w\|_2^2}
+ \le m\sqrt{\E A/N}.
+\]
+The empirical maximum estimates $V$ with this error, and the
+maximizing policy has at most twice this expected regret. On active
+tables $\sqrt{n-m+1}\le\sqrt A\le\sqrt d$, by concentration of the
+counts into one color at the minimum and by counting transversal
+sets at the maximum. Dividing by Proposition~\ref{prop:scale} gives
+an error ratio $O_m(\sqrt{N_{\rm dec}/N})$.
+
+This upper bound also holds for arbitrary active report laws.
+The random set is uniform, so the probability it contains all
+colors remains $\E A/d$. The functional $\Phi$ is convex in $P$
+and unchanged by applying a common permutation to the item names.
+Averaging over permutations gives an exchangeable law with the same
+histogram distribution and no larger $\Phi$. Thus the lower scale
+in Proposition~\ref{prop:scale} still applies. The exchangeable
+learning lower bounds apply to the larger class as well.
+
+\subsection{A family of hard decisions}
+
+We give details because sampling adaptively could otherwise reveal
+the hidden choices on exceptionally informative paths.
+Keep the oriented pairs of Proposition~\ref{prop:scale}, with items
+ordered by group. Let $r=l^p$, let $b$ be the number of last-group
+pairs, and choose $D_0=br\asymp_m d$ independent fair signs
+$\theta_{j,H}$ for the population. We first use independent uniform
+reports. For each person, define a latent sign $S_{ah}$ as the sign
+of
+\[
+ \one\{X_{a,h,+}=a\}-\one\{X_{a,h,-}=a\}
+ \qquad(1\le a\le p,\ 1\le h\le l),
+\]
+breaking ties by independent fair coins. These signs are independent
+and fair, and for orientation $\xi\in\{-1,1\}$,
+\begin{equation}\label{eq:S}
+ \E[S_{ah}\mid X_{a,h,\xi}=t]=\xi(\one\{t=a\}-1/m).
+\end{equation}
+
+For every last-group pair $j$ there is a function
+$|f_j(S)|\le1/4$, odd under the simultaneous flip of each
+individual group of signs, with
+\begin{equation}\label{eq:odd}
+ \E[f_j(S)\mid S_{1,H_1},\ldots,S_{p,H_p}]
+   =\delta\theta_{j,H}\chi_H,\quad
+ \chi_H=\prod_{a=1}^p S_{a,H_a},\quad
+ \delta=3^{-p/2}/(4\sqrt r).
+\end{equation}
+For completeness $U=\sum_H u_H\chi_H$ satisfies
+$\E U^2=\|u\|_2^2$ and $\E U^4\le3^p\|u\|_2^4$.
+Condition on all but the first group and write
+$U=\sum_h S_{1h}U_h$. The conditional fourth moment is at most
+$3(\sum_h U_h^2)^2$. Apply Cauchy--Schwarz to each
+$\E U_h^2 U_k^2$ and induct. Interpolation gives
+$\E|U|\ge3^{-p/2}\|u\|_2$. The compact convex set of vectors
+$(\E f\chi_H)_H$ with $|f|\le1/4$ has support function $\E|U|/4$,
+hence contains the required moment vector by separation. Projection
+onto the odd part in every group preserves the moments and the bound.
+The conditional expectation in \eqref{eq:odd} is now odd in each
+of the selected signs, so the moments determine it.
+This is a convenient form of the multiple Khintchine argument
+\cite{khintchine}.
+
+Let $Y_i=0$ when $X_i\ne1$. Otherwise use conditionally independent
+fair coins except at members of last-group pairs $(j,\xi_B)$,
+whose means are $1/2+\xi_B f_j(S)$. The reference with $f_j=0$
+has zero contrast since the terminal report law is fixed.
+To compute the perturbation, expand \eqref{eq:projection} in the
+outcome column, using uncentered report columns since constants
+cancel. A contribution can occur only for one item from each of the
+first $p$ groups and one paired last-group item. Otherwise oddness
+in an absent group integrates the tilt to zero.
+On such a face the signed coefficient in this representation is
+\begin{equation}\label{eq:signal}
+ m^{-(m+1)}\delta\theta_{j,H}\xi_B\prod_a\xi_a .
+\end{equation}
+Indeed the matrix of the first $p$ tilted rows after removing
+orientations is $(I-\one\one^\top/m)/m$ by \eqref{eq:S} and
+\eqref{eq:odd}, with determinant $m^{-m}$.
+The last report equals one with probability $1/m$.
+Its sign pattern in \eqref{eq:signal}, divided by $d$ and extended
+by zero, is a feasible cycle. Thus one policy attains the sum of all
+absolute coefficients divided by $d$, of order $\delta$.
+
+\paragraph{Information.}
+An adaptive path with one terminal outcome has, up to that outcome,
+the same law for every parameter. Conditional on its items and
+reports, the outcome bias is zero if any probe group is absent,
+and otherwise is at most $\delta$ by \eqref{eq:S}--\eqref{eq:odd}.
+A path fixes just the specified reports after conditioning on the
+learner's random tape. Introduce a mixture of weight
+$u=\sqrt{n/d}$ on this experiment. On all other people take a uniform
+shuffle of counts $(n-m+1,1,\ldots,1)$ with the reference outcomes.
+Even if the mixture indicator is revealed to the learner,
+the transcript has divergence at most $4Nu\delta^2$ relative to the
+same experiment with all biases removed. This follows by the chain
+rule, bounding the Bernoulli divergence by its chi-squared divergence.
+
+The expected gain of a learned cycle has the form
+\[
+ \frac{2^m u\delta}{m^{m+1}d}
+ \sum_{j,H}\E\theta_{j,H} z_{j,H},
+\]
+where $z_{j,H}$ is the average of $d c_F$ over the block after
+multiplication by the orientation signs. Its magnitude is at most
+one. The average correlation is at most
+$\sqrt{2I(\theta;\text{data})/D_0}$ by conditional Pinsker,
+Cauchy--Schwarz and independence of the signs. The mutual information
+includes the learner's tape and is bounded by the same reference
+divergence. At $N\le c_m D_0/(u\delta^2)\asymp_m N_{\rm dec}$ the
+correlation can thus be kept below $1/2$. The expected regret is
+at least a constant times $u\delta\asymp_m n/d$.
+By Proposition~\ref{prop:scale}, $\Phi\lesssim_m n/d$ in this family.
+
+Finally condition the independent-report component on all colors
+being present. Its law changes by at most $m(1-1/m)^n$ in TV.
+Coupling all people and one independent evaluation person changes
+expected regret by at most $O((N+1)m(1-1/m)^n)$, negligible here.
+The same perturbation bound for one person applies to the oracle
+and $\Phi$. This proves necessity on active tables, even with
+$V\gtrsim_m\Phi$.
+
+\paragraph{Too few entries.}
+Use just the independent component, conditioned on activity, with
+all moment signs positive and one common $f$ in \eqref{eq:odd}.
+In two worlds draw one bit $H_0\in\{-1,1\}$ per person with probability
+$1/2\pm f(S)$ of being positive. Set the outcomes of all paired
+last-group items to $\one\{X_i=1\}(1+\xi_i H_0)/2$, keeping the
+other conditional coins independent as before.
+Any set of at most $m-1$ entries that reads such a bit misses a
+whole probe group. Swapping the reports within each pair in that
+group and negating its tie coins preserves activity and every
+specified report, and flips $f$. Thus the conditional bit is fair,
+including when several outcomes depend on that bit. The two laws
+agree on every allowed subset and hence on every adaptive transcript.
+The objectives are opposite, with common optimum of order $\delta$
+by \eqref{eq:signal} and the one-person conditioning bound.
+Since $\Phi\lesssim_m\delta$, this proves the remaining assertion
+of Theorem~\ref{th:policy}.
