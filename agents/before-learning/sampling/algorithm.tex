@@ -1,0 +1,209 @@
+\section{A full-table algorithm independent of subsampling}\label{sec:algorithm}
+
+The single-log obstruction affects the enumeration argument of
+\cite[Corollary 54]{aim}. One can recover the quasipolynomial
+bound in the total table size without estimating the game by an
+induced subgame. We include the details because the distinction
+between these two information models is essential. The method
+uses the established ideas of non-signaling extensions and
+correlation rounding \cite{brandao,manu,jkr}.
+
+Write $X=\prod_i|X_i|$ for the number of question tuples,
+$A=\prod_i|A_i|$ for the number of answer tuples and $N=XA$ for
+the size of the explicit verifier table. Take $0<\eps<1$ and
+rational input data. Time bounds include polynomial dependence on
+their encoding length.
+
+Questions are drawn independently across players from known laws,
+uniform as in \cite{aim} or arbitrary rational product laws. A strategy
+chooses one answer for each question of its player, maximizing expected
+payoff \(V\in[0,1]\). Call the optimum \(\omega\). Assume \(k\ge2\)
+and \(|A_i|\ge2\). One player can be optimized directly. Players with
+only one answer can first be averaged out of the table.
+
+Order the players arbitrarily. Let
+\[
+ L=\sum_{i=2}^k\log|A_i|,\qquad
+ M_i=|X_i||A_i|,\qquad M=\prod_{i<k}M_i.
+\]
+\begin{proposition}[A deterministic certificate]\label{prop:lp}
+For any integer \(t\ge1\) we get a deterministic strategy of value \(w\)
+and a rational upper bound \(u\) in time
+\(\operatorname{poly}(N,M^t)\) with
+\[
+ w\le\omega\le u,\qquad
+ d(u\Vert w)\le L/t,\quad
+ d(p\Vert q)=p\log(p/q)+(1-p)\log((1-p)/(1-q)).             \tag{27}
+\]
+\end{proposition}
+Use the usual continuous or infinite endpoint conventions. The first
+player saves one entropy term. The last player needs only one question
+in each local distribution. One may choose the order to exploit both
+savings.
+
+\begin{proof}
+For a linear programming relaxation introduce a variable for each player's answer at each
+question, indexed by the pair (player, question). For every set of
+indices having at most \(t\) questions per player \(i<k\) and at most
+one for player \(k\), introduce the entire joint probability table on
+that set. Require nonnegativity, normalization and exact consistency
+under deleting any one index. Maximize the expected payoff on a fresh
+question tuple using the corresponding local tables. Deterministic
+strategies induce feasible point masses, so the LP optimum \(u\)
+upper bounds \(\omega\).
+
+There are at most
+\[
+ (1+M_k)\prod_{i<k}\sum_{r=0}^{\min(t,|X_i|)}
+       \binom{|X_i|}{r}|A_i|^r
+ \le (1+M_k)\prod_{i<k}(1+M_i)^t\le (1+M_k)M^{2t}
+\]
+entries. The constraints have polynomial total description length in
+this count and the input length. Polynomial-time rational linear
+programming suffices. There is no need to optimize an entropy objective.
+
+\paragraph{A local experiment.} Fix an optimal LP solution.
+A seed \(C_j\) consists of \(j\) independent draws of the questions of
+players \(1,\ldots,k-1\), together with their answers. Take a fresh
+question tuple \(Q\) of all players with answers \(Z\).
+For each experiment draw all questions independently first, then use
+the LP law on their union. Repeated indices use the same answer.
+Only experiments fitting the stated caps will occur. Consistency means
+that after discarding some observations the retained answers have
+exactly the LP law on the retained indices. In particular the seed
+is independent of the fresh questions. Conditional on a positive-mass
+seed and \(Q\), the marginal law of \(Z_i\) depends only on \(C_j,Q_i\).
+Assign arbitrary answers on zero-probability questions.
+No distribution on the set of global strategies is presumed.
+
+Write \(h_i(j)=H(Z_i\mid C_j,Q_i)\), with entropy averaged over the
+conditioning variables. For \(0\le j<t\), let \(D_j\) be the expected
+KL divergence of the conditional fresh answer law from the product of
+its marginals given \(C_j,Q\). The entropy chain rule gives
+\[
+ D_j=\sum_{i=2}^k
+ \left[h_i(j)-
+ H(Z_i\mid C_j,Q_i,Q_{<i},Z_{<i})\right].                    \tag{28}
+\]
+Unused question coordinates drop out by consistency and independence.
+
+For \(j<t-1\), retain \(Q_i,Z_i\) as the test coordinate. Only the
+question is required to be independent of the seed.
+Use \(Q_{<i},Z_{<i}\) as the beginning of a new seed tuple. Complete
+it with independent questions for players \(i,\ldots,k-1\) and
+their LP answers, including a \emph{separate draw} for \(i\) if \(i<k\).
+All these answers are sampled jointly with the retained coordinates.
+The separate draw may equal the test question. The union fits since
+\(j+2\le t\) and player \(k\) is never seeded. Before completion the
+entropy is the second term of (28). After conditioning on the completion
+it is \(h_i(j+1)\), which can only be smaller. For \(j=t-1\) simply
+lower bound that second term by zero. Thus
+\[
+ \sum_{j=0}^{t-1}D_j\le\sum_{i=2}^k h_i(0)\le L .            \tag{29}
+\]
+This argument charges an entire prefix of the other players' fresh
+answers in one step. Charging each pair separately could miss
+higher-order dependence.
+
+\paragraph{Rounding.} Take \(j\) uniformly from \(0,\ldots,t-1\). Compare two
+experiments with the same law on \(j,C_j,Q\). One uses the conditional
+joint answer law, the other the product of its conditional marginals.
+Their KL divergence, in that order, is at most \(L/t\) by (29). Apply
+the same randomized map in both experiments, returning a bit with
+success probability \(V(Q,Z)\). By the log-sum inequality,
+\[
+ d(u\Vert \bar w)\le L/t ,
+\]
+where \(\bar w\) is the second experiment's mean payoff. The first
+mean is exactly \(u\) by marginal consistency after averaging over
+seeds. A particular seed need not preserve the LP score.
+
+For fixed \(j,C_j\), the second experiment is implementable by local
+response functions. Independently draw an answer for every (player,
+question) from its conditional marginal. Derandomize by fixing one
+answer at a time to maximize remaining expected payoff. This is a
+weighted average over the explicit table and cannot decrease the
+score. Enumerate all \(j\) and positive-mass seeds and keep the best
+result. There are at most \(\sum_{j<t}M^j\) candidate sequences.
+The probabilities and score comparisons are rational with polynomial
+bit length in the LP description. Hence \(\bar w\le w\le\omega\le u\),
+and \(d(u\Vert q)\) decreases for \(q\le u\). This proves (27).
+
+\end{proof}
+\paragraph{Accuracy.} Pinsker gives \(u-w\le\sqrt{L/(2t)}\). Taking
+\(t\ge L/(2\varepsilon^2)\) suffices. For the promise
+\(\omega=1\) versus \(\omega\le\delta<1\), with \(0<\delta<1\),
+take \(t>L/\log(1/\delta)\). If \(u=1\), (27) gives
+\(w\ge\exp(-L/t)>\delta\). Otherwise the perfect case is impossible.
+The strict inequality can be tested exactly by
+\(\delta^t\prod_{i=2}^k|A_i|<1\). At \(\delta=1-\varepsilon\),
+\(t>\!L/\varepsilon\) suffices. Integer upper bounds on \(L\) from
+binary lengths also suffice for the additive and gap bounds.
+
+The resulting time bounds for approximation and the
+perfect-completeness gap, respectively, are
+\[
+      N^{O(1+\eps^{-2}\log A)}
+              \qquad\hbox{and}\qquad
+      N^{O(1+\eps^{-1}\log A)} .
+\]
+In particular the former meets the scale of question (3) in
+\cite[Section 8]{aim} without an extra polynomial factor in the
+number of players in the exponent. It does not require
+the earlier question-sampling assertion.
+
+\paragraph{The separated exponent is different.}
+For fixed error, if $A$ is polynomial in $X$, this also gives
+$\exp(O_\eps(\log X\log A))$ time, allowing the degree of that
+polynomial in the constant. For unrestricted answer counts
+the first expression in \cite[Corollary 54, (140)]{aim} would,
+under its uniform reading, contradict the Exponential Time
+Hypothesis (ETH). This point can be seen from the block
+construction of \cite{deligkas}. We give the details and invoke
+ETH in its standard equivalent form for sparse 3SAT
+\cite{sparsification}. This argument is separate from the
+unconditional sampling counterexample.
+
+Start from sparse 3SAT
+of size \(n\). By the bounded-occurrence gap
+PCP in \cite[Theorem 24]{aim},
+obtain \(m\le n\operatorname{polylog}n\) three-variable clauses with
+maximum variable degree \(d=O(1)\). The alternatives are satisfiable
+and at least \(\gamma m\) violated clauses under every assignment for
+an absolute \(\gamma>0\). Drop unused variables. Put
+\(b=\lceil\sqrt m\rceil\). Partition variables into \(b\) indexed
+blocks of size at most \(3b\), allowing empty blocks. Partition clauses
+into \(b\) indexed blocks of size at most \(2b\) so each pair of blocks
+has at most \(K=36d+3\) incidences.
+
+To see feasibility, insert clauses greedily. At most \(b/2\) blocks
+are full. Each variable block has at most \(3db\) incidences, so at
+most \(b/12\) clause blocks already have at least \(36d\) incidences
+to it. Exclude those for each of the at most three variable blocks
+touched by the new clause. At least one choice remains, and insertion
+adds at most three incidences to any pair.
+
+Choose a uniform independent block on each side. The variable player
+assigns its variables. The clause player assigns the variables of its
+clauses. Pad answers to \(3b\) and \(6b\) bits. Accept if the clause
+player satisfies its clauses and both players agree on the overlap.
+A satisfying assignment wins always. In the other case, any variable
+strategy gives a global assignment falsifying at least \(\gamma m\)
+clauses. For each such clause, either its block fails the local check
+or at least one of its variables is assigned differently by the clause
+player. Charge a rejected pair to any incident variable in the first
+case and a disagreeing variable in the second. A pair receives at most
+\(K\) charges. Thus the loss is at least
+\(\gamma m/(Kb^2)\ge\gamma/(4K)\).
+
+Now \(X=b^2,\ A=2^{9b}\), and the Boolean table can be written in
+\(2^{O(b)}\operatorname{poly}(n)\) time. At additive error below
+\(\gamma/(8K)\), the proposed separated exponent would decide 3SAT
+in \(2^{O(b\log b)}\operatorname{poly}(n)=2^{o(n)}\) time. The same
+contradiction holds with polynomial input overhead, with logarithms
+floored at one, or after duplicating each question equally often on
+each side to meet a fixed logarithmic sample cap. A polynomial factor
+in \(b\) suffices. Uniform copies induce local randomization, which
+cannot raise the optimum.
+This is a conditional time lower bound. The sampling counterexample
+alone entails no time lower bound.

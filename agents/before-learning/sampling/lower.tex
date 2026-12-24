@@ -1,0 +1,183 @@
+\section{Lower bounds for every vertex estimator}\label{sec:lower}
+
+The example in Section~\ref{sec:obstruction} controls the induced
+optimum. In principle an estimator could detect a few collisions
+and correct this bias. We now use a different construction that
+rules out all estimators with too few inspected vertices.
+This argument is independent of Theorem~\ref{th:width}.
+
+\subsection{Two kinds of vertices}
+
+Let $m$ of the $n$ vertices be of the first kind, assigned
+uniformly among all names, and put $N=n-m$. A first-kind vertex
+has type $(\ell,y,\sigma)$, with $\ell$ uniform in $[h]$ and
+$y$ an independent uniform nonzero vector in $\F_2^h$.
+A second-kind vertex has type $w$ uniform in $\F_2^h$.
+Labels are $h$-bit vectors, duplicating them to use any larger
+alphabet. At the null, $\sigma$ is an independent fair bit.
+Under an alternative, choose one uniform binary $h\times h$
+matrix $F$ for the population, with rows $f_\ell$. Set
+\[
+           \Pr(\sigma=f_\ell\cdot y\mid\ell,y,F)=(1+\delta)/2.
+\]
+Given the kinds and the parameter, all draws are independent.
+Sampling an input means drawing the types once. All induced
+tables then remain fixed.
+
+An ordered tuple of $r$ distinct vertices is active if it contains
+exactly one vertex of the first kind. Let $i$ be that vertex and
+$j$ the first second-kind vertex in the tuple order. With answers
+$a_i,b_j$ require
+\[
+           a_i\cdot y_i=\sigma_i,\qquad
+           a_i\cdot w_j=b_j[\ell_i] .                       \tag{22}
+\]
+The payoff is one for success and zero for failure. Set the payoff
+of an inactive tuple to zero for estimation. The fraction of
+active tuples including all collisions in the denominator is
+\[
+      \alpha=\frac{r m}{n}\frac{[n-m]_{r-1}}{n^{r-1}},
+\]
+where $[x]_j$ denotes a falling factorial. On a uniform active tuple
+the two relevant positions are uniform and independent across kinds.
+Thus the normalized optimum is $\alpha V$, with $V$ the maximum
+fraction of successful pairs in the complete two-sided problem.
+
+\subsection{A deterministic formula up to column imbalance}
+
+For any realized lists of types, including repeats, put
+\[
+ D=\frac1m\sum_{\ell=1}^h \max_{u\in\F_2^h}
+                    \sum_{i:\ell_i=\ell}(-1)^{\sigma_i+u\cdot y_i},
+ \qquad
+ \eta=\max_{d\ne0}\left|\frac1N\sum_j \one_{\{d\cdot w_j=0\}}-\tfrac12\right|.
+\]
+The maximum within each group is nonnegative by averaging over $u$
+since each $y_i\ne0$. We claim that
+\[
+                   \left|V-\frac{3+D}4\right|\le\eta/2.
+\]
+For the lower bound take maximizing $u_\ell$ and
+$b_j[\ell]=u_\ell\cdot w_j$. A fraction $(1+D)/2$ of the rows can
+answer $u_{\ell_i}$ for full credit. For every other row flip one
+coordinate where its $y_i$ is one, earning at least $1/2-\eta$.
+This proves the lower side, even with error $(1-D)\eta/2$.
+
+For the converse fix any column answers. In group $\ell$ let $p(a)$
+be the fraction of columns passing the second test. Any two distinct
+row words give different inner products on at least $1/2-\eta$ of
+the columns. Hence $p(a)+p(a')\le3/2+\eta=2P$ for $a\ne a'$.
+Let $a_*$ maximize $p$. If $p(a_*)\le P$ every row of this group
+scores at most $P$. Otherwise a row scores at most
+\[
+          P+(p(a_*)-P)(-1)^{\sigma_i+a_*\cdot y_i}
+\]
+since when $a_*$ fails the first test any other word has score at
+most $2P-p(a_*)$. Summing gives $V\le P+(1-P)D$, also with error
+$(1-D)\eta/2$.
+
+Under the null a union over $2^{h^2}$ lists of words gives
+$\Pr(D>t)\le2^{h^2}\exp(-m t^2/2)$.
+Under the alternative, using the true list of rows of $F$ gives
+$\Pr(D<\delta-t)\le\exp(-m t^2/2)$.
+Either law satisfies $\Pr(\eta>t)\le2^{h+1}\exp(-2Nt^2)$.
+With $N\ge m$ and $t=4h/\sqrt m$, these show, each with failure
+probability below $0.001$, that the null value $V$ is at most
+$3/4+3t/4$ and the alternative value is at least
+$3/4+\delta/4-3t/4$.
+
+\subsection{What an inspector can learn}
+
+Give the full type of each inspected vertex to the algorithm.
+These data supply every local payoff table supported on those
+vertices. Because names were uniformly permuted, even a strategy
+selecting names from past answers can be simulated from a list of
+$s$ successive types without replacement and independent randomness.
+Pad to $s$ if needed. Conditional on the list of kinds, the observed
+types are independent given a fixed parameter.
+
+The likelihood ratio of a row under parameter $F$ to a null row is
+$1+\delta(-1)^{\sigma+f_\ell\cdot y}$. Columns have ratio one.
+For two independent parameter draws $F,F'$ put $K$ equal to the number
+of zero rows of $F+F'$. Then $K\sim\operatorname{Bin}(h,2^{-h})$.
+The average sign correlation in a first-kind observation is
+\[
+     c_{F,F'}=\frac{2^h K-h}{h(2^h-1)}\le K/h ,
+\]
+since the average against nonzero $y$ is $-1/(2^h-1)$ for a
+nonzero row difference. If $M$ first-kind vertices are observed,
+the second moment of the mixture likelihood is therefore
+\[
+  1+\chi^2=\E_{F,F',M}(1+\delta^2 c_{F,F'})^M
+       \le\E_K\left(1+\frac mn\delta^2 K/h\right)^s
+       \le\exp\!\left[h2^{-h}(e^{c h}-1)\right]              \tag{23}
+\]
+whenever $s(m/n)\delta^2\le c h^2$. For the first inequality,
+replace the possibly negative correlation by its nonnegative upper
+bound. Then for $x\ge0$ the hypergeometric factorial moments give
+\[
+  \E(1+x)^M=\sum_{j=0}^s\binom sj x^j[m]_j/[n]_j
+                 \le (1+(m/n)x)^s .
+\]
+The last step in (23) uses the binomial moment generating function.
+The exponent is at most $c h^2 e^{-(\log2-c)h}$, uniformly $O(c)$
+for small $c>0$. TV of the transcript is at most
+$\sqrt{\chi^2}/2$, which can be kept below $1/4$.
+
+\begin{proof}[Lower bound in Theorem~\ref{th:vertices}]
+Take $m=\lfloor n/r\rfloor$,
+\[
+ h=\min\{\lfloor\log_2 q\rfloor,\lfloor\sqrt m/256\rfloor\},
+ \qquad e_0=\max(\eps,4h/\sqrt m),\qquad\delta=32e_0 .
+\]
+Here $h\ge1$, $e_0\le1/64$ and $t\le e_0$.
+Moreover $\alpha\ge1/3$, since
+\[
+ \alpha\ge(1-r/n)(1-1/r)^{r-1}(1-r^2/(2n))
+\]
+by factoring out $1-1/r$ in the product and bounding a product
+of terms $1-x_i$ below by $1-\sum x_i$.
+On the good events the gap between full values is at least
+$\alpha(\delta/4-3t/2)\ge(13/6)e_0>2\eps$.
+An estimator would give a test with error at most $1/3+0.001$
+under either law, incompatible with TV below $1/4$.
+The bound is $\Omega((n/m)h^2/e_0^2)$ by (23).
+Now $h^2\asymp\min(\log^2 q,m)$ and
+$h^2/e_0^2=\min(h^2/\eps^2,m/16)$. This proves the result.
+\end{proof}
+
+For the two-player problem itself with $m$ first questions and
+$N\ge m$ second questions this proof gives a lower bound of
+$\Omega(\min(m,\eps^{-2}\log^2 q))$ first questions, even if
+every second question and its type are given. Use the same choices
+with $m$ sufficiently large, delete $\alpha$, and replace $m/n$ by
+one in (23). Both answer sets have $q$ labels.
+
+\subsection{An implication for satisfiability}
+
+Under the same parameter conditions as Theorem~\ref{th:vertices},
+distinguishing a satisfiable instance from one requiring deletion
+of at least $\eps n^r$ constraints costs
+$\Omega(\min(n,r\eps^{-1}\log^2q))$ inspected vertices.
+Make every inactive distinct tuple accept identically and impose
+no constraints on tuples with repeats. Take
+\[
+ m=\max(4096,\lceil8\eps n/r\rceil),\quad
+ h=\min(\lfloor\log_2 q\rfloor,\lfloor\sqrt m/64\rfloor),\quad
+ \delta=1.
+\]
+The alternative satisfies every constraint by using $a_i=f_{\ell_i}$
+and the corresponding column strategy. Under the null $t\le1/16$
+so the conditional failure fraction on active tuples is at least
+$13/64$ except with probability below $0.001$.
+Here $8\eps\le rm/n\le1/7$ and
+\[
+ \alpha\ge(rm/n)\big(1-(r-1)m/n-(r-1)(r-2)/(2n)\big)\ge6\eps.
+\]
+Thus all assignments violate more than $\eps n^r$ constraints on
+this event. As before use the unconditioned distributions, capping
+the procedure everywhere and charging off-promise probability to
+error. Formula (23) implies $\Omega(nh^2/m)$ vertices.
+If $m=4096$ this is $\Omega(n)$. Otherwise $m\le9\eps n/r$ and
+$h^2\asymp\min(m,\log^2 q)$. This proves the stated lower bound
+but does not determine the optimal upper bound for this promise.

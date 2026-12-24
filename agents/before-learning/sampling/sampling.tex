@@ -1,0 +1,98 @@
+\begin{theorem}[Maxima of linear forms]\label{th:width}
+Let \(I,J\) be finite, \(\nu\) a probability on \(J\),
+\(A_{iajb}\in[-1,1]\), \(a\in[u]\), \(b\in[v]\). Put
+\[
+ (Tz)_{ia}=\sum_j\nu_j\sum_b A_{iajb}z_{jb},\qquad
+ f_i(z)=\max_a(Tz)_{ia}.
+\]
+For independent fair signs \(\xi_i\) and real \(c_i\),
+\[
+ \mathbb E\sup_{z\in\prod_j\Delta_v}
+       \sum_i c_i\xi_i f_i(z)
+ \ \le\ C \log(2uv)\|c\|_2 .                         \tag{1}
+\]
+Here $\Delta_v$ is the simplex of probabilities on $[v]$.
+There is one simplex per column. The cost is independent of the
+number of columns, their probabilities and the number of rows.
+
+\end{theorem}
+
+\begin{theorem}[Simultaneous attainable payoffs]\label{th:set}
+Allow \(d\) tables per tuple with entries in
+\([-1,1]\), assigning zero to missing tuples. For a vertex set \(U\)
+let \(\mathcal V(U)\) consist of all \(d\) payoffs attained by
+assigning each vertex a distribution on \([q]\) and using independent
+labels at distinct vertices, taking expectations over the labels.
+Use the same normalization on each set. Write $d_H$ for Hausdorff
+distance in the maximum norm. For \(S\)
+a uniform \(s\)-subset of \([n]\),
+\[
+ \mathbb E\,d_H(\mathcal V(S),\mathcal V([n]))
+ \le C r^{3/2}\log(4d q^r)\sqrt{1/s-1/n}.             \tag{2}
+\]
+For \(d=1\) the maximum is attained integrally by multiaffinity.
+Thus (2) bounds the expected absolute error of the integral
+optimum. Markov's inequality gives the stated sample bound.
+
+\end{theorem}
+
+\begin{proof}[Proof from Theorem~\ref{th:width}] Start with \(m\) vertices and thin uniformly to
+\(l\le m\), where \(m/l\le 1+2/r\). Write \(w_i=1/m\) and
+\(w'_i=\mathbf 1_{\{i\in S\}}/l\). Put
+\(Z_w=\prod_i w_i\Delta_q\). The payoff map \(F(y)\) is the sum of
+the multilinear tables over all ordered distinct tuples, applied to
+their respective rows of \(y\). Its image on \(Z_w\) is the full
+fractional payoff set.
+
+Index a block \(j\) by a slot and a choice of the other \(r-1\)
+vertices in order. We may include repeated vertices by using zero
+tables. Let $B$ be the following linear map. Write \((By)_j\) for the table on the other labels and \(d\)
+outputs obtained by summing over the missing vertex \(i\) and its
+label \(a\) against \(y_{ia}\). For \(y\in Z_w,y'\in Z_{w'}\),
+differentiating on the segment between them gives
+\[
+ \|F(y')-F(y)\|_\infty
+ \le l^{1-r}\sum_j\|(B(y'-y))_j\|_\infty .
+\]
+Indeed all other factors are nonnegative with row sums at most
+\(1/l\), and the differentiated row is summed before taking norms.
+The two convex compact images under \(B\) can therefore be compared
+in the norm on the right. Their Hausdorff distance equals the
+supremum of the absolute support difference over directions having
+blockwise \(\ell_1\) norms at most \(l^{1-r}\). This follows by
+testing each of the two inclusions in the other set plus a norm
+ball by separation. A direction in each block is a convex combination
+of scaled signed coordinate vectors. The support on \(BZ_w\)
+maximizes a linear function separately at each vertex. Consequently
+the support difference has the form
+\[
+ r(m/l)^{r-1}\sum_i (w'_i-w_i) f_i(z)
+\]
+with exactly the class of (1), \(u=q,\ v=2d q^{r-1}\), and uniform
+column weights on \(r m^{r-1}\) blocks. The prefactor is at most
+\(e^2r\). In particular zero is an available score vector.
+
+Replace \(w\) by an independent copy of \(w'\) by Jensen.
+Conditional on the union and intersection of the two subsets, pair
+the \(2k\) vertices of their symmetric difference by a uniform
+matching. Orient each pair independently to obtain the two sides.
+This generates the conditional law by symmetry. Split the sign
+process into its two lists of \(k\) vertices, using (1) on each.
+Absolute values cost at most a factor two by sign symmetry and
+availability of zero. Since \(\mathbb E k=l(1-l/m)\), this proves
+the one-step bound
+\[
+ C r\log(4d q^r)\sqrt{1/l-1/m}.
+\]
+
+For \(s\ge r\), build sizes from \(s\) up to \(n\) with next size
+\(\min\{n,l+\lceil l/r\rceil\}\), then take nested uniform subsets
+in reverse order. The sum of the square roots of the reciprocal
+differences is \(O(\sqrt r\sqrt{1/s-1/n})\). For \(n<2s\) this
+follows by Cauchy--Schwarz over \(O(r)\) steps. Otherwise each term
+is at most \(\sqrt{2/(rl)}\), with the \(l\)'s growing geometrically
+at ratio at least \(1+1/r\) before the final truncation.
+Use the triangle inequality. For \(s<r\) and \(s<n\), the bound
+follows from diameter two and \(1/s-1/n\ge1/(s(s+1))\).
+At \(s=n\) the sets coincide. This proves (2).
+\end{proof}

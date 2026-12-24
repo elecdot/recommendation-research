@@ -1,0 +1,65 @@
+\section{Controlling the spectra under changing probabilities}\label{sec:spectra}
+
+For a parent atom define the Euclidean matrix
+\[
+ \widetilde T_t=\operatorname{diag}(\sqrt R)\,A\,\operatorname{diag}(\sqrt\rho).
+\]
+Its singular values
+\(s_{t,i}\) are arranged in nonincreasing order and extended by zeros.
+For integers \(\ell\ge0\) put \(k_\ell=2^\ell\), extending \(k_\ell=0\)
+for \(\ell<0\), and let
+\[
+ W_{t,\ell}=\sum_{k_{\ell-1}<i\le k_\ell}s_{t,i}^2.
+\]
+The matrix has squared Frobenius norm at most one. We need the
+stronger fact that for every integer shift \(j\),
+\[
+ \sum_t\mathbb E W_{t,t+j}\le C L,\qquad
+ \sum_{t:t+j\ge0}\mathbb E\, k_{t+j}s_{t,k_{t+j}+1}^2\le C L .
+ \tag{10}
+\]
+Set $W_{t,\ell}=0$ at negative indices. The second bound follows from the first by monotonicity within
+each block. The first requires care because the row and column
+probabilities can be correlated. For instance, let a two-by-two
+matrix have its only nonzero entry at \((1,1)\), equal to one.
+Start with two uniform laws. Refine to opposite point masses,
+choosing their orientation fairly. Each marginal is preserved in
+expectation. The top squared singular value drops from \(1/4\) to
+zero on both branches.
+
+Write \(F_h(R,\rho)\) for the sum of squares of the largest \(h\)
+singular values, including \(F_0=0\). If \(R',\rho'\) are refinements
+with conditional means \(R,\rho\), then conditionally
+\[
+ \mathbb E F_h(R',\rho')\ge F_h(R,\rho)
+  -C\mathbb E\big[{\rm KL}(R'\Vert R)+{\rm KL}(\rho'\Vert\rho)\big].
+ \tag{11}
+\]
+To prove it write \(B=\widetilde T_t\) and truncate its singular expansion
+at \(h\), obtaining \(Q\). Use the rank-\(h\) variational lower bound
+\(F_h(R',\rho')\ge2\langle B',Q\rangle_F-\|Q\|_F^2\), exact at
+\(B'=B\). Indeed projecting \(B'\) onto the column space of \(Q\)
+then completing the square proves the bound. Expand \(B'-B\)
+by changing the two square-root factors. The row term in the
+inner product with \(Q\) is
+\[
+ \sum_i\left(\sqrt{R'_i/R_i}-1\right)\|Q_{i,:}\|_2^2
+\]
+on positive rows, because truncation is orthogonal projection on
+the right singular space. Moreover
+\(\|Q_{i,:}\|_2^2\le\|B_{i,:}\|_2^2\le R_i\).
+The conditional expectation of the coefficient in parentheses is
+\(-\mathbb E(\sqrt{R'_i}-\sqrt{R_i})^2/(2R_i)\).
+The column term has the corresponding bound. The absolute value
+of the mixed term is at most
+\(\|\sqrt{R'}-\sqrt R\|_2\|\sqrt{\rho'}-\sqrt\rho\|_2\)
+since \(|A_{he}|\le1\) and \(\|Q\|_F\le1\).
+The squared root distances are bounded by relative entropy,
+by \(-\log x\ge1-x\) applied to square-root likelihood ratios.
+This proves (11).
+
+For (10), telescope \(F_{k_{t+j}}-F_{k_{t+j-1}}\) over \(t\).
+The negative term at \(t+1\) uses the refinement of the laws at
+\(t\), and by (11) the resulting expected loss is at most a constant
+times the one-step entropy drops. The last positive term is at most
+one. The summed drops are at most \(\log u+\log v\) as in (6).

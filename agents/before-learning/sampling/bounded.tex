@@ -1,0 +1,67 @@
+\section{The part with bounded probability ratios}\label{sec:bounded}
+
+In a fixed comparison suppress \(t\) in \(k=k_t\), \(b=b_t\) and
+\(B=B_t\). Put \(\delta=\gamma-\rho\). Split it into \(\delta_0\)
+where \(\gamma_e/\rho_e\le2\) and \(\delta_g\) where
+\(2^g<\gamma_e/\rho_e\le2^{g+1}\), \(g\ge1\).
+Put \(m_g=\sum_e\delta_{g,e}\) for \(g\ge1\),
+\(m=\sum_{g\ge1}m_g\) and \(x_g=\delta_g/(b\sqrt\rho)\)
+coordinatewise on the support. Then
+\[
+ \|x_0\|_2^2\le C,\qquad
+ \sum_{g\ge1}g m_g\le C B,\qquad
+ \|x_g\|_2^2\le C\,2^g m_g/b^2\le C\,2^g\quad(g\ge1).        \tag{15}
+\]
+Indeed \(r\log r-r+1\) dominates a constant times \((r-1)^2\)
+on \([0,2]\) and a constant times \(g(r-1)\) on
+\((2^g,2^{g+1}]\). Sum under \(\rho\) and use \(B\le b^2\).
+
+The normalized contribution of group \(g\) is
+\(\sqrt k A\delta_g/b\). After coordinatewise multiplication by \(\sqrt R\)
+it equals \(\sqrt k\,\widetilde T_t x_g\).
+For group zero we will control exponential tails at every level.
+For integer \(j\ge0\) split the weighted matrix at rank \(k_{t+j}\).
+Write the normalized contribution in the original row coordinates
+as \(u_{t,j}+h_{t,j}\) for the retained part and tail, dividing
+by \(\sqrt R\) on the support. Then by (10) and (15),
+\[
+ \sum_t\mathbb E\,R h_{t,j}^2
+ \le C\sum_t\mathbb E\, k_t s_{t,k_{t+j}+1}^2
+ \le C 2^{-j}L .                                             \tag{16}
+\]
+We construct one code for the retained parts, for \emph{all} \(j\).
+Writing \(e_{t,j}=u_{t,j}-\widehat u_{t,j}\), for any fixed
+\(\eta>0\) it will satisfy
+\[
+ \sum_t\mathbb E\, R[\exp(c_1 e_{t,j}^2)-1]
+ \le C_\eta\,2^{\eta j} L .                                  \tag{17}
+\]
+The absolute \(c_1>0\) does not depend on \(\eta\).
+
+Use the right singular coordinates of \(\widetilde T_t\). In block
+\(\ell\), consisting of the indices \(k_{\ell-1}<i\le k_\ell\),
+set \(v_\ell=\min(1,2^{\ell-t})\). Use a normal law of mean
+\(x_0\) and variances \(v_\ell/k\), with prior mean zero and
+variances \(1/k\). Its divergence is \(O(k)\) by (14), (15) and
+\(\sum_{\ell<t}2^\ell(t-\ell)=O(k)\).
+Send this same random vector through all the retained linear maps.
+For each row, the resulting centered error has variance at most
+one, because the squared norm of a full row of \(\widetilde T_t\) is at
+most \(R_h\) and the \(\sqrt k\) factors cancel. The average
+variance under \(R\) at rank \(k_{t+j}\) is
+\[
+ H_{t,j}=\sum_{\ell\le t+j} v_\ell W_{t,\ell}.
+\]
+For a centered normal of variance \(v\le1\), the expectation of
+\(\exp(c G^2)-1\) is at most \(C v\) for a small absolute \(c>0\),
+by the Gaussian integral. Therefore with probability at least
+half, the sum over \(j\) of the row-averaged exponential excesses
+weighted by \(2^{-\eta j}\) is bounded by
+\(C\sum_j2^{-\eta j}H_{t,j}\). This threshold depends only on
+the parent. There are finitely many distinct maps, since the full
+rank is eventually reached. Pack in the symmetric convex set
+defined by this sum. Doubling the error only changes \(c\) to
+\(c_1=c/4\). This gives log size \(O(k)\).
+Finally \(\sum_t\mathbb E H_{t,j}\le C (1+j)L\), by summing
+(10) with geometrically decaying coefficients for negative
+shifts. This proves (17).

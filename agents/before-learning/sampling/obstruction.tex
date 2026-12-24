@@ -1,0 +1,196 @@
+\section{Why one logarithm is insufficient}\label{sec:obstruction}
+
+This example uses all ordered pairs of distinct vertices with Boolean
+tables of maximum one. All inner products in tests in this and the next section are over
+the field with two elements. For \(q=2^{2h}\), \(h\ge1\), a vertex type is
+\[
+ (l,k,\sigma,w)\in[h]\times[h]\times\{0,1\}\times\{0,1\}^h.
+\]
+Take equal multiplicities of all types. A label consists of two
+binary words \(a,b\) of length \(h\). The table on the directed
+pair \((i,j)\) pays one exactly when
+\[
+ a_i[k_i]=\sigma_i,\qquad
+ b_j[l_i]= \langle a_i,w_j\rangle \pmod 2 .                  \tag{19}
+\]
+Thus the same label at a vertex is used in its two roles. The
+sample can choose a separate majority bit for each of the \(h^2\)
+pairs \((l,k)\). Checking a proposed word at all column types
+makes inconsistent row answers costly.
+
+\paragraph{Full value.} Temporarily include diagonal pairs, averaging over
+all \(n^2\) pairs. Match rows with the same \((l,k)\) and opposite
+\(\sigma\). If both first tests hold, the two row words differ,
+so their binary inner products differ on exactly half the \(w\)'s.
+The two successes sum to at most \(3/2\) on average over columns.
+If a first test fails the sum is at most one. The full optimum is
+therefore at most \(3/4\). Equality holds with all \(b\)'s zero,
+taking \(a_i=0\) for \(\sigma_i=0\) and the \(k_i\)-th basis
+word otherwise. Removing diagonal pairs changes the optimum by
+at most \(1/n\), either with denominator \(n^2\) or with denominator
+\(n(n-1)\).
+
+\paragraph{Sample value.} For each \(l\), form a word \(u_l\) whose
+\(k\)-th bit is the majority of the sampled \(\sigma_i\) at
+\((l,k)\), breaking ties deterministically. Use
+\(b_j[l]=\langle u_l,w_j\rangle\) modulo two.
+Use \(a_i=u_{l_i}\) for each majority row and flip the \(k_i\)-th
+bit of that word for each minority row. All first tests hold.
+Every majority row earns one on every column. A minority row earns
+one exactly when \(w_j[k_i]=0\). For independent uniform draws of
+the \(s\) types the expected score conditional on the sampled
+\((l,k,\sigma)\)'s, averaged over ordered distinct positions, is
+\[
+ \frac34+\frac{1}{4s}\sum_{l,k}|D_{lk}|,\qquad
+ D_{lk}=\sum_{i:(l_i,k_i)=(l,k)}(2\sigma_i-1).
+\]
+This identity uses denominator \(s(s-1)\) for \(s\ge2\).
+For \(s^2\) multiply by \(1-1/s\).
+
+For one pair of indices the independent summands, including zeros
+for the other pairs, have second and fourth moments \(1/h^2\).
+With \(x=s/h^2\) this gives
+\(\mathbb E D_{lk}^2=x\), \(\mathbb E D_{lk}^4\le x+3x^2\).
+By H\"older,
+\(\mathbb E|D_{lk}|\ge x/\sqrt{1+3x}\).
+Consequently the expected gain over \(3/4\) with denominator
+\(s(s-1)\) is at least
+\[
+ \frac{1}{4\sqrt{1+3s/h^2}}
+ \ \ge\ \frac18\min(1,h/\sqrt s).                            \tag{20}
+\]
+For \(s^2\) the lower bound loses at most \(1/s\).
+
+For each \(h,s\), take \(n\) a sufficiently large multiple of the
+type count. Coupling draws of vertices with and without replacement
+costs at most \(\binom s2/n\) in expectation or event probability.
+Changing one independent draw changes the optimum by at most \(2/s\)
+under either normalization, by transporting the same labels at the
+sample positions. Bounded differences therefore give a lower tail
+at distance \(x\) of at most \(\exp(-s x^2/2)\). As \(s,h\) grow,
+the induced optimum exceeds the full value by at least
+\(c\min(1,h/\sqrt s)\) with probability tending to one, choosing
+\(n\) large enough that the coupling cost tends to zero. The
+\(1/s\) loss is negligible in this regime. Extra labels may duplicate
+existing labels. In particular the induced optimum needs the joint
+order \(\varepsilon^{-2}\log^2 q\) in arity two for growing \(q\)
+and small error. Section 9 handles other statistics and sampling
+strategies with a separate construction.
+
+
+\paragraph{Sharpness of the width bound.} For \(u=v=2^h\) use \(h^2\) rows \((l,k)\),
+columns all \(w\) uniformly, and the tests in (19) with fixed
+\(\sigma=1\). Choose \(h\) messages \(u_l\) whose bits indicate
+the positive signs in the corresponding rows. For the resulting
+column labels, a positive row has maximum one. A negative row
+must use a different word to pass its first test, so its maximum
+is exactly \(1/2\). With \(c_i=1/h\) the expected signed sum is
+\(h/4\), matching the logarithmic order of (1) on the diagonal
+\(u=v\).
+
+\subsection{A two-player free game} Let the two independent uniform
+questions be \((l,k,\sigma)\) and \(w\) in the same ranges as
+above. A strategy assigns one deterministic answer to each question,
+and the value $\omega$ maximizes the mean payoff over both
+strategies. The answers are \(a,b\in\{0,1\}^h\), respectively. Use
+(19). The full value is \(3/4\). Subsample only the first question
+set without replacement, obtaining \(s\) of its \(2h^2\) elements.
+If \(C_S\) pairs \((l,k)\) have both signs present, the value is
+exactly \(1-C_S/(2s)\). Each complete pair costs at least half
+a success by the full-value argument. Use the majority strategy,
+choosing an arbitrary sign on complete pairs, to attain equality.
+In particular
+\[
+ \mathbb E\,\omega(G_S)=1-\frac{s-1}{4(2h^2-1)}.              \tag{21}
+\]
+For fixed small error and \(s=O_\varepsilon(h)\) this tends to one.
+
+Sampling the second question set independently as well cannot
+decrease the expected optimum. Once the first subset is known, an
+optimal strategy on that restriction retains its payoff in expectation
+over the second subset.
+
+\subsection{Comparison with the printed sample formulas}
+
+We give the parameter choices because the sample normalizations
+differ slightly and some of the earlier statements are intended
+only at fixed arity. Our examples use arity two.
+
+\paragraph{Dense constraints.}
+In Barak et al.\ \cite[Section 3, Theorems 4.1 and 8.2]{barak}
+take the stated slot density $\Delta=n-1$ for (19).
+Every directed pair has a predicate of norm one. Each vertex
+has exactly $n-1$ completions in each role. Each predicate depends
+on both variables. The alphabet of the single vertex is the pair
+of words, of size $q=2^{2h}$. If using one real table per unordered
+pair, average the two directed predicates. The resulting maximum
+entry is still one since each of the two answer words in the second
+role is free to satisfy the other vertex's one required bit.
+
+For $s$ sampled vertices let $V_s$ denote the optimum normalized
+by $s(s-1)$. Their convention multiplies retained predicates by
+$(s/n)^{-2}$ and divides by the original total norm $n(n-1)$.
+The reported quantity is therefore
+\[
+     \opt(\mathcal P_U)=\frac{1-1/s}{1-1/n} V_s .
+\]
+Take exactly one copy per type, $n=2h^2 2^h$. In a uniform subset
+the expected number of unordered row collisions in the same $(l,k)$
+cell is $\binom s2(n/h^2-1)/(n-1)\le\binom s2/h^2$.
+At most that many rows in expectation need lose any payoff under
+the majority strategy. Using the full-table upper bound, we get
+\[
+ \E\opt(\mathcal P_U)-\opt(\mathcal P)
+       \ge\frac{(1-1/s)(1-(s-1)/(2h^2))-3/4}{1-1/n}.
+\]
+Fix $\eps=1/16$. For any proposed absolute exponent $C$,
+take $s=\lceil\eps^{-C} n\log(q)/(n-1)\rceil+1$.
+Eventually $s\le n$, the printed lower threshold on the sample
+size holds, and the right side tends to $1/4$. Repetitions
+under independent sampling cost only $O(s^2/n)=o(1)$ here.
+Thus the single logarithm cannot give the printed expectation
+bound uniformly in the alphabet, under either convention.
+
+There is a corresponding loss in the seed-size calculation
+in \cite[Section 8.2]{barak}. Its required seed size per block
+is $\alpha |U|/m\ge\delta_0 n$ with
+$\alpha=\eps^{c_1}/\log q$ and
+$\delta_0=\eps^{-c_0}\log(q)/\Delta$. Substitution requires
+$|U|\ge m\eps^{-c_0-c_1}\log^2(q)n/\Delta$.
+Even the fixed-family conclusion of Lemma 8.6 there fails at
+the single-log scale. For a fixed assignment, exchanging one
+selected vertex changes its normalized score by at most $2/s$.
+Expose the subset in order and couple completions by a transposition.
+The conditional range at each step is at most $2/s$, giving a
+centered moment generating function bounded by
+$\exp(\lambda^2/(2s))$. Its mean is at most the original optimum.
+A family of at most $\exp(\eps^4 s)$ assignments can therefore
+gain at most $\sqrt2\,\eps^2$ in expectation by maximizing,
+by summing exponential moments and optimizing $\lambda$.
+Even after an additional $\eps$ this misses the gap above.
+For an exact integer prescription instead of an inequality, round
+the sample up and vary $\eps$ continuously to realize that integer,
+with $\eps\to1/16$.
+
+\paragraph{Free games.}
+Theorem 45 of Aaronson et al.\ \cite{aim}, also Theorem 42 in
+\cite{aimcopy}, prescribes a first-question subset of size
+$2\eps^{-\Lambda}\log(|A|+|B|)$, with answer sets $A,B$,
+for an expected excess at most $\eps$.
+Here $|A|=|B|=2^h$. For any fixed proposed $\Lambda>0$ at
+$\eps=1/16$ this size is $O_\eps(h)$, eventually below both
+question counts. Rounding can again be absorbed by taking
+$\eps_h=(2\log(|A|+|B|)/s)^{1/\Lambda}\to1/16$.
+By (21) the expected excess tends to $1/4$.
+The two-sided statements in \cite[Corollary 46 and Theorem 52
+with two players]{aim} have the same obstruction, as does
+\cite[Corollary 43]{aimcopy}. In Theorem 52 the logarithm is
+of the product of the answer counts, also of order $h$.
+
+These counterexamples concern the uniform dependence on answer
+counts in the versions cited. They do not refute a polynomial in
+the logarithm, a fixed-alphabet result, or a complexity-class
+identity. In particular Bernasconi et al.\ \cite[Section 6]{bcc}
+provide polynomial subsampling bounds for the application to
+multiple provers. We make no inference of a running-time lower
+bound from the failure of a particular estimator.

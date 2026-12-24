@@ -1,0 +1,37 @@
+{
+  "subsample": [
+    "1 4 2",
+    "2 100 8",
+    "1 2",
+    "2 16",
+    "3 512"
+  ],
+  "spectral_increments": [
+    "500 refinements passed"
+  ],
+  "full_matrix_mixture": [
+    "1 2 67/64",
+    "1 5 403/400",
+    "2 2 10423/10368",
+    "2 5 20267/20250"
+  ],
+  "conditional_product": [
+    "3.12.16 29700 58905 171 12391"
+  ],
+  "basis_mixture": [
+    "payoff 1 20",
+    "payoff 2 12740",
+    "overlap 1 2",
+    "overlap 2 16",
+    "overlap 3 512",
+    "overlap 4 65536"
+  ],
+  "clusters": [
+    "14 18"
+  ],
+  "relaxation": [
+    "5/6",
+    "0 12 1/4 2",
+    "1 288 2/3 2/3"
+  ]
+}

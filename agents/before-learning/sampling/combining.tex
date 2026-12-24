@@ -1,0 +1,39 @@
+\section{Combining the codes}\label{sec:combining}
+
+Record the code of Section~5, including all its rank estimates, and the
+two codes of Section~6. Their joint conditional log size is \(O(k_t)\)
+as required in Section~2.3. We show explicitly how to sum their errors.
+On the unflagged atoms, for every integer \(j\ge0\),
+\[
+ z_t=\mathcal D_t e_{t,j}+\mathcal D_t h_{t,j}
+           +\mathcal D_t e_t^{(4)}.
+\]
+We may also replace \(e_t^{(4)}\) by \(e_t^{(2)}\) in this identity.
+Both hold because the corresponding approximants are known
+on \(\mathcal G'_t\).
+
+Use \(j=0\) and the quadratic approximation first. Equations
+(9), (16), (17) and (18) imply
+\[
+ \sum_t\mathbb E\, R z_t^2\le C L
+\]
+off the flag, using \(\exp(x)-1\ge x\) for \(x\ge0\).
+For an integer \(j\ge1\), if \(|z_t|>\sqrt j\) on any row,
+one of the three summands using \(e_t^{(4)}\) exceeds \(\sqrt j/3\)
+in absolute value. By (9) and (16), the total measure of this
+event for the middle summand, summed over \(t\) and averaged
+over signs and rows, is at most \(C 2^{-j}L/j\).
+For the first and third summands the corresponding bounds
+from (9), (17) and (18) are
+\[
+ C_\eta 2^{\eta j}L e^{-c_3 j},\qquad C L e^{-c_4 j}
+\]
+with positive absolute \(c_3,c_4\) independent of \(\eta\).
+Here \(\Psi(c\sqrt j)\) grows exponentially for each fixed \(c>0\),
+and the finite initial range is absorbed into the constant.
+Choose \(0<\eta<c_3/(2\log 2)\). Thus the summed measure of
+\(z_t^2>j\) off the flag is at most \(C L e^{-c_5 j}\).
+For a sufficiently small fixed \(c_0>0\), sum the exponential
+excess over \(j<z_t^2\le j+1\), \(j\ge1\), and use the quadratic
+bound on \(z_t^2\le1\). Including the flagged atoms as in Section~2.3
+proves (7). This completes the width lemma and the sampling theorem.

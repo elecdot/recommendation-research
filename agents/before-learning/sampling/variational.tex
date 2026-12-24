@@ -1,0 +1,196 @@
+\section{Proof strategy for the width lemma}\label{sec:variational}
+
+The two logarithms that matter are the entropies of a column
+choice and a winning row label. We reveal information about both
+through a nested sequence of partitions. At each step we charge
+changes of the two conditional distributions to their entropy drops.
+To make that charge summable, we need conditional approximations
+of the scores whose errors have exponential tails. The main tools
+are a bound on how much the leading singular values of a weighted
+matrix can decrease under refinement (Section~3) and a split between
+small and large changes in column probabilities (Sections~5--6).
+
+The zero coefficient vector is immediate. Otherwise normalize
+\(\sum_i c_i^2=1\), delete zero weights and absorb signs
+into the \(\xi_i\). Write \(\mu_i=c_i^2\) and
+\(\|g\|_H^2=\sum_i\mu_i g_i^2\). Use \(\mathbb E_i\) for a
+\(\mu\)-average and \(\mathbb E\) for expectation over the signs.
+Write \(P_p h=(\sum_a p_{ia}h_{ia})_i\).
+For every sign vector choose a maximizer \(Z\) in (1). It exists by
+compactness. Choose \(Y_i\) as a one-hot vector attaining the terminal
+maximum in row \(i\), breaking ties in index order. Thus
+\(f(Z)=P_Y TZ\). Both random arrays have finite support. Put
+\[
+ L=\log(2uv),\qquad k_t=2^t \ (t\ge0),\qquad
+ N=\min\{t:k_t\ge |I|\}.
+\]
+Constants \(C\) in the proof are absolute and may change.
+
+\subsection{A local optimality argument}
+
+Use nested finite partitions (a filtration) \(\mathcal G_t\) of the
+sign space. Require \(\mathcal G_{-1}\) to be trivial,
+\(\mathcal G_N\) to reveal all the signs, and
+\[
+ \log|\mathcal G_t|\le C_* k_t\quad(0\le t\le N).              \tag{3}
+\]
+Vertical bars count positive-probability atoms. The constant \(C_*\)
+is taken sufficiently large below. Write
+\[
+ M_t=\mathbb E[Z\mid\mathcal G_t],\qquad
+ p_t=\mathbb E[Y\mid\mathcal G_t],\qquad
+ V_t=\mathbb E[f(Z)\mid\mathcal G_t]-P_{p_t}TM_t.
+\]
+Conditional Jensen gives, coordinatewise,
+\[
+ 0\le f(M_t)-P_{p_t}TM_t\le V_t,\qquad V_N=0.
+\]
+Write \(D_t=\mathbb E\|f(M_{t+1})-f(M_t)\|_H\) and
+\(v_t=\mathbb E\|V_t\|_H\). Among all admissible filtrations choose
+one minimizing
+\[
+ \sum_{t=0}^{N-1}\sqrt{k_t}(D_t+16v_t).                      \tag{4}
+\]
+There are finitely many choices and revealing nothing until \(N\)
+is admissible.
+
+For each \(0\le t<N\) we will regroup the atoms of
+\(\mathcal G_{t+1}\) inside each atom of \(\mathcal G_{t-1}\).
+Only level \(t\) changes. The cost of describing a conditional
+probability will be controlled by the entropy drop across these
+two steps. A longer look ahead could charge the same entropy many
+times.
+
+Denote the quantities under this single change by primes. Set
+\[
+ U_t=M_{t+1}-M'_t,\qquad
+ E_t=\mathbb E\big[\|P_{p_{t+1}}TU_t\|_H+
+                       \|P_{p'_t}TU_t\|_H\big].
+\]
+Our task is to exhibit a replacement \(\mathcal G'_t\) for each
+\(t\) satisfying (3), nested between its two neighbors, such that
+\[
+                 \sum_{t=0}^{N-1}\sqrt{k_t}\,E_t\le C L .     \tag{5}
+\]
+Replacements for different \(t\) need not be mutually compatible.
+
+To see sufficiency, let \(\mathbb E'_t\) denote conditioning on
+\(\mathcal G'_t\). Expand the conditional product to obtain
+\[
+ V'_t=\mathbb E'_t[V_{t+1}+P_{p_{t+1}-p'_t}TU_t].
+\]
+This gives \(v'_t\le v_{t+1}+E_t\).
+Comparing with feasible row probabilities \(p'_t,p_{t+1}\) yields
+\[
+ P_{p'_t}TU_t-V'_t
+ \le f(M_{t+1})-f(M'_t)
+ \le P_{p_{t+1}}TU_t+V_{t+1}.
+\]
+Consequently \(D'_t\le E_t+v'_t+v_{t+1}\le2E_t+2v_{t+1}\).
+By the triangle inequality \(D'_{t-1}\le D_{t-1}+D_t+D'_t\)
+when \(t>0\). No other terms in (4) change. With \(c=1/\sqrt2\),
+optimality gives, also at \(t=0\),
+\[
+ (1-c)D_t+16v_t\le (1+c)D'_t+16v'_t .
+\]
+Multiply by \(\sqrt{k_t}\) and sum. The terms involving \(v_{t+1}\)
+on the right are absorbed on the left since \(c[16+2(1+c)]<16\).
+Thus (5) bounds (4) by \(C L\).
+
+For a vector \(g\) determined by a partition of size at most
+\(\exp(C_0 k)\), with \(\|g\|_H\le2\),
+\[
+ \mathbb E\left|\sum_i c_i\xi_i g_i\right|
+ \le C\sqrt k\,\mathbb E\|g\|_H+C e^{-k}\quad(k\ge1).
+\]
+Indeed the maximum absolute sign sum over the possible \emph{normalized}
+nonzero vectors has tail at most \(2\exp(C_0 k-x^2/2)\) at \(x\).
+Truncate at a sufficiently large multiple of \(\sqrt k\) and
+integrate the excess tail using the norm bound two. Apply this
+estimate to \(f(M_0)\) and the differences defining \(D_t\) using
+(3), then telescope to \(f(Z)=f(M_N)\). This proves (1) from (5),
+including when \(N=0\).
+
+\subsection{Why exponential moments enter the proof}
+
+Fix the minimizer of (4). At level \(t\), use the following laws on
+rows and columns, including their labels,
+\[
+ R_{ia}=\mu_i p_{t-1,ia},\qquad
+ \rho_{jb}=\nu_j M_{t-1,jb},\qquad
+ \gamma_{jb}=\nu_j M_{t+1,jb}.
+\]
+Regard \(A\) as the matrix indexed by these row and column pairs,
+writing \(e\) for a column and \(h\) for a row when convenient.
+In this notation \(A(\gamma-\rho)=T(M_{t+1}-M_{t-1})\).
+Write \(R z=\sum_h R_h z_h\) for averaging a vector, with powers
+inside this average understood coordinatewise.
+All sums over \(t\) below run from 0 to \(N-1\) unless indicated.
+
+Use natural logarithms and write
+\(B_t={\rm KL}(\gamma\Vert\rho)\). Then
+\[
+ \sum_t\mathbb E B_t\le2\log v,\qquad
+ \sum_t\mathbb E\,{\rm KL}(\mu\pi_t\Vert R)\le2\log u
+ \quad(\pi_t=p_{t+1}\ \text{or}\ p'_t).                      \tag{6}
+\]
+Here \((\mu\pi_t)_{ia}=\mu_i\pi_{t,ia}\). For nested information
+the expected relative entropy of the refined conditional law against
+the coarser one is the drop in expected Shannon entropy. This follows
+by conditioning the cross term on the coarser information. Apply it
+separately at each vertex and average. Every one-step drop appears
+at most twice in the sum. The intermediate law \(p'_t\) costs at most
+the drop all the way to \(p_{t+1}\). Zeros of a conditional probability
+remain zero on finer positive-probability atoms. We can always work
+on the supports.
+
+In the replacement at level \(t\), record a flag for \(B_t\ge k_t\)
+and round \((\min(B_t,k_t)+4^{-t})^{1/2}\) upwards to a dyadic
+number \(b_t\). There are \(O(t+1)\) possibilities. In particular
+\(\sum_t\mathbb E b_t^2\le C\log(2v)\). The central estimate is
+\[
+ z_t=\frac{\sqrt{k_t}}{b_t} TU_t,\qquad
+ \sum_t\mathbb E\, R\big[\exp(c_0 z_t^2)-1\big]\le C L
+ \quad\text{for some absolute }c_0>0.                        \tag{7}
+\]
+Indeed Jensen and the entropy inequality give
+\[
+ c_0\|P_{\pi_t}z_t\|_H^2
+ \le c_0 (\mu\pi_t) z_t^2
+ \le {\rm KL}(\mu\pi_t\Vert R)+\log R\exp(c_0 z_t^2).
+\]
+The last inequality follows by nonnegativity of relative entropy
+against the exponential tilt of \(R\). Use \(\log x\le x-1\),
+(6) and Cauchy--Schwarz with \(b_t\). This proves (5) from (7),
+even with \(C\sqrt{L\log(2v)}\) on the right. The change of measure
+to the new winner probabilities is why an ordinary squared error
+estimate alone would be insufficient.
+
+\subsection{What counts as a code}
+
+On an atom of \(\mathcal G_{t-1}\), the laws \(R,\rho\) are known.
+Each code below takes at most \(\exp(C k_t)\) values on this atom.
+Its index is determined on \(\mathcal G_{t+1}\) with deterministic
+tie breaking. Include all the indices and the preceding flag and
+bin in \(\mathcal G'_t\), together with \(\mathcal G_{t-1}\).
+Their total log size is \(O(k_t)\) beyond the previous partition,
+so (3) holds for a sufficiently large absolute \(C_*\) since
+\(k_{t-1}=k_t/2\). The code constants do not depend on \(C_*\).
+
+Let \(\mathcal D_t=1-\mathbb E'_t\). Because \(b_t\) is recorded,
+\[
+ z_t=\mathcal D_t\!\left[\frac{\sqrt{k_t}}{b_t}A(\gamma-\rho)\right].
+ \tag{8}
+\]
+For any recorded approximation to the vector in brackets, \(z_t\)
+is also \(\mathcal D_t\) of its error. For an even convex function
+\(\Psi\), conditional Jensen gives
+\[
+ \mathbb E\,R\Psi(\mathcal D_t e/2)\le \mathbb E\,R\Psi(e).
+ \tag{9}
+\]
+We can therefore use different approximations for small errors
+and tails, provided they are recorded together. On the flagged atoms
+\(|z_t|\le2\) and \(\sum_t\Pr(B_t\ge k_t)\le2\log v\).
+It suffices to prove (7) off these atoms. In the rest of the proof
+we work off the flag, setting the coded errors to zero on it.

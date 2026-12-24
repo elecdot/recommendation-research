@@ -1,0 +1,164 @@
+\section{Related work and limits}
+
+\paragraph{The size of a representative subsample.}
+The vertex and tuple observation models give different answers.
+For fixed $r,q$, the inverse-square dependence in vertices is due
+to Bei and Wu \cite{bei}. Given that upper bound, sampling payoffs
+within an induced instance and taking a union bound over assignments
+gives an inverse fourth power in requested tables at fixed arity and
+alphabet. The companion work \cite{pair} treats adaptive inspection
+of individual pairs. Theorem~\ref{th:vertices} here asks how many
+distinct vertices are touched, even if all their mutual tables come
+for free. It holds uniformly over $q$ and yields a polynomial
+in $r$, as asked in \cite[Section 8]{bei}. The lower and upper
+powers of $r$ differ.
+
+The same distinction applies to multiple simultaneous criteria.
+Theorem~\ref{th:set} gives a two-way comparison of attainable
+fractional payoffs using the maximum norm, with the integral
+approximation discussed in Section~\ref{sec:extensions}.
+Two-way approximation of partition statistics and constrained
+ground-state energies has predecessors in \cite{km,shapira}.
+Hard thresholds on an additional payoff without slack need
+separate analysis. No guarantee about the response of a specific
+uninspected individual follows from these aggregate estimates.
+
+\paragraph{Why a width bound is needed.}
+Replacing the support function of a simplex by a linear function
+would ignore the opportunity to reselect a label on each vertex.
+Vector contraction in the maximum norm for general coordinate
+classes can cost a square root of the number of coordinates
+\cite{foster}. Bounds for convex combinations under maximum-norm
+losses also arise in learning to rank \cite{tewari}. The settings
+are different. Here the coefficient matrices may have arbitrarily
+many columns with prescribed weights, and their column probabilities
+are shared across the rows. Our argument tracks both their conditional
+entropy and that of the maximizing labels. It uses the singular
+spectra of changing weighted matrices, including dependent
+refinements of their two axes. No entropy of the index set of the
+columns appears in (1).
+
+\paragraph{Special structure.}
+For correlation clustering, distance approximation via graph
+partitions, local approximation, and sampling for maximum
+agreements appear in \cite{fiat,bonchi,bhaskara}. Testing perfect
+clusterability against large cost \cite{deng} is a different promise.
+Our result concerns arbitrary signed inputs and simultaneous error
+for the optimum costs at all numbers of permitted groups. It uses
+the equality structure of the label payoff, and so does not extend
+the dimension-free guarantee to arbitrary costs between label names.
+The separate satisfiability lower bound concerns the inspection
+of vertices in the dense model, as in \cite{bcc,blais}.
+
+\paragraph{Computation.}
+The sampling algorithms may use exact optimization on the sample.
+The local marginal algorithm in Section~\ref{sec:algorithm} instead
+requires the full explicit game and returns an actual strategy.
+For two players the asymmetric extension idea is already present
+in \cite[Corollary 4]{brandao}. For many players, taking independent
+draws within each part allows one entropy step to account for every
+preceding player's answer at the fresh tuple. The conditional
+hardness discussion separates the two expressions in the running
+time claim of \cite{aim}. It does not dispute the existence of
+polynomial-size subsampling for free games or the corresponding
+complexity-class result.
+
+\paragraph{Finite checks.}
+The accompanying programs enumerate the small free games and the
+likelihood overlaps, and check conditional expectation identities
+and the spectral refinement inequality. These checks cover exact
+finite cases or specified numerical instances. The estimates uniform
+over sample sizes and alphabets rest on the proofs.
+
+\begin{thebibliography}{99}
+\bibitem{alon}
+N. Alon, W. Fernandez de la Vega, R. Kannan and M. Karpinski.
+\href{https://doi.org/10.1016/S0022-0000(03)00008-4}
+{Random sampling and approximation of MAX-CSPs}. JCSS, 2003.
+\bibitem{bcc}
+M. Bernasconi, M. Castiglioni, A. Celli, G. Farina and G. Malavolta.
+\href{https://arxiv.org/abs/2608.00203}
+{A subsampling theorem for constraint satisfaction problems with large
+arity}. Preprint, 2026.
+\bibitem{bei}
+X. Bei and W. Wu.
+\href{https://arxiv.org/abs/2611.03468v1}
+{The optimizer's windfall: Bounding hindsight gain under random
+restrictions}. Preprint, 2026.
+\bibitem{barak}
+B. Barak, M. Hardt, T. Holenstein and D. Steurer.
+\href{https://arxiv.org/abs/0911.5526v2}
+{Subsampling mathematical relaxations and average-case complexity}. See also the \href{https://www.dsteurer.org/paper/subsample.pdf}{author copy}, Sections 3, 4 and 8.
+\bibitem{aim}
+S. Aaronson, R. Impagliazzo and D. Moshkovitz.
+\href{https://arxiv.org/abs/1401.6848v1}
+{AM with multiple Merlins}. ArXiv version, Theorems 45 and 52 and Corollaries 46 and 54.
+\bibitem{aimcopy}
+S. Aaronson, R. Impagliazzo and D. Moshkovitz.
+\href{https://www.scottaaronson.com/papers/ammm.pdf}
+{AM with multiple Merlins}. Author copy, Theorem 42 and Corollary 43.
+\bibitem{brandao}
+F.~G.~S.~L. Brandão and A.~W. Harrow.
+\href{https://arxiv.org/abs/1210.6367}
+{Quantum de Finetti theorems under local measurements with applications}.
+\bibitem{manu}
+P. Manurangsi and P. Raghavendra.
+\href{https://arxiv.org/abs/1607.02986}
+{A birthday repetition theorem and complexity of approximating dense CSPs}.
+\bibitem{jkr}
+V. Jain, F. Koehler and A. Risteski.
+\href{https://arxiv.org/abs/1808.07226}
+{Mean-field approximation, convex hierarchies, and the optimality of
+correlation rounding: A unified perspective}.
+\bibitem{deligkas}
+A. Deligkas, J. Fearnley and R. Savani.
+\href{https://arxiv.org/abs/1608.03574}
+{Inapproximability results for approximate Nash equilibria}. Definition 2 and Theorem 2.
+\bibitem{sparsification}
+R. Impagliazzo, R. Paturi and F. Zane.
+\href{https://doi.org/10.1006/jcss.2001.1774}
+{Which problems have strongly exponential complexity?}.
+\bibitem{pair}
+Companion manuscript.
+\emph{Adaptive queries for maximum cut and the value of personalization}.
+Repository path \texttt{../queries/paper.pdf}.
+\bibitem{km}
+M. Karpinski and R. Markó.
+\href{https://arxiv.org/abs/1406.3514}
+{Limits of CSP problems and efficient parameter testing}.
+\bibitem{shapira}
+A. Shapira and H. Stagni.
+\href{https://doi.org/10.1137/1.9781611977912.150}
+{A tight bound for testing partition properties}. SODA, 2024.
+\bibitem{foster}
+D.~J. Foster and A. Rakhlin.
+\href{https://arxiv.org/abs/1911.06468}
+{$\ell_\infty$ vector contraction for Rademacher complexity}.
+\bibitem{tewari}
+A. Tewari and S. Chaudhuri.
+\href{https://arxiv.org/abs/1603.01860}
+{Generalization error bounds for learning to rank: Does the length of
+document lists matter?}.
+\bibitem{fiat}
+N. Fiat and D. Ron.
+\href{https://arxiv.org/abs/2001.01452}
+{On efficient distance approximation for graph properties}.
+\bibitem{bonchi}
+F. Bonchi, D. García-Soriano and K. Kutzkov.
+\href{https://arxiv.org/abs/1312.5105}
+{Local correlation clustering}.
+\bibitem{bhaskara}
+A. Bhaskara, S. Daruki and S. Venkatasubramanian.
+\href{https://arxiv.org/abs/1802.06992}
+{Sublinear algorithms for MAXCUT and correlation clustering}.
+\bibitem{deng}
+C. Deng, J. Gao, S. He and C. Wang.
+\href{https://proceedings.iclr.cc/paper_files/paper/2026/hash/2e315cb7f4bf1c830f53076bbff080f4-Abstract-Conference.html}
+{Efficient testing for correlation clustering: Improved algorithms and
+optimal bounds}. ICLR, 2026.
+\bibitem{blais}
+E. Blais and C. Seth.
+\href{https://arxiv.org/abs/2403.18777}
+{New graph and hypergraph container lemmas with applications in property
+testing}.
+\end{thebibliography}

@@ -1,0 +1,132 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{13,64,112}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathbb F}
+\newcommand{\opt}{\operatorname{opt}}
+\newcommand{\rank}{\operatorname{rank}}
+\title{The cost of choosing from many labels\\in a dense constraint problem}
+\author{Research manuscript}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Suppose a label must be chosen for every object and a bounded
+table scores each ordered tuple of $r$ distinct objects using their
+labels. We estimate the best average score by inspecting a subset
+of the objects. For any fixed $r\ge2$, sufficiently large $n$
+and sufficiently small $\eps>0$, the minimax number of objects,
+uniformly in the alphabet size $q\ge2$, is of order
+$\min(n,\eps^{-2}\log^2 q)$ for additive error $\eps$.
+The lower bound allows adaptive inspection and access to all tables
+on inspected objects. The upper bound has polynomial dependence
+on $r$ and uses a dimension-free estimate for the Rademacher
+average of maxima of linear forms. An explicit two-player free game
+shows why a single logarithm in the answer-set size cannot suffice,
+including in two earlier subsampling statements.
+When the payoff tests only equality of two labels, a single sample
+of order $\eps^{-2}$ vertices instead suffices to estimate optimal
+correlation clustering costs simultaneously for every cluster cap.
+\end{abstract}
+
+\section{Sampling and the number of choices}
+
+A designer can choose two labels for a population, allow a much
+larger list, or leave the number of groups open. If the rule is
+chosen to maximize a score on a sample, how large must that sample
+be to justify a claim about the best possible score on the population?
+For example, two sides of a recommendation problem can each
+assign one of $q$ actions to every member of that side. The payoff
+of a user--item pair may depend arbitrarily on both chosen actions.
+Each member must use its one action across all pairs. This is a
+two-player free game when pairs have a product law. More generally,
+the same objects may appear in multiple roles, as in a dense
+constraint satisfaction problem.
+
+\paragraph{Experiment.}
+There are $n$ named vertices and $q$ available labels.
+On each ordered tuple $I$ of $r$ distinct vertices a table
+$A_I:[q]^r\to[-1,1]$ is fixed. Missing tuples have payoff zero,
+as do all tuples with repeated vertices. Define
+\[
+      \opt(A)=\max_{x\in[q]^n}
+             \frac1{n^r}\sum_{I=(i_1,\ldots,i_r)}
+                       A_I(x_{i_1},\ldots,x_{i_r}).
+\]
+An algorithm inspects named vertices. It can inspect any next vertex
+after seeing every local table supported on the vertices inspected
+so far. There is no information about uninspected vertices beyond
+the problem parameters. Repeated requests supply no additional data.
+The procedure must be within $\eps$ of the optimum with probability
+at least $2/3$ on every input. Costs count vertices. Computation and
+all table entries on these vertices are free.
+
+\begin{theorem}[Vertex complexity]\label{th:vertices}
+For $r,q\ge2$, $0<\eps\le1/64$ and $n\ge65536r^2$, the minimum
+number of inspected vertices satisfies
+\[
+ c\min\{n,r\eps^{-2}\log^2 q\}
+  \ \le\ s_*(n,r,q,\eps)\ \le\
+       \min\{n,\lceil C r^5\eps^{-2}\log^2(2q)\rceil\}.
+\]
+The constants are absolute. The upper bound holds at every $n$.
+It uses the optimum on a uniform subset of $s$ vertices, normalized
+by $s^r$. The lower bound holds even for Boolean payoffs.
+\end{theorem}
+
+Thus for fixed arity, estimating from the induced instance is
+optimal up to constants, even compared with adaptive procedures
+using other statistics. The quantitative dependence on arity still
+has a gap. When $n$ is small compared with $r^2$, the fraction
+of tuples with distinct coordinates can itself become small.
+
+\paragraph{Background.}
+Alon et al.\ \cite{alon} established subsampling bounds for dense
+constraint optimization. Bernasconi et al.\ \cite[Theorem 3.3]{bcc}
+obtain polynomial dependence on arity and polylogarithmic
+dependence on alphabet size with an inverse sixth power of accuracy
+and further logarithms. Bei and Wu \cite[Theorem 3]{bei} obtain
+the optimal inverse square for fixed arity and alphabet. They ask
+in their Section 8 whether these three favorable dependencies can
+coexist. Theorem~\ref{th:vertices} gives a positive answer under
+the bounded-table convention. It also identifies the required
+power of the logarithm. Section~\ref{sec:obstruction} explains
+an incompatibility with single-logarithm statements in
+\cite{barak,aim}. We compare the precise sampling rules there.
+
+\paragraph{What controls the upper bound.}
+A label assignment on the sample may use a different maximizing
+label on every vertex. The following result allows this selection
+without paying for the number of vertices, the size of a mixture
+support, or any logarithm of the target accuracy. It is the
+main analytic ingredient.
+
+\input{sampling}
+\input{variational}
+\input{spectra}
+\input{codes}
+\input{bounded}
+\input{large}
+\input{combining}
+\input{obstruction}
+\input{lower}
+\input{extensions}
+\input{clustering}
+\input{algorithm}
+\input{literature}
+\end{document}

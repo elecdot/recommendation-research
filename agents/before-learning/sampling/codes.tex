@@ -1,0 +1,59 @@
+\section{Two elementary coding tools}\label{sec:codes}
+
+We use the following packing argument. Suppose there is a fixed
+prior law on possible reconstructions. For every target, there is a
+law of divergence at most \(C k\) from this prior under which the
+error is in a fixed symmetric convex set with probability at least
+\(1/2\). Then there is a deterministic code of log size \(O(k)\)
+with errors in twice the set. Indeed coarse-graining to an event of
+target probability at least half and prior probability \(a\) gives
+divergence at least \(\frac12\log(1/a)-\log 2\). Thus each translate
+of the set has prior mass at least \(\exp(-C'k)\). Pack by disjoint
+translates centered at the possible targets, and use maximality.
+Here the possible targets are finite. The argument works for
+seminorms and for simultaneous estimates by taking convex sets in
+a product space.
+
+\paragraph{Weighted means.} Given a finite list \(h_e\) in the Hilbert unit
+ball and a prior law \(\eta\) on it, one code of log size \(O(k)\)
+approximates each target mean under a law \(\theta\) to error at most
+\[
+              C\sqrt{(1+{\rm KL}(\theta\Vert\eta))/k}.         \tag{12}
+\]
+The same statement holds for vectors in the coordinatewise unit
+cube with the following error criterion over any fixed row law \(R\).
+If \(d\) denotes the displayed bound, require
+\[
+ R\Psi(e/d)\le 1,\qquad \Psi(x)=\exp(x^2)-1-x^2 ,
+ \tag{13}
+\]
+where \(e\) is the vector error. In either situation codepoints
+may be chosen among the target means or zero.
+
+For the proof round \(1+{\rm KL}\) up to a dyadic \(h\). If
+\(h>k\) use zero, increasing the constant as needed. Otherwise use
+\(\lfloor k/h\rfloor\) independent draws under \(\theta\) to
+estimate the target mean. Their joint law has divergence at most
+\(k\) against draws under \(\eta\). In the Hilbert case the second
+moment of the error is at most the inverse draw count. In the cube
+case each error coordinate has tail bounded by
+\(2\exp(-\lfloor k/h\rfloor x^2/2)\) at \(x\), so integration
+and averaging give expected value at most \(1/2\) in (13) with
+a sufficiently large constant. Use the same radius of order
+$\sqrt{h/k}$ within the entire dyadic bin. Markov and the packing argument
+give the two claims after taking the union over bins. The sets
+in (13) are convex since \(\Psi\) is even and convex.
+
+\paragraph{Gaussian coding.} For standard Euclidean coordinates, a target
+normal law of mean \(x\) and independent variances \(v_i/k\) has
+divergence against the centered normal with variances \(w_i/k\)
+given by
+\[
+ \frac12\sum_i
+ \left[\frac{k x_i^2}{w_i}+\frac{v_i}{w_i}-1-\log(v_i/w_i)\right].
+ \tag{14}
+\]
+This follows by integrating the log density ratio. We will apply
+the same packing argument to linear images of these random vectors,
+using (14) before the map. It lets one record estimates at several
+ranks together for the cost of one code.

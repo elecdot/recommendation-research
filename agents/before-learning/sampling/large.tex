@@ -1,0 +1,127 @@
+\section{The part with large probability ratios}\label{sec:large}
+
+Let \(w_t=\sqrt k\, A\sum_{g\ge1}\delta_g/b\), in the original
+row coordinates. We record two approximations with different
+purposes. For the first error \(e_t^{(4)}\) and the second error
+\(e_t^{(2)}\) we prove
+\[
+ \sum_t\mathbb E\, R\Psi(c_2 e_t^{(4)})\le C L,\qquad
+ \sum_t\mathbb E\, R(e_t^{(2)})^2\le C L                      \tag{18}
+\]
+for some absolute \(c_2>0\). In both cases the conditional log size
+is \(O(k)\). If \(m=0\) record zero.
+
+\subsection{Exponential excess above quadratic order}
+
+Use the original columns of \(A\) with prior \(\rho\), target
+\(\theta=\sum_{g\ge1}\delta_g/m\) and criterion (13).
+Since \(\delta_{g,e}/\rho_e\le 2^{g+1}\) on its support,
+\[
+ m\,{\rm KL}(\theta\Vert\rho)
+ \le C B + m\log(1/m).
+\]
+Multiply the chosen approximation by \(\sqrt k\,m/b\). Before
+rounding this multiplier the error obeys (13) at a scale with
+square at most
+\[
+ C\frac{m^2}{b^2}(1+{\rm KL}(\theta\Vert\rho))
+ \le C m(1+\log(1/m)).
+\]
+The multiplier is at most \(C\sqrt k\), since \(m\le1\) and
+\(m\le C B\). Round it to a grid of spacing \(2^{-t}\) with log
+size \(O(k)\). The extra pointwise error is at most \(2^{-t}\).
+The scale above is bounded by an absolute constant and its fourth
+power is \(O(m)\). Use convexity to separate the rounding error
+and \(\Psi(a x)\le a^4\Psi(x)\) for \(0\le a\le1\), from its
+power series. This yields \(R\Psi(c_2 e_t^{(4)})\le C(m+4^{-t})\)
+and the first half of (18) by (6). Using the exponential \emph{without}
+subtracting its quadratic term here would leave the potentially
+nonsummable cost \(m\log(1/m)\).
+
+\subsection{The quadratic estimate}
+
+Work in the weighted Euclidean output coordinates (multiply by
+\(\sqrt R\)). For each \(g\ge1\) split \(\widetilde T_t x_g\) into the
+singular blocks
+\[
+ \ell\le t-4g,\qquad t-4g<\ell\le t+4g,\qquad \ell>t+4g.
+\]
+We control the \emph{sum} over groups, including the factor
+\(\sqrt k\) throughout.
+
+\paragraph{High blocks.} Omit them. For group \(g\) the norm of this error
+is at most
+\(C 2^{-3g/2}\sqrt{k_{t+4g}}s_{t,k_{t+4g}+1}\) by (15).
+Its squared norm summed over \(t\) in expectation is at most
+\(C 2^{-3g} L\) by (10). Sum over \(g\) by the triangle inequality
+in the Hilbert space including levels and outcomes.
+
+\paragraph{Low blocks.} For all low pairs \((g,\ell)\) together, use
+independent Gaussian coordinates centered on \(x_g\) restricted
+to block \(\ell\), with variances \(2^{\ell-t}/k\).
+The centered prior has variances \(2^{6g}/k\) on these same
+coordinates. In (14) the mean cost is bounded by
+\(C k\sum_{g\ge1}2^{-5g}\), and the variance cost by
+\[
+ C \sum_{g\ge1}\sum_{0\le\ell\le t-4g}
+           2^\ell(6g+t-\ell)\le C k .
+\]
+Map these coordinates to the sum of the low parts through the
+weighted matrix, including the \(\sqrt k\) factor. By independence
+the expected squared error is
+\[
+ \sum_{g\ge1}\sum_{0\le\ell\le t-4g}2^{\ell-t} W_{t,\ell}.
+\]
+Markov and packing give a deterministic approximation with squared
+error at most a constant times this second moment. Its sum over \(t\) in expectation
+is \(O(L)\) by (10) and \(\sum_{g\ge1}\sum_{j\ge4g}2^{-j}<\infty\).
+
+\paragraph{Middle blocks.} For each column \(e\) and positive integer \(g\)
+project \(\operatorname{diag}(\sqrt R)A_{\cdot e}\) orthogonally
+onto the middle \emph{left} singular subspace for \(g\), and denote
+the projected vector by \(h_{ge}\) and its length by \(d_{ge}\le1\).
+The mass
+\[
+ J_t=\sum_{g\ge1}2^{-g}\sum_e\rho_e d_{ge}^2
+     =\sum_{g\ge1}2^{-g}\sum_{t-4g<\ell\le t+4g} W_{t,\ell}
+\]
+satisfies \(\sum_t\mathbb E J_t\le C L\). The equality follows
+by taking the squared Frobenius norm of the corresponding projection
+of \(\widetilde T_t\). The bound follows from (10) and
+\(\sum_{g\ge1}g2^{-g}<\infty\).
+
+Set \(S=\sum_{g\ge1,e}\delta_{g,e}d_{ge}\le m\).
+If \(S=0\) the middle sum is zero. Otherwise apply (12) to the
+unit vectors \(h_{ge}/d_{ge}\) with prior and target
+\[
+ \eta_{ge}=2^{-g}\rho_e d_{ge}^2/J_t,\qquad
+ \theta_{ge}=\delta_{g,e}d_{ge}/S
+\]
+on nonzero entries. The middle contribution is the target mean
+times \(\sqrt k S/b\).
+One may restrict \(g\) to the finitely many bins occurring under
+the descendants of the given parent and renormalize the prior.
+This can only decrease the divergence. In the following bound
+use the unrestricted \(J_t\).
+Writing \(\kappa={\rm KL}(\theta\Vert\eta)\), we have
+\[
+ S\kappa\le C B + S\log_+(J_t/S).
+\]
+Indeed expanding the logarithm adds the terms
+\(\log(\delta_{g,e}/\rho_e)\), \(g\log2\),
+\(\log(1/d_{ge})\) and \(\log(J_t/S)\).
+The first two cost \(O(B)\) by (15), and the third costs
+\(O(m)\) since \(d\log(1/d)\le1\).
+Round the multiplier as in Section~6.1. The squared error of the code is
+bounded by
+\[
+ C\frac{S^2}{b^2}(1+\kappa)+C4^{-t}
+ \le C(B+J_t+4^{-t}),
+\]
+using \(S\le C B\), \(b^2\ge B\) and
+\(S\log_+(J_t/S)\le J_t\).
+The multiplier is rounded on a grid of log size \(O(k)\) and
+the list of approximants also has log size \(O(k)\). This
+completes the quadratic bound after summing (6) and the estimate
+for \(J_t\). Divide by \(\sqrt R\) on its support to return to the
+original coordinates. This proves (18).

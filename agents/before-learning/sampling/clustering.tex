@@ -1,0 +1,301 @@
+\section{When only agreement of labels matters}\label{sec:clustering}
+
+The alphabet cost has a structural exception. On a complete signed
+graph a disagreement is a positive pair separated by the partition
+or a negative pair left together. Allow any number of groups up to
+a chosen cap $q$, including unused labels. The entry of the table
+may depend on whether two labels coincide. It treats all names
+of the labels identically.
+
+\begin{theorem}[All cluster counts at once]\label{th:curve}
+Let $A$ be symmetric, with zero diagonal and $|A_{ij}|\le1$.
+Set
+\[
+     V_q(A)=\frac1{n^2}\max_{\pi:[n]\to[q]}
+           \sum_{i,j} A_{ij}\one\{\pi_i=\pi_j\}.
+\]
+On a uniform subset $S$ of size $s$ use denominator $s^2$.
+Then
+\[
+     \E\max_{1\le q\le n}|V_q(A[S])-V_q(A)|
+                       \le C\sqrt{1/s-1/n}.
+\]
+Thus $O(\eps^{-2})$ sampled vertices and $O(\eps^{-4})$ sign
+queries suffice for simultaneous additive error $\eps n^2$ in the
+minimum disagreement counts for all cluster caps on a signed graph.
+For every cap $q\ge2$ on its own, the sign-query order is
+$\Theta(\min(n^2,\eps^{-4}))$, even under adaptive inspection,
+for small $\eps$ and large $n$.
+\end{theorem}
+
+The upper bound here uses the same sample at every cap. It allows
+each vertex to use any label and does not constrain group sizes.
+The normalized score counts all pairs, with no division by a
+chosen group's size. Estimating this entire cost curve does not
+supply a partition on the full set of vertices.
+
+\subsection{A dimension-free bound for disjoint label supports}
+
+For a matrix $A_{ij}\in[-1,1]$, a probability $\nu$ on its columns,
+and $\sum_b |u_{jb}|\le1$ for each $j$, put
+\[
+           f_i(u)=\max_{b\le q}\sum_j \nu_j A_{ij} u_{jb}.
+\]
+The same matrix acts on every label. We claim
+\[\tag{24}
+   \E\sup_{q,u}\sum_i c_i\xi_i f_i(u)\le C\|c\|_2
+\]
+with no dependence on the largest finite number of labels.
+We use the notation and the constructions of Sections~2--7,
+spelling out all changes to the error estimates.
+
+Order labels by decreasing mass $\sum_j\nu_j|u_{jb}|$, which does
+not change the maximum. Group indices $k,\ldots,2k-1$ for dyadic
+$k\ge1$ into a band, truncating the last one if needed.
+In a band each label has mass at most $a=1/k$. Enlarge the domain
+by allowing independent choices in each band, keeping its per-column
+constraint and this mass bound. For one band of any fixed count
+at most $k$ we prove width $O(\sqrt a\log^{3/2}(4k+2))$
+when $\|c\|_2=1$.
+
+Represent each column by a probability on positive and negative
+copies of the labels and a dummy with score zero. A row label $b$
+sees nonzero coefficients only on the two copies of $b$, with
+signs $A_{ij}$ and $-A_{ij}$. Keep the total of the two masses
+per label bounded by $a$. This is a compact convex restriction
+of (1) closed under conditional averaging.
+
+\paragraph{A conditional entropy charge.}
+Use the minimization in (4). Write $L=\log(4k+2)$.
+All entropies of the label choices conditional on a given vertex
+are bounded by constant multiples of $L$.
+Write $K=k_t=2^t$ to distinguish the sampling scale from the
+band index. Only levels $K\ge kL$ need replacements. Earlier
+levels in (4) cost $O(a\sqrt{kL})$ by the bound $a$ on the
+scores and $2a$ on the gaps. Apply the same local comparison at
+each later level, with the same absorption. The base term and
+the integrated excess tails in the sign-sum argument cost $O(a)$
+since all relevant $H$-norms are at most $2a$.
+
+Use $R,\rho,\gamma,B_t,b_t$ as in Section~2.2.
+Write $P_{tb}=\sum_i R_{ib}$ for the current probability of the
+winning row label $b$, and $B_{tb}$ for its two copies' contribution
+to $B_t$ using the nonnegative summands
+$\gamma_e\log(\gamma_e/\rho_e)-\gamma_e+\rho_e$. Then
+\[\tag{25}
+                 \sum_t\E\sum_b P_{tb} B_{tb}\le C a L^2 .
+\]
+Indeed on any parent atom the conditional expected sum of all
+future $B_{tb}$ including this level is at most $C a L$.
+Telescope the convex quantity
+$\sum_{e=(j,b,\pm)}\rho_e\log(\rho_e/\nu_j)$.
+It lies between $-CaL$ and zero since at mass $m\le a$ the
+lower bound is $m\log(m/2)$. As in (6) each entropy change is
+charged at most twice. For each threshold on $P_{tb}$ charge
+the contributions with $P_{tb}$ above the threshold to its
+first crossing, using this conditional future bound.
+Integration gives $C a L\sum_b\E\max_t P_{tb}$.
+The nonnegative bounded martingale $P_{tb}$ has crossing
+probability at most $\min(1,P_{0b}/x)$ at $x>0$, by stopping.
+Integrating and summing over initial probabilities gives
+$\sum_b\E\max_tP_{tb}\le1+\log k$, proving (25).
+
+\paragraph{Moving spectra.}
+The full squared Frobenius norm in (10) is at most $a$.
+Both sums there now have bound $C a L^2$.
+Indeed the squared norm of row $(i,b)$ in (11) is at most $aR_{ib}$
+and that of column $(j,b,\pm)$ at most $P_{tb}\rho_{jb\pm}$.
+Choose block-diagonal singular truncations, breaking ties within
+the blocks, since there is no cross-label action.
+Block $b$ of the truncation has Frobenius norm at most
+$\sqrt{aP_{tb}}$. With root differences for the two probability
+vectors, the mixed term in that argument is therefore bounded by
+\[
+ \sum_b\sqrt{aP_{tb}}\,\|\Delta\sqrt{R_b}\|_2
+                          \|\Delta\sqrt{\rho_b}\|_2
+ \le \tfrac12a\sum_b\|\Delta\sqrt{R_b}\|_2^2+
+             \tfrac12\sum_b P_{tb}\|\Delta\sqrt{\rho_b}\|_2^2 .
+\]
+Each squared root difference is bounded by the corresponding
+nonnegative divergence term, also for unnormalized blocks.
+Apply (25) to the column terms, since each one-step expected
+drop is at most its two-step counterpart. This proves the new
+spectral bounds.
+
+\paragraph{Target for the codes.}
+At late levels it suffices to prove
+\[\tag{26}
+ \sum_{t:k_t\ge kL}\E R[\exp(c z_t^2/a)-1]\le C L^2 .
+\]
+Indeed (6) and the tilt argument for (5) would then give the
+claimed $\sqrt a L^{3/2}$ bound on this band.
+On flagged atoms $|z_t|\le2a$, so they cost $O(L)$.
+For group zero the right side of (16) becomes $C 2^{-j}a L^2$.
+In the proof of (17), each row variance is at most $a$.
+Divide the exponent's squared error and the variance budget by $a$.
+The resulting bound in (17) is $C_\eta 2^{\eta j}L^2$, with
+unchanged coding cost. The high and low blocks in Section~6.2,
+and $\sum_t\E J_t$, now cost $O(a L^2)$ by the same spectral sums.
+
+\paragraph{One allocation for two approximations.}
+Suppress $t$ on $P_b,B_b$ but retain $b_t$ for the recorded scale.
+Let $m_b$ be the sum of large-ratio positive increments on that
+label. Ignore labels of zero $P_bm_b$. If no labels remain, record
+zero. Otherwise $B_t>0$ and $m_b\le\min(a,CB_b)$.
+Use budget $K_b=\lceil K B_b/B_t\rceil$ on each remaining label,
+both for the exponential estimate and the middle ranks.
+Their sum is at most $K+k$. The codes below need the parent data
+and this integer allocation only. The budget vector and two
+multipliers per label rounded to a grid of spacing $1/K$ take log
+size $O(k\log(2K))=O(K)$ since $K\ge kL$ and both multipliers
+are at most $C\sqrt K$.
+
+First use the prior conditional on the column label, $\rho_e/r_b$
+where $r_b=\sum_{e\in b}\rho_e\le a$, and the target
+$\sum_{g\ge1}\delta_{g,e}/m_b$ on the same label.
+Its divergence satisfies $m_b\kappa_b\le C B_b+m_b\log(a/m_b)$
+by the same ratio expansion as in Section~6.1.
+Use (13) under the normalized row law of this label with multiplier
+$\sqrt K m_b/b_t$. Before rounding, the squared scale of the
+approximation error is at most
+\[
+ D_b^2=C\frac{K m_b^2(1+\kappa_b)}{K_b b_t^2}
+              \le C' m_b(1+\log(a/m_b)).
+\]
+Hence $D_b^2\le C a$ and $D_b^4/a^2\le C m_b/a$.
+Using the quartic contraction of $\Psi$ and averaging over labels,
+\[
+ R\Psi(c e_t^{(4)}/\sqrt a)
+             \le C a^{-1}\sum_b P_b B_b + C K^{-4}/a^2 .
+\]
+This sums to $O(L^2)$ in expectation by (25).
+
+For the middle ranks retain the global singular blocks and take
+the projected columns $h_{ge}$ of Section~6.2. For columns in
+label $b$ replace them by $\widetilde h_{ge}=h_{ge}/\sqrt{P_b}$
+with lengths $d_{ge}\le1$, since unprojected columns are supported
+only on this row label. Let
+\[
+ S_b=\sum_{g\ge1,e\in b}\delta_{g,e}d_{ge},\qquad
+ J_b=\sum_{g\ge1,e\in b}2^{-g}\rho_e d_{ge}^2 .
+\]
+Then $\sum_b P_b J_b\le J_t$ for the original $J_t$.
+When $S_b>0$ use (12) on normalized directions with prior
+$2^{-g}\rho_e d_{ge}^2/J_b$ and target $\delta_{g,e}d_{ge}/S_b$.
+The log expansion in Section~6.2 gives
+$S_b\kappa\le C B_b+S_b\log_+(J_b/S_b)\le C B_b+J_b$.
+When $S_b=0$ take zero. Using multiplier $\sqrt{K P_b}\,S_b/b_t$,
+the squared error in the weighted coordinates of this block is at most
+\[
+       C P_b\frac{S_b^2}{B_b}(1+\kappa)+C K^{-2}
+                      \le C'P_b(B_b+J_b)+C K^{-2}.
+\]
+Different labels occupy orthogonal blocks. Add their squared errors,
+then sum over levels in expectation to obtain $O(aL^2)$ by (25)
+and the bound for $J_t$, including the rounding cost
+$\sum_{K\ge kL} k/K^2=O(a)$ over powers of two.
+This completes the quadratic part. Apply Section~7 to
+$z_t/\sqrt a$, with both approximations recorded, to give (26).
+
+\paragraph{All band sizes and all cutoffs.}
+For fixed $k$, allow between one and $k$ labels in the band.
+At any fixed count, changing one Rademacher sign changes the
+supremum by at most $2a|c_i|$. Thus the expected maximum over
+counts adds at most $C a\sqrt{\log(2k)}$ by bounded differences
+and the exponential maximum inequality.
+For two function classes their pointwise maximum has width at
+most the sum of widths. Use
+$\max(x,y)=(x+y+|x-y|)/2$ and scalar contraction, which follows by
+averaging one sign at a time and using
+$\big||s|-|t|\big|\le|s-t|$ on the two maximizing choices.
+The class of maxima starting in band $k$ is contained in the
+maximum of the current band class and the class starting at $2k$
+augmented by the constant $-1/k$. The constant represents stopping
+at the current band, whose scores are at least $-1/k$. The later
+class contains zero, so including the constant adds at most
+$\E|\sum_i c_i\xi_i|/k\le1/k$ to its width.
+Iterate and sum the dyadic bounds to prove (24).
+The negative stopping option avoids clipping negative maxima to zero.
+
+\subsection{From width to costs}
+
+\begin{proof}[Proof of Theorem~\ref{th:curve}]
+For $s\le n\le2s$, put $w_i=1/n$ and
+$w'_i=\one_{\{i\in S\}}/s$. The maximum is unchanged upon
+replacing each label by a simplex vector and each agreement
+indicator by a dot product, by separate linearity.
+For $x_i\in w_i\Delta_q$, $y_i\in w'_i\Delta_q$, symmetry gives
+\[
+  |\langle y,Ay\rangle-\langle x,Ax\rangle|
+    =|\langle y+x,A(y-x)\rangle|
+    \le\frac2s\sum_i\|(A(y-x))_{i,:}\|_\infty .
+\]
+Compare the convex images under $A$ separately for each $q$.
+The support-function calculation bounds their objective discrepancy
+by $2n/s$ times
+\[
+        \sup_u\left|\sum_i(w'_i-w_i)
+                  \max_{b\le q}\frac1n\sum_j A_{ij} u_{jb}\right|,
+                       \quad \sum_b |u_{jb}|\le1 .
+\]
+Take the supremum over all $q$ here. The pairing argument of
+Section~1 and (24) give the bound. For $n>2s$, use nested
+subsets of sizes doubling from $s$ up to $n$, truncating the last
+step. The sum remains $O(s^{-1/2})=O(\sqrt{1/s-1/n})$.
+
+For a complete signed graph let $D_q$ be its minimum disagreement
+count divided by $n^2$. Then
+\[
+          D_q=|E^+|/n^2-V_q/2=(1-1/n)/4+V_1/4-V_q/2 .
+\]
+Thus the entire curve has the claimed expected error order.
+Use Markov's inequality and read the full input when $s$ reaches
+$n$. For the lower bound use the following reduction to the
+adaptive pair experiment of \cite[Theorem 3]{pair}. It is the only
+claim here that uses that companion theorem.
+
+\paragraph{Adaptive sign queries.}
+For even $n=2l$ put $q_0=\min(l,\lfloor\eps^{-2}\rfloor)$.
+The companion experiment has one sign $Y_{ij}$ for every unordered
+pair among $q_0$ base vertices. Under the null the signs are fair
+and independent. Under the alternative, conditional on independent
+standard normal variables $z_i$ truncated to $[-K,K]$, the signs
+are independent with means $a_0 z_i z_j/\sqrt{q_0}$.
+For each fixed $a_0>0$, $K$ can be chosen so that distinguishing
+with fixed positive advantage requires $\Omega_{a_0}(q_0^2)$
+distinct pair queries even adaptively.
+
+Use $l$ pairs of vertices with orientations $\pm1$, assigning the
+pairs as evenly as possible to $q_0$ groups of sizes $h_i$. The
+edge within a pair is positive. Between pairs $r,s$ in groups
+$i,j$ use the product of endpoint orientations times $Y_{ij}$,
+setting $Y_{ii}=1$. Every vertex has positive degree $l$.
+Write $W_q=n^2V_q/2$, $T=\sum_{i<j}A_{ij}=l$ and
+$M=\max_\sigma\sum_{i<j}A_{ij}\sigma_i\sigma_j$ over signs.
+For every $q\ge2$,
+\[
+                    (T+M)/2=W_2\le W_q\le M .
+\]
+For the last inequality choose a fair sign independently per cluster.
+There is no assertion that two clusters are always optimal.
+For a sign assignment put
+$v_r=(\sigma_{r,+}-\sigma_{r,-})/2$. Its quadratic score is
+\[
+         \sum_r \sigma_{r,+}\sigma_{r,-}
+              +4\sum_{r<s}Y_{i(r)i(s)} v_r v_s .
+\]
+The within-group terms are $O(l^2/q_0)$. The cross-group maximum
+occurs at endpoints of the box of group averages of $v_r$.
+Since $\sum_{i<j}h_i^2 h_j^2\le2l^4/q_0^2$, a union bound over
+$2^{q_0}$ endpoints gives $M\le C l^2/\sqrt{q_0}$ with high
+probability under the null. Under the alternative split each pair
+using $v_r=\sgn z_{i(r)}$. The first term cancels $T$ in $W_2$.
+The remaining excess has conditional mean at least
+$c a_0 l^2/\sqrt{q_0}$ with high probability by the law of large
+numbers for $|z_i|$ and $h_i\ge l/(2q_0)$, and conditional variance
+$O(l^4/q_0^2)$. Choose $a_0$ large enough for a gap greater than
+$2\eps n^2$, using $\eps\sqrt{q_0}\le1$. The total positive edge
+count is fixed. An odd extra vertex with prescribed edges changes
+cost by at most $n-1$, negligible on this scale. Only one base sign
+is needed per request, so the testing theorem proves necessity.
+\end{proof}

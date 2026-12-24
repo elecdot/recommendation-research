@@ -1,0 +1,83 @@
+\section{Consequences and variants}\label{sec:extensions}
+
+\paragraph{Free games.}
+In a product of \(r\) independent uniform question
+sets, answers from \([q_1],\ldots,[q_r]\), independently sample
+\(s\) questions for each player. With replacement, keep sample
+multiplicities. Without replacement, cap at that player's set
+size. The expected absolute value error is at most
+\(C r\log(2\prod_j q_j)/\sqrt s\). Replace one question law
+at a time, conditioning on all other sampled sets. For each
+choice of the other strategies the best response in the varying
+role is the mean of a maximum as in (1), with \(u=q_i\), columns
+given by the other question tuples, and \(v=\prod_{j\ne i}q_j\).
+Allowing all column distributions includes those from the other
+strategies. The change of the maximum is bounded by the supremum
+of the absolute difference of these means. Symmetrize as in Section~1
+or flip independent pairs for draws with replacement. To bound
+absolute signs one can add a column action of zero payoff in each
+block. This proves the result by telescoping, with no lower bound
+on question-space size. It gives squared logarithms in the sample
+size at inverse-square accuracy. Compare \cite[Theorem 6.1]{bcc} for an earlier polynomial sample
+bound. Section~\ref{sec:lower} gives the matching two-player
+lower bound in both inverse precision and alphabet logarithm
+when both answer counts equal $q$. The upper bound uses the
+induced optimum. It estimates the value without returning a
+complete strategy for unobserved questions.
+\paragraph{High probability.}
+For a uniform subset, bounded differences give an upper tail above
+the expectation in (2) of at most
+\(\exp[-s^2 x^2/(2r^2\min(s,n-s))]\) at distance \(x\) for
+\(s<n\). A transposition changes a fraction at most \(r/s\)
+of the tuples, with absolute changes at most two. Reveal the
+smaller of the sample and complement and couple completions
+for two possible next vertices by a transposition. Each Doob
+increment then has conditional range length at most \(2r/s\).
+For Bernoulli retention of expected size \(s\), conditional on
+the size the subset is uniform. To use the denominator \(s^r\)
+instead of the realized size to power \(r\), a relative size
+error \(O(\varepsilon/r)\) suffices. At constant success
+probability this costs \(O(r^2/\varepsilon^2)\) in expected
+size by the binomial variance, within the displayed order.
+
+\paragraph{Integral images.}
+For several simultaneous payoffs, (2)
+concerns fractional images. On \(m\) vertices, independent
+rounding preserves each expected payoff and displaces the
+vector by \(O(r\sqrt{\log(2d)/m})\) in some realization by
+bounded differences and a union bound. Another bound is
+\(O(r^2(d+1)/m)\), independent of \(q\). While there are at
+least \(d+1\) fractional rows, choose a two-entry transfer in
+each of \(d+1\) such rows. A nonzero linear combination kills
+all \(d\) first derivatives. Move to a random feasible endpoint
+of maximal displacement in one of the two directions with
+probabilities preserving the current mean. Each move removes
+a positive entry, so there are finitely many steps. The expected
+sum of squared Euclidean displacements is at most \(m\) by the
+martingale square identity. For one step \(\Delta\), the
+second-order Taylor remainder per payoff is at most
+\(\binom r2(\sum_i\|\Delta_i\|_1/m)^2
+\le 2\binom r2(d+1)\|\Delta\|_2^2/m^2\), by differentiating
+along a segment of simplex rows. Thus some path has the stated
+total displacement after rounding the last at most \(d\) rows
+arbitrarily. For fixed \(d\), this also preserves the order of
+(2) with a polynomial arity factor, since
+\(1/s\le\sqrt{2(1/s-1/n)}\) for \(s<n\). At \(s=n\) match
+directly. No arbitrary quotas or side constraints are imposed.
+
+\paragraph{Convex losses.}
+The proof of (1) also applies to
+\(f_i(z)=\phi_i((Tz)_{i,\cdot})\) when \(\phi_i\) is convex
+and 1-Lipschitz in the maximum norm on all of \(\mathbb R^u\).
+Subtract \(\phi_i(0)\) first, which does not change the expected
+supremum. At the terminal score choose a supporting affine
+minorant. Its slope has \(\ell_1\) norm at most one, so represent
+it as a probability distribution \(Y_i\) on the \(2u\) signed
+coordinates, and double the score rows accordingly. Also carry
+the conditional mean of the affine intercept, adding it to
+\(P_{p_t}TM_t\) in Section~2.1. Each conditional affine function is
+still a minorant. The intercept is a martingale and cancels
+from the conditional product identity. In each comparison of
+the two scores use the same minorant at both points, so its
+intercept cancels there too. This is the only change to the
+proof besides using \(2u\) in the entropy.
