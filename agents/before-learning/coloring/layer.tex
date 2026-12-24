@@ -1,0 +1,85 @@
+\section{The lower bound at moderately small distances}\label{sec:layer}
+
+Take $\lceil k\log k\rceil\le M\le k^5$,
+$a_0=1/100$ and
+\[
+           p=a_0 k\log k/M,\qquad W=\lceil Mt/k\rceil.
+\]
+Draw a random graph $H$ on the $M$ groups, independently
+including each edge with probability $p$. Join rows of two
+groups by all possible edges exactly when their groups are
+adjacent in $H$. There are no edges within a group. Add the
+anchors and list edges of Section~\ref{sec:lists}.
+Thus $Mt\le n_0=Mt+kW\le3Mt$.
+
+\paragraph{The planted experiment.}
+With probability $1-o(1)$ every prefix class is requested by
+at most $2M/q$ groups, by a binomial upper tail bound. Conditional
+on these requests, use a common color within each group. Consider
+the groups in fixed order. At each step reveal only the edges of
+$H$ from the current group to earlier groups and use any first
+available color of the prescribed prefix. Among its $d$ colors,
+let $a_c$ be the past number of groups colored $c$. Given the
+past the availability events are independent across these colors
+and have probabilities $(1-p)^{a_c}$. The expected number available
+is at least
+\[
+ d(1-p)^{2M/(qd)}
+    \ \ge\ \frac{k}{2q}\exp(-8pM/k)\ \ge\ k^{0.6}
+\]
+for large $k$, by convexity, $d\ge k/(2q)$ and $p\le 1/2$.
+Failure at any step thus has probability at most
+$M\exp(-k^{0.6})=o(1)$. The anchors can use their named colors.
+
+\paragraph{A property of the group graph.}
+Let $L=100\log k/p$. With probability $1-o(1)$, every set of
+$u\ge L$ groups spans at least $pu^2/8$ edges. Indeed for a
+fixed set the chance of failing is at most
+$\exp(-pu^2/32)$ for large $u$ by the binomial lower tail.
+This is summable after multiplying by $(eM/u)^u$, since
+$M/u\le a_0 k/100$. On this event, for any $0\le v_i\le b'$,
+$b'>0$, with $z=\sum_i v_i\ge 2 b' L$,
+\setcounter{equation}{8}
+\begin{equation}\label{eq:weighted}
+            \sum_{\{i,j\}\in E(H)} v_i v_j\ \ge\ p z^2/32.
+\end{equation}
+Indeed on transferring mass between two coordinates, keeping
+their sum fixed, the left side is a concave quadratic or linear.
+Move to an endpoint without increasing it until all but at most
+one coordinate are zero or $b'$. There are at least $z/(2b')$
+full coordinates. Apply the set bound on them.
+
+\paragraph{The independent experiment.}
+Work on the events above and in Lemma~\ref{lem:rows}. Suppose an
+optimum coloring has cost
+\[
+              E<\beta p M^2 t^2/k,\qquad \beta=10^{-8}.
+\]
+Use the common colors on twin classes. The number $B$ of missing
+colors on the anchors is at most $E/W^2\le\beta p k$.
+Discard from the count all rows violating the representative
+anchor condition of Section~\ref{sec:lists}, at most
+$E/W\le\beta p Mt$ rows.
+
+For each actual color $c$ put $v_{ic}$ equal to the number of
+remaining rows in group $i$ with color $c$, divided by $t$.
+If $c$ is represented on the anchors then $v_{ic}\le\alpha$,
+independently of which anchor is its representative. Otherwise
+use $v_{ic}\le1$. Call this cap $b_c$ and write $z_c=\sum_i v_{ic}$.
+The total mass of colors with $z_c<2b_c L$ is at most
+\[
+               2L(k\alpha+B)\le (200/a_0)(\alpha+\beta)M<M/4 .
+\]
+The remaining colors have mass at least $M/2$. By
+\eqref{eq:weighted} and Cauchy--Schwarz their contribution alone is
+at least $p t^2 M^2/(128 k)$, a contradiction.
+
+Consequently with probability $1-o(1)$ the planted graph is
+$k$-colorable, and with probability $1-o(1)$ the independent
+graph has distance at least
+\begin{equation}\label{eq:medium}
+        \beta p M^2 t^2/(k n_0^2)\ \ge\ c_2\log k/M .
+\end{equation}
+The use of $M\le k^5$ permits the uniform small-sample assertion
+of Lemma~\ref{lem:hidden}. Taking $M$ arbitrarily large at fixed
+$k$ would invalidate that argument.

@@ -1,0 +1,126 @@
+\appendix
+\section{Canonical samples at every population size}\label{sec:finite}
+
+For the canonical question one can include the population cap even
+on smaller graphs. This supplement proves a one-sided lower bound.
+The proof of indistinguishability in Sections~\ref{sec:lists}--6
+continues to give the two-sided result for the large populations
+in Theorem~\ref{th:main}.
+
+\begin{theorem}\label{th:finite}
+For an absolute $c'>0$, $k\ge2$, $0<\eps\le c'/k$ and every $n$
+for which a far graph exists, the optimal one-sided number of vertices,
+at this $n$, has order
+\[
+                   \min\{n,\log^2(2k)/\eps\}.
+\]
+This includes adaptive choice of names under the access rule of
+Section~\ref{sec:main}.
+\end{theorem}
+
+A one-sided test must accept a colorable induced graph with
+probability one. Every such observation extends to a properly
+colorable input of the same order by adding isolated vertices.
+For an adaptive algorithm this argument holds for almost every
+random seed simultaneously on the finitely many positive inputs.
+Under a hidden uniform name permutation, the induced graph it sees
+has the same colorability as a uniform sample, padding the
+observations if it stops early. It thus suffices to exhibit a
+far graph with a high probability of a colorable sample.
+
+For $n\ge B k\log^2 k$, with $B$ sufficiently large, apply
+Theorem~\ref{th:main} at distance
+\[
+                 \eps'=\max\{\eps,A\log^2(2k)/n\}\le c/k .
+\]
+Hardness for this more restrictive promise gives the claimed
+lower bound. The upper bound holds by sampling as before or
+reading the entire graph. Below assume $k$ is sufficiently large.
+The finitely many smaller $k$ and $n<B k\log^2 k$ can be
+covered by decreasing the lower-bound constant, since a
+nonempty promise requires at least one inspection.
+
+\subsection{When a group can be sampled heavily}
+
+Fix $M=\lceil 8 B k\log k\rceil$ and suppose
+$6M/\alpha\le n<B k\log^2 k$, with $\alpha$ from
+Section~\ref{sec:lists}. Use the graph of
+Section~\ref{sec:layer} with $t=\lfloor n/(3M)\rfloor$
+and pad to $n$ with isolated vertices. Thus
+$2/\alpha\le t\le(\log k)/24$ and $n/3\le n_0\le n$.
+Replace the random lists by deterministic ones. Give each of the
+$k$ colors a pattern of $d=\lfloor\alpha t\rfloor$ distinct
+positions from $[t]$, distributing the colors as evenly as possible
+over the $J=\binom td\le 2^t\le k^{1/4}$ patterns.
+Row $j$ allows the colors whose pattern contains $j$.
+Each color serves at most $\alpha t$ rows per group. This is the
+only list property used in the far-case proof of
+Section~\ref{sec:layer}. Thus the padded graph has distance at least
+$c_2\log k/(9M)\ge c'/k$ with probability $1-o(1)$, choosing
+$c'$ small enough.
+
+Sample at most $\alpha n_0/8$ vertices. Given the numbers
+$s_i$ of rows drawn in each group, the sets of sampled positions
+are independent uniform subsets of the indicated sizes.
+In each group take a random permutation of the $t$ positions
+with sampled positions first, uniformly ordering both parts.
+Given the counts alone these permutations are independent uniform
+permutations. In group $i$ divide the first $s_i$ positions of the
+permutation into successive pieces of size $d$, the last possibly
+shorter. Extend the last piece to size $d$ by continuing cyclically.
+Use the extended pattern to select a color for the original
+piece only. Any positions borrowed to complete it receive no
+additional assignment. Distinct starts give distinct
+patterns in the same group because $d<t$. The total piece count is
+at most
+\[
+           M+\sum_i s_i/d\le M+\alpha(3Mt)/(8d)\le2M .
+\]
+Any fixed pattern is requested in each group at most once, with
+probability the group's piece count divided by $J$, by permutation
+symmetry. Hence except with probability $o(1)$ every pattern
+occurs at most $4M/J$ times, by a binomial-type upper tail
+bound on independent indicators.
+
+Condition on these patterns and color groups in order as before.
+Give each sampled piece one color of its pattern. When exposing
+fresh edges to previous groups, for a fixed pattern each earlier
+group has used at most one of its colors. Thus availability events
+within this pattern are independent. There are $b\ge k/(2J)$
+colors for it and the expected number available is at least
+\[
+              b(1-p)^{4M/(Jb)}
+             \ge (k/(2J))\exp(-16pM/k)\ge k^{1/2}
+\]
+for large $k$. All pieces in the group can be checked against
+previous groups simultaneously. Their availability events can be
+dependent across patterns, so take a union bound, without
+conditioning on other pieces' success in that group.
+There are at most $2M$ pieces. Any sampled anchors can receive
+their named colors. Thus the sample is colorable with probability
+$1-o(1)$ over all randomness. Averaging gives a fixed far graph
+with this property for a small absolute multiple of $n$ vertices.
+
+\subsection{Smaller samples and graphs}
+
+For $2k\le n<6M/\alpha$, take an absolute $B'$ with
+$n\le B' k\log k$ and let $D=100 B'$, increasing it to at least
+100. Use the random graph with edge probability $1-q$ for
+$q=k^{-Dk/n}\le e^{-100}$. Any fixed assignment has at least
+$u\ge n^2/(4k)$ same-color pairs by Cauchy--Schwarz. The probability
+of seeing fewer than half of them as edges is bounded by
+\[
+           2^u q^{u/2}\le q^{u/4}
+             \le \exp(-D n\log k/16).
+\]
+Union over $k^n$ assignments gives distance at least $1/(8k)$
+with probability $1-o(1)$. In a uniform sample of
+$\lfloor n/(2D)\rfloor$ vertices, greedy coloring as in
+Section~\ref{sec:layer} has at least
+$k q^{n/(2Dk)}=\sqrt k$ available colors in conditional
+expectation at each step. The probability of any failure is at
+most $n\exp(-\sqrt k)$. Again use averaging.
+
+For $n<2k$ the complete graph is far whenever any graph is far,
+and every sample of size at most $k$ is colorable. This finishes
+the proof.

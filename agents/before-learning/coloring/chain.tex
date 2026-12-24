@@ -1,0 +1,288 @@
+\section{One information budget for local losses}\label{sec:upper}
+
+Use natural logarithms. All constants in this section are absolute
+unless a dependence is indicated. We prove a bound for any symmetric
+table
+\[
+ K((i,a),(j,b))\in[0,1],\qquad K((i,a),(i,b))=0,
+\]
+on vertices and $k$ labels. Define
+\[
+ D_m=\min_{a_1,\ldots,a_m}\frac{1}{m^2}
+           \sum_{i,j=1}^m K((i,a_i),(j,a_j)).
+\]
+For a graph take $K$ to be one half the indicator of an edge
+and equal labels. Thus $D_m=D_k(G)$ with $m$ vertices. The
+notation $D_s$ below refers to the same optimum after restriction
+to a uniform subset of $s$ vertices. Put $Q=\log(2k)$.
+
+\begin{proposition}\label{prop:cap}
+For $0<\eps\le1$ and any fixed $0<\xi<1$,
+\[
+ \E\big| \min(D_s,\eps)-\min(D_n,\eps)\big|\le \xi\eps
+ \quad\text{if}\quad
+ s=\min\big\{n,\lceil C_\xi Q^2/\eps\rceil\big\}.
+\]
+\end{proposition}
+If the graph is far and the sample accepts, the absolute
+difference equals $\eps$. This proves the canonical upper bound
+by taking $\xi=1/3$. Under the tolerant promise, use the midpoint
+of $\lambda\eps$ and $\eps$ as threshold and take
+$\xi=(1-\lambda)/6$.
+
+\subsection{Interpolating between two populations}
+
+Fix a parent with $m$ vertices. Let $u$ be uniform there and
+$u'$ uniform on a random subset of size $l$ with $m/2\le l\le m$.
+Interpolate the weights by $w=(1-t)u+t u'$ for $0\le t<1$ and
+write $\eta=1-t$. For any labeling let $x$ put mass $w_i$ at
+$(i,a_i)$. Set
+\[
+ \theta=\E_{H,H'\sim x}K(H,H'),\qquad
+ p_{ia}=\E_{H\sim x}K((i,a),H),\qquad f_i=\min_a p_{ia},
+\]
+where the two draws for $\theta$ are independent.
+At an optimal labeling $p_{i,a_i}=f_i$ because changing just
+one label changes the loss by $2w_i(p_{ia}-p_{i,a_i})$.
+Therefore $\sum_i w_i f_i=\theta$.
+
+The optimum of $\theta$ capped at $\eps$ is the minimum of
+finitely many quadratics and the constant $\eps$. It is
+absolutely continuous, with derivative almost everywhere
+either zero or $2\langle u'-u,f\rangle$ for an optimizer with
+$\theta\le\eps$. Continuity suffices at $t=1$. Take the supremum
+over all labels and all probability weights
+$\eta/m\le w_i\le2/m$ satisfying the best response equalities
+and $\theta\le\eps$. This class $\mathcal F$ of vectors $f$ is
+fixed before the subset is drawn. Every member satisfies
+\[
+             \frac1m\sum_i f_i\le\eps/\eta .                 \tag{1}
+\]
+If the class is empty the derivative vanishes.
+
+For independent fair signs $X=(X_i)_{i\le m}$ it suffices to
+bound
+\[
+             \E\sup_{f\in\mathcal F}\frac1m\sum_i X_i f_i.   \tag{2}
+\]
+In detail, Jensen replaces $u$ by an independent copy of $u'$ in
+the expectation of the absolute supremum. Given the intersection
+and union of the two samples, pair the remaining vertices uniformly
+and orient each pair by an independent fair sign. This has the
+conditional law of the split by symmetry. Each of the two fixed
+lists of endpoints gives a signed sum. Add independent mean-zero
+signs at unused vertices and apply Jensen, using $m/l\le2$.
+The expected absolute supremum on a full list is bounded by twice
+(2) plus $\sqrt{\eps/(\eta m)}$, by subtracting any fixed member,
+using symmetry and bounding its own absolute sum by (1) and
+$f_i^2\le f_i$. Consequently the expected absolute derivative is
+bounded by a constant times (2) plus $C\sqrt{\eps/(\eta m)}$.
+
+\subsection{An auxiliary experiment}
+
+For each sign realization select an attaining $f=f(X)$ in (2),
+with its weights and labels. The class is compact, and only
+finitely many targets are used. Conditional on $X$, let
+$Z_1,Z_2,\ldots$ be independent draws from the corresponding $x$.
+A draw has divergence at most $Q$ to the uniform law on the $mk$
+vertex--label pairs, by $w_i\le2/m$. These observations are used
+only for the proof.
+
+At any row $i$ with true value $z=f_i$, estimate every $p_{ia}$
+from the same $b$ draws and take the minimum $T$. Then
+\begin{equation}\tag{2a}\label{eq:mse}
+                   \E[(T-z)^2\mid X]\le C Q z/b .
+\end{equation}
+Indeed the positive error is bounded by that at one true minimizing
+action, with mean squared error at most $z/b$. If $z=0$ its samples
+vanish almost surely. Otherwise for $0<v\le z$ the lower tail is
+at most $k\exp(-b v^2/(2z))$. For an action of mean $p\ge z$,
+the bounded nonnegative lower tail bound at $z-v$ has exponent
+$b(p-z+v)^2/(2p)$, increasing in $p\ge z$. This follows by the
+Bernoulli exponential moment bound for variables in $[0,1]$.
+Integrate the smaller of one and the union bound for the squared
+shortfall to obtain \eqref{eq:mse}. In particular there is no
+additive term when the optimal local loss vanishes.
+
+For $b$ a multiple of three, replace $T$ by the median of three
+independent estimates on equal thirds. It still satisfies
+\eqref{eq:mse}, and two independent failures are required for
+\[
+      \Pr\{|T-z|\ge v\mid X\}\le
+                 C\min\{1,(Qz/(b v^2))^2\},\qquad v>0.       \tag{3}
+\]
+We now arrange to pay for estimating each row chiefly at its
+own loss scale.
+
+\subsection{Resampling the target at geometric scales}
+
+The next lemma concerns arbitrary finite variables. It lets us
+sum over scales without paying for their number.
+
+\begin{lemma}[Information over a backwards chain]\label{lem:chain}
+Suppose observations $Z^b=(Z_1,\ldots,Z_b)$ are conditionally
+i.i.d.\ given $X$, with the expected divergence of a single
+conditional law to a common prior at most $D$. Take
+$b_j=b_0 64^j$ for $j=0,\ldots,J$. There are channels
+\[
+ X=G_{J+1}\longrightarrow G_J\longrightarrow\cdots
+               \longrightarrow G_0\longrightarrow G_{-1}=\text{constant}
+\]
+such that each pair $(G_{j+1},G_j)$ has the law of
+$(G_{j+1}, Z^{b_j})$, where the observations on the right are
+independent of the entire chain given $X$. Moreover, for
+$k_j=I(X;G_j)$,
+\[
+                         \sum_{j=0}^J k_j/b_j\le (128/63)D . \tag{4}
+\]
+\end{lemma}
+\begin{proof}
+Start at $X$. Given $G_{j+1}$ draw an independent $X'$ from
+the posterior law of $X$ given $G_{j+1}$. From this one resampled
+target generate $b_j$ independent observations to form $G_j$.
+The law of the required posterior is determined at this step by
+the channels already constructed. This gives the asserted pair
+laws. The pair $(X,G_j)$ can have a different law from
+$(X,Z^{b_j})$.
+
+For a fresh sequence of observations as in the lemma, put
+\[
+ U_j(b)=I(X;Z^b\mid G_j)/b.
+\]
+These numbers are in $[0,D]$ by comparison to the product
+prior. They are nonincreasing with $j$ by data processing, since
+$bU_j(b)=I(X;Z^b)-I(G_j;Z^b)$.
+They are also nonincreasing with $b$, since
+\[
+       U_j(b)=H(Z^b\mid G_j)/b-H(Z_1\mid X)
+\]
+and the increments of the first entropy in the numerator are
+nonincreasing by exchangeability and conditioning. By the
+Markov property,
+\[
+ \begin{aligned}
+ k_j
+ &\le I(G_{j+1};G_j)=I(G_{j+1};Z^{b_j})\\
+ &= I(G_{j-1};Z^{b_j})+
+          b_j\big(U_{j-1}(b_j)-U_{j+1}(b_j)\big)\\
+ &\le k_{j-1}+b_j\big(U_{j-1}(b_j)-U_{j+1}(b_j)\big).
+ \end{aligned}
+\]
+Divide by $b_j$ and sum. The differences telescope on each
+parity up to a favorable error because $b_{j+2}\ge b_j$.
+Their sum is at most $2D$. The preceding $k$ terms contribute
+at most $1/64$ of the left hand side. This proves (4).
+\end{proof}
+
+\subsection{Approximating each scale just far enough}
+
+For $j\ge0$ let $u_j=64^{-j}$, using $u_j$ here only for
+scalar levels. Let $\psi_j$ be the continuous piecewise linear
+function on $[0,1]$ equal to one at $u_j$ and zero at all the
+other levels and at zero, linear between adjacent levels.
+Set $g_j(z)=z\psi_j(z)$. Then $\sum_{j\ge0}g_j(z)=z$,
+$0\le g_j(z)\le64u_j$, and the tail beyond $J$ is at most
+$u_J$. Each $g_j$ is Lipschitz with a common absolute constant.
+
+Fix a multiple of three $b_0\ge Q$. Use Lemma~\ref{lem:chain}
+up to depth $J$ with the experiment above. Write
+$\bar f=\E m^{-1}\sum_i f_i$, and set
+$F_j=g_j(f)$ coordinatewise. We claim
+\[
+       \sum_{j=0}^J\E\|F_j-\E[F_j\mid G_j]\|_{1,m}
+             \le C\sqrt{Q/b_0}\,\bar f,                      \tag{5}
+\]
+where $\|v\|_{1,m}=m^{-1}\sum_i |v_i|$.
+
+For $t\ge j$ and a single coordinate, consider first the error of
+$g_j(T)$ using $b_t$ actual observations of the target.
+At $f_i=z$ its conditional mean absolute error is at most
+\[
+ e_{j,t}(z)=
+ \begin{cases}
+ C\sqrt{Q/b_0}\,8^{-(t-j)}\sqrt{z u_j}, &z\ge u_j/128,\\
+ C(Q/b_0)^2 64^{-2(t-j)} z^2/u_j, &z<u_j/128 .
+ \end{cases}                                                 \tag{6}
+\]
+Indeed for the first case apply \eqref{eq:mse} and the Lipschitz
+bound. For the second, positive output requires $T\ge u_j/64$.
+Use (3) and the bound $64u_j$ on the output.
+
+To use (6) on a resampling channel, write
+$d_{j,t}=\E\|F_j-\E[F_j\mid G_t]\|_{1,m}$.
+Then $d_{j,J+1}=0$ and
+\[
+            d_{j,t}\le 3d_{j,t+1}
+                 +2\E\frac1m\sum_i e_{j,t}(f_i).             \tag{7}
+\]
+For clarity, set $B=\E[F_j\mid G_{t+1}]$ and let $V$ be
+the estimate $g_j(T)$ made from $G_t$. Conditional expectation
+and the Markov property give $\E[B\mid G_t]=\E[F_j\mid G_t]$.
+The expected distance of $B$ to this conditional mean is at most
+twice its expected distance to $V$. To bound the latter distance,
+insert $F_j(X')$ from the resampled target. The pair
+$(X',G_{t+1})$ has the same distribution as $(X,G_{t+1})$, and
+the observations in $G_t$ are from $X'$. The two terms are
+therefore bounded by $d_{j,t+1}$ and the average in (7).
+One more use of the triangle inequality gives (7).
+
+The sum over $t-j$ converges since $3/8<1$. For each $z>0$
+one also has
+\[
+   \sum_{j:u_j\le128z}\sqrt{zu_j}
+      +\sum_{j:u_j>128z} z^2/u_j \le C z
+\]
+by geometric summation on the two sides of $z$.
+This proves (5), including zero coordinates.
+
+\subsection{Summing over scales and restrictions}
+
+For fair independent signs, binary relative entropy and
+subadditivity of entropy give
+$\E\|\E[X\mid G_j]\|_2^2\le2 I(X;G_j)=2k_j$ in the ordinary
+Euclidean norm. Write $\bar f_j=\E m^{-1}\sum_i g_j(f_i)$.
+Pair $\E[F_j\mid G_j]$ with $X$, condition on $G_j$ and apply
+Cauchy--Schwarz. Since $g_j^2\le64u_j g_j$,
+\[
+ \begin{aligned}
+ \frac1m\sum_{j=0}^J
+       \big|\E\langle X,\E[F_j\mid G_j]\rangle\big|
+ &\le \frac C{\sqrt m}\sum_j\sqrt{k_j u_j \bar f_j}\\
+ &\le C\sqrt{\frac{b_0 Q\bar f}{m}} .
+ \end{aligned}
+\]
+The last step uses $u_j=b_0/b_j$, (4) with $D=Q$ and
+$\sum_j\bar f_j\le\bar f$. All discarded terms cost at most
+the left side of (5) plus $u_J$ since each sign has magnitude one.
+Let $J\to\infty$. A separate finite chain at each depth suffices.
+We conclude that (2) is at most
+\[
+            C\sqrt{\frac{b_0 Q\eps}{m\eta}}+
+                C\sqrt{\frac{Q}{b_0}}\frac{\eps}{\eta}.       \tag{8}
+\]
+
+\begin{proof}[Proof of Proposition~\ref{prop:cap}]
+If $s=n$, the claim is immediate. Otherwise at each reduction
+choose $b_0$ by rounding $A_1 Q\sqrt{m/(s\eta)}$ up to a multiple
+of three, with $A_1\ge1$. The expected absolute derivative,
+including the fixed-member term, is at most
+\[
+          C\left(\sqrt{A_1} Q\sqrt{\frac{\eps}{s}}+
+            \frac{\eps}{\sqrt{A_1}}\right)
+                (s/m)^{1/4}\eta^{-3/4}.
+\]
+The singularity at the endpoint is integrable. Use a nested chain
+of uniform subsets at sizes obtained by doubling from $s$ to $n$,
+capping the final size at $n$ and thinning in reverse order.
+The final set is uniform and the sum of $(s/m)^{1/4}$ over
+the parent sizes is bounded by an absolute constant. The triangle
+inequality thus finishes the proof by taking $A_1$ sufficiently
+large depending on $\xi$, then taking $C_\xi$ sufficiently large
+depending on $A_1,\xi$.
+\end{proof}
+
+The proof also explains how the distinction between testing and
+estimation enters. Capping at a small loss permits the use of (1).
+Using (8) at a cap of order one gives a weaker dependence on
+absolute accuracy. We do not address optimal estimation of the
+uncapped loss to an arbitrary additive tolerance here.

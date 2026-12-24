@@ -1,0 +1,122 @@
+\section{Graph distributions with identical short observations}\label{sec:lists}
+
+We now prove necessity. The graphs in the two constructions have
+no lists or labels in their input. All restrictions on colors will
+be expressed by edges of ordinary graphs. We first describe a
+common experiment that produces the edges responsible for hiding
+information.
+
+\subsection{Groups of restrictions}
+
+For the moment let $k$ be sufficiently large. Use natural logarithms,
+put $b=\lfloor(\log_2 k)/4\rfloor$, $q=2^b$, and split the $k$
+named colors into $q$ classes of sizes differing by at most one.
+Index these classes by $\F_2^b$ and write $\pi(c)$ for the index
+of color $c$. Take constants
+\[
+ \alpha=10^{-7},\qquad \ell=40,\qquad t=\lceil A_0\log k\rceil
+\]
+with $A_0$ a sufficiently large absolute constant.
+There are $M\le k^5$ groups, each with $t$ row vertices.
+Row $j$ in group $i$ has a list
+\[
+            L_{ij}=\{c:F_j\pi(c)=Y_{ij}\},
+\]
+where $F_j:\F_2^b\to\F_2^\ell$ is linear. We choose the same
+sequence of maps in every group. Under the two experiments,
+\begin{itemize}
+\item in the independent experiment the right sides $Y_{ij}$
+      are independent uniform words in $\F_2^\ell$,
+\item in the planted experiment draw $Z_i$ independently and
+      uniformly from $\F_2^b$ and set $Y_{ij}=F_j Z_i$.
+\end{itemize}
+Thus in the planted experiment all the rows of group $i$ can use
+\emph{any one} of the colors in class $Z_i$.
+
+\begin{lemma}\label{lem:rows}
+There is an absolute $\gamma>0$ and a choice of the maps such
+that the laws of the revealed lists coincide for every prescribed
+set of at most $h=\lfloor\gamma\log k\rfloor$ rows per group.
+In the independent experiment, with probability $1-o(1)$, in
+every group each color is permitted on at most $\alpha t$ rows.
+\end{lemma}
+\begin{proof}
+For a fixed color and group the latter count is binomial with
+parameters $t,2^{-\ell}$. The chance of exceeding $\alpha t$ is
+at most $(e2^{-\ell}/\alpha)^{\alpha t}\le k^{-9}$ when $A_0$
+is sufficiently large. Union over at most $k^6$ choices.
+For the first assertion draw every matrix entry independently
+and uniformly. For a given $h$-subset of row indices, the stacked
+map fails to have full row rank with probability at most
+$2^{\ell h-b}$ by a union bound over nonzero combinations.
+Choose $\gamma$ so small, after fixing $A_0$, that
+$\binom th 2^{\ell h-b}=o(1)$. Indeed
+$\gamma\log(e(A_0+1)/\gamma)+\ell\gamma\log 2$ tends to zero.
+For example, $A_0=10^7$ and $\gamma=10^{-3}$ work.
+The exponent of $k^{-1}$ in the list tail is above $10.60$,
+and the positive exponent cost in the rank union bound
+is below $0.052$ against $1/4$.
+Fix a successful realization. Uniform input to each stacked map
+now gives a uniform vector of right sides, also on every smaller
+subset. Independence across groups completes the proof.
+\end{proof}
+
+\subsection{Encoding and hiding the lists}
+
+A vertex of integer weight $u$ represents $u$ independent twins
+with identical neighborhoods. Edges of a weighted graph become
+complete bipartite graphs between the corresponding twin classes.
+There is always an optimum monochromatic-edge count with all twins
+of each vertex assigned a common color. For fixed outside colors,
+all members of the class can take the same best response, since
+there are no edges inside. Do this to each class in turn starting
+at an optimum. An edge between two vertices of weights $u,v$ now
+costs $uv$ if monochromatic.
+
+Introduce a clique of $k$ anchors, all of weight $W$. Join a row
+to anchor $c$ precisely if $c\notin L_{ij}$. Row vertices have
+unit weight. If the anchors use all colors, name the colors by
+the anchors and the list restrictions hold in every proper coloring.
+An improper coloring can repeat colors on anchors. If $B$ colors
+are missing there, the clique alone costs at least $BW^2$, since
+$\binom a2\ge a-1$ for every positive multiplicity $a$. For each
+color used, choose one representative anchor. A row using this
+color while omitting the representative anchor's name from its
+list costs at least $W$ edges to that anchor.
+
+All further edges in the constructions are independent of
+the right sides and the hidden words. Let $n_0$ denote the
+population after expanding integer weights.
+
+\begin{lemma}[Indistinguishability]\label{lem:hidden}
+After uniformly permuting the names, for any algorithm inspecting
+at most $s\le c_1(n_0/t)\log k$ vertices, the total variation
+distance between transcript distributions in the two experiments
+is $o(1)$. This holds with any common further integer blowup and
+any additional isolated vertices before permuting names.
+\end{lemma}
+\begin{proof}
+Reveal inspected roles, including group and row indices, and
+the inspected rows' lists. One may also reveal the full random
+structure used to generate the further edges, indexed by roles
+and independent of the hidden name permutation. Even this enhanced
+inspection can be simulated from a uniform ordered sample of roles
+without replacement. Each newly requested name has a uniformly
+random remaining role, given the roles assigned so far. The
+inspection rule can use all the previous observations. Extend
+it arbitrarily off the promise and pad to $s$ queries.
+
+Each group accounts for at most $t/n_0$ of the population.
+The chance of more than $h$ sampled vertices in some row group
+is at most
+\[
+          M \left(\frac{e s t}{n_0(h+1)}\right)^{h+1}=o(1)
+\]
+for sufficiently small absolute $c_1$, by a union bound on
+$h+1$ positions and $M\le k^5$. With the preceding $\gamma$,
+$c_1=\gamma\exp(-6001)$ makes this bound at most $1/k$. Conditional on the entire
+sampled role sequence outside this event, all revealed list laws
+coincide by Lemma~\ref{lem:rows}. Repeated copies of the same
+row require only one right side. Even the enhanced observations
+therefore have the stated variation bound.
+\end{proof}

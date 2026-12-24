@@ -1,0 +1,58 @@
+\section{Covering the joint parameter range}
+
+We choose the base graph with a factor of four to spare in distance.
+Throughout this section the constants in
+\eqref{eq:medium} and \eqref{eq:small} can be decreased to be at most one.
+For all large $k$ and $0<\eps\le c/k$ take
+\[
+                  M_1=\left\lfloor\frac{c_2\log k}{4\eps}\right\rfloor.
+\]
+Choose $c$ small enough that $M_1\ge\lceil k\log k\rceil$.
+If $M_1\le k^5$, use Section~\ref{sec:layer} with $M=M_1$.
+Otherwise use Section~\ref{sec:clique} with $M=k^2$ and
+\[
+             w=\left\lfloor\frac{c_3 t\log k}{4M\eps}\right\rfloor .
+\]
+In the second case $\eps\le c_2\log k/(4k^5)$, so
+$w\ge w_0$ for all sufficiently large $k$. Indeed the unrounded
+value is at least $(c_3/c_2)t k^3$, whereas $w_0=O(t k^2\log k)$.
+In both cases the independent input has distance at least
+$4\eps$ with probability $1-o(1)$ and
+\[
+ n_0\asymp\log^2 k/\eps,\qquad
+                   (n_0/t)\log k\asymp\log^2 k/\eps.
+\]
+For any $n\ge n_0$, replace every vertex by
+$\lfloor n/n_0\rfloor$ independent twins and pad with isolated
+vertices. The optimum count multiplies by the square of the
+blowup factor, so the normalized distance decreases by a factor
+of at most four. Proper colorability is preserved. Permute names
+and apply Lemma~\ref{lem:hidden}. On the two experiments the
+difference in acceptance probabilities required of a successful
+tester is at least $1/3-o(1)$, contradicting the transcript bound.
+All $o(1)$ terms tend to zero uniformly in the indicated ranges
+as $k$ grows. In particular the canonical rejection probability
+in the independent experiment is $o(1)$, since it is so in
+the planted experiment. Conditioning on being far still gives
+$o(1)$, so for every such size and distance there is a single
+far graph with this small rejection probability.
+
+For the remaining finite set of $k\ge2$, a direct construction
+suffices after decreasing $c$ and increasing the threshold constant
+on $n$. Form a complete $(k+1)$-partite graph with one part of
+size $\lceil 4 k\eps n\rceil$ and the others as equal as possible.
+Take $c$ small enough for this finite set that the first part
+is smallest and the other parts have size at least $n/(2k)$.
+By the twin argument the minimum cost with $k$ colors is the
+product of the two smallest sizes, so the graph is far.
+In the alternative remove the edges at the first part, making
+the graph colorable. With uniform hidden names the two experiments
+can agree until that part is touched, an event of probability
+at most $s\lceil4k\eps n\rceil/n$ in $s$ inspections.
+This proves the required lower bound with an absolute constant
+by taking the minimum over the finite set.
+
+Together with the upper bound this proves Theorem~\ref{th:main}.
+The same lower bound applies to any of the tolerant tests in
+Section~\ref{sec:main}, because the two original hypotheses
+are contained in their promises.

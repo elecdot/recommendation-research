@@ -1,0 +1,239 @@
+\section{One information budget for local losses}\label{sec:upper}
+
+Use natural logarithms. All constants in this section are absolute
+unless a dependence is indicated. We prove a bound for any symmetric
+table
+\[
+ K((i,a),(j,b))\in[0,1],\qquad K((i,a),(i,b))=0,
+\]
+on vertices and $k$ labels. Define
+\[
+ D_m=\min_{a_1,\ldots,a_m}\frac{1}{m^2}
+           \sum_{i,j=1}^m K((i,a_i),(j,a_j)).
+\]
+For a graph take $K$ to be one half the indicator of an edge
+and equal labels. Thus $D_m=D_k(G)$ with $m$ vertices. The
+notation $D_s$ below refers to the same optimum after restriction
+to a uniform subset of $s$ vertices. Put $Q=\log(2k)$.
+
+\begin{proposition}\label{prop:cap}
+For $0<\eps\le1$ and any fixed $0<\xi<1$,
+\[
+ \E\big| \min(D_s,\eps)-\min(D_n,\eps)\big|\le \xi\eps
+ \quad\text{if}\quad
+ s=\min\big\{n,\lceil C_\xi Q^2/\eps\rceil\big\}.
+\]
+\end{proposition}
+If the graph is far and the sample accepts, the absolute
+difference equals $\eps$. This proves the canonical upper bound
+by taking $\xi=1/3$. Under the tolerant promise, use the midpoint
+of $\lambda\eps$ and $\eps$ as threshold and take
+$\xi=(1-\lambda)/6$.
+
+\subsection{Interpolating between two populations}
+
+Fix a parent with $m$ vertices. Let $u$ be uniform there and
+$u'$ uniform on a random subset of size $l$ with $m/2\le l\le m$.
+Interpolate the weights by $w=(1-t)u+t u'$ for $0\le t<1$ and
+write $\eta=1-t$. For any labeling let $x$ put mass $w_i$ at
+$(i,a_i)$. Set
+\[
+ \theta=\E_{H,H'\sim x}K(H,H'),\qquad
+ p_{ia}=\E_{H\sim x}K((i,a),H),\qquad f_i=\min_a p_{ia},
+\]
+where the two draws for $\theta$ are independent.
+At an optimal labeling $p_{i,a_i}=f_i$ because changing just
+one label changes the loss by $2w_i(p_{ia}-p_{i,a_i})$.
+Therefore $\sum_i w_i f_i=\theta$.
+
+The optimum of $\theta$ capped at $\eps$ is the minimum of
+finitely many quadratics and the constant $\eps$. It is
+absolutely continuous, with derivative almost everywhere
+either zero or $2\langle u'-u,f\rangle$ for an optimizer with
+$\theta\le\eps$. Continuity suffices at $t=1$. Take the supremum
+over all labels and all probability weights
+$\eta/m\le w_i\le2/m$ satisfying the best response equalities
+and $\theta\le\eps$. This class $\mathcal F$ of vectors $f$ is
+fixed before the subset is drawn. Every member satisfies
+\[
+             \frac1m\sum_i f_i\le\eps/\eta .                 \tag{1}
+\]
+If the class is empty the derivative vanishes.
+
+For independent fair signs $X=(X_i)_{i\le m}$ it suffices to
+bound
+\[
+             \E\sup_{f\in\mathcal F}\frac1m\sum_i X_i f_i.   \tag{2}
+\]
+In detail, Jensen replaces $u$ by an independent copy of $u'$ in
+the expectation of the absolute supremum. Given the intersection
+and union of the two samples, pair the remaining vertices uniformly
+and orient each pair by an independent fair sign. This has the
+conditional law of the split by symmetry. Each of the two fixed
+lists of endpoints gives a signed sum. Add independent mean-zero
+signs at unused vertices and apply Jensen, using $m/l\le2$.
+The expected absolute supremum on a full list is bounded by twice
+(2) plus $\sqrt{\eps/(\eta m)}$, by subtracting any fixed member,
+using symmetry and bounding its own absolute sum by (1) and
+$f_i^2\le f_i$. Consequently the expected absolute derivative is
+bounded by a constant times (2) plus $C\sqrt{\eps/(\eta m)}$.
+
+\subsection{An auxiliary experiment}
+
+For each sign realization select an attaining $f=f(X)$ in (2),
+with its weights and labels. The class is compact, and only
+finitely many targets are used. Conditional on $X$, let
+$Z_1,Z_2,\ldots$ be independent draws from the corresponding $x$.
+A draw has divergence at most $Q$ to the uniform law on the $mk$
+vertex--label pairs, by $w_i\le2/m$. These observations are used
+only for the proof.
+
+At any row $i$ with true value $z=f_i$, estimate every $p_{ia}$
+from the same $b$ draws and take the minimum $T$. Then
+\begin{equation}\tag{2a}\label{eq:mse}
+                   \E[(T-z)^2\mid X]\le C Q z/b .
+\end{equation}
+Indeed the positive error is bounded by that at one true minimizing
+action, with mean squared error at most $z/b$. If $z=0$ its samples
+vanish almost surely. Otherwise for $0<v\le z$ the lower tail is
+at most $k\exp(-b v^2/(2z))$. For an action of mean $p\ge z$,
+the bounded nonnegative lower tail bound at $z-v$ has exponent
+$b(p-z+v)^2/(2p)$, increasing in $p\ge z$. This follows by the
+Bernoulli exponential moment bound for variables in $[0,1]$.
+Integrate the smaller of one and the union bound for the squared
+shortfall to obtain \eqref{eq:mse}. In particular there is no
+additive term when the optimal local loss vanishes.
+
+\subsection{Information shared by two samples}
+
+We need accuracy at many different sample sizes. The information
+that matters is what \emph{two} samples have in common. Its cost
+per observation telescopes as the sample size doubles.
+
+\setcounter{equation}{2}
+\begin{lemma}[Two samples]\label{lem:blocks}
+Let $X$ consist of $m$ independent fair signs. Given $X$, generate
+i.i.d.\ finite observations $Z_1,Z_2,\ldots$.
+Write $A_b=(Z_1,\ldots,Z_b)$, $B_b=(Z_{b+1},\ldots,Z_{2b})$
+and $I_b=I(A_b;B_b)$. This is the ordinary mutual information
+of the two blocks, with the common target integrated out.
+For every vector $F=F(X)$ and every
+estimator $V$ of it from $b$ observations,
+\begin{equation}\label{eq:blocks}
+ |\E\langle X,F\rangle|
+ \le 4\E\|F-V(A_b)\|_1 +\sqrt{2 I_b\,\E\|F\|_2^2}.
+\end{equation}
+Moreover if $b_j=2^j b_0$ for $b_0$ a positive integer, then
+\begin{equation}\label{eq:budget}
+ \sum_{j\ge0} I_{b_j}/b_j\le 2 I(X;Z_1).
+\end{equation}
+Here both norms are unnormalized.
+\end{lemma}
+
+\begin{proof}
+Write $A=A_b$, $B=B_b$. Draw $X'$ from the posterior of $X$
+given $A$, independently of $(X,B)$ conditional on $A$.
+Put $R=\E[X'\mid B]$. Since $X-X'$ has conditional mean zero
+given $A$, and $X'-R$ has conditional mean zero given $B$,
+\[
+ \E\langle X,F\rangle =
+ \E\langle X-X',F-V(A)\rangle+
+ \E\langle X'-R,F-V(B)\rangle+
+ \E\langle R,F\rangle.
+\]
+The first two terms together cost at most $4\E\|F-V(A)\|_1$,
+since $(X,A)$ and $(X,B)$ have the same law.
+Unconditionally $X'$ still consists of independent fair signs.
+Binary relative entropy, subadditivity and the Markov chain
+$X'\to A\to B$ give
+\[
+ \E\|R\|_2^2\le 2\sum_i I(X'_i;B)
+ \le 2 I(X';B)\le 2 I_b.
+\]
+Cauchy--Schwarz gives \eqref{eq:blocks}.
+
+For $h(b)=H(Z_1,\ldots,Z_b)/b$, the entropy identity for two
+blocks gives $I_b/b=2(h(b)-h(2b))$. The sum telescopes, and
+$H(Z_1\mid X)\le h(b)\le H(Z_1)$ by conditional independence
+and subadditivity. This gives \eqref{eq:budget}.
+\end{proof}
+
+\subsection{Estimating each part of the loss}
+
+Let $u_j=2^{-j}$ for $j\ge0$. Let $\psi_j$ on $[0,1]$ equal
+one at $u_j$ and zero at the other levels and at zero, with
+linear interpolation between adjacent levels.
+The functions $g_j(z)=z\psi_j(z)$ have a common Lipschitz constant,
+sum to $z$, and satisfy $0\le g_j(z)\le2u_j$.
+Put $F_j=g_j(f)$ coordinatewise. Use $b_j=2^j b_0$ with
+$b_0\ge4Q$ integral. Write $V_j$ for the vector obtained by
+applying $g_j$ to the row estimates $T$ on $b_j$ observations.
+
+Given $X$, on a coordinate with $f_i=z$, we have
+\begin{equation}\label{eq:blocks-est}
+ \E[|g_j(T)-g_j(z)|\mid X]\le
+ \begin{cases}
+ C\sqrt{Q/b_0}\sqrt{zu_j}, &z\ge u_j/8,\\
+ C b_0^{-2}z^2/u_j, &z<u_j/8.
+ \end{cases}
+\end{equation}
+For the first case apply \eqref{eq:mse} and the Lipschitz bound.
+In the second case positive output requires $T\ge u_j/2$, hence
+the empirical mean of a true minimizing action must reach $u_j/2$.
+Its mean is $z$. The bounded nonnegative upper tail gives probability
+at most $(2ez/u_j)^{b_0/2}\le C b_0^{-2}(z/u_j)^2$,
+since $2ez/u_j<e/4<1$ and $b_0\ge4$.
+Multiply by $2u_j$ to obtain the second case.
+Geometric summation above and below $8z$ gives
+$\sum_{u_j\le 8z}\sqrt{z u_j}+\sum_{u_j>8z}z^2/u_j\le C z$,
+also for $z=0$.
+Writing $\bar f=m^{-1}\E\sum_i f_i$, we get
+\begin{equation}\label{eq:blocks-sum}
+ \frac1m\sum_{j\ge0}\E\|F_j-V_j\|_1
+ \le C\sqrt{Q/b_0}\,\bar f.
+\end{equation}
+
+\subsection{Summing over scales and restrictions}
+
+Write $\bar f_j=m^{-1}\E\sum_i g_j(f_i)$.
+Since $I(X;Z_1)\le Q$ by the divergence comparison,
+$\sum_j \bar f_j=\bar f$ and $g_j^2\le 2u_j g_j$,
+Cauchy--Schwarz and \eqref{eq:budget} give
+\begin{equation}\label{eq:blocks-info}
+ \frac1m\sum_{j\ge0}\sqrt{2I_{b_j}\,\E\|F_j\|_2^2}
+ \le 2\sqrt{\frac{b_0}{m}}\sum_{j\ge0}\sqrt{\frac{I_{b_j}}{b_j}\bar f_j}
+ \le C\sqrt{\frac{b_0 Q\bar f}{m}}.
+\end{equation}
+Apply \eqref{eq:blocks} to each $F_j$ and use
+\eqref{eq:blocks-sum}--\eqref{eq:blocks-info}.
+As $\bar f\le\eps/\eta$ by (1), we conclude that (2) is at most
+\[
+            C\sqrt{\frac{b_0 Q\eps}{m\eta}}+
+                C\sqrt{\frac{Q}{b_0}}\frac{\eps}{\eta}.       \tag{8}
+\]
+
+\begin{proof}[Proof of Proposition~\ref{prop:cap}]
+If $s=n$, the claim is immediate. Otherwise at each reduction
+choose $b_0$ by rounding $A_1 Q\sqrt{m/(s\eta)}$ up to an integer,
+with $A_1\ge4$. The expected absolute derivative,
+including the fixed-member term, is at most
+\[
+          C\left(\sqrt{A_1} Q\sqrt{\frac{\eps}{s}}+
+            \frac{\eps}{\sqrt{A_1}}\right)
+                (s/m)^{1/4}\eta^{-3/4}.
+\]
+The singularity at the endpoint is integrable. Use a nested chain
+of uniform subsets at sizes obtained by doubling from $s$ to $n$,
+capping the final size at $n$ and thinning in reverse order.
+The final set is uniform and the sum of $(s/m)^{1/4}$ over
+the parent sizes is bounded by an absolute constant. The triangle
+inequality thus finishes the proof by taking $A_1$ sufficiently
+large depending on $\xi$, then taking $C_\xi$ sufficiently large
+depending on $A_1,\xi$.
+\end{proof}
+
+The proof also explains how the distinction between testing and
+estimation enters. Capping at a small loss permits the use of (1).
+Using (8) at a cap of order one gives a weaker dependence on
+absolute accuracy. We do not address optimal estimation of the
+uncapped loss to an arbitrary additive tolerance here.

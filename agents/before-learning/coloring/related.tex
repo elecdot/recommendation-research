@@ -1,0 +1,108 @@
+\section{Relation to the proof techniques and limitations}
+
+\paragraph{Information and sampling.}
+Generalization bounds by chaining mutual information appear in
+Asadi, Abbe and Verd\'u \cite{asadi}. Zhou, Tian and Liu
+\cite[Definition 4 and Theorem 3]{zhou} already use Markov
+channels at successive resolutions. Here each scale uses only
+two samples of equal size. The identity for their mutual
+information in terms of block entropies is standard
+\cite[Eq.~(12)]{debowski}. The key step in
+Lemma~\ref{lem:blocks} is to replace information about a latent
+target by the information the two samples share. This costs a
+constant times the estimation error at the same scale.
+The nonnegative minima in \eqref{eq:mse} and a partition
+of the \emph{values} of the losses then let the argument charge
+each coordinate in proportion to its loss.
+
+\paragraph{Testing and estimation.}
+Bender and Krauthgamer \cite[Theorem 5.1]{bk} estimate
+Max-$k$-Cut up to additive $\rho n^2$ with
+$O(\rho^{-2}\log(2k))$ vertices.
+Bei and Wu \cite[Theorem 3 and Lemmas 3.1, 4.2]{bw}
+use comparison of optima and repeated thinning to obtain
+additive estimates for fixed arity and alphabet size.
+Here we exploit a small loss cap to obtain inverse-linear
+dependence on the distance for testing. For tolerant testing
+of bipartiteness, Ghosh et al.\ \cite{gmrs} study edge queries
+and running time for a particular gap.
+
+\paragraph{Restrictions and random graphs.}
+The use of containers and extensions of partial colorings in
+\cite{bs,ks,xu} yields upper bounds by controlling the possible
+completions of a sample coloring. The upper bound here instead
+controls how the optimum changes as the population shrinks,
+including populations with a small nonzero optimum.
+Our first lower bound uses a uniform density estimate on all
+large subsets of a random graph, as in \cite[Lemma 2.3]{ks}.
+Its additional logarithm comes from groups of restrictions on
+one color. In the planted experiment each group still has a
+large choice of colors. In the independent experiment any one
+color can serve only a small fraction of a group. Both the cost
+of disregarding restrictions and the cost of collapsing several
+of the named colors need to be paid in ordinary edges.
+
+\paragraph{Access and constants.}
+The bounds count vertices and may require inspecting all pairs
+of those vertices. They do not give the optimal number of
+individual edge queries. Exact optimization on the sample
+may take exponential time. Constants in the lower bounds can
+be extremely small. For example, the \emph{same} maps in
+Lemma~\ref{lem:rows} must work for every group, and the
+allowable sampling fraction in Lemma~\ref{lem:hidden} must
+control even the most heavily sampled group. We do not use
+the asymptotic constants to set a practical sample size.
+
+\begin{thebibliography}{99}
+\bibitem{ks}
+N. Kushnir and A. Shapira.
+\href{https://doi.org/10.4230/LIPIcs.APPROX/RANDOM.2026.35}
+{Towards tight bounds for testing $k$-colorability}.
+In the proceedings of APPROX/RANDOM 2026, Article 35. See Section 1.
+\bibitem{xu}
+B. Xu. \href{https://arxiv.org/abs/2610.31489v2}
+{An improved bound for testing $k$-colorability}.
+Preprint, 2026.
+\bibitem{gs}
+L. Gishboliner and A. Shapira.
+\href{https://arxiv.org/abs/2508.16878}
+{Polynomial property testing}. See Problem 2.8.
+\bibitem{bs}
+E. Blais and C. Seth.
+\href{https://arxiv.org/abs/2403.18777}
+{New graph and hypergraph container lemmas with applications in
+property testing}.
+\bibitem{bcc}
+M. Bernasconi, M. Castiglioni, A. Celli, G. Farina and G. Malavolta.
+\href{https://arxiv.org/abs/2608.00203}
+{A subsampling theorem for constraint satisfaction problems with large
+arity}. Preprint, 2026.
+\bibitem{asadi}
+A. R. Asadi, E. Abbe and S. Verd\'u.
+\href{https://arxiv.org/abs/1806.03803}
+{Chaining mutual information and tightening generalization bounds}.
+NeurIPS, 2018.
+\bibitem{zhou}
+R. Zhou, C. Tian and T. Liu.
+\href{https://arxiv.org/abs/2201.12192}
+{Stochastic chaining and strengthened information-theoretic
+generalization bounds}. Journal of the Franklin Institute, 2023.
+\bibitem{debowski}
+Ł. Dębowski.
+\href{https://arxiv.org/abs/0810.3125}
+{On the vocabulary of grammar-based codes and the logical consistency
+of texts}. Equation (12).
+\bibitem{bk}
+I. Bender and R. Krauthgamer.
+\href{https://arxiv.org/abs/2611.03205}
+{Optimal sample complexity for Max-Cut}. Preprint, 2026.
+\bibitem{bw}
+X. Bei and W. Wu.
+\href{https://arxiv.org/abs/2611.03468}
+{The optimizer's windfall: Bounding hindsight gain under random
+restrictions}. Preprint, 2026.
+\bibitem{gmrs}
+A. Ghosh, G. Mishra, R. Raychaudhury and S. Sen.
+\href{https://arxiv.org/abs/2204.12397}
+{Tolerant bipartiteness testing in dense graphs}. ICALP 2022.
+\end{thebibliography}

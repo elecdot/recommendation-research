@@ -1,0 +1,60 @@
+\section{An inverse-linear tester for higher arity}\label{sec:higher}
+
+The resampling argument of Section~\ref{sec:upper} also gives a short answer to
+the question of Bernasconi et al.\ \cite[Section 7]{bcc} on
+a bound polynomial in the arity and the logarithm of the
+alphabet size, and linear in inverse distance.
+We give the direct consequence here, without optimizing
+the power of the arity.
+
+Let each vertex have $k\ge2$ possible labels. On each ordered
+$r$-tuple of distinct vertices there is at most one Boolean
+constraint on their labels. For $r\ge2$ let the distance be the
+minimum violation count divided by $n^r$. The tester inspects a
+uniform subset of vertices, receiving all constraints on the
+subset. Missing constraints and tuples with repeated vertices
+contribute zero to the violation count.
+
+\begin{corollary}
+A single uniform subset of size
+$\min\{n,\lceil C r^5\log^2(2k)/\eps\rceil\}$ suffices to
+distinguish satisfiability from distance at least $\eps$,
+with rejection on an unsatisfiable induced instance.
+Here $C$ is absolute. The tester has perfect completeness and
+rejection probability at least $2/3$ on far inputs.
+\end{corollary}
+\begin{proof}
+Average the violation tables over the simultaneous permutations
+of vertices and labels in their positions to get a symmetric
+kernel. With weights and labeling as in Section~\ref{sec:upper}
+put $\theta=\E_{x^r}K$, $p_{ia}=\E_{x^{r-1}}K((i,a),\cdot)$,
+$f_i=\min_a p_{ia}$. The objective has at most one occurrence
+of each vertex in any nonzero term. Thus a one-label change
+has cost $r w_i(p_{ia}-p_{i,a_i})$. Best responses give
+$\sum_i w_i f_i=\theta$, and the derivative on the active
+branch of the capped optimum is $r\langle u'-u,f\rangle$.
+
+Now one auxiliary observation is a block of $r-1$ independent
+labeled draws. Its divergence to the corresponding uniform prior
+is at most $D=rQ$, with $Q=\log(2k)$. The local estimates are
+averages on independent blocks. Thus (2a) and (5)--(6) are
+unchanged. In (7) use $I(X;Z_1)\le D$ in place of $Q$ when
+applying (4). Thus (8) becomes
+\[
+           C\sqrt{\frac{b_0 r Q\eps}{m\eta}}
+                +C\sqrt{\frac{Q}{b_0}}\frac{\eps}{\eta}.
+\]
+Round $A_1 r^2 Q\sqrt{m/(s\eta)}$ up to an integer
+for $b_0$. Including the derivative factor $r$, the one-step
+bound is now at most
+\[
+ C\left(\sqrt{A_1}\,r^{5/2} Q\sqrt{\eps/s}
+               +\eps/\sqrt{A_1}\right)(s/m)^{1/4}\eta^{-3/4}.
+\]
+Integrate and sum exactly as in Proposition~\ref{prop:cap}.
+The expected absolute change of capped loss is at most $\eps/3$
+at the stated size with a sufficiently large constant.
+\end{proof}
+
+This is a bound on the number of distinct vertices.
+Inspecting all tables on the sample can take far more operations.

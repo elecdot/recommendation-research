@@ -1,0 +1,85 @@
+\section{A second graph for arbitrarily small distances}\label{sec:clique}
+
+Keep $M=k^2$ irrespective of accuracy. Fix $C_0=100$ and
+put
+\[
+ p=\frac{3 k\log k}{4M},\qquad
+ w\ge w_0=\lceil C_0 M t\log k\rceil,\qquad
+ W=w\lceil C_0\log k\rceil
+\]
+with $w$ integral. Make $C_0 M$ column vertices of weight $w$
+in $C_0 M/k$ disjoint cliques of size $k$.
+For every column and every group, independently with probability
+$p$ join the column to the entire group of rows. There are no
+row--row edges. Retain the anchors and list edges as before.
+There are no other edges. In particular the column cliques do
+not meet the anchors. The population size satisfies
+\[
+      C_0 M w\le n_0=C_0 M w+Mt+kW\le 3 C_0 M w.
+\]
+Both weights matter. In particular, using only $w$ for the
+anchors could make paying for a list violation too cheap.
+
+\paragraph{The planted experiment.}
+Independently in each group choose a common color uniformly
+among those with the prescribed prefix. Unconditionally a given
+color has probability at most $(1+o(1))/k$ in each group.
+With probability $1-o(1)$ no color has more than $1.1M/k$
+groups. Condition on such a coloring. In any column clique,
+the indicator that a given column can use a given color is one
+precisely if no group using that color is adjacent to that column.
+All $k^2$ indicators are independent, since different colors use
+disjoint groups and the edges for different columns are independent.
+Their probabilities are at least
+\[
+                   (1-p)^{1.1M/k}\ge k^{-0.9}
+\]
+for all large $k$, using $p=o(1)$.
+
+A perfect matching of columns to allowed colors fails with
+probability at most
+\[
+  2\sum_{j=1}^{\lceil k/2\rceil}
+       k^{2j}\exp(-j k^{0.1}/2)=o(k^{-2}).
+\]
+Indeed by Hall's theorem a failure requires a set of $j$ vertices
+on one side with at most $j-1$ neighbors. If $j>(k+1)/2$ use a
+subset of size $k-j+1$ of the nonneighbors on the opposite side
+instead. Union over the chosen set and its possible neighbors.
+There are only $C_0k$ cliques, so all can be colored with
+probability $1-o(1)$.
+
+\paragraph{The independent experiment.}
+If a clique repeats a color it costs at least $w^2$, after
+rounding twins. This includes the anchor clique. Otherwise each
+clique is colored by a permutation and we name colors by anchors.
+For a fixed collection of column permutations, count the number
+$N_{ic}$ of neighboring columns of color $c$ for each row group $i$.
+All $Mk$ counts are independent binomials with parameters
+$C_0 M/k,p$. Each uses a disjoint set of the random incidence
+indicators. Call a pair light if
+$N_{ic}<\nu C_0\log k$, $\nu=10^{-3}$. The probability is
+at most $k^{-0.73 C_0}$ by the exponential lower tail, since
+$3/4-\nu+\nu\log(\nu/(3/4))>0.73$.
+Even allowing all column permutations, the probability of
+$2M$ or more light pairs somewhere is at most
+\[
+       k^{C_0 M}\binom{Mk}{2M}k^{-1.46 C_0 M}=o(1).
+\]
+Naming colors by anchors introduces no extra factor since the
+bound already covers all column permutations in those names.
+
+On the event of Lemma~\ref{lem:rows}, each light pair can serve at
+most $\alpha t$ list-compliant rows in that group.
+Thus at least $(1-2\alpha)Mt$ rows violate a list or use a
+color with at least $\nu C_0\log k$ neighboring columns.
+Either way each such row costs at least $\nu C_0 w\log k$ edges.
+The same total lower bound also holds when a clique repeats a
+color, by $w\ge w_0$. With probability $1-o(1)$ the normalized
+distance is therefore at least
+\begin{equation}\label{eq:small}
+        \frac{(1-2\alpha)Mt\nu C_0 w\log k}{n_0^2}
+              \ \ge\ c_3\,\frac{t\log k}{M w}.
+\end{equation}
+All the probability estimates are independent of the dilution
+parameter $w$.

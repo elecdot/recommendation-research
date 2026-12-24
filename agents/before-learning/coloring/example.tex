@@ -1,0 +1,57 @@
+\paragraph{A ten-vertex example.}
+Use four anchor vertices forming a clique and name their colors
+$00,01,10,11$. Three more vertices form a separate triangle
+and are adjacent to each of three row vertices. Thus in any
+proper coloring the rows have to use the same remaining color.
+An edge from a row to an anchor forbids that color. With
+$c=(a,b)$ the three rows require $a=Y_1$, $b=Y_2$ and
+$a+b=Y_3$ modulo two. These are the only edges.
+
+\begin{center}
+\begin{tikzpicture}[x=1.43cm,y=.62cm, font=\small]
+\definecolor{forest}{RGB}{8,100,84}
+\definecolor{rust}{RGB}{153,64,32}
+\foreach \x/\titletext/\o in {0/{Common color $00$}/0,4.7/{No common color}/1}{
+  \begin{scope}[xshift=\x cm]
+  \node[font=\small\bfseries,text=ink] at (1.65,3.93){\titletext};
+  \foreach \a in {0,1}{
+   \foreach \b in {0,1}{
+    \pgfmathsetmacro{\u}{.5+(.77)*(2*\a+\b)}
+    \node at (\u,3.01){$\a\b$};
+    \foreach \row/\bad in {2/\a,1/\b,0/{mod(\a+\b+\o,2)}}{
+     \pgfmathtruncatemacro{\edge}{\bad}
+     \ifnum\edge=0
+     \fill[forest!11] (\u-.36,\row-.43) rectangle (\u+.36,\row+.43);
+     \node[text=forest] at (\u,\row) {$\checkmark$};
+     \else
+     \fill[rust!9] (\u-.36,\row-.43) rectangle (\u+.36,\row+.43);
+     \node[text=rust] at (\u,\row) {$\times$};
+     \fi
+    }
+   }
+  }
+  \end{scope}
+}
+\foreach \row/\test in {2/{a=0},1/{b=0},0/{a+b=Y_3}}{
+   \node[anchor=east] at (0,\row) {$\test$};
+}
+\end{tikzpicture}
+
+{\small Allowed colors ($\checkmark$) and edges to anchors ($\times$).
+Only $Y_3$ changes, from 0 to 1.}
+\end{center}
+
+Under uniform even parity versus uniform odd parity of $Y$,
+the joint law of any two rows is the same. In the first case the
+graph is colorable. In the second case one edge must be deleted
+and one suffices. In fact every proper induced subgraph of the
+latter is colorable. Removing a row leaves two consistent equations.
+Removing a triangle vertex frees a second color for the rows.
+Removing an anchor frees its color for all three rows.
+
+The asymptotic construction replaces the three tests by order
+$\log k$ tests and hides order $\log k/\eps$ groups in the
+first range of errors. The remaining work is to ensure that a
+common color per group suffices globally and that allowing rows
+to split up in the other case still forces many edge deletions.
+The example illustrates the local restriction only.

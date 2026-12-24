@@ -1,0 +1,148 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,tikz}
+\definecolor{ink}{RGB}{13,64,112}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathbb F}
+\newcommand{\opt}{\operatorname{opt}}
+\newcommand{\rank}{\operatorname{rank}}
+\title{Testing $k$-colorability takes $\Theta(\eps^{-1}\log^2 k)$ vertices\\at small distances}
+\author{Research manuscript}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+An $n$-vertex graph is $\eps$-far from $k$-colorable if making
+it $k$-colorable requires deleting at least $\eps n^2$ edges.
+For $k\ge2$ and $0<\eps\le c/k$, with an absolute $c>0$, we prove
+that the optimal vertex sample size is of order
+$\log^2(2k)/\eps$. This disproves a conjecture of Kushnir and
+Shapira. Sampling a uniform induced subgraph and testing its
+colorability attains the upper bound. The lower bound holds for
+two-sided tests with adaptive choice of vertex names, seeing all
+edges among inspected vertices. For the upper bound we interpolate
+a capped loss and control its derivative using the information
+shared by two samples that are independent given a latent target.
+This information telescopes across loss scales. The lower bound hides local
+restrictions on a color in ordinary graphs. Small samples cannot tell
+whether all members of a group can use a common color.
+\end{abstract}
+
+\section{Testing a coloring hypothesis}\label{sec:main}
+
+Let $G$ be a simple undirected graph on $n$ vertices. Define
+\[
+ D_k(G)=\frac{1}{n^2}\min_{x\in[k]^n}
+                      \sum_{\{u,v\}\in E(G)}\one\{x_u=x_v\}.
+\]
+Equivalently this is the minimum deletion count divided by $n^2$.
+The canonical tester accepts if a uniformly sampled set of
+$\min(s,n)$ vertices induces a $k$-colorable graph. Denote by
+$S_k(\eps)$ the least $s$ giving rejection probability at least
+$2/3$ whenever $D_k(G)\ge\eps$, uniformly over $n$ and $G$.
+
+We allow a more general tester to know $n,k,\eps$ and to choose
+one new vertex at a time using its private randomness and the full
+induced graph on all vertices chosen so far. It has no information
+about uninspected vertices beyond the parameters. Its answer can
+be any statistic of the observations. It must distinguish
+$D_k=0$ from $D_k\ge\eps$ with error at most $1/3$ on each input
+under the promise. Cost counts the worst-case number of inspected
+vertices, with no computation charge.
+
+\begin{theorem}\label{th:main}
+There are absolute constants $a,A,c>0$ such that for $k\ge2$,
+$0<\eps\le c/k$,
+\[
+      a\,\frac{\log^2(2k)}{\eps}
+       \ \le\ S_k(\eps)\ \le\
+      A\,\frac{\log^2(2k)}{\eps}.
+\]
+The upper bound holds for all $\eps>0$ in the nonvacuous range.
+The lower bound holds for the general tester on every
+$n\ge A\log^2(2k)/\eps$, enlarging $A$ if necessary.
+\end{theorem}
+
+The same order holds for distinguishing $D_k\le\lambda\eps$
+from $D_k\ge\eps$ for any fixed $0\le\lambda<1$, with a constant
+depending on $\lambda$ in the upper bound. This tolerant test
+thresholds the induced optimum. It can err on either side.
+A random coloring has expected cost $|E(G)|/(kn^2)<1/(2k)$,
+so large errors are necessarily vacuous. The rate must change near the endpoint.
+If $0<1-2k\eps\le1/(3(2k-1))$, then $S_k(\eps)\le 2k$.
+Indeed at most a $1-2k\eps$ fraction of vertex pairs are
+nonedges in a far graph, while every colorable sample of $2k$
+vertices must have at least $k$ nonedges. Apply Markov's
+inequality, or read the entire graph if $n<2k$.
+If $0<1-2k\eps\le1/(3\binom{k+1}2)$, then $S_k(\eps)=k+1$.
+The sample is complete with probability at least $2/3$ by a
+union bound, and arbitrarily large complete graphs supply the
+lower bound. The intervening regime remains open.
+
+\paragraph{Relation to earlier results.}
+Kushnir and Shapira \cite[Theorems 1.1--1.2]{ks}
+proved an $\Omega(\log k/\eps)$ lower bound for sufficiently
+small $\eps$ at each $k$, and an
+$O(k\log(1/\eps)/\eps)$ upper bound for $S_k$.
+Their Conjecture 1.3 proposes $\Theta(\log k/\eps)$.
+Theorem~\ref{th:main} contradicts the proposed uniform upper bound
+even for arbitrarily small $\eps$ at each sufficiently large $k$.
+Indeed $\lim_{k\to\infty}\liminf_{\eps\downarrow0}\eps S_k(\eps)/\log k=\infty$.
+Xu \cite[Theorem 1.1]{xu} obtained $O(k\log k/\eps)$, giving
+the optimal dependence on $\eps$ for each fixed $k$.
+Our result gives the joint rate and answers the question on
+polylogarithmic dependence on $k$ in \cite[Problem 2.8]{gs}.
+At a given $n$, Appendix~\ref{sec:finite} proves the one-sided
+bound capped at $n$ when a far graph exists and $\eps\le c'/k$.
+The dependence on $k$ matters even though every edge tests only
+equality of colors. Our upper proof also applies to bounded
+nonnegative pair losses with arbitrary dependence on the two
+labels. Earlier results for general constraints include \cite{bs,bcc}.
+Appendix~\ref{sec:higher} treats growing arity.
+
+\paragraph{Two obstacles.}
+For the upper bound a large minimum loss on the full graph has to
+survive repeated restrictions. We cap the loss before
+differentiating. The derivative is a linear statistic of minima
+of local costs whose mean is now small. Estimating these minima
+from auxiliary samples can pay a logarithm of $k$. The label of
+each sampled neighbor can cost a second logarithm. A union bound
+over accuracy levels threatens to introduce yet another logarithm.
+We draw a fresh target from the posterior given one sample and
+measure the information it retains about a second sample. This
+controls the costs at all levels simultaneously.
+
+For the lower bound we impose restrictions on the colors of
+individual vertices by ordinary edges to a clique. One layer of
+random connections suffices when $1/\eps$ is polynomially bounded
+in $k$ over the range used below. At much smaller errors a direct
+union bound over the groups fails. We instead keep polynomially
+many groups and dilute the tested vertices, while a collection
+of disjoint cliques makes the penalty for a failure grow linearly
+with the dilution factor.
+
+\input{example}
+\input{upper}
+\input{lists}
+\input{layer}
+\input{cliques}
+\input{conclusion}
+\input{related}
+\input{finite}
+\input{higher}
+\end{document}
