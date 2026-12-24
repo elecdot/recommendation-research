@@ -1,0 +1,221 @@
+\section{Two actions and few target measurements}\label{sec:finite}
+
+Here $K=m=2$ and the target is binary, or a scalar in $[0,1]$ randomized
+to a binary response with the same mean.
+Write $u=P_{11}-P_{21}$ and $v=y_1-y_2$.
+Directly from \eqref{eq:policy},
+\[
+ G=(|v|-|u|)_+.
+\]
+For each reading, choose an action by a fresh fair coin, code its response as
+a sign, and multiply by $+1$ for the first action and $-1$ for the second.
+On disjoint source and target draws this gives independent signs with
+respective means $u$ and $v$, conditional on the person.
+This works at arbitrary baseline probabilities.
+Conversely, in the symmetric submodel of Section~\ref{sec:lower}, every adaptive
+experiment can be simulated from precisely these two sign sequences.
+Thus this reduction has no worst-case information loss for $G$.
+
+\subsection{Exactly when more source readings cease to help identification}
+
+Call a population \emph{hidden} if there is a valid population such that
+the two laws of every admissible experiment coincide.
+The following statement concerns exact population identification with given
+individual budgets. A finite sample still introduces error.
+
+\begin{theorem}\label{th:ten}
+For $s=2$ or $s=3$, let $d=\lfloor t/2\rfloor$.
+The largest hidden value of $\E G^2$ is
+\begin{equation}\label{eq:polydual}
+ M_d=\inf_{\deg p\le d,\ p(z)\ge(1-\sqrt z)^2\ \forall z\in[0,1]}
+             \ \max_{0\le z\le1} z p(z).
+\end{equation}
+It is exactly $1/16$ for $t\ge10$, including perfect knowledge of $P$,
+and strictly greater for every $t\le9$.
+The same statement holds for the sign experiment above. The upper bound
+requires separate source and target draws, or their statistical equivalent.
+\end{theorem}
+
+\begin{proof}
+Put $z=u^2$, $w=v^2$, $g(z)=(1-\sqrt z)^2$.
+We have $G^2\le w g(z)$, since
+$(\sqrt w-\sqrt z)_+\le\sqrt w(1-\sqrt z)$.
+The two sign sequences are an admissible design,
+so observational equivalence implies matching $\E z^j$ and $\E w z^j$
+for $0\le j\le d$ by products on distinct readings.
+Under validity $w\le z$. Each admissible $p$ therefore gives
+\[
+ \E_1 G^2\le \E_1 w p(z)=\E_0 w p(z)\le\max_z z p(z),
+\]
+where subscripts 0 and 1 denote valid and hidden populations.
+
+For the converse choose a probability $\lambda$ on $[0,1]$ and a
+nonnegative measure $\nu$ there with
+\begin{equation}\label{eq:mom}
+ \int z^j\,\dd\nu=\int z^{j+1}\,\dd\lambda
+ \quad(0\le j\le d).
+\end{equation}
+Let the valid population have $z\sim\lambda,\ w=z$.
+For the other population put measure $\nu$ on $w=1$ and measure
+$(1-z)\dd\lambda$ on $w=0$, at the corresponding $z$.
+This gives a probability by the $j=0$ constraint.
+Use independent fair signs on $\sqrt z,\sqrt w$ to construct $u,v$.
+All odd moments in either signed coordinate now vanish.
+Every remaining observable monomial is $z^j$ or $w z^j$, since $s\le3$.
+Their moments match by \eqref{eq:mom}. In the symmetric submodel all
+transcripts therefore agree, and the hidden risk equals $\int g\,\dd\nu$.
+
+For clarity, the maximum of this last integral under \eqref{eq:mom} equals
+\eqref{eq:polydual}. Let $v_d(z)=(1,z,\ldots,z^d)$ and consider the convex set
+\[
+ \left\{\left(\int v_d\,\dd\nu-\int z v_d\,\dd\lambda,\
+       \int g\,\dd\nu-a\right):
+       \lambda\text{ a probability},\ \nu\ge0,\ a\ge0\right\}.
+\]
+It is closed since convergence of the first coordinate bounds the mass
+of $\nu$ and the underlying interval is compact.
+Its highest point above zero has finite height $M$ and is attained.
+Strict separation of $(0,M+\ve)$ from this set gives a normal
+$(-b,1)$ after rescaling. The last component must be positive, since the
+set extends downwards and contains $(0,M)$.
+As $\nu$ can have arbitrarily large mass, $p=b^\top v_d$ must majorize
+$g$. Setting $\nu=0$ and varying the point mass $\lambda$ gives
+$\max_z z p(z)\le M+\ve$, as needed.
+
+To see the floor, fix $z=1/4$ in both populations.
+Use $w=1/4$ under validity and $w\in\{0,1\}$ with mean $1/4$ under the
+alternative, again randomizing signs.
+Their laws agree even with the source known exactly, and the hidden risk is $1/16$.
+For $d\ge5$ take
+\[
+ p(z)=\frac{1-\{(1-4z)(1-z)(1-3z)\}^2}{16z}
+\]
+with its polynomial continuation at zero.
+Certainly $zp(z)\le1/16$.
+To show $p\ge g$, factor $1-16zg(z)=(1-2\sqrt z)^2(1+4\sqrt z-4z)$.
+It suffices that
+\[
+ (1-z)^2(1-3z)^2
+ \le \frac{1+4\sqrt z-4z}{(1+2\sqrt z)^2}.
+\]
+For $z\le1/3$ the left side is at most
+$1/[(1+2z)(1+6z)]\le 1/(1+8z)$
+using $(1-x)^2(1+2x)\le1$ on $[0,1]$.
+The right side is at least $1/(1+8z)$ because $(1+2\sqrt z)^2\ge1+8z$.
+For $z\ge1/3$ the left side is at most $1/9$ by maximizing
+$(1-z)(3z-1)$, and the right side at least $1/9$.
+
+Finally take the six nodes $z_j$ with square roots
+$0,.4,.5,.7,.9,1$ in that order, indexed from zero.
+Set $b_j=1/\prod_{k\ne j}|z_j-z_k|$ and
+$B=\sum_{j\ \mathrm{odd}} b_j/z_j$.
+Put mass $b_j/(Bz_j)$ on each odd node under $\lambda$ and
+$b_j/B$ on each even node under $\nu$.
+The leading coefficient of the degree-five Lagrange interpolant of any
+polynomial of degree at most four is zero. This is exactly
+\eqref{eq:mom} through $d=4$. Direct rational evaluation gives
+$\int g\,\dd\nu=534247/8446684>1/16$.
+\end{proof}
+
+For $s=1$, even a known source cannot exclude $G=1$ everywhere.
+Take $u=0$, and use $v=0$ versus an equally likely $v=\pm1$.
+Theorem~\ref{th:ten} quantifies what the second reading buys.
+A fourth reading can reveal a fourth moment, so the same proof no longer
+applies.
+
+\subsection{An executable finite comparison}
+
+Consider $N=10{,}000$ independent people, $t=8$, $s=2$,
+with the disjoint uniform draws described above.
+Let $i$ and $j$ be the counts of positive signs in the two streams,
+after multiplying by the action sign.
+Look up the following integer and divide it by $10^8$.
+\begin{center}
+\begin{tabular}{rrr}
+\toprule
+$\min(i,8-i)$ & $\min(j,2-j)=0$ & $\min(j,2-j)=1$\\
+\midrule
+0 & 6305373 & -6305373\\
+1 & 29427460 & 47179049\\
+2 & -83447128 & -21165205\\
+3 & 163679061 & -120870825\\
+4 & 163679061 & -120870825\\
+\bottomrule
+\end{tabular}
+\end{center}
+Reject if the mean score exceeds $0.12929860$.
+For either the population or roster the type I error is below $.05$.
+For $\E G^2\ge .165$ (or the analogous roster condition) the type II
+error is also below $.05$.
+In contrast, with $t=2$ even infinitely many target readings can hide
+$\E G^2=1/4$ in the population.
+Fix $v=1/\sqrt2$ and randomize the sign of $u$ independently.
+The valid population has $u^2=1/2$. The hidden population has $u^2$
+equally likely zero and one. All source moments through two match.
+These two allocations have the same total of ten readings if the
+latter uses eight targets.
+
+\paragraph{Exact verification of the score.}
+The score is even in both sign means in expectation.
+Represent the null by $(|u|,|v|)=(a,ab)$ and the other triangle by
+$(|u|,|v|)=(ab,a)$ with $0\le a,b\le1$.
+In these coordinates $G^2$ is respectively zero and $a^2(1-b)^2$.
+The script \texttt{two\_actions.py} checks exact Bernstein coefficients of
+the expected score and the expected score minus $G^2$ on the two squares.
+In particular, for the table above,
+\[
+ \E[\text{score}\mid u,v]\le .09444850\quad(G=0),\qquad
+ \E[\text{score}\mid u,v]\ge G^2\quad\text{everywhere}.
+\]
+The exact range of the score is $2.84549886$.
+Hoeffding's inequality with one-sided padding
+$\text{range}\sqrt{3/(2N)}$ gives error at most $e^{-3}<.05$.
+The script rounds the padding and rejection threshold upwards and checks
+the corresponding power using the rounded threshold.
+
+Here is the integer certificate calculation.
+Write $d,r$ for the numbers of direct signs of mean $a$ and product signs of
+mean $ab$, respectively, swapping score axes if needed.
+Set $n_a=d+r+32,\ n_b=r+32$.
+Generate independent lists of $n_a$ Bernoulli$(a)$ and $n_b$ Bernoulli$(b)$
+flags. Force a direct sign positive for a successful $a$ flag.
+Force a product sign positive when both flags succeed. Use fair signs
+otherwise. This has the desired sign distributions.
+Conditional on the two flag counts $h,k$, the expected score is exactly its
+tensor Bernstein coefficient at $(h,k)$.
+The corresponding loss coefficient in the second triangle is
+\[
+ \frac{h(h-1)(n_b-k)(n_b-k-1)}
+      {n_a(n_a-1)n_b(n_b-1)}.
+\]
+To compute score coefficients, the number $b'$ of successful $b$ flags
+among the first $r$ has a hypergeometric law.
+Given $b'$, the numbers $i',j'$ of forced positive direct and product signs
+have probabilities
+\[
+ \binom{d}{i'}\binom{b'}{j'}
+ \binom{n_a-d-b'}{h-i'-j'}\bigg/\binom{n_a}{h}.
+\]
+The remaining signs are fair, so the whole check is rational.
+Bernstein basis functions are nonnegative and sum to one.
+Bounds on every coefficient therefore hold on the whole continuum.
+A second calculation expands the binomial probabilities in powers of the signed
+means and converts the monomials directly to the elevated Bernstein basis.
+The two calculations agree coefficient by coefficient in integer arithmetic.
+A floating-point linear program only proposes candidate scores.
+The certificate is independent of its accuracy or optimality.
+
+A second score table, \texttt{weights18.txt}, gives another comparison at
+the same $N$ and errors.
+For $t=18,s=4$, reject above $.05885952$ and obtain power at least $.95$
+for mean square at least $.081$.
+Here the exact lower bound on the expected score minus $G^2$ from the
+coefficient check is $-340941/169500800000000$.
+The power calculation retains this small negative term.
+With $t=4$ and any $s$, take $v=1/2$ and independent fair source signs.
+Use $u^2\in\{1,1/4\}$ with probabilities $1/5,4/5$ under validity and
+$u^2\in\{0,5/8\}$ with probabilities $9/25,16/25$ under the alternative.
+The first two moments of $u^2$ coincide, so the hidden population risk
+is $.09$.
+Neither comparison proves optimality of the finite allocation or the
+score. All guarantees assume the stable repeated-draw experiment.

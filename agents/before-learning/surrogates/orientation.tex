@@ -1,0 +1,204 @@
+\section{More targets than sources with a monotone decoder}\label{sec:manytargets}
+
+The orientation restriction has an additional effect in the opposite
+allocation regime. Throughout this section the source and target are binary,
+the number of actions $K\ge2$ is fixed, and $s\ge t$.
+Use $x_i,y_i$ for the two success probabilities at action $i$.
+Recall that
+\[
+ G_\uparrow(x,y)=\min_{0\le c\le1}\osc(y-cx).
+\]
+An additive offset is free. In particular the loss can be positive just
+because the more frequently observed outcome favors the opposite action.
+
+\begin{theorem}\label{th:orient}
+The minimax mean-square separation for $G_\uparrow$ or $D_\uparrow$ on a fixed roster
+has order
+\[
+ r^\uparrow_{t,s,N}=
+ \frac{1}{tL_t^3}\ \vee\
+ \frac{1}{\sqrt{tsL_tL_s}}.
+\]
+For the population take the maximum with $1/N$.
+These rates also hold when requiring monotonicity under the null and
+measuring violations by the corresponding $G$ or $D$.
+\end{theorem}
+
+\paragraph{A polynomial that approximates a sign.}
+For every odd $k\ge1$ set
+\[
+ p_k(x)=\frac{1}{2k}\int_0^x\left(\frac{T_k(z)}{z}\right)^2\dd z.
+\]
+It is odd of degree $2k-1$ and has the sign of $x$.
+For $|x|\le1$,
+\begin{equation}\label{eq:signpoly}
+ \tfrac1{10}\min(k|x|,1)\le |p_k(x)|\le 1.
+\end{equation}
+Indeed $|T_k(z)|=|\sin(k\arcsin z)|\le\min(k|z|,1)$
+by the multiple-angle inequality for sine.
+Integrating $\min(k^2,z^{-2})$ gives the upper bound.
+For $0<z\le1/(2k)$, $\sin(k\arcsin z)\ge 2kz/\pi$.
+Integrating up to $\min(|x|,1/(2k))$ gives the lower bound.
+
+\subsection{Upper bound for the policy loss}
+
+Retain both budgets, skipping the discarding step in Section~\ref{sec:test}.
+Use a single success coordinate per action with $\lfloor t/(2K)\rfloor$
+source readings and $\lfloor s/(2K)\rfloor$ target readings in each of the
+two independent splits.
+Use source width $B=w_t$ and target width $A=w_s$, so $A\le B$,
+and degree parameters $r=D_t,\ n=D_s$, so $n\ge r$.
+Set
+\[
+ h=\frac{B}{r^2}\ \vee\ \sqrt{\frac{AB}{rn}},
+ \qquad h^2\asymp r^\uparrow_{t,s,N}.
+\]
+As before reject immediately if $G_\uparrow(x_0,y_0)>4B$ at any pilot,
+which cannot happen under validity on $\mathcal E$.
+We give a new local certificate satisfying \eqref{eq:small}--\eqref{eq:large}
+with this $h$, degree $O(r)$ in each normalized source coordinate and
+$O(n)$ in each normalized target coordinate, and coefficient norm
+$\exp(O(r+n))$. The validation argument of Section~\ref{sec:test}
+then applies without change, choosing $\gamma$ sufficiently small.
+
+\paragraph{Each pair of actions.}
+For $i,j$ let $u=x_i-x_j$, $v=y_i-y_j$ and set $a=v$, $b=(v-u)/2$.
+The pair loss $e_{ij}=\min_{0\le c\le1}|v-cu|$ is zero when $ab\le0$
+and equals $\min(|a|,2|b|)$ otherwise.
+This is a sign agreement condition on $a,-b$.
+Kim \cite[Eq.~(1.1)]{kim} studies such hypotheses for a finite number
+of parameters with uniform asymptotic inference.
+Here agreement must hold within each of many heterogeneous people,
+with two possibly unequal replication limits.
+The pilot box restricts $a$ and $b$ to intervals centered at the respective
+pilot values of radii $2A,2B$.
+If neither interval contains zero the signs are fixed.
+Reject immediately if they agree, and otherwise use a zero score for this pair.
+If only the first interval contains zero, take
+$T_n(1+\operatorname{sign}(b)a/(4A))^2$ using the fixed sign.
+If only the second contains zero, take
+$T_r(1+\operatorname{sign}(a)b/(4B))^2$.
+These scores are at most one under validity. On a violation they are at
+least $c_0 e_{ij}^2/h^2$ for a numerical $c_0>0$ by the endpoint derivative
+bound for $T_j$ and $h\ge B/r^2\ge A/n^2$.
+
+When both intervals contain zero, choose an odd $k\in[n/r,3n/r]$ and use
+\[
+ S_{ij}=T_r\!\left(1+p_k(a/(4A))\, b/(4B)\right)^2.
+\]
+The argument lies in $[0,2]$ throughout the box and in $[0,1]$ under validity.
+On a violation write the argument as $1+z$. By \eqref{eq:signpoly},
+\[
+ r^2 z\gtrsim \min\left\{
+ \frac{rn\,e_{ij}^2}{AB},\ \frac{r^2 e_{ij}}{B}\right\}.
+\]
+Thus $(1+r^2 z)^2\gtrsim e_{ij}^2/h^2$ using the linear term for the
+first expression and the square for the second.
+All pair scores have degree $O(r)$ in the source coordinates and $O(n)$
+in the target coordinates, since $rk\le3n$. Their suprema on the box
+are at most $\exp(Cn)$.
+
+\paragraph{Consistency across pairs.}
+Pairwise validity alone need not give a common slope.
+For example, $x=(0,1/2,1)$ and $y=(1/4,1/4,1/2)$ allow monotone
+stochastic decoders on every pair, yet have $G_\uparrow=1/8$
+and $D_\uparrow=1/16$. The endpoints force a line whose midpoint
+lies $1/8$ above the observed middle value. Lowering that line by
+$1/16$ minimizes its maximum error.
+Let $F=G_\uparrow(x,y)$, $U=\osc(x)$, $e=\max_{ij}e_{ij}$,
+$H=\max(B,\osc(x_0))$ and
+\[
+ M_{ijk}=(x_i-x_j)(y_k-y_j)-(x_k-x_j)(y_i-y_j),
+ \qquad M_*=\max_{ijk}|M_{ijk}|.
+\]
+Add the nonnegative score
+\[
+ S_*=\frac{r^8}{H^2B^2}\sum_{ijk}M_{ijk}^2 .
+\]
+It vanishes under validity. Throughout the pilot box $F\le8B$, $U\le3H$,
+and $M_*\le2UF$ by subtracting the minimizing slope times $x$ from $y$.
+Hence $S_*\le C r^8$ on the whole box.
+Together with cosine orthogonality as in Lemma~\ref{lem:certificate},
+this proves the desired coefficient bound for the sum of all scores.
+
+For the lower bound on the sum, $F\le\osc(y)\le U+e$. If $U>0$ then
+$F\le2e+2M_*/U$: choose $i,j$ at the maximum and minimum of $x$,
+fit their slope clipped to $[0,1]$, and subtract the residual at $j$.
+The residual magnitude at every $k$ is at most $e+M_*/U$.
+If $e\ge F/4$, a pair score suffices.
+Otherwise $U\ge3F/4$, $M_*\ge UF/4$, and $H\le3\max(U,B)$,
+so
+\[
+ S_*\gtrsim r^8\min\{(F/B)^2,(F/B)^4\}
+ \gtrsim F^2/h^2\qquad\text{when } F\ge h.
+\]
+For the last inequality use $h\ge B/r^2$. Smaller $F$ is covered by a
+constant subtraction as in \eqref{eq:large}. This proves the upper bound.
+
+\input{endpoint}
+
+\subsection{Lower bounds}
+
+Use the sign experiment of Section~\ref{sec:lower}.
+For the first term, fix $v=1/2$ and match $u$ on
+$[v,v+a_t]$ against the additional point $v-\eta a_t/d_t^2$,
+with the same constants as in that section.
+Under validity the slope $v/u$ is in $[0,1]$.
+At the additional point even the original losses in \eqref{eq:binary}
+yield squared violation at least a constant times $1/(tL_t^3)$.
+
+For the mixed term use lower-bound scales
+$r=d_t,\ n=d_s,\ B=a_t,\ A=a_s/40$ and an odd $k\in[n/r,3n/r]$.
+In particular $B\ge40A$.
+The desired mixed term has order $AB/(rn)$ and the first term order
+$B^2/r^4$. If $B>A rn$, the first term dominates because $r\le n$.
+Otherwise set
+\[
+ \delta=10^{-4}\sqrt{AB/(rn)},\qquad
+ u=B p_k(\theta),\quad v=\delta+A\theta,
+ \qquad g_-=\delta/A,\quad g_+=20\delta/(Bk).
+\]
+For $\theta\in[-1,-g_-]\cup[g_+,1]$ both signed means have the same
+weak sign and $|v|\le|u|$.
+On the negative side this follows from \eqref{eq:signpoly} and $A\le B/40$.
+On the positive side with $k\theta\le1$,
+$v\le Bk\theta/20+B\theta/40$.
+If $k\theta>1$, use $\delta\le A/10^4$ and $|u|\ge B/10$.
+Thus each such person has a valid increasing decoder.
+At $\theta=0$ we have $u=0,\ v=\delta$, violating even the
+original $D$ by $\delta/2$.
+
+We next represent evaluation at zero by signed weights on the two
+intervals. Put $\mu=(g_+-g_-)/2,\ g=(g_++g_-)/2$.
+Both gaps are at most $.001$, and
+$g^2-\mu^2=g_-g_+\le 2\cdot10^{-7}/n^2$.
+Interpolate at $\mu^2$ from $[g^2,1/4]$ using the $4n+1$ nodes of
+Lemma~\ref{lem:extra} for degree $4n$.
+For a node $z$, split its signed weight between $\mu+\sqrt z$ and
+$\mu-\sqrt z$ in proportions $(1-\mu/\sqrt z)/2$ and $(1+\mu/\sqrt z)/2$.
+Both coefficients are nonnegative and all resulting nodes belong to the
+two valid intervals. At this split the centered even powers of $\theta-\mu$
+average to $z^j$, and the odd powers to $-\mu z^j$.
+The resulting signed weights therefore reproduce evaluation at
+$\theta=0$ through degree $8n+1$ with unchanged total variation.
+Normalize the positive and negative parts as in Lemma~\ref{lem:extra}.
+The alternative atom at zero has mass at least $.99$, since the parameter
+$\eta$ of that lemma is now
+$(4n)^2(g^2-\mu^2)/(1/4-g^2)<10^{-3}$.
+
+In particular the two priors match $\E u^i v^j$ for $i\le r,\ j\le n$,
+because $r(2k-1)+n\le7n$.
+They have $|u|\le B,\ |v|\le a_s$.
+Expand the two sign-stream likelihoods under independent fair signs
+as in Lemma~\ref{lem:tail}.
+The squared total variation per person is at most
+\[
+ \sum_{\substack{0\le i\le t,\ 0\le j\le s\\ i>r\ \text{or}\ j>n}}
+       \binom ti B^{2i}\binom sj a_s^{2j}.
+\]
+With $L=\lceil4\log(eN)\rceil$, each nonempty tail starts at $L+1$.
+The sum is at most
+$2e^{c_0^2L}(e c_0^2)^{L+1}/(1-e c_0^2)\le (100N)^{-2}$
+with $c_0=1/32$ from Section~\ref{sec:lower}.
+The product, conditioning and contamination arguments there finish the proof.
+\hfill$\square$

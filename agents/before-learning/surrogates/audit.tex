@@ -1,0 +1,818 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\R}{\mathbb R}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Pp}{\mathbb P}
+\newcommand{\tv}{\operatorname{TV}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\vx}{\mathcal X}
+\newcommand{\vy}{\mathcal Y}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cU}{\mathcal U}
+\newcommand{\cV}{\mathcal V}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\lam}{\lambda}
+\newcommand{\ab}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\title{\vspace{-2em}Testing personalized comparisons of experiments\\with unequal replication budgets}
+\author{Research draft for \emph{Before learning}}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Can a person's feedback distributions simulate their outcome distributions
+under every action, allowing each person a different randomization?
+We study this marginal restriction for arbitrary mixtures of finite experiments.
+For $N$ people, $t$ feedback readings and $s$ outcome readings per person,
+the minimax detectable mean squared Le Cam deficiency has order
+\[
+ N^{-1}\ \vee\ (t L_t)^{-1}\ \vee\ (s L_s^3)^{-1},
+ \qquad L_b=\min\{b,\log(eN)\}.
+\]
+The same rate holds for the mean square of the largest outcome contrast
+between two policies in excess of the total variation of their feedback.
+For a fixed roster the term $N^{-1}$ drops out.
+The bounds allow adaptive sampling under hard individual caps.
+The difference between the two replication costs arises because the set of
+simulable outputs is convex and polyhedral for a fixed input channel,
+whereas even a binary input channel can become completely uninformative
+between two valid alternatives.
+A local polynomial test combines one-sided extrapolation with positive smoothing.
+For monotone binary decoders and $s\ge t$ the replication terms instead
+become $(tL_t^3)^{-1}\vee(tsL_tL_s)^{-1/2}$.
+For two actions without an orientation constraint, we also give
+finite score tables and an exact identification threshold with two
+or three target readings.
+The theorem is a statement about distinguishability.
+Constants depend on alphabet sizes, and the estimator in the proof need not
+be practical at moderate panel sizes.
+\end{abstract}
+
+\section{Which judgment is under test?}
+
+A system may ask whether a short watch or a click could stand in for
+an independently measured binary preference.
+Suppose only a few randomized measurements of either kind can be collected from each person.
+A single calibration shared by all people may fit poorly even if
+each person has a perfect calibration.
+Conversely, after averaging over people, a proxy with no individual predictive
+value can seem adequate.
+For example, split people equally into those preferring action 1 and those
+preferring action 2 with certainty, and give both actions a fair-coin proxy.
+The pooled action means agree exactly.
+For every person the preferred and dispreferred actions have the same proxy
+law and opposite outcomes.
+
+Let $K,m,\ell\ge 2$ be fixed.
+For one person write $P\in[0,1]^{K\times m}$ and $Q\in[0,1]^{K\times\ell}$
+for row-stochastic matrices.
+Rows are the available actions, columns the possible readings.
+We call $P$ the source and $Q$ the target.
+The first loss is the one-sided Le Cam deficiency in the convention
+$\tv(p,q)=\tfrac12\|p-q\|_1$ \cite{raginsky},
+\begin{equation}\label{eq:def}
+ D(P,Q)=\min_{H}\max_{a\le K}\tv(Q_a,(PH)_a),
+\end{equation}
+where $H$ is any row-stochastic $m\times\ell$ matrix.
+Zero means a randomized function of the source can reproduce each target
+marginal under the same action. The function may differ across people.
+For binary $Q$ write $y_a=Q_{a1}$.
+Then $D(P,Q)=\min_{h\in[0,1]^m}\|y-Ph\|_\infty$.
+For a bounded scalar outcome the same expression tests calibration of
+its mean, by converting each observed value $Y\in[0,1]$ to a coin with
+success probability $Y$.
+
+The second loss directly concerns choices.
+Write $\Delta_K$ for the probability simplex.
+For two lotteries $p,q$ over actions, bound how much any scoring rule on
+the source with range at most one can distinguish them.
+Define
+\begin{align}
+ G(P,y)
+ &=\max_{p,q\in\Delta_K}\big\{(p-q)^\top y-
+              \tv(P^\top p,P^\top q)\big\}\label{eq:policy}\\
+ &=2\min_{h\in[0,1]^m,\ b\in\R}\|y-Ph-b\one\|_\infty.\label{eq:center}
+\end{align}
+Indeed $p-q$ ranges over $\{d:\one^\top d=0,\ \|d\|_1\le 2\}$,
+and $\tv(P^\top p,P^\top q)=\max_{h\in[0,1]^m}d^\top Ph$.
+Finite-dimensional minimax gives $\min_h\osc(y-Ph)$, where $\osc$ is
+the maximum minus the minimum, proving \eqref{eq:center}.
+The free offset makes this a comparison of differences.
+For example, with two binary sources of success probabilities $(.8,.9)$
+and targets $(.05,.15)$, $G=0$ but $D>0$ because the required intercept
+is negative.
+When $G>0$ even the best bounded score tailored to the maximizing lottery pair
+cannot explain the observed contrast.
+The lotteries can depend on the true person.
+A rejection alone supplies neither an implementable selector nor a guarantee
+of regret for the deployed policy.
+
+\paragraph{An exact decision interpretation.}
+Suppose a choice between lotteries $p$ and $q$ is made after seeing a
+relative cost $C$ of choosing $p$, drawn independently and uniformly on
+$[-1,1]$ in outcome units. The decision maker uses a single
+$h\in[0,1]^m$ for this person and may know all proxy probabilities.
+Write $d=(p-q)^\top y$ and $\widehat d=(p-q)^\top Ph$.
+Choosing $p$ when $C\le\widehat d$ instead of the oracle threshold $d$
+loses $|d-C|$ precisely between the two thresholds. Integration gives
+expected regret $(d-\widehat d)^2/4$. Minimizing over $h$ after taking
+the worst offer pair gives $G^2/4$ by \eqref{eq:center}.
+For two actions the two pure actions already attain this worst pair.
+Similarly, for a binary target, a take-or-skip decision with independent
+uniform cost on $[0,1]$ has optimal worst-action regret $D^2/2$
+among thresholds of the form $Ph$. These are oracle approximation costs,
+before any estimation error. Uniform relative costs are a modeling choice.
+If there is no such trade-off, $G$ can be positive while both signals rank
+the actions identically.
+
+The direction matters.
+If the claim is that feedback depends on an action only through realized
+reward at a fixed context \cite[Assumption 1]{zhang},
+then the marginal implication uses the reward as the \emph{source}.
+If the two measurements are taken together, testing their actual conditional
+independence uses additional information.
+Both \eqref{eq:def} and \eqref{eq:policy} deliberately leave the within-draw coupling
+unrestricted. A separate discussion of these distinctions and of
+unbounded bridges appears in the accompanying research note.
+
+\section{Observation model and result}
+
+Each of $N\ge1$ people can be visited repeatedly.
+Conditional on all personal parameters, an action produces a fresh pair of
+readings with the given marginals and an arbitrary fixed coupling for that person
+and action.
+Fresh draws are independent, including across people, conditional on
+the parameters and on the requested actions in the generative sense.
+In particular an action chosen from the past does not change the conditional law of
+its next reading.
+There is no fatigue, time trend, dropout or carry-over.
+Parameters are hidden and no additional informative covariates are assumed.
+An investigator can interleave people, select actions adaptively,
+observe one or both components, and decide after seeing one whether to reveal
+the other from the same draw.
+Every component seen counts toward its own cap, including measurements used
+for selection. At most $t\ge1$ source and $s\ge1$ target readings are allowed
+\emph{for each person}.
+
+For $F=D$ or $G$ the population quantity is $R=\E F^2$ for $N$ people
+drawn independently from the same unrestricted population.
+The roster quantity is $R=N^{-1}\sum_i F_i^2$ for arbitrary fixed people.
+Thus $R=0$ means validity almost surely or for every roster member, respectively.
+Take the minimax separation to be the infimum of $\rho>0$ for which a design and
+test have worst-case type I and type II errors each at most $1/4$ for
+$R=0$ versus $R\ge\rho$.
+An empty alternative has error zero.
+All constants implicit below are independent of $N,t,s$.
+They may depend on $K,m,\ell$.
+
+\begin{theorem}\label{th:main}
+Let $L_b=\min\{b,\log(eN)\}$ and
+\[
+ r_{t,s,N}=\frac{1}{tL_t}\ \vee\ \frac{1}{sL_s^3}.
+\]
+For either loss the minimax separation is $\asymp r_{t,s,N}\vee N^{-1}$
+for the population and $\asymp r_{t,s,N}$ for the roster.
+The lower bounds hold with conditionally independent components.
+A nonadaptive design using separate draws attains the upper bounds.
+The rates also hold when the smaller budget consists entirely of paired
+observations among the larger budget, and unused components can be discarded.
+\end{theorem}
+
+For the last assertion, split the paired observations between the two readings
+and keep the remaining single readings.
+This gives at least a constant fraction of each budget for disjoint draws
+except at bounded budgets, where a constant upper bound suffices.
+For the lower bound, observing both components adaptively was already allowed.
+
+\paragraph{Implications.}
+If $t,s\le\log(eN)$ the two replication terms are $1/t^2$ and $1/s^4$.
+Up to constants, $\sqrt{t}$ target measurements per person then match
+the resolution of $t$ source measurements.
+Above the logarithmic scale the two terms become
+$1/[t\log(eN)]$ and $1/[s\log^3(eN)]$.
+When both budgets are in that regime their crossover occurs near
+$s=t/\log^2(eN)$.
+The population floor can dominate either calculation.
+The powers apply to \emph{mean squares}. They do not give a prevalence
+threshold without a bound on the severity of each violation.
+In particular there is no consistent test of every positive violation at
+fixed budgets, even with infinitely many people. The lower bound constructions
+below match the entire observation law exactly in that regime.
+
+\paragraph{The unsquared mean.}
+For the alternative $\E F\ge\rho$ the rates are
+$\sqrt{r_{t,s,N}}\vee 1/N$ for a population and $\sqrt{r_{t,s,N}}$ for a roster.
+Indeed each non-contamination lower bound in Section~\ref{sec:lower}
+has at least half its people at the stated scale for $F^2$, so taking square
+roots gives the corresponding lower bound for the mean. The contamination
+argument still gives $1/N$. For the upper bound the empirical mean square
+dominates the square of the empirical mean, so the roster test applies
+unchanged. For a population, $\operatorname{Var}(F)\le\E F$ gives the same
+transfer argument as in Section~\ref{sec:test} with $\E F$ in place of $\E F^2$.
+
+\paragraph{Prior work.}
+The comparison of channels and its decision interpretation are classical
+\cite{raginsky}. Bridge equations and overidentification tests have been used
+to study long-term outcomes and cross-experiment restrictions
+\cite[Assumption 5]{bibaut}, \cite[Section 4.2]{wu}.
+Our null allows an unrestricted distribution of personal channels and maps.
+Learning populations of parameters from a fixed number of binomial trials
+already exhibits a logarithmic transition in Wasserstein-1 accuracy
+\cite{tian,vinayak}.
+Korlakai Vinayak, Kong and Kakade \cite[Theorems 2.1--2.2 and Proposition
+2.1]{change} study two binomial counts per person with equal budgets.
+Their joint Wasserstein-1 bound already gives the order of our \emph{unsquared}
+two-action $G$ upper bound for equal budgets in their sparse regimes, since
+$(|v|-|u|)_+$ is Lipschitz and the two sign counts in
+Section~\ref{sec:finite} are binomial. These counts suffice for $G$
+at arbitrary binary baselines, but need not determine $D$.
+Kania, Wasserman and Balakrishnan \cite[Sections 3--5]{kania} study
+goodness of fit to a reference mixing distribution and homogeneity.
+Here the null allows arbitrary mixing on a set of channel pairs.
+The one-sided moment obstruction used for targets is present in
+Juditsky and Nemirovski's positivity problem and the Gaussian orthant
+lower bound of Blanchard, Carpentier and Gutzeit
+\cite{jn,bcg}.
+Chebyshev approximation and matching moments are standard tools in
+unseen-species estimation \cite{wuyang}.
+
+There is a direct precedent for the cubic logarithm.
+In the Gaussian one-sided quota result of Zhang, Yau and Wu
+\cite[Supplement, Theorem S2.3 and Section S2.6]{zyw}, set their quota
+$r=0$, dimension $d=N$, energy $\lambda^2=N\rho$, and row count $s$.
+Their critical average positive squared mean then has order
+$1/[s\log^3(eN)]$. Their Sections S2.6--S2.7 also contain the alternating
+Chebyshev interpolation lower bound and the use of split measurements
+with a squared Chebyshev polynomial near the boundary, evaluated using
+Hermite polynomials. Our target calculation has the same underlying
+one-sided geometry. The bounded experiment uses products of distinct
+readings, and every polynomial degree is capped by the available replicates.
+At fixed budgets its observation law can agree exactly across hypotheses.
+
+The joint issue is how to retain that one-sided resolution when
+the feasible polytope moves with another noisy channel.
+Even in the two-action case the null $|v|\le |u|$ is a union of wedges,
+and the active sign of $u$ can vary across people.
+One-sided tests with that sign supplied for free would miss the source
+obstruction in Section~\ref{sec:lower}.
+Lemma~\ref{lem:certificate} smooths over all source configurations while
+controlling the growth of the one-sided polynomial off the moving polytope.
+The distinction between these two costs is reflected in the exact
+small-budget comparisons in Section~\ref{sec:finite}.
+The proof below is self-contained apart from elementary probability,
+polynomial, and finite-dimensional minimax facts.
+
+\section{Lower bounds}\label{sec:lower}
+
+\subsection{Two elementary facts about mixtures}
+
+Write $T_d(\cos u)=\cos(du)$ for the Chebyshev polynomial of the first kind.
+
+\begin{lemma}[Chebyshev extrapolation]\label{lem:extra}
+This is \cite[pp.~515--516, Eqs.~(41)--(43)]{jn} after rescaling,
+with the interpolation proof also used in \cite[Section S2.6]{zyw}.
+Let $d\ge1$ be an integer and let $x_*$ lie outside a closed interval $I$ of length $w>0$
+at distance $\eta w/d^2$ from it, with $\eta>0$.
+There are probability laws $\mu_0$ on $I$ and $\mu_1$ on $I\cup\{x_*\}$
+with the same first $d$ moments and
+\[
+ \mu_1(\{x_*\})=\frac{2}{1+T_d(1+2\eta/d^2)}
+ \ \ge\ \frac{2}{1+\cosh(2\sqrt\eta)}.
+\]
+\end{lemma}
+\begin{proof}
+Map $I$ affinely to $[-1,1]$ with $x_*$ mapped to $z_*>1$.
+Interpolate at $z_j=\cos(j\pi/d)$, $0\le j\le d$.
+Evaluation at $z_*$ is the signed weighted sum of node evaluations
+with Lagrange weights $b_j=\prod_{k\ne j}(z_*-z_k)/(z_j-z_k)$.
+The signs are $(-1)^j$.
+Thus $\sum b_j=1$ and $\sum |b_j|=T_d(z_*)$ by interpolation of $1$ and $T_d$.
+The positive weights balance the negative weights in absolute value plus
+a unit atom at $z_*$, on every polynomial of degree at most $d$.
+Normalize by $(1+T_d(z_*))/2$ and undo the transformation.
+Finally $T_d(1+v)=\cosh(d\,\mathrm{arcosh}(1+v))$ and
+$\mathrm{arcosh}(1+v)\le\sqrt{2v}$ for $v\ge0$.
+\end{proof}
+
+\begin{lemma}\label{lem:tail}
+Let a random signed mean $u\in[-1,1]$ generate $b$ conditionally independent
+signs with mean $u$. Consider two laws of $u$ supported within
+$a$ of a common $u_0\in[-1/2,1/2]$, matching through moment $d$.
+For $d\ge b$ the observation laws coincide. Otherwise their total variation is at most
+\[
+ \left(\sum_{j>d}^b \binom{b}{j}
+       \left(\frac{a^2}{1-u_0^2}\right)^j\right)^{1/2}.
+\]
+\end{lemma}
+\begin{proof}
+Relative to the product law at $u_0$, the density for fixed $u$ is
+$\prod_i[1+(u-u_0)(X_i-u_0)/(1-u_0^2)]$.
+Products of distinct standardized coordinates form an orthonormal basis.
+The coefficients of the density difference vanish through degree $d$,
+and each remaining degree-$j$ coefficient has magnitude at most
+$2(a/\sqrt{1-u_0^2})^j$. Apply Cauchy--Schwarz.
+\end{proof}
+
+In what follows take $d_b=\min\{b,\lceil 4\log(eN)\rceil\}$ and
+$a_b=c_0\sqrt{d_b/b}$ with $c_0=1/32$.
+For $d_b<b$ the displayed sum is bounded by
+$\sum_{j>d_b}(4 e c_0^2/3)^j$ using $\binom{b}{j}\le (eb/j)^j$.
+Consequently the total variation is at most $1/(100N)$ in either case.
+
+\subsection{An experiment that rules out all adaptive designs}
+
+Fix signs $\sigma_a\in\{-1,1\}$ with both signs represented.
+In a binary submodel the two readings, coded as signs, have conditional means
+$\sigma_a u$ and $\sigma_a v$ and are conditionally independent.
+Extra categories carry zero probability.
+Every adaptive transcript can be simulated from an independent bank of
+$t$ signs of mean $u$ and $s$ signs of mean $v$ per person, flipping the
+next unused sign according to the requested action.
+The simulation also covers stopping, cross-person adaptation and selective
+revelation of the second measurement.
+This argument is a reduction for the lower bound only.
+For these channels,
+\begin{equation}\label{eq:binary}
+ G=(|v|-|u|)_+,\qquad D=\tfrac12(|v|-|u|)_+.
+\end{equation}
+Indeed two opposite actions have target contrast $|v|$ and source variation
+$|u|$, giving the lower bounds by contraction and the triangle inequality.
+A symmetric binary randomization can generate any signed mean
+$c\sigma_a u$ with $|c|\le1$. Project $v$ onto $[-|u|,|u|]$ to attain the bounds.
+
+\paragraph{Cost of source measurements.}
+Take $d=d_t,\ a=a_t$ and $\eta=10^{-3}$.
+Fix $v=a\sqrt{\eta/(d^2+\eta)}$.
+Apply Lemma~\ref{lem:extra} to $I=[v^2,a^2]$ and $x_*=0$.
+Let $u$ be an independent fair sign times the square root of the selected point.
+The laws of $u$ match through degree $2d+1$, with $|u|\le a$.
+Under the first law all people are valid, including both orientations of
+the decoder. Under the second, with probability at least $.99$, $u=0$ and
+$F^2\ge v^2/4\gtrsim 1/(tL_t)$.
+Lemma~\ref{lem:tail} bounds the total variation per person by $1/(100N)$.
+This obstruction persists even when the entire target matrix is revealed.
+
+\paragraph{Cost of target measurements.}
+Fix $u=1/2$, take $d=d_s,\ a=a_s$, and apply Lemma~\ref{lem:extra} to
+$v\in I=[u-a,u]$ and $x_*=u+\eta a/d^2$.
+The laws of $v$ agree through degree $d$ and are within $a$ of $1/2$.
+The first law again has $F=0$, and the second has probability at least $.99$
+of $F^2\ge \eta^2 a^2/(4d^4)\gtrsim 1/(sL_s^3)$.
+Lemma~\ref{lem:tail} applies now to the target readings.
+The source matrix can be revealed for free.
+The one-sided displacement of order $a/d^2$ is the same basic obstruction
+as in the Gaussian orthant problem \cite[proof of Theorem 3.6]{bcg}.
+
+\paragraph{From a person to a population or roster.}
+In either argument use the product of the corresponding priors across people.
+The variation between the full bank laws is at most $1/100$ by tensorization.
+This already gives the population lower bounds.
+For the roster, condition the alternative prior on at least half the people
+having the advertised violation. By Markov's inequality the excluded mass is
+at most $.02$, so this changes the transcript law in total variation by at most
+$.02$. The two prior error probabilities must sum to at least $.97$,
+which rules out worst-case errors both at most $1/4$.
+If the matching degree covers the available readings, the original
+population laws in the corresponding comparison match exactly.
+Finally a population can replace a fraction $1/(10N)$ of valid people
+by $u=0,v=1$. With probability at least $.9$ none is sampled, giving
+the additional population term $1/N$.
+\hfill$\square$
+
+\section{A local polynomial for two unknown channels}\label{sec:polynomial}
+
+We first describe the deterministic approximation that drives the test.
+Use $x$ for the entries of $P$ and $z$ for the entries of $Q$ or $y$,
+with fixed dimensions $p_0,q_0$.
+All vector norms in this section are maximum norms.
+We extend each loss to a box containing the true channels, without
+enforcing simplex constraints on the extension.
+
+\begin{lemma}\label{lem:pieces}
+Each $F$ has a nonnegative Lipschitz extension to
+$[-1,2]^{p_0+q_0}$ of the form
+\begin{equation}\label{eq:pieces}
+ F(x,z)=\max_{j\le J} A_j(x,z)
+\end{equation}
+where $J$ is fixed, zero is among the choices, and for fixed $x$
+each $A_j(x,\cdot)$ is affine in $z$ with uniformly bounded slope.
+The individual pieces can be selected measurably in $x$.
+\end{lemma}
+\begin{proof}
+For $G$ use the expression
+$\max_{d:\one^\top d=0,\|d\|_1\le2}
+   (d^\top y-\tfrac12\|P^\top d\|_1)$ on the whole box.
+For $D$ use
+\[
+ \max_{W\in\cD}\left\{\langle W,Q\rangle-
+       \sum_{j=1}^m\max_{b\le\ell}(P^\top W)_{jb}\right\},
+ \quad
+ \cD=\{W:\exists w\in\Delta_K,\ |W_{ab}|\le w_a/2\}.
+\]
+Indeed $\max_{W\in\cD}\langle W,R\rangle=\max_a\|R_a\|_1/2$.
+Taking $R=Q-PH$ and interchanging min and max gives the formula.
+Both maximizations are Lipschitz in the channel entries uniformly over
+their compact decision sets.
+For $G$ the bounds are $m$ on the source and $2$ on the target,
+using $\|d\|_1\le2$. For $D$ they are $m/2$ and $\ell/2$ using
+$\sum_a\max_b |W_{ab}|\le1/2$.
+Thus $M=\max\{m+2,(m+\ell)/2\}$ bounds the joint Lipschitz constants
+and the $\ell_1$ norms of the target slopes.
+For fixed $P$, partition the decision polytope into closed polytopes by
+the signs of $P^\top d$ or the maximizing columns of $P^\top W$ in each row.
+On each polytope the objective is affine in the decision variable.
+Its maximum occurs at a vertex.
+The vertex count is bounded in terms of the fixed numbers of constraints and
+variables. Vertices can be enumerated by all full-rank active systems,
+including the equalities, retaining feasible solutions and padding with zero.
+The resulting pieces are measurable even at a change of rank.
+\end{proof}
+
+Fix pilot centers $(x_0,z_0)\in[0,1]^{p_0+q_0}$,
+widths $0<w_x\le w_z\le 1$, and integers $D_x\ge D_z\ge1$.
+We seek a certificate on
+\[
+ x=x_0+w_x\xi,\quad z=z_0+w_z\zeta,\qquad
+ \|\xi\|,\|\zeta\|\le1.
+\]
+Assume $F(x_0,z_0)\le C_0w_z$, for a fixed constant $C_0$.
+Set
+\[
+ h=\frac{w_x}{D_x}\ \vee\ \frac{w_z}{D_z^2}.
+\]
+The order $w_z/D_z^2$ comes from extrapolating a polynomial just beyond
+one endpoint of an interval. As the source varies, the position and
+orientation of that endpoint can change.
+The smoothing below prevents this change from producing large values
+under the null.
+Stronger trigonometric localization is classical. For example,
+\cite[Theorem 2.2, Eq.~(2.12)]{ipx} provides a faster decay bound.
+Squaring the absolute value, symmetrizing and normalizing gives the
+kernel needed here, since Parseval gives squared integral of order $D$
+for their nonzero smooth cutoff at large $D$.
+We include an elementary product construction to make the degree
+and tail requirements explicit.
+
+\begin{lemma}\label{lem:kernel}
+For each integer $D\ge1$ there is an even, nonnegative trigonometric polynomial
+$K_D$ on $[-\pi,\pi]$ with integral one, degree at most $C D$, and
+\[
+ K_D(v)\le C D\exp\{-c(D|v|)^{3/4}\}.
+\]
+\end{lemma}
+\begin{proof}
+Normalize the following product to integrate to one:
+\[
+ \prod_{k=0}^{\lfloor\log_2 D\rfloor}
+ \left(\frac{\sin(n_k v/2)}{n_k\sin(v/2)}\right)^{2a_k},
+ \qquad n_k=\lfloor D/2^k\rfloor,\quad a_k=\lceil2^{3k/4}\rceil.
+\]
+Use the continuous value at zero.
+Each squared ratio is a trigonometric polynomial of degree $n_k-1$,
+and $\sum_k a_k n_k\le CD$. On $|v|\le1/D$ the product is at least
+$\exp(-C\sum_k a_k n_k^2 v^2)\ge e^{-C}$ by the small-angle bound for sine.
+Before normalization every factor is at most one.
+If $D|v|\ge 8\pi$, set $k=\lfloor\log_2(D|v|/(4\pi))\rfloor$.
+Then $n_k|v|\ge 2\pi$ and the absolute ratio is at most $\pi/(n_k|v|)\le1/2$.
+Here $a_k\ge c(D|v|)^{3/4}$. Enlarging the constant handles the other $v$.
+\end{proof}
+
+\begin{lemma}\label{lem:certificate}
+Under the stated box and pilot conditions there is a real polynomial
+$S(\xi,\zeta)$ of degree at most $C D_x$ in each $\xi$ coordinate
+and $2D_z$ in each $\zeta$ coordinate, with sum of absolute monomial
+coefficients at most $\exp(C(D_x+D_z))$, such that throughout the box
+\begin{align}
+ F(x,z)=0&\ \Longrightarrow\  0\le S(\xi,\zeta)\le C_1, \label{eq:small}\\
+ S(\xi,\zeta)&\ \ge\ c_1 F(x,z)^2/h^2-C_1.\label{eq:large}
+\end{align}
+Constants here can also depend on $C_0$.
+\end{lemma}
+\begin{proof}
+Let $M\ge1$ bound the Lipschitz constant of $F$ and all the slopes
+in Lemma~\ref{lem:pieces}, using the maximum norms.
+Set $l=\lfloor\sqrt{w_z/h}\rfloor$, so $1\le l\le D_z$ and
+$1/(4h)\le l^2/w_z\le 1/h$.
+For a source point $x'$ in the box retain exactly the pieces with
+$A_j(x',z_0)\ge-Mw_z$. This includes every piece that can be
+nonnegative somewhere in the target box.
+On a retained piece $-2Mw_z\le A_j(x',z)\le (C_0+M)w_z$
+there, by the pilot condition and the Lipschitz bound for $F$.
+For this fixed $x'$ use the target polynomial
+\[
+ S_0(x',z)=\sum_{\text{retained }j}
+ T_l\!\left(1+\frac{A_j(x',z)}{M w_z}\right)^2.
+\]
+For $b\ge0$, $1+l^2 b\le T_l(1+b)\le\exp(l\sqrt{2b})$.
+The lower inequality follows by comparing the power series of
+$\cosh(lu)-1$ and $l^2(\cosh u-1)$.
+For negative pieces the argument is in $[-1,1]$.
+It follows that
+\begin{equation}\label{eq:pre}
+ c F(x',z)^2/h^2
+ \ \le\ S_0(x',z)\ \le\
+ J\exp\big(C\sqrt{F(x',z)/h}\big)
+ \ \le\ \exp(C D_z),
+\end{equation}
+where the last bound uses $F(x',z)\le(C_0+M)w_z$.
+
+Write $\xi_j=\cos\theta_j$.
+Take independent $V_j$ with density $K_{D_x}$ from Lemma~\ref{lem:kernel},
+and let $x'_j=x_{0j}+w_x\cos(\theta_j+V_j)$.
+Define
+\[
+ S(\xi,\zeta)=\E_V S_0(x',z_0+w_z\zeta).
+\]
+Convolution with the even trigonometric kernel leaves only frequencies up to
+$C D_x$ in each coordinate and preserves evenness separately.
+Each cosine is a Chebyshev polynomial in $\xi_j$, giving the claimed degrees.
+The bound on the sum of absolute coefficients follows from the last bound
+in \eqref{eq:pre}. Indeed the tensor Chebyshev coefficients are bounded
+by $2^{p_0+q_0}$ times the supremum norm by cosine orthogonality, their
+number grows polynomially in the degrees, and the monomial coefficient
+norm of $T_j$ is at most $3^j$ by the three-term recurrence.
+
+To check \eqref{eq:small}, under the null
+$F(x',z)\le M w_x\|V\|$.
+Thus the middle bound in \eqref{eq:pre} requires only a uniform bound on
+$\E\exp(C\sqrt{D_x\|V\|})$.
+The exponent $3/4$ in Lemma~\ref{lem:kernel} exceeds $1/2$, so integration
+after rescaling gives a finite constant for every fixed $C$.
+Finally $F(x,z)^2\le 2F(x',z)^2+2M^2w_x^2\|V\|^2$, and the last term
+has expectation $O(w_x^2/D_x^2)=O(h^2)$.
+The lower bound in \eqref{eq:pre} now gives \eqref{eq:large}.
+\end{proof}
+
+\section{From the polynomial to a test}\label{sec:test}
+
+It suffices to treat $s\le t$.
+If $s>t$ discard all but $t$ targets, as
+$1/(tL_t^3)\le1/(tL_t)$.
+For each person, use distinct readings for every source and target coordinate,
+split equally between a pilot and validation.
+Specifically each source coordinate has $n_t=\lfloor t/(2p_0)\rfloor$
+draws in each split and each target coordinate has
+$n_s=\lfloor s/(2q_0)\rfloor$.
+Record the relevant category indicator or the bounded scalar.
+This design is conservative but costs only a fixed factor.
+Bounded values of either budget can be covered by increasing the constant
+in the theorem, because $0\le F^2\le1$.
+We therefore assume both budgets exceed a sufficiently large fixed constant.
+All probability bounds for validation below condition on the people's
+parameters and all pilot data, restricted to pilot realizations in the
+good event $\mathcal E$ below that do not reject.
+
+\paragraph{Pilot and degrees.}
+Use the coordinate sample means as $x_0,z_0$.
+For $b=t,s$ set
+\[
+ w_b=\min\{1,B\sqrt{\log(eN)/b}\},\qquad
+ D_b=\max\{1,\lfloor\gamma L_b\rfloor\},
+\]
+with $B$ a sufficiently large fixed constant and $\gamma>0$ a sufficiently
+small fixed constant.
+Use $w_x=w_t,w_z=w_s,D_x=D_t,D_z=D_s$.
+They satisfy the order requirements of Section~\ref{sec:polynomial}.
+By Hoeffding's inequality and a union bound the true coordinates of
+every person are in the corresponding boxes with probability at least $.99$,
+uniformly over all parameters.
+Call this event $\mathcal E$.
+If any pilot has $F(x_0,z_0)>M w_z$, reject immediately.
+On $\mathcal E$ there can be no such rejection under the null.
+Otherwise use Lemma~\ref{lem:certificate} with $C_0=M$.
+Since $w_b\asymp\sqrt{L_b/b}$ and $D_b\asymp L_b$,
+the common value of $h^2$ is $\asymp r_{t,s,N}$.
+
+\paragraph{Unbiased validation and its variance.}
+For one coordinate with pilot mean $m_0$ and width $w_b$ form
+$Z_i=(X_i-m_0)/w_b$ from the $n=n_b$ validation readings.
+Its mean is the corresponding normalized coordinate $v$, with $|v|\le1$
+on $\mathcal E$, and $\E Z_i^2\le1+w_b^{-2}$.
+Estimate $v^j$ by $U_j$, the average product over all $j$-subsets of the
+$n$ readings, with $U_0=1$.
+Take $\gamma$ small enough and the minimum budgets large enough that
+every required $j$ is at most $n$.
+For $J$ the size of the intersection of two independent uniform $j$-subsets,
+\begin{align}
+ \E U_j^2
+ &\le \E(1+w_b^{-2})^{J}
+ =\sum_{k=0}^j\binom jk
+    \frac{j(j-1)\cdots(j-k+1)}{n(n-1)\cdots(n-k+1)}w_b^{-2k}\nonumber\\
+ &\le \left(1+\frac{j}{n w_b^2}\right)^j\le e^{Cj}.\label{eq:second}
+\end{align}
+Here $n w_b^2\gtrsim L_b$ and the degree is $O(L_b)$.
+Products of these estimators over coordinates are unbiased for each
+monomial, since the underlying readings were disjoint.
+Use the linear combination from Lemma~\ref{lem:certificate} to form $Z$
+for a person. Its conditional mean is $S$, and the triangle inequality
+in $L^2$, independence across coordinates and \eqref{eq:second} give
+\[
+ \E Z^2\le\exp(C(D_x+D_z)).
+\]
+The constant $C$ can be chosen uniformly for $\gamma\le1$.
+Choose $\gamma$ so small that this is at most $C' N^{1/2}$.
+The conditional variance of the mean of the $N$ independent validation
+statistics is therefore at most $C' N^{-1/2}$.
+
+\paragraph{Decision.}
+Choose a fixed $A$ large enough that the validation mean deviates from its
+conditional expectation by more than $A$ with probability at most $.01$,
+by Chebyshev's inequality.
+Reject if the validation mean exceeds $C_1+A$.
+On $\mathcal E$ the null conditional expectation is at most $C_1$.
+If the empirical mean of $F^2$ exceeds
+$(2C_1+2A+1)h^2/c_1$, the conditional expectation exceeds $C_1+2A$
+by \eqref{eq:large}, or rejection has already occurred at the pilot.
+This proves the roster upper bound.
+For independent people from a population with $R>0$, the empirical mean
+falls below $R/2$ with probability at most $4/(NR)$ because
+$\operatorname{Var}(F^2)\le R$.
+Adding a sufficiently large multiple of $1/N$ to the threshold on $R$
+gives both population errors below $1/4$, proving Theorem~\ref{th:main}.
+\hfill$\square$
+
+\subsection{When the orientation is specified}\label{sec:orientation}
+
+For a binary source and target one may want to require that the decoder
+of a positive source sign be at least as favorable as that of a negative
+sign. Write $D_\uparrow,G_\uparrow$ for \eqref{eq:def} and
+\eqref{eq:center} with $h_{\rm negative}\le h_{\rm positive}$.
+For $D_\uparrow$ use the binary expression below \eqref{eq:def}.
+
+\begin{proposition}\label{prop:orientation}
+For $s\le C_* t$ with a fixed $C_*$, Theorem~\ref{th:main} holds for
+$D_\uparrow,G_\uparrow$, allowing constants to depend on $C_*$.
+The same rates apply if the null is monotone and violations are measured
+by the original $D,G$.
+\end{proposition}
+\begin{proof}
+The polytope of admissible decoders now has three vertices, the two
+constant rules and the identity. In Lemma~\ref{lem:pieces}, for $D_\uparrow$
+replace the support function of all decoders by the maximum of the
+three corresponding linear objectives, and partition by the maximizing
+vertex. For $G_\uparrow$ use just the positive column $x$ of $P$ and
+replace the penalty by $\max(0,d^\top x)$, also off the simplex.
+These extensions retain the bound $M$.
+The proof and the rest of the upper bound apply for all $t,s$.
+This bound also covers the original losses since they are smaller.
+
+For the lower bound the target construction already has a monotone decoder
+under validity. Modify the source construction as follows.
+Take $b=t+s$, $a=a_b$, $d=d_b$ and
+$r=a\sqrt{\eta/(d^2+\eta)}$. Match $u$ as before with $|u|\ge r$
+under the null and an added atom at zero under the alternative.
+Now set $v=u/2-r/4$ in both populations. Under the null the slope
+$v/u$ lies in $[1/4,3/4]$, so a monotone symmetric decoder suffices.
+At $u=0$, even the original $D$ is at least $r/8$.
+The two streams can be simulated from $b$ independent signs of mean
+$u$ plus fresh randomization. For each target request use the next sign
+with probability $1/2$ and an independent sign of mean $-r/2$ otherwise,
+then apply the action flip. Use a new slot for every request.
+Lemma~\ref{lem:tail} thus gives the same variation bound.
+Since $bL_b\asymp tL_t$ in the stated regime, the source term follows.
+The contamination argument is unchanged.
+\end{proof}
+
+\input{orientation}
+\input{finite}
+
+\section{What the result does and does not settle}
+
+\paragraph{One channel revealed in Theorem~\ref{th:main}.}
+Here the worst case still ranges over both channels, including the
+law of the revealed one, with the revelation supplied to the investigator.
+If the entire source matrix is given for every person, the source term disappears.
+Use the same proof with $x'=x$ and $h=w_z/D_z^2$, omitting convolution.
+The target lower bound already supplies this information.
+If the target is known, one can simulate as many target draws as needed.
+The source lower bound already supplies the target.
+The common target contrast in that construction depends on $N,t$.
+These lower bounds need not hold for a particular revealed channel.
+For instance, an identity source can simulate every target, and an
+action-independent target can be simulated by every source.
+For monotone binary decoders, a known source similarly leaves only the
+target term of Theorem~\ref{th:main}. A known target leaves the source
+term $1/(t L_t^3)$ of Theorem~\ref{th:orient} by simulating arbitrarily many
+target readings. The first construction in the lower bound of that theorem
+already fixes the target.
+
+\paragraph{Practical cost.}
+A direct test can substitute empirical frequencies into the losses.
+Their Lipschitz property and fixed dimensions give expected squared
+measurement error $O(1/t+1/s)$.
+Markov's inequality under the null and the triangle inequality for the
+empirical root mean square under alternatives give a valid roster test at
+that scale. The population version adds $1/N$.
+The high-degree construction improves the worst-case resolution
+asymptotically and may require many more people to become competitive.
+Its coefficients depend on multivariate integrals over moving polytopes.
+No claim about its runtime, numerical stability, or finite-panel advantage
+is implied by the rate.
+
+\paragraph{Limits of the comparison.}
+The fixed-target lower bound uses arbitrary decoder orientations.
+Proposition~\ref{prop:orientation} treats known orientation when $s=O(t)$,
+using a target that varies with the source. Theorem~\ref{th:orient}
+treats the opposite regime for both monotone losses.
+A common map across people, restricted mixtures,
+a separation of the source from singularity, or a pooled budget that
+permits very deep sampling of selected people are different models.
+The theorem concerns the two marginal channels even if readings are paired.
+For binary targets, a decoder $h$ with unrestricted real entries imposes
+a weaker condition than either of the bounded models.
+In particular any nonzero $u$ in \eqref{eq:binary} allows an unrestricted
+decoder for every $v$, however small $|u|$.
+The restriction on its range carries real statistical content.
+A failed calibration also does not determine whether the outcome itself
+measures what users value.
+
+\begin{thebibliography}{10}
+\bibitem{bibaut}
+A.~Bibaut, N.~Kallus, S.~Ejdemyr and M.~Zhao.
+\href{https://arxiv.org/abs/2311.04657}{Long-term causal inference with
+imperfect surrogates using many weak experiments, proxies, and cross-fold moments}.
+arXiv:2311.04657.
+
+\bibitem{bcg}
+G.~Blanchard, A.~Carpentier and M.~Gutzeit.
+\href{https://arxiv.org/abs/1702.03760}{Minimax Euclidean separation
+rates for testing convex hypotheses in $\R^d$}. arXiv:1702.03760.
+
+\bibitem{ipx}
+K.~Ivanov, P.~Petrushev and Y.~Xu.
+\href{https://arxiv.org/abs/0809.3421}{Sub-exponentially localized kernels
+and frames induced by orthogonal expansions}. arXiv:0809.3421.
+
+\bibitem{jn}
+A.~Juditsky and A.~Nemirovski.
+\href{https://www2.isye.gatech.edu/~nemirovs/AnnStat_Posit_2002.pdf}{On
+nonparametric tests of positivity/monotonicity/convexity}.
+\emph{Annals of Statistics}, 30, 498--527, 2002.
+
+\bibitem{kania}
+L.~Kania, L.~Wasserman and S.~Balakrishnan.
+\href{https://arxiv.org/abs/2504.13977}{Testing random effects for
+binomial data}. arXiv:2504.13977.
+
+\bibitem{kim}
+D.~Kim.
+\href{https://arxiv.org/abs/2608.10294}{Testing sign agreement}.
+arXiv:2608.10294.
+
+\bibitem{raginsky}
+M.~Raginsky.
+\href{https://maxim.ece.illinois.edu/pubs/raginsky_ISIT11.pdf}{Shannon
+meets Blackwell and Le Cam: Channels, codes, and statistical experiments}.
+ISIT, 2011, Eq.~(3).
+
+\bibitem{tian}
+K.~Tian, W.~Kong and G.~Valiant.
+\href{https://proceedings.neurips.cc/paper_files/paper/2017/file/bc4e356fee1972242c8f7eabf4dff517-Paper.pdf}{Learning populations of parameters}.
+NeurIPS, 2017.
+
+\bibitem{vinayak}
+R.~Korlakai Vinayak, W.~Kong, G.~Valiant and S.~Kakade.
+\href{https://proceedings.mlr.press/v97/vinayak19a.html}{Maximum likelihood
+estimation for learning populations of parameters}. ICML, 2019.
+
+\bibitem{change}
+R.~Korlakai Vinayak, W.~Kong and S.~M.~Kakade.
+\href{https://arxiv.org/abs/1911.12568}{Optimal estimation of change in a
+population of parameters}. arXiv:1911.12568.
+
+\bibitem{wu}
+P.~Wu and X.~Mao.
+\href{https://arxiv.org/abs/2504.20470}{The promises of multiple experiments:
+Identifying joint distribution of potential outcomes}. arXiv:2504.20470.
+
+\bibitem{wuyang}
+Y.~Wu and P.~Yang.
+\href{https://arxiv.org/abs/1504.01227}{Chebyshev polynomials,
+moment matching, and optimal estimation of the unseen}. arXiv:1504.01227.
+
+\bibitem{zhang}
+M.~Zhang, Y.~Zhang, H.~Luo and P.~Mineiro.
+\href{https://papers.nips.cc/paper_files/paper/2024/file/db48d94a42706019262ed8304fa658c5-Paper-Conference.pdf}{Provably efficient interaction-grounded learning
+with personalized reward}. NeurIPS, 2024.
+
+\bibitem{zyw}
+S.~Zhang, S.-T.~Yau and R.~Wu.
+\href{https://arxiv.org/pdf/2612.36010v1}{Statistical inference for directed network
+topology: Witness selection and independent verification}.
+arXiv:2612.36010v1, 21 December 2026.
+\end{thebibliography}
+\end{document}

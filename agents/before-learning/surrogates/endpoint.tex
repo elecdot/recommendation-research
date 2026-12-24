@@ -1,0 +1,137 @@
+\subsection{Upper bound for a monotone stochastic decoder}\label{sec:endpoint}
+
+For $D_\uparrow$ an arbitrary intercept is no longer available.
+We need a certificate near the endpoints of the probability interval,
+where a ratio of two small probabilities may enter the best fit.
+Use the same pilots, widths $A,B$, degrees $n,r$ and resolution $h$
+as in the preceding upper bound.
+Reject if any pilot has $D_\uparrow>4B$.
+The bounds on the polynomials' coefficients use the entire pilot box.
+The validity and power inequalities need only hold at feasible probabilities.
+
+\paragraph{Reduction to a pair.}
+Write $F=D_\uparrow$ across all actions, and let $e$ denote the maximum
+two-action $D_\uparrow$. Keep $U,H,M_{ijk},S_*$ as above.
+The constant decoder gives $F\le\osc(y)/2\le U/2+e$.
+For $U>0$, extend a best stochastic decoder for the two extreme source
+actions by interpolation. Every other $x_k$ lies between those extremes,
+so $F\le e+M_*/U$. Throughout the box the pilot decoder has residual
+at most $4B+A+B\le6B$ since its slope is at most one.
+Consequently $M_*\le24UB$, even off the simplex.
+Hence the previous determinant argument applies,
+leaving only a two-action certificate to construct.
+
+For two actions put
+\[
+ p=(x_i+x_j)/2,\quad u=(x_i-x_j)/2,\qquad
+ q=(y_i+y_j)/2,\quad X=(y_i-y_j)/2.
+\]
+At a fixed fitted output center $q'\in[0,1]$, the feasible signed
+half-differences range from $0$ to
+\[
+ u\min\{q'/p,(1-q')/(1-p)\},
+\]
+omitting a term with zero denominator. Indeed a slope $c\ge0$ gives
+endpoint predictions $q'-cp$ and $q'+c(1-p)$.
+The moving endpoint is 1-Lipschitz in $q'$ since $|u|\le\min(p,1-p)$.
+Maximum row error for fitted center and half-difference $q',X'$ equals
+$|q-q'|+|X-X'|$. Moving $q'$ cannot improve on choosing $q'=q$.
+
+Consider first the branch $q\le p$ and set
+\[
+ Q=pX-qu,\qquad R=p+q.
+\]
+Here $Q$ denotes a scalar for this pair only. If $p>0$ the pair loss
+is zero for $XQ\le0$, and is otherwise
+$f=\min\{|X|,|Q|/p\}$. If $p=q=0$ then the loss is zero.
+The branch $q\ge p$ has the same expression after complementing both
+readings, so replace $(p,q,u,X)$ by $(1-p,1-q,-u,-X)$.
+Use both scores. On a valid pair both products $XQ$ are nonpositive,
+since $X$ lies in the shorter of the two intervals.
+For power it suffices to use the active branch where $R\le2p$.
+
+\paragraph{Centers away from zero.}
+Write $R_0$ for the pilot value of $R$ on the current branch.
+If $R_0\ge8B$, then $|X-X_0|\le A$ and
+$|Q-Q_0|\le 2BR_0+2AB\le3BR_0$ throughout the box,
+using $|u_0|\le p_0$ and $|X_0|\le q_0$.
+Apply the preceding pair construction to the variables $X,Q/R_0$
+of radii $A,3B$, dividing crossing coordinates by $2A,6B$ respectively.
+Non-crossing signs are fixed, as before.
+The second coordinate is now quadratic, linear in each channel separately.
+This only changes degree bounds by a constant factor.
+On the active branch $R\ge3R_0/4$, so $|Q|/R_0\ge3 f/8$ whenever
+$f>0$. All the pair bounds follow with adjusted constants.
+
+\paragraph{Small centers.}
+Suppose $R_0<8B$. Throughout the box $-2B\le R\le10B$ and
+$|Q|\le 2(10B)^2$. On feasible points, $0\le R\le10B$ and
+$|Q|\le R^2$.
+Set $z=R/(10B)$.
+Use $\psi=\operatorname{sign}(X_0)$ if the pilot interval for $X$ excludes
+zero and $\psi=p_k(X/(2A))$ otherwise, with the same odd $k$ as above.
+In both cases $\psi$ has the sign of $X$ and
+$|\psi|\gtrsim\min(k|X|/A,1)$.
+
+For $j=0,\ldots,\lfloor2\log_2 r\rfloor$ put
+\[
+ \chi=2^{-j},\quad P_j=10 B\chi,\quad
+ d=\lfloor r\sqrt\chi\rfloor,\quad
+ l=\max(1,\lfloor1/(2\sqrt\chi)\rfloor),\qquad v=z/\chi .
+\]
+All degrees $d$ are at least one.
+Define the polynomial window and score
+\begin{align}
+ L_l(z)&=\frac{1-T_l(1-2z)}{2l^2 z},\quad L_l(0)=1,\nonumber\\
+ W_j(z)&=v\sum_{i=8d}^{16d}\binom{16d}{i}
+                   L_l(z)^i(1-L_l(z))^{16d-i},\nonumber\\
+ S_{\rm small}&=\sum_j W_j(z)
+                  T_d\!\left(1+\frac{\psi Q}{(256P_j)^2}\right)^2.
+ \label{eq:window}
+\end{align}
+This construction adapts the argument to $R$ without observing it.
+
+For $z\in[0,1]$ the identity
+$L_l(z)=[\sin(l\arcsin\sqrt z)/(l\sqrt z)]^2$ gives
+$0\le L_l\le\min(1,16/v)$, by $l\ge1/(4\sqrt\chi)$.
+Interpret ratios with denominator $v=0$ by their limits from above.
+The window itself is zero there.
+When $z\le\chi$ this ratio is at least $8/\pi^2$,
+since $l\arcsin\sqrt z\le\pi/4$ for $l>1$, and $L_1=1$.
+The binomial tail is then at least $1/2$, by monotonicity and symmetry.
+Thus
+\[
+ W_j\ge1/4\quad(1/2\le v\le1),\qquad
+ 0\le W_j\le v\min(1,(64/v)^{8d}).
+\]
+On a valid pair, terms with $v\le256$ have squared Chebyshev factor at
+most one, since $\psi Q\le0$ and $|Q|\le R^2$. Their sum is bounded
+by the sum of the dyadic values $v\le256$, at most $512$.
+When $v>256$ the squared factor is at most
+$16^d(v/256)^{4d}$ by the elementary growth bound for $T_d$.
+Multiplication by $W_j$ gives at most $C v^{-3}$,
+again summable over these dyadic values.
+This proves the uniform null bound.
+
+For power, if $R$ falls below half the smallest $P_j$, then
+$f\le R\le 10B/r^2$ on the active branch.
+Otherwise take a window with $v\in[1/2,1]$.
+If $f>0$, then $|Q|\ge p f\ge Rf/2$ and $|X|\ge f$.
+Using $d^2\asymp r^2\chi$ gives
+\[
+ d^2\frac{\psi Q}{(256P_j)^2}
+ \gtrsim \frac{r^2 f}{B}\min\{kf/A,1\}.
+\]
+The same two-term bound as for $G_\uparrow$ yields a score at least
+$c f^2/h^2$. All other windows are nonnegative on feasible points.
+
+Finally $W_j$ has degree $O(ld)=O(r)$ and is bounded on $[0,1]$
+by a fixed constant. Its supremum on the enlarged interval
+$[-1/5,1]$ is at most $\exp(Cr)$ by expanding in shifted Chebyshev
+polynomials. The squared factor has degrees $O(r)$ and $O(n)$
+in source and target respectively. On the full box its absolute value
+is at most $\exp(C d(1+\log(1/\chi)))\le\exp(C' r)$, using
+$|Q|\le 2(10B)^2$ and $|\psi|\le1$.
+Summing the windows preserves the required exponential bound on the
+supremum and thus on the coefficient norm.
+This completes the local certificate for $D_\uparrow$.
