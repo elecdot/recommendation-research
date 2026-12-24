@@ -1,0 +1,286 @@
+{
+  "full": {
+    "columbia": {
+      "discovery": {
+        "ex_ante": 0.1115099065,
+        "groups_positive": {
+          "ex_ante": 12,
+          "observed": 12,
+          "residual": 7,
+          "tag": 12,
+          "tag_tv": 12
+        },
+        "observed": 0.092491881,
+        "residual": -0.0032142509,
+        "tag": 0.0957061319,
+        "tag_tv": 0.2055557245,
+        "units": {
+          "observed_only": 0,
+          "opposite_sign": 9,
+          "same_nonzero_sign": 92,
+          "tag_only": 89
+        }
+      },
+      "replacement": {
+        "ex_ante": 0.0163235609,
+        "groups_positive": {
+          "ex_ante": 12,
+          "observed": 12,
+          "residual": 6,
+          "tag": 12,
+          "tag_tv": 12
+        },
+        "observed": 0.0162490796,
+        "residual": 0.0013373849,
+        "tag": 0.0149116947,
+        "tag_tv": 0.0332489285,
+        "units": {
+          "observed_only": 2,
+          "opposite_sign": 75,
+          "same_nonzero_sign": 263,
+          "tag_only": 71
+        }
+      }
+    },
+    "equal_sources": {
+      "discovery": {
+        "ex_ante": 0.1026192876,
+        "observed": 0.077579299,
+        "residual": -0.0088263496,
+        "tag": 0.0864056486,
+        "tag_tv": 0.1907263018
+      },
+      "replacement": {
+        "ex_ante": 0.0156888001,
+        "observed": 0.0108305669,
+        "residual": -0.0019062128,
+        "tag": 0.0127367798,
+        "tag_tv": 0.031730842
+      }
+    },
+    "mixmosa": {
+      "discovery": {
+        "ex_ante": 0.0735490024,
+        "groups_positive": {
+          "ex_ante": 6,
+          "observed": 4,
+          "residual": 3,
+          "tag": 5,
+          "tag_tv": 6
+        },
+        "observed": 0.0479301948,
+        "residual": -0.0005292908,
+        "tag": 0.0484594856,
+        "tag_tv": 0.1583159764,
+        "units": {
+          "observed_only": 1,
+          "opposite_sign": 2,
+          "same_nonzero_sign": 33,
+          "tag_only": 35
+        }
+      },
+      "replacement": {
+        "ex_ante": 0.0120717417,
+        "groups_positive": {
+          "ex_ante": 6,
+          "observed": 4,
+          "residual": 2,
+          "tag": 5,
+          "tag_tv": 6
+        },
+        "observed": 0.0047702097,
+        "residual": -0.0029531381,
+        "tag": 0.0077233478,
+        "tag_tv": 0.0266155597,
+        "units": {
+          "observed_only": 1,
+          "opposite_sign": 22,
+          "same_nonzero_sign": 62,
+          "tag_only": 46
+        }
+      }
+    },
+    "northwestern": {
+      "discovery": {
+        "ex_ante": 0.122798954,
+        "groups_positive": {
+          "ex_ante": 8,
+          "observed": 6,
+          "residual": 4,
+          "tag": 8,
+          "tag_tv": 8
+        },
+        "observed": 0.0923158213,
+        "residual": -0.0227355072,
+        "tag": 0.1150513285,
+        "tag_tv": 0.2083072046,
+        "units": {
+          "observed_only": 2,
+          "opposite_sign": 9,
+          "same_nonzero_sign": 37,
+          "tag_only": 45
+        }
+      },
+      "replacement": {
+        "ex_ante": 0.0186710975,
+        "groups_positive": {
+          "ex_ante": 8,
+          "observed": 6,
+          "residual": 4,
+          "tag": 8,
+          "tag_tv": 8
+        },
+        "observed": 0.0114724115,
+        "residual": -0.0041028852,
+        "tag": 0.0155752967,
+        "tag_tv": 0.0353280379,
+        "units": {
+          "observed_only": 0,
+          "opposite_sign": 40,
+          "same_nonzero_sign": 89,
+          "tag_only": 44
+        }
+      }
+    }
+  },
+  "panel": {
+    "columbia": {
+      "mc_se": {
+        "discovery": {
+          "ex_ante": 0.0004759351,
+          "observed": 0.0019955529,
+          "residual": 0.0014758323,
+          "tag": 0.0011357122,
+          "tag_tv": 0.0014444094
+        },
+        "replacement": {
+          "ex_ante": 5.65905e-05,
+          "observed": 0.0001924984,
+          "residual": 0.0002006323,
+          "tag": 0.0001634031,
+          "tag_tv": 0.000207663
+        }
+      },
+      "mean": {
+        "discovery": {
+          "ex_ante": 0.1087025199,
+          "observed": 0.0674580225,
+          "residual": -0.012585649,
+          "tag": 0.0800436715,
+          "tag_tv": 0.1864637724
+        },
+        "replacement": {
+          "ex_ante": 0.0156167638,
+          "observed": 0.0128799074,
+          "residual": 0.0001297275,
+          "tag": 0.0127501799,
+          "tag_tv": 0.030313125
+        }
+      }
+    },
+    "equal_sources": {
+      "mc_se": {
+        "discovery": {
+          "ex_ante": 0.0003011412,
+          "observed": 0.001159064,
+          "residual": 0.0010887035,
+          "tag": 0.0006804062,
+          "tag_tv": 0.0007478935
+        },
+        "replacement": {
+          "ex_ante": 5.66153e-05,
+          "observed": 0.0001995454,
+          "residual": 0.0001962902,
+          "tag": 0.0001162708,
+          "tag_tv": 0.0001267902
+        }
+      },
+      "mean": {
+        "discovery": {
+          "ex_ante": 0.0957201754,
+          "observed": 0.0645112892,
+          "residual": -0.0109224596,
+          "tag": 0.0754337489,
+          "tag_tv": 0.1755070396
+        },
+        "replacement": {
+          "ex_ante": 0.0148393655,
+          "observed": 0.0096247236,
+          "residual": -0.0019756695,
+          "tag": 0.0116003931,
+          "tag_tv": 0.0296807605
+        }
+      }
+    },
+    "mixmosa": {
+      "mc_se": {
+        "discovery": {
+          "ex_ante": 0.0004415529,
+          "observed": 0.0021655481,
+          "residual": 0.0019789825,
+          "tag": 0.0010190915,
+          "tag_tv": 0.0010827389
+        },
+        "replacement": {
+          "ex_ante": 0.0001050904,
+          "observed": 0.0004081182,
+          "residual": 0.0003756621,
+          "tag": 0.0002310219,
+          "tag_tv": 0.0002351292
+        }
+      },
+      "mean": {
+        "discovery": {
+          "ex_ante": 0.0657522481,
+          "observed": 0.0375478401,
+          "residual": -0.0016727159,
+          "tag": 0.0392205561,
+          "tag_tv": 0.140951741
+        },
+        "replacement": {
+          "ex_ante": 0.0115128857,
+          "observed": 0.0044097444,
+          "residual": -0.0024797994,
+          "tag": 0.0068895438,
+          "tag_tv": 0.0249343355
+        }
+      }
+    },
+    "northwestern": {
+      "mc_se": {
+        "discovery": {
+          "ex_ante": 0.0006534328,
+          "observed": 0.002798811,
+          "residual": 0.0025744037,
+          "tag": 0.0017218268,
+          "tag_tv": 0.0017460494
+        },
+        "replacement": {
+          "ex_ante": 0.0001025357,
+          "observed": 0.0003459554,
+          "residual": 0.0003598619,
+          "tag": 0.0002038715,
+          "tag_tv": 0.0002352844
+        }
+      },
+      "mean": {
+        "discovery": {
+          "ex_ante": 0.1127057581,
+          "observed": 0.088528005,
+          "residual": -0.018509014,
+          "tag": 0.107037019,
+          "tag_tv": 0.1991056054
+        },
+        "replacement": {
+          "ex_ante": 0.0173884469,
+          "observed": 0.011584519,
+          "residual": -0.0035769367,
+          "tag": 0.0151614557,
+          "tag_tv": 0.0337948211
+        }
+      }
+    }
+  },
+  "partitions": 32,
+  "seed": 2026122501
+}

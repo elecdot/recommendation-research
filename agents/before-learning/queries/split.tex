@@ -5,6 +5,13 @@ We first give the lower bounds and the exact-null and learning
 algorithms in Theorem~\ref{th:split}. Section~\ref{sec:upper}
 supplies the estimation algorithm.
 
+If the table mean is $\mu$, then $0\le D\le\min(\mu,1-\mu)$.
+Indeed the signs have mean-zero product, and we can bound the
+absolute contrast using either $A$ or $1-A$. At known density
+$\mu\le\eps$, reporting zero already meets the additive error
+criterion. Treating an unobserved entry as a zero would change
+the underlying question.
+
 \subsection{Testing whether any split can help}
 
 On any four entries of a rectangle define the mixed difference
