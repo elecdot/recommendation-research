@@ -1,0 +1,219 @@
+\section{What equality of feedback protects}
+\label{sec:geometry}
+
+A person has a table of reports $x_i\in\{0,\ldots,m-1\}$ and outcomes
+$y_i\in[0,1]$ for $n$ distinct items, with $m\ge 2$.
+At each of $T\le n$ steps a policy selects a previously unqueried item,
+then reads its report. The policy may use exogenous information,
+earlier item identities, all reports so far and private randomness.
+It does not see $y$ or unread reports. All statements can be conditioned
+on the exogenous information. In particular, a fitted policy may use data
+from other people. When evaluating a guarantee, hold that fitting data fixed.
+
+\begin{definition}
+Two policies match through $T$ if, on \emph{every} fixed table $x$,
+their distributions of $(x_{I_1},\ldots,x_{I_T})$ agree.
+\end{definition}
+
+This condition preserves the distribution of any score that is a common
+function of the person, the information fixed at entry and the report
+sequence. One may also mix fixed tables arbitrarily, including dependent
+responses within a person. A record linking identities to query positions
+can distinguish the policies. The model describes eliciting pre-existing
+answers. If the first action changes the answer to the second question,
+a different model is needed.
+
+Write $q_{t,j}(x)$ for the difference in the probabilities of selecting
+item $j$ at time $t$, in the order policy $+$ minus policy $-$.
+The difference in expected outcome at this position is $q_t(x)^\top y$.
+A policy which ignores reports chooses $I_t$ independently of $x$.
+If both policies ignore reports, giving $j$ a unique report shows
+$q_{t,j}=0$ at every position. The ability to act on earlier reports
+is essential.
+
+\subsection{The first possible difference}
+
+\begin{lemma}[Two unused reports]\label{lem:unused}
+Fix a table and a report prefix $h$ of length $t-1$.
+If two or more symbols are absent from $h$, matched policies agree on
+the joint probability of that prefix and $I_t=j$, for each $j$.
+In particular, $q_t=0$ for $t<m$.
+\end{lemma}
+\begin{proof}
+Call two absent symbols $b,c$. Give $j$ report $b$, and replace every
+other occurrence of $b$ by $c$. For either policy the probability of
+the event in the lemma is unchanged. Its paths avoid $j$ before $t$,
+and the replacements neither add nor remove an item with a prescribed
+earlier report. On this new table the event is precisely the report
+prefix $(h,b)$. Its probability is the same under both policies.
+\end{proof}
+
+The next result characterizes the exact constraints at $t=m$.
+To separate a policy's randomization from the actual table,
+feed it the reports $h=(h_1,\ldots,h_{m-1})$ in that order, regardless
+of its choices. Let $p_h(i_1,\ldots,i_m)$ be its probability of making
+those ordered choices on that input. This is a realization weight in
+the sequence form of an extensive game \cite{koller}.
+Weights are zero on repeated items. On a real table the probability
+of a list is the weight with $h_s=x_{i_s}$. Every prefix weight is the
+sum over continuations and depends only on inputs available before
+that prefix ends. Conversely, nonnegative weights with these consistency
+properties give an implementable policy by conditional probabilities
+at positive-mass prefixes. Write $D_h=p_h^+-p_h^-$.
+
+An alternating array $d$ on ordered $m$-tuples changes sign at each
+transposition and vanishes on repeats. Denote its coordinates on
+increasing tuples by $d_F$, indexed by sets $F$ of size $m$.
+Write $\partial d=0$ if
+\begin{equation}\label{eq:boundary}
+ \sum_{j=1}^n d(i_1,\ldots,i_{m-1},j)=0
+ \quad\text{for every ordered prefix.}
+\end{equation}
+We call such an array a cycle, using the usual simplicial boundary
+up to an overall sign \cite{linial}. Its norm $\|d\|_1=\sum_F|d_F|$
+counts each set once.
+
+\begin{lemma}[The last step]\label{lem:last}
+If two policies match through $m$, then $D_h$ is a cycle for every
+$h$ with distinct symbols. Prefixes with a repeated symbol contribute
+zero to each $q_{m,j}$. Conversely, starting from any policy, one may
+add a different cycle to each distinct-symbol row, leaving the other
+rows unchanged, provided all resulting weights are nonnegative.
+This yields a policy matching through $m$.
+\end{lemma}
+\begin{proof}
+The repeated-symbol assertion is Lemma~\ref{lem:unused}. For a
+distinct-symbol prefix let $b$ be the missing symbol. Fix $m$ distinct
+items in order. Assign the first $m-1$ their respective prefix symbols
+and give the last the symbol of item $k<m$. Give all outside items $b$.
+Exactly two ordered lists produce the word $(h,h_k)$.
+They differ by transposing positions $k$ and $m$.
+Thus $D_h$ changes sign at these transpositions, which generate all
+permutations. Giving every remaining item $b$ after assigning only the
+first $m-1$ items shows \eqref{eq:boundary} from the word $(h,b)$.
+
+Conversely, zero sums leave every shorter prefix weight intact.
+In the probability change of a reported word with its final symbol
+repeated, the transposition with a previous occurrence cancels all
+terms. Probabilities of its length-$(m-1)$ prefix sum correctly.
+This also covers the one possible new final symbol.
+\end{proof}
+
+For an increasing $m$-tuple $F$, define
+\[
+ w_F(x,y)=\det [\,\one\{x_i=1\},\ldots,\one\{x_i=m-1\},y_i\,]_{i\in F}.
+\]
+Use $w=\E w(X,Y)$ for a distribution over tables.
+For each distinct-symbol prefix $h$, let $\epsilon_h$ be the sign of
+the permutation from $(1,\ldots,m-1,0)$ to $(h,b)$.
+Use $\epsilon_h=0$ for repeated-symbol prefixes.
+
+\begin{theorem}[Exact optimization at position $m$]\label{thm:flow}
+Suppose $n\ge m$.
+For every matched pair there is a single cycle $c$,
+independent of the table, with $\|c\|_1\le 2$, such that
+\begin{equation}\label{eq:objective}
+ q_m(x)^\top y=\langle c,w(x,y)\rangle
+ \qquad\text{for all }x,y.
+\end{equation}
+Every such cycle is attainable. Consequently, the largest expected
+gap between two matched policies is
+\[
+ \max_{\partial c=0,\ \|c\|_1\le2}\langle c,w\rangle
+ =2\min_b\|w-\partial^\top b\|_\infty .
+\]
+These statements for a free pair hold through any $T\in[m,n]$.
+\end{theorem}
+\begin{proof}
+Sum the contributions to the last outcome over the possible prefixes.
+For each distinct-symbol prefix, alternation gives a determinant with
+its first $m-1$ columns the indicators of $h_1,\ldots,h_{m-1}$,
+contracted with $D_h$. Any determinant having an all-ones column
+vanishes upon contraction with a cycle, by expansion along that
+column and \eqref{eq:boundary}. Thus in such contractions the
+indicator of zero can be replaced by minus the sum of the other
+indicators. The determinant contributes $\epsilon_h\langle D_h,w(x,y)\rangle$.
+Equivalently, permute the $m$ indicators and take the induced determinant
+on their quotient by the sum. Hence $c=\sum_h\epsilon_h D_h$ works.
+Each nonzero summand has norm at most $2/m!$ because the two
+probability vectors on \emph{ordered} lists have distance at most two.
+There are $m!$ such prefixes.
+
+For the converse put $L=n!/(n-m)!$.
+For any ordered list $i$ of $m$ distinct items use
+\begin{equation}\label{eq:construction}
+ p_h^\pm(i)=\frac{|c(i)|}{2m!}
+       +\frac{1-\|c\|_1/2}{L}
+       \ \pm\ \frac{\epsilon_h c(i)}{2m!}.
+\end{equation}
+The middle distribution is independent of $h$ and normalized.
+The perturbations preserve nonnegativity and sum to zero over the
+last item. Lemma~\ref{lem:last} makes the two rules feasible and
+matched. Their signed sum over prefixes is exactly $c$.
+A uniformly random order on remaining items extends both rules.
+Given $x$ and the observed word, the remaining \emph{counts} of
+each symbol are fixed, so the extension preserves matching.
+The optimization identity follows by finite linear programming duality.
+\end{proof}
+
+\subsection{A specified baseline}
+
+For a fixed baseline $p^0$ and $T=m$ the optimal improvement equals
+\begin{equation}\label{eq:baseline}
+ \sum_{h:\epsilon_h\ne0}
+ \max_{\substack{\partial d=0\\ -b^{\rm even}_{h,F}\le d_F\le b^{\rm odd}_{h,F}\ \forall F}}
+       \epsilon_h\langle d,w\rangle ,
+ \qquad b^{u}_{h,F}=\min_{\pi:\ {\rm parity}(\pi)=u}p^0_h(\pi F).
+\end{equation}
+Indeed, the constraints are precisely nonnegativity on every order
+when adding the alternating array $d$. Necessity and simultaneous
+attainability follow from Lemma~\ref{lem:last}. A uniform ordered list
+as baseline thus permits exactly $\partial c=0$ and
+$|c_F|\le1/\binom{n}{m}$, by taking $d=\epsilon_h c/m!$.
+This preserves the baseline's distribution up to the penultimate step
+even at the level of item identities.
+
+For two reports, the array is a skew matrix of zero row sums.
+For each first report separately, subtracting mass from $i\to j$
+requires positive baseline probability on that ordered pair.
+Any nonzero change decomposes into reversals of supported directed
+cycles of length at least three. To see this, trace edges carrying
+subtracted mass until a vertex repeats, subtract the minimum mass on
+that cycle and continue. Skew symmetry precludes two-edge cycles.
+Conversely one may reverse any small positive amount on such a cycle.
+A distribution over pairs that always places the higher ranked item
+first under a single strict order has no such freedom. A cycle allows
+a change, though a particular objective may be indifferent to it.
+For a free pair, the objective reduces to twice the largest directed
+cycle mean with arc weights $w_{ij}=\E[X_iY_j-X_jY_i]$, allowing zero.
+The cycle decomposition proves the reduction. The cycle mean problem
+itself is classical \cite{karp}.
+
+Extending a \emph{specified} baseline beyond $m$ requires care.
+For example take four items, binary reports, and a baseline choosing
+$1234$, $2341$ or $3124$ with equal probability. At horizon two it
+allows reversal of a triangle. Suppose an alternative matching the
+first three reports can begin $21$ on first report $a$. Let $b\ne a$.
+On table $(b,a,a,b)$ the only baseline path reporting $ab$ starts
+$31$ and next reports $a$. The alternative must choose item 3 after
+$21$ and $ab$. On table $(b,a,b,a)$ the only baseline path reporting
+$ab$ starts $23$ and next reports $a$, forcing 4 on the same history.
+This is impossible. For either first report, the only possible change
+would reverse that triangle, which requires $21$.
+Thus even the second position is frozen.
+
+\begin{corollary}[Mutual acceptance]\label{cor:mutual}
+At $m=T=2$ let $Y_i=X_i Z_i$ for binary reports $X_i$ and binary
+counterpart answers $Z_i$ not used by the policy. For every table
+the change in probability of at least one mutual acceptance equals
+the change in expected second-position $Y$.
+\end{corollary}
+\begin{proof}
+The first-position expectation is fixed. In the probability of two
+mutual acceptances only pairs with both $X_i=X_j=1$ contribute.
+Their signed terms cancel by skew symmetry of $D_{(1)}$.
+Apply inclusion-exclusion.
+\end{proof}
+Both queries are made. A rule stopping after a mutual acceptance
+preserves this success probability, but can violate the stated
+matching condition on the truncated report path.

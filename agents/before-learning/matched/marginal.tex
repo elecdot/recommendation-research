@@ -1,0 +1,105 @@
+\section{How far can one person's recommendation move?}
+\label{sec:marginal}
+
+The program in Theorem~\ref{thm:flow} uses a common policy pair for a
+population. Its projection onto the item probabilities for one table
+has a closed form. It quantifies the largest possible omission of a
+feedback-only audit. Optimizing separately on each person's table is
+an oracle bound. It does not give the learner access to those tables.
+
+For fixed $x$, let $C_a=\{j:x_j=a\}$. Call a vector $q$ balanced
+if $\sum_{j\in C_a} q_j=0$ for all $a$ and define
+$z_a=\sum_{j\in C_a}(q_j)_+$.
+
+\begin{theorem}[Exact range of a position marginal]\label{thm:mass}
+If any symbol is missing, $q_m(x)=0$ for every matched pair.
+Otherwise, the attainable $q_m(x)$ are precisely the balanced vectors
+satisfying
+\begin{equation}\label{eq:budget}
+           2\max_a z_a+(m-1)\sum_a z_a\le 2 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Balance follows by matching the last report.
+For any cycle $c$ representing $q$, the determinant formula
+\eqref{eq:objective} permits omission of \emph{any} one symbol from
+the first $m-1$ columns, up to a common sign.
+If a symbol is missing, retain its identically zero column to prove
+the first assertion.
+
+Assume all symbols occur. Fix $a$, and set $y$ to the indicator of
+the positive coordinates in $C_a$. First omit $a$. Only sets $F$
+containing one item of every symbol contribute. Order each such set by
+symbol, with $a$ last and the remaining symbols in the same order as the
+indicator columns. In these coordinates $z_a$ is, up to sign, the sum
+of the coefficients on sets whose $a$-item has positive $q_j$.
+The complementary sets give the negative of that sum by balance.
+Thus the total absolute mass on all-distinct sets is at least
+$2\max_a z_a$. Next omit a different symbol $b$. Now a nonzero
+determinant requires one item of each symbol except $b$, and a second
+item of symbol $a$. Its absolute value is at most one, since it
+reduces to a difference of two indicators. These collections of
+sets are disjoint across ordered pairs $(a,b)$ and disjoint from the
+all-distinct sets. This costs at least $(m-1)\sum_a z_a$ more.
+
+For sufficiency, start with one representative of each symbol,
+in order $(1,\ldots,m-1,0)$. Replacing just one representative
+by another of the same symbol can be implemented in the cycle
+space. Append the new item to this ordered list of length $m$.
+Take the signed sum of its $m+1$ deletions, with coefficient
+$-(-1)^{m+1-i}$ for deletion of entry $i$, orienting the surviving
+list as written. Its boundary is zero because double deletions cancel.
+The two all-distinct sets contribute the new list minus the old list.
+The other $m-1$ sets have a repeated symbol. The change of marginal
+is exactly one unit from the old representative to the new one.
+Indeed, for each coordinate $j$ separately use $y=e_j$ and omit
+symbol $x_j$ as in the preceding paragraph. Only all-distinct sets
+can enter. Their signs in the fixed symbol order give the claimed
+difference.
+
+Perform this operation successively in $k$ different classes.
+The intermediate all-distinct sets cancel, leaving mass at most
+$2+(m-1)k$. This chain can also be viewed as the boundary of
+a staircase triangulation of a prism, joined to the unchanged
+vertices \cite{santos}. For each active class take a random old
+representative from its negative coordinates and a random new one
+from its positive coordinates, with probabilities proportional to
+their absolute masses. At level $u>0$ activate precisely those
+classes with $z_a\ge u$. Use the expected chain for those classes.
+Integrating these finite combinations over $0<u\le\max_a z_a$
+gives a cycle projecting to exactly $q$ at mass at most the left
+side of \eqref{eq:budget}. Theorem~\ref{thm:flow} implements it.
+\end{proof}
+
+Let $b_1\ge\cdots\ge b_m$ be the within-symbol ranges
+$\max_{i\in C_a}y_i-\min_{i\in C_a}y_i$ in decreasing order, with all
+symbols represented. Then
+\begin{equation}\label{eq:widths}
+   \max_{\rm matched} q_m(x)^\top y
+      =\max_{1\le k\le m}\frac{2\sum_{i=1}^k b_i}{2+(m-1)k}.
+\end{equation}
+Indeed the objective is at most $\sum_a z_a\operatorname{range}_{C_a}(y)$.
+At each level of the preceding proof the reward per unit mass is
+bounded by the best ratio. Moving the same amount from a minimizer
+to a maximizer in each of the best $k$ classes attains it.
+Zero widths can be omitted. In particular the largest gap for
+one specified item is $2/(m+1)$ when $n\ge m+1$.
+Over all tables and outcomes in $[0,1]$ the maximum at position $m$ is
+\begin{equation}\label{eq:worst}
+ \frac{2k}{2+(m-1)k},\qquad k=\min(m,n-m),\qquad n\ge m.
+\end{equation}
+At most $k$ classes can contain two items. Give precisely that many
+classes an item of value zero and another of value one.
+At $m=2$, moving from three to four items raises the maximum
+from $2/3$ to $1$. For mutual acceptance only the yes class can have
+positive width, so the bound instead stays at $2/3$.
+
+\paragraph{Why an individual bound can overstate population gains.}
+For any distribution the left side of Theorem~\ref{thm:flow} uses the
+\emph{mean} determinant array. Mixing two types that share the same
+$x$ and have outcomes $y$ and $\mathbf{1}-y$ with equal probability
+annuls every signed contrast, even if the individual bounds are maximal.
+Granting a side observation that distinguishes these types before
+the first query allows a different experiment on each type.
+This is one way the initial choice of a user representation
+changes what a later experiment can reveal.

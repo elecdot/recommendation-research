@@ -1,0 +1,53 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs,microtype}
+\usepackage[margin=1.02in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{13,64,112}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\R}{\mathbb R}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{\operatorname{KL}}
+\title{Changing a recommendation while preserving\\every user's feedback distribution}
+\author{Research manuscript}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+Two sequential policies must give the same ordered feedback distribution
+for every assignment of $m$ possible reports to items.
+We ask when they can select different items and change a separately
+assessed outcome. Under sampling without replacement, the first possible
+position is $m$ and at least $m+1$ items are needed. We give the exact
+set of attainable differences in item probabilities at this position
+and an optimization for replacing a given baseline.
+\end{abstract}
+\input{onset}
+\input{marginal}
+\begin{thebibliography}{99}
+\bibitem{koller}
+D. Koller, N. Megiddo and B. von Stengel.
+\href{https://www.sciencedirect.com/science/article/pii/S0899825696900512}
+{Efficient computation of equilibria for extensive two-person games}.
+\emph{Games and Economic Behavior}, 14, 1996.
+\bibitem{linial}
+N. Linial and A. Morgenstern.
+\href{https://arxiv.org/abs/1302.1684}{On high-dimensional acyclic tournaments}.
+\bibitem{karp}
+R. M. Karp.
+\href{https://www.sciencedirect.com/science/article/pii/0012365X78900110}
+{A characterization of the minimum cycle mean in a digraph}.
+\emph{Discrete Mathematics}, 23, 1978.
+\bibitem{santos}
+F. Santos. \href{https://arxiv.org/abs/math/0204044}{Non-connected toric Hilbert schemes},
+Proposition 1.2.
+\end{thebibliography}
+\end{document}

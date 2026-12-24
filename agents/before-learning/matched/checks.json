@@ -1,0 +1,116 @@
+{
+  "seed": 25122026,
+  "tolerance": 1e-08,
+  "pools": [
+    {
+      "items": 2,
+      "levels": 2,
+      "variables": 6,
+      "rows": 6,
+      "extreme": -0.0,
+      "examples": 4,
+      "direct_pair": 4,
+      "direct_baseline": 12,
+      "strictly_better": 0
+    },
+    {
+      "items": 3,
+      "levels": 2,
+      "variables": 15,
+      "rows": 20,
+      "extreme": 0.666666667,
+      "examples": 11,
+      "direct_pair": 11,
+      "direct_baseline": 33,
+      "strictly_better": 23
+    },
+    {
+      "items": 4,
+      "levels": 2,
+      "variables": 28,
+      "rows": 50,
+      "extreme": 1.0,
+      "examples": 16,
+      "direct_pair": 16,
+      "direct_baseline": 48,
+      "strictly_better": 34
+    },
+    {
+      "items": 6,
+      "levels": 2,
+      "variables": 66,
+      "rows": 238,
+      "extreme": 1.0,
+      "examples": 6,
+      "direct_pair": 6,
+      "direct_baseline": 18,
+      "strictly_better": 13
+    },
+    {
+      "items": 3,
+      "levels": 3,
+      "variables": 75,
+      "rows": 93,
+      "extreme": -0.0,
+      "examples": 4,
+      "direct_pair": 4,
+      "direct_baseline": 12,
+      "strictly_better": 0
+    },
+    {
+      "items": 4,
+      "levels": 3,
+      "variables": 256,
+      "rows": 639,
+      "extreme": 0.5,
+      "examples": 5,
+      "direct_pair": 5,
+      "direct_baseline": 15,
+      "strictly_better": 10
+    },
+    {
+      "items": 5,
+      "levels": 3,
+      "variables": 605,
+      "rows": 2943,
+      "extreme": 0.666666667,
+      "examples": 5,
+      "direct_pair": 5,
+      "direct_baseline": 15,
+      "strictly_better": 10
+    },
+    {
+      "items": 6,
+      "levels": 3,
+      "variables": 1176,
+      "rows": 11427,
+      "extreme": 0.75,
+      "examples": 4,
+      "direct_pair": 1,
+      "direct_baseline": 0,
+      "strictly_better": 0
+    },
+    {
+      "items": 5,
+      "levels": 4,
+      "variables": 8725,
+      "rows": 31504,
+      "extreme": 0.4,
+      "examples": 3,
+      "direct_pair": 0,
+      "direct_baseline": 0,
+      "strictly_better": 0
+    }
+  ],
+  "binary_orbits": 518,
+  "directed_supports": {
+    "useful": 15,
+    "rigid": 48
+  },
+  "suffix_width": [
+    0.666666667,
+    0.0,
+    0.0
+  ],
+  "mutual": 405
+}
