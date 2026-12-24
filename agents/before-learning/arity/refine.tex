@@ -1,0 +1,522 @@
+\section{Removing the remaining accuracy logarithm}\label{sec:refine}
+
+The construction here uses the exponential code of
+\cite[inequality (7) and Sections 2--7]{alphabet}.
+We prove the matching upper bound
+
+\[
+              O(\min\{n,r^{5/2}\log^2(2q)/\varepsilon^2\}).
+                                                                    \tag{19}
+\]
+The main extra ingredient is an asymmetric version of the width
+argument. For an ordinary maximum of \(u\) linear forms with
+column entropy budget \(D\ge1\), it costs
+\[
+ C\sqrt{D\log(2u)
+             [1+\log(1+D/\log(2u))]}.
+\]
+The weighted version below also discounts actions that very rarely
+win. Both features matter in applying the result to centered
+projections.
+
+The route to (19) has three steps.
+
+\begin{enumerate}
+\item Gaussian coupling controls the sum of the coding errors at
+   different resolutions, provided the coordinate weights used
+   at each resolution are determined by the preceding level and
+   only increase. Equations (20)--(24) are independent of the companion estimate.
+\item In (25)--(29) apply that estimate to the running maxima of the
+   conditional probabilities of the winning actions. The
+   exponential estimate in \cite{alphabet} handles unusually
+   large increases in those probabilities.
+\item Equation (30) is the desired sign bound. Use the elementary
+   cover of Section~2 down to a resolution polynomial in the arity.
+   Beyond that resolution use centered empirical projections,
+   clipped around estimates recorded at that resolution. Rare
+   tails admit a series expansion in bounded tables. A difference
+   of two convex maxima keeps the uncompressed scores available
+   on the small set of rows where the estimates are inaccurate.
+\end{enumerate}
+
+\subsection{Gaussian quantization and a change of law}
+
+For a finitely supported Euclidean random vector \(X\) put
+\[
+  W(X)=\sup\mathbb E\langle G,X\rangle ,
+\]
+the supremum over couplings with a standard Gaussian.
+This prescribed-law width also appears in Liu \cite{liu}.
+We give proofs of the comparisons needed here, including the
+conditional change of law used below. Translation
+of \(X\) leaves this unchanged. Two elementary facts are useful.
+
+\paragraph{Quantization.} If \(\|X\|\le R\), there is a partition into
+at most \(\exp(C k)\) cells, for any \(k\ge1\), of mean distance
+to the corresponding conditional means at most
+\[
+              C W(X)/\sqrt k + C R e^{-k}.                     \tag{20}
+\]
+For a probability law \(P\) in place of the Gaussian, with finite
+first moment, the analogous coupling supremum is
+\[
+     \min_{b}\left\{\mathbb E_{H\sim P}
+      \max_x(\langle H,x\rangle-b_x)+\mathbb E b_X\right\}.    \tag{21}
+\]
+Here the \(x\)'s range over the positive-mass support. For clarity,
+subtract the smallest \(b_x\) from all entries. The objective
+then tends to infinity with the largest entry, so it has a minimum.
+The set of possible unconditional choice probabilities from
+randomized maximizers is compact convex, by grouping \(H\) by
+its finite set of ties. It contains the law of \(X\) at the
+minimum. Otherwise separation gives a negative directional
+derivative, since the derivative of a pointwise maximum is the
+maximum derivative on the ties. This constructs the required
+coupling and proves duality.
+
+For standard Gaussian \(P\), translate \(b\) so the expected
+maximum in (21) is zero. Then \(b_x\ge0\),
+\(\mathbb E b_X=W(X)\), and the Gaussian expected maximum
+of \(\langle G,x\rangle\) over \(b_x\le v\) is at most \(v\).
+A separated list of \(L\ge2\) vectors at pairwise distance
+at least \(d\) has Gaussian expected maximum at least
+\(c d\sqrt{\log L}\). Indeed compare the centered Gaussian
+scores to independent normals of variance \(d^2/2\).
+Interpolate their covariance matrices and use the smooth maximum
+\(\beta^{-1}\log\sum_i e^{\beta x_i}\). Gaussian integration
+by parts gives derivative \(\beta/4\) times the expected sum
+of the increases in pairwise squared distances weighted by the
+products of the two softmax probabilities. It is nonnegative.
+Let \(\beta\to\infty\) and use the elementary independent
+normal maximum estimate, obtained by integrating the normal tail
+(or bounding the probability of exceeding
+\(\sqrt{\log L}\) for large \(L\) after standardization, and
+using the two-variable case for small \(L\)).
+Therefore each dyadic bin of \(b_x\) between \(R e^{-k}\)
+and \(R e^k\), including a lowest bin down to zero, has a cover
+of size \(\exp(Ck)\) at radius \(C v/\sqrt k\) with \(v\) its
+upper endpoint. The remaining upper tail costs at most
+\(2e^{-k}W(X)\) in mean distance by Markov. There are \(O(k)\)
+bins, and replacing centers by conditional means costs at most
+a factor two. This proves (20), with the zero case immediate.
+
+\paragraph{Distorted Gaussian.} Suppose \(P\) has density at most \(e^d\)
+relative to the standard Gaussian. For \(a\ge1\),
+the coupling supremum for \(P\) in (21) is at least
+\[
+       W(X)- C\sqrt{a+d}\,\mathbb E\|X\|-C R e^{-a}.          \tag{22}
+\]
+We recall a short concentration proof. For a Lipschitz function
+\(F\) with constant \(L\), interpolate between two independent
+standard Gaussians by \(G\sin t+G'\cos t\), \(0\le t\le\pi/2\).
+At each \(t\) the velocity is an independent standard Gaussian.
+Jensen in the independent endpoint and then along the integral
+of the derivative bounds the centered moment generating function
+by \(\exp(\pi^2 L^2\lambda^2/8)\). Smooth approximation suffices
+for general Lipschitz functions. Consequently tails are bounded
+by \(2e^{-c v^2/L^2}\). In particular a set of Gaussian mass
+at least \(e^{-b}\), \(b\ge1\), has a \(C\sqrt b\)-neighborhood
+of mass at least \(1-e^{-b}\), by applying both tails to distance
+from the set.
+
+For arbitrary dual prices let
+\(F(z)=\max_x(\langle z,x\rangle-b_x)\) and
+\(F_-(z)=\max_x(\langle z,x\rangle-b_x-C\sqrt{a+d}\|x\|)\).
+If \(P(F\le s)>e^{-2(a+d)}\), then
+\(\Pr(F(G)\le s)\ge e^{-3(a+d)}\). By the neighborhood
+bound, \(\Pr(F_-(G)\le s)\ge1-e^{-2(a+d)}\)
+for a sufficiently large constant. Hence at every threshold
+the distribution function of \(F(H)\) is at most that of
+\(F_-(G)\) plus \(e^{-2(a+d)}\). Integrate this comparison
+within \(C' R\sqrt{a+d}\) of \(\mathbb E F(G)\).
+Outside, the only losses concern the lower tail of \(F(H)\),
+controlled by Gaussian concentration times \(e^d\), and the
+upper tail of \(F_-(G)\le F(G)\). Thus
+\(\mathbb E F(H)\ge\mathbb E F_-(G)-C R e^{-a}\).
+Apply (21), using the prices \(b_x+C\sqrt{a+d}\|x\|\)
+for the Gaussian, to prove (22).
+
+\subsection{A predictable weighted coding estimate}
+
+Fix nested finite partitions \(\mathcal G_t\) at levels
+\(T-1,\ldots,N\), with \(k_t=2^t\), \(T\ge1\), and
+\(\log|\mathcal G_t|\le C_* k_t\). The first partition is
+called the root partition. Unless specified otherwise, the
+deterministic data below can depend on the root atom. Let \(Z\)
+be a random probability vector revealed at level \(N\), with
+\(\mathbb E\operatorname{KL}(Z\Vert\rho)\le D\) for a prior \(\rho\) fixed on each
+root atom, \(D\ge1\). Put
+\(M_t=\mathbb E[Z\mid\mathcal G_t]\).
+Let \(A\) be a matrix with entries in \([-1,1]\).
+For \(T\le t<N\) let \(\alpha_t\) be nonnegative coordinate
+weights on its output, known at \(\mathcal G_{t-1}\), increasing
+coordinatewise along each path, with
+\(\mathbb E\sum_h\alpha_{t,h}\le U\), \(U\ge1\).
+Write \(a_t=\sum_h\alpha_{t,h}\), and
+\(\|v\|_\alpha^2=\sum_h\alpha_h v_h^2\).
+
+For any integer \(l\ge0\), there are codes at levels
+\(t\ge\max(T,l)\), functions of \(\mathcal G_{t+1}\), with
+conditional log size at most \(C k_t 2^{-l}\) on each parent
+\(\mathcal G_{t-1}\), such that
+\[
+ \sum_{t\ge\max(T,l)}^{N-1}\sqrt{k_t}\,
+    \mathbb E\|A(M_{t+1}-M'_t)\|_{\alpha_t}
+ \le C(C_*)\,(1+l)2^{l/2}\sqrt{D U}.                         \tag{23}
+\]
+Here \(M'_t\) is the conditional mean after observing the parent,
+this code, and any further information between the parent and
+\(\mathcal G_{t+1}\). The code size constant is independent of
+\(C_*\).
+
+\paragraph{A budget for conditional Gaussian maxima.} On a parent at
+level \(t-1\), write
+\(X=\operatorname{diag}(\sqrt{\alpha_t}) A M_{t+1}\).
+For any partition \(C\) of its children (the atoms at \(t+1\)),
+let \(W_C\) be the average of \(W(X\mid C)\) and
+\(d_C=\mathbb E\|X-\mathbb E[X\mid C]\|\) on this parent.
+For integers \(j\ge0\) and \(t\ge\max(T,l+j)\), define
+\[
+  P_{tj}=\max_C\{W_C-\delta\sqrt{2^{t-l-j}}\,d_C\},
+\]
+where \(\delta>0\) is a small fixed constant. Single-child
+cells show \(P_{tj}\ge0\). We claim
+\[
+    \sum_{t\ge\max(T,l+j)}^{N-1}\mathbb E P_{tj}
+       \le C(C_*,\delta)(1+l+j)\sqrt{D U}.                    \tag{24}
+\]
+
+To prove it, take one residue class of \(t\) modulo
+\(L=l+j+L_0\), where \(L_0\ge3\) is a sufficiently large
+constant depending only on \(C_*,\delta\). Choose a maximizing
+partition \(C\) on each selected parent. Generate a path with
+the prescribed marginal law, coupling it to an accumulated
+Gaussian vector \(H\), initially zero. Between selected steps
+use the ordinary conditional transition, independently of the
+Gaussian history given the reached node. At a selected step
+\(t\), from the reached parent do the following.
+
+\begin{enumerate}
+\item Choose the cell of \(C\) with its conditional probability,
+   independently of the Gaussian history given the parent.
+\item Add a fresh independent centered Gaussian to \(H\), of
+   diagonal covariance \(\alpha_t-\alpha_u\), where \(u=t-L\)
+   is the preceding selected step. At the first step subtract zero.
+\item Conditional on the parent and chosen cell, couple the child
+   with its correct conditional law to the accumulated \(H\)
+   using the maximizing coupling in (21). Use the standardized
+   \(H\) on the positive coordinates of \(\alpha_t\), and
+   target \(X-\mathbb E[X\mid C]\). Children with coincident
+   targets can be sampled by their conditional probabilities.
+\end{enumerate}
+
+For the first selected step the standardized vector is Gaussian.
+At a later one, let \(B\) be the reached child at level \(u+1\).
+Conditional on the current parent and cell, the standardized vector
+has density at most \(1/\Pr(B)\) against the standard Gaussian.
+Indeed the path to \(B\) fixes all the preceding covariance
+increments. The joint law of the Gaussian increments
+and this path is dominated by the product Gaussian
+law for that fixed path, since all transition probabilities are
+at most one. Conditioning divides by \(\Pr(B)\). Subsequent
+ordinary transitions and the cell draw are independent of the old
+increments given the path. Convolution with the new independent
+increment gives the asserted domination after standardization,
+also when some coordinates had variance zero before.
+
+Thus the expected gain at this step,
+\(\mathbb E\langle H,A(M_{t+1}-M_{t-1})\rangle\), is bounded
+below by the expectation of
+\[
+ W_C-C\sqrt{k_u+\log(1/\Pr(B))}\,d_C-C\sqrt{a_t}\,e^{-k_u}
+\]
+by (22), since the centered vector has radius \(2\sqrt{a_t}\).
+Here the averaging over cells is essential. Write \(P\) for
+the parent, \(J\) for the cell and
+\(\overline M_J=\E[M_{t+1}\mid P,J]\). Then
+\[
+ \E[\langle H,A(\overline M_J-M_{t-1})\rangle\mid P]
+ =\langle \E[H\mid P], A(\E[\overline M_J\mid P]-M_{t-1})\rangle=0.
+\]
+This uses conditional independence before the coupling.
+The pairing need not vanish at fixed \(P,J\).
+Coordinates with zero current variance have had no increments
+by monotonicity. Discarding them leaves the gain and the
+weighted width unchanged, even when no coordinate remains.
+At the first selected step the gain is exactly \(\mathbb E W_C\).
+Since \(\log|\mathcal G_{u+1}|\le2 C_* k_u\),
+\[
+  \Pr\{\log(1/\Pr(B))>2 C_* k_u+x\}\le e^{-x}.
+\]
+Using \(d_C\le2\sqrt{a_t}\) and Cauchy--Schwarz, the random
+coefficient can be replaced by \(C(C_*)\sqrt{k_u}\) at expected
+cost at most \(C\sqrt U e^{-c k_u}\). This follows by integrating
+the last tail above \((2C_*+2)k_u\). Choose \(L_0\) so this
+deterministic coefficient is at most
+\(\delta\sqrt{2^{t-l-j}}\). The exceptional costs sum to
+\(O(\sqrt U)\) in the residue class.
+
+The sum of gains is exactly \(\mathbb E\langle H_{\rm end},AZ\rangle\).
+Expand the martingale of the \(M_t\)'s in its selected two-level
+increments and the intervening ordinary increments. Future Gaussian
+increments have conditional mean zero, the ordinary transitions
+give zero expected pairing with previous increments, and the
+root term also has zero pairing. For each fixed column \(e\),
+conditional Gaussian moment bounds at the fresh draws give
+\[
+ \mathbb E\left[\exp\{\lambda\langle H_{\rm end},A_{\cdot e}\rangle
+                -\lambda^2 a_{\rm end}/2\}\mid\mathcal G_{T-1}\right]
+       \le1,
+\]
+where \(a_{\rm end}\) is the last selected weight sum. The
+variance added in direction \(A_{\cdot e}\) is at most the
+increase of that sum. Average under the root prior and use
+the entropy inequality for \(Z\), followed by Jensen. We obtain
+\[
+   \mathbb E\langle H_{\rm end},AZ\rangle
+       \le D/\lambda+\lambda U/2\le C\sqrt{D U}
+\]
+at the optimal positive \(\lambda\). Summing the residue classes
+proves (24).
+
+\paragraph{Successive quantization.} Within each parent start from one
+cell, then for \(j=t-l,t-l-1,\ldots,0\) refine the current
+partition \(C\) by (20) in each cell with \(k=2^{t-l-j}\).
+The new mean error is at most
+\[
+ C P_{tj}/\sqrt k + C\delta d_C+C\sqrt{a_t}e^{-k}.
+\]
+The joint conditional log size is \(O(2^{t-l})\). Choose
+\(\delta\) so \(\beta=C\delta<1/4\). Multiply the final error
+by \(\sqrt{k_t}\), iterate this inequality, and sum over
+\(t\) in expectation. The terms from the maxima cost at most
+\[
+ C(C_*)2^{l/2}\sqrt{D U}
+       \sum_{j\ge0}\beta^j 2^{j/2}(1+l+j)
+ \le C(C_*)(1+l)2^{l/2}\sqrt{D U}
+\]
+by (24). The initial errors cost \(O(2^{l/2}\sqrt U)\)
+by \(d_C\le2\sqrt{a_t}\) and geometric decay. The same holds
+for the exponential terms by summing
+\(\sum_{v\ge0}2^{v/2}e^{-2^v}<\infty\) with \(v=t-l-j\).
+Any further refinement increases the expected distance to the
+conditional mean by at most a factor two, by conditional Jensen
+applied to the old residual. This proves (23).
+
+\subsection{Weighted maxima with several column laws}
+
+Here and below use independent signs \(\xi_i\) on a finite set \(I\), weights \(c_i\)
+with \(\sum_i c_i^2=1\), \(\mu_i=c_i^2\), and the corresponding
+root mean square norm \(\|\cdot\|_\mu\). Take a fixed root
+partition of the sign space of log size at most \(C_0 k_{T-1}\).
+On each root atom consider one or two functions, each of the form
+\[
+ F_i(Z)=\max_{a\le u}\left[
+     b_{ia}+\sum_j \lambda_j d_{j,ia}(A^j Z_j)_{ia}\right],
+ \qquad |A^j_{he}|\le1,\quad 0\le d_{j,h}\le B_j .             \tag{25}
+\]
+Here \(h=(i,a)\), \(B_j\ge1\), and each \(Z_j\) is a probability
+law on a finite list of columns. All coefficients are fixed on each root atom.
+There can be finitely many components, with constants uniform in
+their count. Assume all these maxima are bounded in absolute value
+by a fixed constant on the product of the relevant simplices.
+The terminal \(Z_j\)'s can depend arbitrarily on the signs.
+For each function choose terminal one-hot winners \(Y_i\). Assume
+for each component, with priors \(\rho_j\) fixed on each root atom,
+\[
+ \mathbb E\operatorname{KL}(Z_j\Vert\rho_j)\le D_j,\qquad
+ \mathbb E\sum_i\mu_i d_{j,iY_i}^2\le1,\qquad D_j\ge1 .       \tag{26}
+\]
+The second expression uses the selected action index. The bounds
+\(B_j,D_j\), the scalar coefficients \(\lambda_j\) and the integer
+allocations below are fixed across roots. Multiple
+functions can have distinct copies of these data, even when some
+laws are shared. Give each component an integer \(l_j\ge0\)
+such that \(\sum_j2^{-l_j}\le C\), with an absolute constant
+and counting both functions.
+
+Write \(F\) for the first function, or the first minus the second.
+Let \(f^0\) be a vector fixed on each root atom, with
+$\sup_{\rm roots}\|f^0\|_\mu$ bounded by a fixed constant, and suppose
+\(\mathbb E\|F(Z)-f^0\|_\mu\le e_0\). Then
+\[
+ \begin{split}
+ \mathbb E\left|\sum_i c_i\xi_i(F_i(Z)-f_i^0)\right|
+ \le C\left[1+\sqrt{k_T}e_0+
+    \sum_j |\lambda_j|(1+l_j)2^{l_j/2}
+       \sqrt{D_j U_j L_j}\right],\\
+ U_j=\log(euB_j^2),\qquad
+ L_j=1+\log(1+B_j^2(D_j+\log(2u))/U_j).
+ \end{split}                                                 \tag{27}
+\]
+The constant may depend on the fixed bounds including the uniform
+one on $f^0$, and on the root cardinality constant. For a single unweighted action family on a trivial root,
+take \(T=1\), \(f^0=0\). This gives the asymmetric width stated
+at the beginning of Section~5 by choosing the terminal laws to maximize
+the signed sum.
+
+\paragraph{Proof.} Use the one-level optimization in
+\cite[Section 2.1]{alphabet}, now from \(T\) to
+\(N=\max(T,\lceil\log_2|I|\rceil)\) with the given root partition, summing
+over both functions. To specify the reduction, write
+\(M_t=\mathbb E[Z\mid\mathcal G_t]\), and separately for
+each function \(p_t=\mathbb E[Y\mid\mathcal G_t]\).
+Let \(S(Z)\) denote the vector of affine scores inside that maximum,
+and \(P_p\) the operator averaging the actions in each row under
+\(p_i\). Put
+\[
+ V_t=\mathbb E[F(Z)\mid\mathcal G_t]-P_{p_t}S(M_t)
+\]
+for each individual function. This is nonnegative, vanishes at
+\(N\), and bounds the Jensen gap
+\(\mathbb E[F(Z)\mid\mathcal G_t]-F(M_t)\) coordinatewise.
+For that function put \(v_t=\mathbb E\|V_t\|_\mu\),
+\(d_t'=\mathbb E\|F(M_{t+1})-F(M_t)\|_\mu\).
+Minimize the sum over functions and \(T\le t<N\) of
+\(\sqrt{k_t}(d_t'+16v_t)\) among nested partitions with the
+given root, full disclosure at \(N\), and log sizes at most
+\(C_* k_t\) for large enough absolute \(C_*\).
+
+At each \(t\) make a competing partition between its original
+neighbors. Write \(M'_t,p'_t\) for the two new conditional means.
+For a given function define \(E_t\) as the sum over
+\(\pi=p_{t+1},p'_t\) of
+\[
+       \mathbb E\|P_\pi[S(M_{t+1})-S(M'_t)]\|_\mu .
+\]
+The conditional product identity bounds the new \(v_t\) by
+\(v_{t+1}+E_t\). Evaluating each maximum at the other feasible
+probabilities bounds the new \(d_t'\) by \(2E_t+2v_{t+1}\).
+The preceding increment can grow by at most the sum of the old
+and new \(d_t'\). Thus exactly as in the cited reduction the
+minimized cost is at most \(C\sum_t\sqrt{k_t} E_t\), summing
+over functions too. Indeed with \(c=1/\sqrt2\) the left
+coefficients after absorption are \(1-c\) and
+\(16-c(16+2(1+c))\), both positive. The initial term at \(T\)
+has no preceding increment in this objective.
+
+For the signed process start from the difference of the two
+maxima at \(M_T\) minus \(f^0\). Its expected norm is at most
+\(e_0\) plus the two \(v_T\)'s by conditional Jensen, because
+the two functions use the \emph{same} partition. Then add the
+increments through \(N\). A bounded vector \(g\) measurable on
+a partition of log size \(O(k)\) satisfies
+\[
+ \mathbb E\big|\textstyle\sum_i c_i\xi_i g_i\big|
+       \le C\sqrt k\,\mathbb E\|g\|_\mu+C e^{-k}.
+\]
+Apply the subgaussian maximum bound to the finite list of
+normalized nonzero vectors, truncating at \(C\sqrt k\) and
+integrating the remaining tail. This proves the reduction to
+bounding the replacement costs, also when \(N=T\).
+
+\paragraph{Coding one component.} Drop its index \(j\), and denote a row
+and action pair by \(h\). Define
+\[
+ \alpha_{t,h}=\mu_i d_h^2\max_{T-1\le s\le t-1}p_{s,h}.
+\]
+These are increasing predictable weights. Their expected total
+is at most \(C U\). Indeed conditional on a root with
+\(p_{T-1,h}=p_h\), the nonnegative martingale maximal bound
+\(\Pr(\sup_s p_{s,h}>x)\le\min(1,p_h/x)\) gives expected
+maximum at most \(p_h(1+\log(1/p_h))\).
+Multiply by \(\mu_i d_h^2\), sum and average. The measure with
+masses \(\mu_i d_h^2\) and root probabilities has total at most
+\(uB^2\). Weighting it by \(p_h\) gives total at most one by
+(26). Jensen for \(-p\log p\) gives the claimed result.
+
+For \(t<l\) no code is needed. The trivial contribution in
+expectation per level is at most a constant before the
+\(\sqrt{k_t}|\lambda|\) factor, by Jensen and (26) applied
+to either \(\pi\). For the remaining levels include the code
+in (23), and also the exponential code described next. All
+components' codes will be joined in the competing partition.
+The total extra conditional log size is \(O(k_t)\) since
+\(\sum_j2^{-l_j}\) is bounded. Thus the total remains
+\(\le C_* k_t\) for a sufficiently large fixed \(C_*\), since
+the parent uses at most half the allowed size. The code size in
+(23) was independent of \(C_*\).
+
+\begin{lemma}[Conditional exponential estimate]\label{lem:transfer}
+In the setting of (25)--(26) fix one component and its row
+winners. Write \(R_h=\mu_i p_{t-1,h}\) and \(K_t=2^{t-l}\)
+for \(\max(T,l)\le t<N\). There are codes of conditional
+log size \(O(K_t)\), with an absolute constant independent of
+\(C_*\), and positive recorded scales \(b_t\), such that for
+any partition between the parent and child retaining the parent
+and all these codes, and with \(M'_t\) the corresponding conditional
+column mean,
+\[
+ z_t=\frac{\sqrt{K_t}}{b_t} A(M_{t+1}-M'_t),\quad
+ \sum_t\mathbb E b_t^2\le C D,\qquad
+ \sum_t\mathbb E R[\exp(c z_t^2)-1]\le C(D+\log(2u)).        \tag{28}
+\]
+The prior and matrix may vary across the given root atoms.
+\end{lemma}
+\begin{proof}
+We give the parameter substitutions for the proof in the
+attached \cite[Sections 2.2--7]{alphabet}. Treat \(Z\) as a single
+simplex variable on its columns. The expected entropy drop from
+its first conditional mean to the terminal law is at most
+\(\mathbb E\operatorname{KL}(Z\Vert\rho)\le D\), by the
+conditional relative entropy identity. This replaces \(\log v\)
+in (6) there. The row entropy drop is at most \(\log u\).
+Use the original parent and child, and shift the dyadic rank and
+rounding indices from \(t\) to \(t-l\). The spectral telescoping
+and the entropy estimates apply on any contiguous interval of
+nonnegative indices, with first parent allowed to be nontrivial
+and end spectral mass at most one. Equivalently, repeat the
+initial parent at any missing earlier levels, conditioning on
+its atoms. The matrix may be fixed on each root atom since all estimates
+condition on the parent. The competing partitions can contain
+additional codes, as the centering identity (8) and conditional
+Jensen (9) there only require that the stated estimates, flags
+and scales be recorded. No optimality of the filtration is used
+in that exponential estimate. In particular the entropy cost
+for the columns is bounded by
+\[
+ \sum_t\E\KL(M_{t+1}\Vert M_{t-1})
+ \le 2\E\KL(Z\Vert\rho)\le 2D
+\]
+by telescoping separately on the two parities. The same identity
+on the action laws averaged with weights $\mu_i$ costs at most
+$2\log u$. Both bounds remain valid starting from a nontrivial
+parent.
+\end{proof}
+
+For either \(\pi\), Jensen bounds the squared norm at a realization
+by the average of the squared component errors with weights
+\(\mu_i d_h^2\pi_h\). Where \(\pi_h\le2p_{t-1,h}\), use
+twice \(\alpha_{t,h}\) and (23). On the remaining coordinates
+put \(\chi_h=\mu_i d_h^2\pi_h\mathbf1_{\pi_h>2p_{t-1,h}}\).
+Then
+\[
+ \sum_t\mathbb E\sum_h \chi_h\log(\pi_h/p_{t-1,h})\le C U,
+ \qquad M:=\sum_t\mathbb E\sum_h \chi_h\le C U.             \tag{29}
+\]
+For \(a>2b\), \(a\log(a/b)\le C[a\log(a/b)-a+b]\).
+The bracket is always nonnegative, and its expectation between
+nested conditional probabilities telescopes coordinatewise.
+Intermediate probabilities \(p'_t\) cost at most the full
+two-step drop and each one-step drop occurs at most twice.
+Thus the first expression is bounded by
+\(C\mathbb E\sum_h\mu_i d_h^2 p_h\log(1/p_h)\) at the root,
+already bounded above. This proves (29).
+
+Apply the entropy inequality on the single measure space of
+levels, outcomes and coordinates restricted to those large
+ratios. Use \(\chi/M\) as probability and
+\(\mu_i d_h^2p_{t-1,h}\) on the same restriction as reference
+measure, always including the sign probabilities. Its total
+mass is at most \(M\), and the integrated exponential excess
+is at most \(C B^2(D+\log(2u))\) by (28). Therefore
+\[
+ c\sum_t\mathbb E\sum_h\chi_h z_{t,h}^2
+ \le C U+ M\log\left(1+C B^2(D+\log(2u))/M\right)
+ \le C U L .
+\]
+At \(M=0\) the estimate is immediate. Cauchy--Schwarz with
+\(b_t\) from (28) costs at most
+\(C 2^{l/2}\sqrt{D U L}\) in the sum of weighted norms.
+Together with (23), the trivial initial levels and the triangle
+inequality over components, this proves (27).

@@ -1,0 +1,70 @@
+\section{Satisfiability testing}\label{sec:test}
+
+\begin{theorem}[A lower bound for testing]\label{th:test}
+Take $n\ge C_0r^2$ and $0<\eps\le c_0$ as in
+Theorem~\ref{th:joint}, enlarging $C_0$ and decreasing $c_0$
+as necessary. Under the same information model, distinguishing satisfiable
+Boolean instances from instances requiring at least
+\(\varepsilon n^r\) constraint deletions takes
+\[
+               \Omega(\min\{n,r^2\log^2(2q)/\varepsilon\})
+                                                                    \tag{18}
+\]
+vertices, also for two-sided error.
+\end{theorem}
+\begin{proof}
+Use
+the ordered convention of \cite[Definition 1.3]{bcc}.
+The arity factor here concerns that normalization.
+Blais and Seth \cite[Theorem 1]{blais}
+use a binomial normalization and different parameter names.
+
+For \(r\ge3\), take \(M=\lfloor(r-1)/2\rfloor\) and
+\[
+ m=\max\{K M,\lceil D\varepsilon n/r\rceil\},\qquad
+ h=\min\{H',\lfloor\sqrt{m/(K M)}\rfloor\},\qquad
+ \delta=1,
+\]
+where \(H'\) is the largest integer with \(2^{2H'-1}\le q\).
+Here \(K,D\) are large absolute integers and \(C_0\) is large
+and \(c_0\) small enough that \(rm/n\le1/8\).
+The experiment in Section~1.1 again has sufficiently long column lists.
+Use the same two tests (3). All row labels now denote pairs
+satisfying just the sum equation
+\[
+         a_1\cdot y_1+a_2\cdot y_2=\sigma_1+\sigma_2 .
+\]
+There are exactly \(2^{2h-1}\) such pairs, enough also for the
+column labels. There is no inactive row option. A distinct tuple
+accepts identically unless it has exactly one row and hits both
+of that row's requested pools in its other positions. In that
+case require the column test for the first hit of each side.
+
+The alternative satisfies every constraint using the hidden words.
+Under the null, with probability above \(0.999\), every list of
+representatives satisfies the sum equation on at most \(3/4\)
+of the rows, since a union bound costs \(2^{2P}\) and
+\(P=M h^2\le m/K\). For every remaining row a nonrepresentative
+answer fails on at least \(1/8\) of one requested pool. Conditional
+on both hits, the first column from each pool is uniform within
+it, by symmetry. For a uniform distinct tuple the probability of both hits
+given exactly one row of any specified identity is bounded below by an absolute constant. In fact the pool
+size \(L=\lfloor(n-m)/(2M)\rfloor\) satisfies
+\((r-1)L/(n-m)\ge0.99\) by the population bound. The union
+bound on missing either pool gives success at least
+\(1-2e^{-0.99}\). The fraction of all tuples with exactly one
+row and all vertices distinct is
+\[
+     (rm/n) [n-m]_{r-1}/n^{r-1}\ge c\,rm/n
+\]
+by the product estimate. This fraction and the two-hit probability
+are the same for every row. Consequently the null requires
+deleting at least \(c' (rm/n)n^r\ge\varepsilon n^r\) constraints
+for \(D\) large enough. Apply (4) with \(\delta=1\).
+The budget \(nP/m\) has the order in (18) since
+\(P\asymp\min(M\log^2(2q),m/K)\).
+For \(r=2\) use \cite[Section 9]{alphabet}.
+For an algorithm defined only under the promise, cap the budget
+and extend its behavior off the promise arbitrarily, adding the
+exceptional mass to its error in the testing reduction.
+\end{proof}

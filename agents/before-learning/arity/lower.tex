@@ -1,0 +1,248 @@
+\section{A lower bound for every estimator}\label{sec:lower}
+
+\subsection{An experiment with two independent sets of hidden words}
+
+All word arithmetic is over the binary field. Take \(m\) row vertices
+at uniformly hidden names. Divide most of the \(n-m\) remaining
+vertices into \(2M\) equally sized pools indexed by
+\((t,g)\in\{1,2\}\times[M]\), with unused vertices inert.
+Randomly permute all names. A pool contains a fixed list of
+length-\(h\) words \(w\) such that
+\[
+ \Pr_w(d\cdot w=1)\ge1/4\quad(d\ne0).
+\]
+Such a list of any length at least \(C h\) exists by independent
+uniform draws, Hoeffding and a union bound. The same list works
+in all pools. Each column label is an \(h\)-bit word \(b\).
+
+For each of the two sides a row draws an independent uniform
+\(z_t=(g_t,\ell_t)\in[M]\times[h]\) and an independent uniform
+nonzero word \(y_t\). It also has bits \(\sigma_1,\sigma_2\).
+Under the null these are independent fair bits. Under the alternative
+choose independent uniform hidden words \(f_{t,z}\) for all sides and
+indices, once for the whole experiment. The density of the pair of
+bits relative to fair bits is
+\[
+ 1+\delta(-1)^{\sigma_1+\sigma_2+
+                   f_{1,z_1}\cdot y_1+f_{2,z_2}\cdot y_2},
+ \qquad 0<\delta\le1 .                                          \tag{2}
+\]
+Rows are independent given the hidden words. Under the planted law
+the two individual bits remain fair. Both equations
+\(f_{t,z_t}\cdot y_t=\sigma_t\) hold with probability
+\((1+\delta)/4\), and their sum holds with probability
+\((1+\delta)/2\).
+
+The vertex types revealed in the lower bound consist of a row's
+$(z_t,y_t,\sigma_t)_{t=1,2}$, a column's $(t,g,w)$, or the inert
+symbol. The hidden list $f$ is never disclosed. Use a fixed public
+decoding of labels into the allowed actions for each observed type,
+with duplicated options if necessary.
+
+The column test for a row word \(a_t\) against a column of pool
+\((t,g_t)\) is
+\[
+                         a_t\cdot w=b[\ell_t].                 \tag{3}
+\]
+For any choice of column labels, at most one word at a given
+\((t,z)\) passes on \emph{more} than \(7/8\) of the columns. Two
+different words disagree on at least \(1/4\). Choose that word if
+it exists, and any word otherwise, to form a list of representatives
+\(u_{t,z}\). Every word different from its representative fails on
+at least \(1/8\) of the pool. Conversely any prescribed list can
+pass everywhere by using \(b[\ell]=u_{t,(g,\ell)}\cdot w\).
+This is the word test of \cite[Section 9]{alphabet}
+with an extra group index and two separate sides.
+
+\paragraph{Information bound.} Put \(P=M h^2\). If \(N\) is the number of
+rows in an ordered list of \(s\) inspections, the second moment of
+the alternative likelihood under the null is
+\[
+             \mathbb E(1+\delta^2 X_1X_2)^N,                  \tag{4}
+\]
+where \(X_1,X_2\) are independent, each an average of \(Mh\)
+independent copies of
+\[
+ W=\frac{\mathbf 1_{\{d=0\}}-2^{-h}}{1-2^{-h}},
+ \qquad d\text{ a uniform word}.
+\]
+Indeed square the mixture likelihood with independent lists
+\(f,f'\) and average the two signs. The nonconstant term factors
+over the two sides. Averaging over the nonzero \(y\)'s gives the
+displayed variable for \(d=f_{t,z}+f'_{t,z}\). This proves (4)
+conditional on the sampled kinds, whose law is common. Conditional
+on the kinds, the columns have the same law in both experiments
+and are independent of the row information. An adaptive strategy
+can be simulated from this list and private randomness by uniform
+permutation of the types, padding early stops if necessary.
+
+We have \(\mathbb E W=0\), \(|W|\le1\), and
+\(\mathbb E W^2\le2^{1-h}\). For \(|\lambda|\le h(\log2)/2\)
+Taylor's formula gives
+\(\mathbb E e^{\lambda W}\le1+C\lambda^2 2^{-h/2}\).
+For larger \(|\lambda|\) use \(e^{|\lambda|}\).
+Thus \(\mathbb E e^{\lambda W}\le e^{C\lambda^2/h}\)
+and \(\Pr(|X_t|>v)\le2e^{-cPv^2}\).
+For \(x\ge0\) the hypergeometric expansion gives
+\(\mathbb E(1+x)^N\le(1+(m/n)x)^s\), since the probability that
+any \(j\) specified positions are rows is at most \((m/n)^j\).
+Using \(X_1 X_2\le(X_1^2+X_2^2)/2\), (4) is at most
+\[
+  \left[\mathbb E\exp\{s(m/n)\delta^2 X_1^2/2\}\right]^2.
+\]
+Integration of the preceding tail shows that this is \(1+O(c_1)\)
+when \(s(m/n)\delta^2\le c_1 P\) and \(c_1\) is sufficiently small.
+Hence the total variation between the two transcript laws is less
+than \(1/4\). The two independent sides in (2) matter here, especially
+with fixed \(h\) and many groups.
+
+\subsection{The payoff for estimation}
+
+Take \(m=\lfloor n/2\rfloor\). First suppose \(r\) is above a
+sufficiently large absolute constant. A row may be inactive or
+active with words \((a_1,a_2)\) satisfying
+\(a_t\cdot y_t=\sigma_t\) on both sides. This requires only
+\(1+2^{2h-2}\) labels, also sufficient for column labels. At
+\(h=1\) the two words are forced on activation, so a binary
+alphabet suffices. Extra labels duplicate existing options.
+
+Reserve a constant \(b_0\) of the tuple slots, and split the
+remaining slots into \(k\) and \(l\) nearly equal parts. Use the
+first part to count active rows and the second to check columns.
+A defect is a pair of an active row in the first part and a column
+from either of its two requested pools in the second part which
+fails (3). The Boolean table pays as follows.
+
+\begin{itemize}
+\item If the names in the reserved slots occur in increasing order,
+  pay for at least \(\lceil k/8\rceil\) active rows in the first part.
+\item Otherwise pay for absence of defects.
+\end{itemize}
+
+Under uniform distinct tuples the mode is independent of all the
+other positions, with threshold probability \(\lambda=1/b_0!\).
+We take \(b_0\ge12\) sufficiently large and \(r\ge2b_0+8\). Thus
+\(k,l\asymp r\) with bounds independent of \(b_0\). The payoff
+conditional on distinctness is exactly
+\[
+          \lambda B(a)+(1-\lambda)(1-\Pr(\text{defect})),      \tag{5}
+\]
+where \(a\) is the number of active rows and \(B(a)\) is the
+hypergeometric threshold probability on \(k\) draws from \(n\)
+with \(a\) successes. The full score multiplies (5) by
+\([n]_r/n^r\ge1-\binom r2/n\), writing \([n]_r\) for the falling
+factorial.
+
+\paragraph{Threshold slopes.} Uniformly for \(0\le a<n\),
+\[
+ 0\le B(a+1)-B(a)\le C\sqrt r/n.
+\]
+For \(|a/n-1/8|\le c/\sqrt r\) the difference is also at least
+\(c'\sqrt r/n\). To see this, promote one failure to success.
+The difference is \(k/n\) times the probability of exactly
+\(j=\lceil k/8\rceil-1\) successes from \(k-1\) draws among the
+remaining \(n-1\) vertices. This mass is at most a constant times
+the binomial mass with parameter \(a/(n-1)\), by replacing the
+two numerator falling factorials by powers and using
+\([n-1]_{k-1}\ge c(n-1)^{k-1}\). The reverse comparison holds
+when the parameter is bounded away from zero and one, by the same
+product estimate in each numerator. The binomial mass is largest
+at \(j/(k-1)\), where it is of order \(k^{-1/2}\) by Stirling.
+A change of the parameter by \(O(k^{-1/2})\) from this interior
+maximum costs at most a constant factor by Taylor expansion of
+the log mass. This proves both estimates with \(n\ge C_0r^2\).
+
+\paragraph{Cost of inconsistent activation.} Assume \(M\le r^{3/2}\).
+With probability above \(0.999\), each side and group is requested
+by at most \(C n/M\) rows. Indeed the counts are binomial with
+mean \(m/M\), so the exceptional probability is at most
+\(2M e^{-c n/M}\), small uniformly by increasing \(C_0\).
+On this event, fix arbitrary labels and their representatives.
+Call an active row bad if at least one answer differs from its
+representative. Let \(d\) be the number of bad rows divided by
+\(n\). Then
+\[
+              \Pr(\text{defect})\ge c_2\min\{1,\sqrt r\,d\}.
+                                                                    \tag{6}
+\]
+For each bad row retain only its edges to failing columns on one
+bad side. The directed graph so obtained has \(E\asymp n^2 d/M\)
+edges and both degrees at most \(C n/M\). Count these edges in
+the \(k\times l\) slot pairs by \(Z\). Its mean is
+\(kl E/[n]_2\asymp r^2 d/M\). Two slot pairs using four
+different positions contribute at most \(C(\mathbb E Z)^2\)
+to the second moment. Those sharing one position contribute at
+most \(C r^3 E(n/M)/[n]_3\le C(r/M)\mathbb E Z\).
+The identical pairs contribute \(\mathbb E Z\). For \(d>0\)
+Cauchy--Schwarz gives
+\[
+ \Pr(Z>0)\ge c\min\{1,r^2d/(M+r)\},
+\]
+which implies (6). The event used here controls every choice of
+labels simultaneously.
+
+\paragraph{Separation.} Put \(a_0=\lfloor m/4\rfloor\) and
+\(t=A\sqrt{P/n}\) for a large absolute \(A\). Under the null,
+with probability at least \(0.999\), the fraction of rows
+matching both equations of any prescribed representative list
+is at most \(1/4+t\), simultaneously. This follows by Hoeffding
+and a union bound over \(2^{2P}\) lists. Therefore
+\(a\le a_0+1+mt+nd\). The threshold increment from the bad
+rows is at most \(C\min(1,\sqrt r\,d)\). Choose \(b_0\) so
+\(\lambda C\le(1-\lambda)c_2\). By (6) their entire gain is
+absorbed by the defect term. The null optimum conditional on
+distinct tuples is at most
+\[
+           (1-\lambda)+\lambda B(a_0)+C\lambda\sqrt r\,t .    \tag{7}
+\]
+Under the alternative use the planted representatives and activate
+precisely the rows matching both equations. Every column test
+passes. With probability at least \(0.999\) the matching fraction
+is at least \((1+\delta)/4-t\) by Hoeffding. Provided
+\(\delta\ge8t\) and \(\delta\le c_3/\sqrt r\), the lower
+slope bound gives the conditional score at least
+\[
+           (1-\lambda)+\lambda B(a_0)+c_4\lambda\sqrt r\,\delta .
+                                                                    \tag{8}
+\]
+Only the first \(\lfloor m\delta/8\rfloor\) increments need the
+lower slope. All rounding errors are absorbed since
+\(\delta\gtrsim1/\sqrt n\) and \(C_0\) is large.
+
+\subsection{Parameters and fixed population}
+
+Let \(H\) be the largest integer with \(1+2^{2H-2}\le q\),
+so \(H\asymp\log(2q)\). Fix a large absolute \(D\), and then
+a sufficiently large absolute \(K\), and put
+\[
+ T=\lfloor n/(K r)\rfloor,\quad
+ M=\min\{\lfloor r^{3/2}\rfloor,T\},\quad
+ h=\min\{H,\lfloor\sqrt{T/M}\rfloor\},\qquad
+ \delta=D\max\{\varepsilon/\sqrt r,\sqrt{P/n}\}.
+\]
+Take \(C_0\) large enough that \(T\ge1\). Then
+\(P=Mh^2\asymp\min\{r^{3/2}\log^2(2q),n/(K r)\}\)
+and the column lists have length at least \(C h\).
+Choose \(D\) to ensure (8) exceeds (7) by more than
+\(2\varepsilon\) even after multiplying both by \([n]_r/n^r\).
+This also ensures \(\delta\ge8t\). Increasing \(K\) and reducing
+\(c_0\) ensure \(\delta\le c_3/\sqrt r\).
+An estimator with success \(2/3\) on every instance yields a test
+by thresholding between the two ranges. Both test errors are at
+most \(1/3+0.002\). This contradicts the variation bound from
+(4) for \(s\le c_1 P/\delta^2\). More explicitly, fix the constants for the slopes and the defect
+bound, then \(b_0,A\), then \(D\) large compared to \(A\)
+and \(\lambda^{-1}\). Take \(K\) large compared to
+\((D/c_3)^2\), \(C_0\) large compared to \(K\), and \(c_0\)
+small compared to both \(c_3/D\) and \(K^{-1/2}\).
+The identity
+\[
+ P/\delta^2=D^{-2}\min\{n,rP/\varepsilon^2\}
+\]
+now gives order \(\min\{n,r^{5/2}\log^2(2q)/\varepsilon^2\}\),
+also when the population truncates \(P\) at order \(n/(Kr)\).
+For the bounded range of smaller arities, use the direct
+finite-population proof in \cite[Section 9]{alphabet}. Its
+lower bound $\Omega(\min(n,r\eps^{-2}\log^2 q))$ suffices for
+bounded $r$.
+All constants remain absolute.

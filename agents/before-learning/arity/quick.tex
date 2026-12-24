@@ -1,0 +1,39 @@
+\section{A short bound uniform in precision}
+
+This reduction uses only the statement of the width theorem
+in \cite[Theorem 2]{alphabet}. For a finite set of columns \(e\) with probability \(\rho\), consider
+the scores \(\max_{a\le q}\sum_e z_e A_{iae}\),
+\(|A_{iae}|\le1\), for all probability laws \(z\le D\rho\).
+Equivalently $\rho$ is a reference probability vector and the
+allowed $z$ have bounded density. For independent fair signs $\xi_i$
+and coefficients $c_i$, the expectation of the supremum of the
+signed score sum $\sum_i c_i\xi_i \max_a\sum_e z_e A_{iae}$
+is at most
+\(C\log(2q(1+D))\|c\|_2\).
+
+To see this,
+let each block be a list of \(k=\lceil D\rceil\) independent
+columns drawn from \(\rho\), with the induced product probability
+on the lists. In a list accept each position independently with
+probability \(z_e/(D\rho_e)\) at a realized \(e\), and take the
+first accepted position, or an additional zero action if none.
+This prescribes a probability law on the \(k+1\) actions in
+each block, common to all rows. The selected column has sublaw
+\([1-(1-1/D)^k]z\), and the bracket is at least \(1-e^{-1}\).
+Positive homogeneity of the maximum proves the stated bound.
+The zero action also permits the usual passage to absolute values
+by sign symmetry.
+
+For the derivative (16) one may use uncentered scores since the
+constant cancels. Take \(e\) to be an ordered list of \(r-1\)
+labeled vertices, \(\rho\) the uniform product law on these lists,
+and \(z=x^{r-1}\). Since \(x_{ia}\le2/m\), one has
+\(D=(2q)^{r-1}\). The two oriented lists of exchanged vertices
+give two applications of the width bound with coefficient norm
+at most \(\sqrt{m}/l\). Integrating (16) and doubling as above
+bounds the expected absolute error by
+\(C r^2\log(2q)/\sqrt s\). Thus the order
+\(\min(n,r^4\log^2(2q)/\varepsilon^2)\) suffices.
+The improvement over thinning by factors \(1+O(1/r)\) comes
+from paying the \emph{logarithm} of the density ratio and preserving
+unit total mass at every point of the interpolation.

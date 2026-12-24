@@ -1,0 +1,291 @@
+\section{An upper bound from centered projections}\label{sec:coarse}
+
+\subsection{The class needed by the scalar optimum}
+
+On a population of size \(m\), symmetrize the table by averaging
+over permutations of the labeled positions and put zero on all
+collisions. Denote the resulting symmetric kernel on
+\(\mathcal H=[m]\times[q]\) by \(K\). It takes values in
+\([-1,1]\). For a probability \(x\) on \(\mathcal H\) write
+\[
+ \theta_x=\mathbb E_{x^r}K,\qquad
+ g_x(h)=\mathbb E_{x^{r-1}}K(h,\cdot)-\theta_x,\qquad
+ f_x(i)=\max_a g_x(i,a).
+\]
+At weights \(w_i>0\) summing to one, the optimum of \(\theta_x\)
+over \(\sum_a x_{ia}=w_i\) has a deterministic labeling
+maximizer by multiaffinity. For such a maximizer,
+\(g_x(i,a_i)=f_x(i)\) at its own labels, by changing just that
+label. This property will be called the best response condition.
+
+For \(0<\eta\le1\), let \(\mathcal F_\eta\) contain the \(f_x\)
+with deterministic labels satisfying the best response condition
+and \(\eta/m\le w_i\le2/m\). With \(\|\cdot\|_m\) the uniform
+root mean square norm on the \(m\) vertices, the class has radius
+at most \((r\eta)^{-1/2}\) about zero. Indeed the sum of the \(r\)
+orthogonal first projections of \(K\) has variance
+\(r\mathbb E_x g_x^2\le1\).
+
+Here is the covering estimate. For \(b\ge C r^{3/2}\) there is
+a deterministic list of log size at most
+\(C b\log^2(2q)\) such that every \(f_x\in\mathcal F_\eta\)
+is approximated in \(\|\cdot\|_m\) to error at most
+\[
+         C\eta^{-1/2}
+          \left(\sqrt{\log(2r)/b}+r/b\right).                \tag{9}
+\]
+The construction uses a lower estimate of each action score.
+Large-variance actions might spuriously win a maximum.
+At active labels the averaged variance is small by symmetry.
+We first prove the estimates that allow for this asymmetry.
+
+\subsection{Estimation of a centered projection at one coordinate}
+
+All auxiliary draws in this section are independent with law \(x\).
+For a symmetric kernel \(L\) of order \(j\ge1\), let \(U(L)\) be its
+average over all \(j\)-subsets of a batch of \(N\) observations.
+Order zero means a constant. Write \(g_L\) for its centered first
+projection and \(L^h=L(h,\cdot)\). On one batch define
+\[
+            \widehat g_L(h)=U(L^h)-U(L).
+\]
+For any such kernel bounded in absolute value by one and
+\(N\ge2j\), we have
+\[
+     \mathbb E\|\widehat g_L-g_L\|_{L^2(x)}^2\le C/N .        \tag{10}
+\]
+
+For details, expand
+\(L=\sum_{D\subseteq[j]} L_{|D|}(X_D)\) into its orthogonal
+projections, with constant term \(L_0\). This expansion follows
+by expanding the product of the commuting operators
+\(E_i+(1-E_i)\), where \(E_i\) integrates slot \(i\).
+Every positive-order component has mean zero in each argument.
+Thus distinct sets of coordinates give orthogonal terms and
+\(\sum_a\binom ja\|L_a\|_2^2\le1\).
+Averaging a fixed order \(a\) over all \(N\) observations gives
+variance \(\|L_a\|_2^2/\binom Na\). In the difference
+\(\widehat g_L(h)-g_L(h)\), the order \(a\ge1\) terms are
+\[
+ -\binom{j-1}{a-1} U(L_a)
+       +\binom{j-1}a U(L_{a+1}(h,\cdot)).
+\]
+An out-of-range term is omitted. Their integrated variances add,
+including orthogonality in \(h\). Relative to the corresponding
+kernel energies, their factors are
+\[
+ \frac{\binom{j-1}{a-1}^2}{\binom Na\binom ja}
+ \le \frac{a^2}{j^2}(j/N)^a,\qquad
+ \frac{\binom{j-1}a^2}{\binom Na\binom j{a+1}}
+ \le \frac{a+1}{j}(j/N)^a .
+\]
+Both are \(O(1/N)\) since \(j/N\le1/2\). This proves (10).
+
+In (11)--(13) assume $N\ge2r$.
+For \(L=K\), at a fixed \(h\) including off-support coordinates,
+write
+\[
+   v_h=(r-1)g_{K^h}-r g_K,\qquad s_h=\|v_h\|_{L^2(x)}.
+\]
+The following three estimates will be used.
+\[
+ \sup_h s_h^2\le C r,\qquad
+ \mathbb E_{h\sim x}s_h^2\le C,\qquad
+ \mathbb E(\widehat g_K(h)-g_x(h))^2
+      \le s_h^2/N+C r^2/N^2.                                 \tag{11}
+\]
+The first follows by the first-projection variance bound for each
+kernel separately. For the second, on the support of \(x\) one has
+\(v_h=(r-1)K_2(h,\cdot)-g_K\), so orthogonality and the second
+projection energy bound suffice. For the third, the degree-one
+part on the batch is the empirical mean of \(v_h\).
+For either kernel of order \(j=r-1,r\) the sum of higher-order
+variances is at most \((j/N)^2\), since
+\(\binom ja/\binom Na\le(j/N)^a\) for \(a\ge2\). This argument
+uses the expansion of \(K^h\) in its own right and works for every
+fixed \(h\).
+
+There is also a data-based nonnegative \(\widehat s_h\) with
+\[
+               \mathbb E(\widehat s_h-s_h)^2\le C r^2/N.       \tag{12}
+\]
+Estimate the two projections defining \(v_h\) on a new batch
+of size \(N\) by (10), then take the empirical root mean square
+of this estimated function on another independent batch of size
+\(N\). The empirical norm of the function error has expected
+square \(O(r^2/N)\) by independence. For the true function, use
+\((\sqrt z-s_h)^2\le(z-s_h^2)^2/s_h^2\) on its empirical second
+moment and \(\mathbb E v_h^4\le16r^2s_h^2\). If \(s_h=0\) this
+last error is zero. The triangle inequality proves (12).
+
+\subsection{Controlling selection across actions}
+
+Put \(D_N(h)=s_h^2/N+r^2/N^2\). From three independent batches
+of size \(N\), use
+\[
+  L_N(h)=\widehat g_K(h)
+                -C_*\big(\widehat s_h/\sqrt N+r/N\big).
+\]
+With a sufficiently large absolute \(C_*\), (11), (12) and
+Chebyshev give
+\[
+ \Pr(L_N(h)>g_x(h))\le1/32,\qquad
+ \mathbb E(L_N(h)-g_x(h))^2\le C D_N(h).                      \tag{13}
+\]
+Indeed outside probabilities at most \(1/64\) each, the raw
+estimation error is at most \(C(s_h/\sqrt N+r/N)\) and
+\(s_h\le\widehat s_h+C r/\sqrt N\).
+
+Take a dyadic maximum \(B\asymp\log(2r)\) with a sufficiently
+large constant. Then take the constant in $b\ge C r^{3/2}$
+large enough that $b\ge2rB$. This is possible uniformly in $r$
+because $\log(2r)/\sqrt r$ is bounded.
+For \(d=1,2,4,\ldots,B\) let
+\(N_d=\lfloor b/d\rfloor\ge2r\) and let \(J_d\) be an odd integer
+of order \(d\log(2q)\) with a sufficiently large constant.
+Let \(L_d^*\) be the median of \(J_d\) independent copies of
+\(L_{N_d}\), and \(S_d^*\) the median of \(J_d\) independent
+copies of \(\widehat s_h\) from (12) at size \(N_d\).
+Use independent data for the entire \(L^*\) and \(S^*\) families.
+Within either family the \emph{same} data can be repartitioned for
+different \(d\)'s and used at every \(h\). Thus the total number
+of observations is \(O(b\log(2q))\).
+
+For any fixed \(h,d\) the median has
+\[
+ \begin{split}
+ \mathbb E(L_d^*-g_x(h))^2 &\le C D_{N_d}(h),\\
+ \mathbb E(L_d^*-g_x(h))_+^2
+             &\le C e^{-c J_d} D_{N_d}(h),\\
+ \Pr\{|S_d^*-s_h|>A r/\sqrt{N_d}\}&\le C e^{-c J_d}.
+ \end{split}                                                 \tag{14}
+\]
+For the first bound use at most twice the mean squared error
+of the individual estimates. By (13), the upper tail at $z$ for
+the squared positive error is at most
+\[
+                     2^{J_d}\min(1/32,C D_{N_d}(h)/z)^{J_d/2}.
+\]
+Integrate at a split \(z=32 C D_{N_d}(h)\), taking \(J_d\ge5\).
+The last bound follows from (12) with a large \(A\) and the same
+majority argument.
+
+At coordinate \(h\) choose \(d_*\) as the largest dyadic \(d\)
+passing \(S_d^*\ge2A r/\sqrt{N_d}\), defaulting to one.
+Use \(L(h)=L_{d_*}^*(h)\). This gives
+\[
+ \begin{split}
+ \mathbb E(L(h)-g_x(h))^2
+    &\le C(B s_h^2/b+r^2/b^2),\\
+ \mathbb E(L(h)-g_x(h))_+^2
+    &\le (C/q)(1/b+r^2/b^2).
+ \end{split}\tag{15}
+\]
+
+Here are the details of the selection. Write
+\(w=s_h\sqrt b/r\). For \(d>C w^2\) with \(d>1\),
+selection implies a failed accuracy event in (14), so
+\(\mathbb E d_*^2\le C(1+B w^2)\) by summing over dyadic
+values, using \(d^2\le C B w^2\) below the cutoff.
+The independent first family and (14) give the first bound in
+(15). For the second let \(d_0\) be the largest dyadic at most
+\(\min(B,c' w^2)\), or one if none, with \(c'\) sufficiently
+small. When \(d_0>1\), the gate at \(d_0\) passes except with
+probability at most \(C e^{-cJ_{d_0}}\). The expectation in the
+second line of (15), by independence, is bounded by
+\[
+ C\frac{r^2}{b^2}
+    \mathbb E[e^{-cJ_{d_*}}(d_* w^2+d_*^2)]
+ \le \frac{C}{q}\frac{r^2}{b^2}(1+w^2)e^{-c'' d_0}.
+\]
+For \(d_*\ge d_0\) this follows by exponential decay, and for
+\(d_*<d_0\) by the failed gate at \(d_0\). If \(d_0<B\) then
+\(w^2\le C d_0\). If \(d_0=B\), use
+\(r^2 w^2/b^2=s_h^2/b\le C r/b\) and choose the constant in
+\(B\) sufficiently large. This proves (15).
+
+Form \(\widehat f(i)=\max_a L(i,a)\). For the positive part of
+the error squared, sum the second line of (15) over the \(q\)
+actions. For the negative part use the first line at the active
+label, then integrate over the vertices using
+\(w_i\ge\eta/m\) and (11). The result is
+\[
+      \mathbb E\|\widehat f-f_x\|_m^2
+        \le C\eta^{-1}(B/b+r^2/b^2).
+\]
+To get the list in (9), use the product of uniform laws on
+\(\mathcal H\) as a common prior on the auxiliary observations.
+Their actual product law has divergence at most
+\(C b\log^2(2q)\) from the prior because \(x_{ia}\le2/m\).
+The estimator is a function of observations and the fixed kernel.
+By Markov an error ball of the indicated radius around \(f_x\)
+has actual probability at least half. Binary data processing
+then gives prior mass at least \(\exp[-C b\log^2(2q)]\) to
+that ball. A maximal disjoint packing of these balls gives the
+desired covering at twice the radius. These auxiliary observations
+are only used to prove the existence of a cover.
+
+\subsection{From the cover to vertex sampling}
+
+Thin uniformly from \(m\) to \(l\in[m/2,m]\). Put
+\(w_i=1/m\), \(w'_i=\mathbf1_{i\in S}/l\).
+Along \(w(t)=(1-t)w+t w'\), the optimum is the maximum of
+finitely many polynomials. For almost every \(0<t<1\) its
+derivative is that of an attaining labeling, namely
+\[
+        r\sum_i(w'_i-w_i) f_x(i),\qquad
+          f_x\in\mathcal F_{1-t}.                           \tag{16}
+\]
+The constant term cancels since the weights sum to one. The
+symmetry of \(K\) accounts for the factor \(r\). The class depends
+only on the original population and \(t\), so we can bound the
+derivative by a fixed supremum and integrate. The endpoint with
+zero weights is handled by continuity.
+
+For fixed \(\eta\) symmetrize the process
+\(\sum_i(w'_i-w_i)f(i)\) using an independent uniform subset
+in place of \(w\) and Jensen. Conditional on the intersection,
+union, and a uniform matching of the symmetric difference,
+independent orientations generate the two lists of exchanged
+vertices. For any fixed vector \(g\), the conditional signed
+sum has variance proxy at most
+\(2m\|g\|_m^2/l^2\le8\|g\|_m^2/m\). Hence the expected
+maximum absolute sum over a list of size \(L\) and radius \(R\)
+is at most \(C R\sqrt{\log(2L)/m}\) by the exponential
+moment bound. Any residual has absolute sum at most
+\(C\|g\|_m\) by Cauchy--Schwarz.
+
+Put \(Q=\log(2q)\), \(b_0'=C r^{3/2}\), and
+\(b_j'=2^j b_0'\). Use (9) at these resolutions up to the
+first \(J\ge0\) with \(b_J'\ge m/Q^2\). Start from zero.
+The first level costs at most
+\(C\eta^{-1/2}Q r^{1/4}/\sqrt m\) by the class radius.
+At level \(j\ge1\) take all differences of consecutive
+approximants used for a common target, of radius at most twice
+the preceding error. Their contribution is at most
+\[
+  C\eta^{-1/2}\frac Q{\sqrt m}
+          \left(\sqrt{\log(2r)}+r/\sqrt{b_j'}\right).
+\]
+The final residual satisfies the same bound at level \(J\),
+including \(J=0\), by \(b_J'\ge m/Q^2\). Summing and
+integrating (16), using \(\int_0^1 (1-t)^{-1/2}\,dt=2\),
+gives an expected absolute change at most
+\[
+ C\frac{r Q}{\sqrt m}
+ \left[r^{1/4}+\sqrt{\log(2r)}
+           \log\!\left(2+\frac{m}{Q^2 r^{3/2}}\right)\right].
+                                                                    \tag{17}
+\]
+Use nested uniform restrictions with sizes obtained by doubling
+from \(s\) to \(n\), truncating the last step, then taking the
+subsets in reverse order. The sum of (17) over these steps is
+bounded by the same expression with \(m=s\) and a larger
+absolute constant, by geometric decay even with the logarithm.
+At the uncapped sample size in (1), the logarithm is
+\(O(\log(2r)+\log(2/\varepsilon))\) for a fixed choice of
+multiplicative constant. Use \(\log^{3/2}(2r)\le C r^{1/4}\).
+Taking the multiplicative constant sufficiently large makes the
+bound at most \(\varepsilon/3\), since its square root dominates
+its logarithm. Markov gives success at least \(2/3\).
+At the population cap sampling is exact.

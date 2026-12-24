@@ -1,0 +1,146 @@
+\section{Normalizations and prior work}\label{sec:scope}
+
+We use the ordered-tuple normalization in
+\cite[Definition 2.1]{bcc}. In particular the ideal all-accepting
+score on distinct tuples is $[n]_r/n^r$, not one. The distance
+in Section~\ref{sec:test} counts required deletions. The two
+quantities must be kept separate for arbitrarily small tolerance.
+
+Bei and Wu \cite[Section 8]{bei} ask about joint dependence
+on accuracy, arity and alphabet size. Their model uses unordered
+constraints with a power normalization. For a single $[0,1]$
+table per unordered $r$-set, copy that table to each ordering
+with arguments permuted accordingly. The ordered sum is $r!$
+times the unordered sum. Conversely, averaging the permuted
+tables of any ordered instance gives bounded real tables on
+unordered sets. For every assignment on every induced subproblem
+the unordered sum times $r!$ is again the ordered sum.
+Thus for the unordered sum divided by $n^r$ use $r!\eps$ in place
+of $\eps$ in the bounds, including the small-error condition for
+necessity. The unordered optimum itself is bounded by $1/r!$
+on this scale. For the unordered sum divided by $\binom nr$,
+the full ordered score instead differs by a factor $[n]_r/n^r$,
+bounded below by an absolute constant when $n\ge C_0r^2$.
+Divide the ordered estimate by this known full-population factor.
+
+\paragraph{One Boolean table per unordered set.}
+The scalar lower bound also holds with this restriction and
+binomial normalization. Independently on every set, choose a uniform
+ordering and use its Boolean table with arguments rearranged.
+These choices can be simulated consistently when first needed,
+so transcript variation cannot increase. Put
+$\alpha=[n]_r/n^r$, $N=\binom nr$, and let $L$ bound the number of
+distinct decoded actions of each vertex. For each fixed labeled
+input, the expectation of the unordered score equals the ordered
+score divided by $\alpha$. Hoeffding's inequality and a union bound
+over at most $L^n$ distinct behaviors give
+\[
+ \Pr\left\{\sup_x|V_{\rm set}(x)-V_{\rm ord}(x)/\alpha|>u\right\}
+ \le 2\exp(n\log L-2Nu^2).
+\]
+Here $N\ge\binom n2$. For the large-arity construction,
+$\log L=O(h)$, so take $u=C\sqrt{h/n}$ to make this probability
+below $0.001$. Since $rP\ge h$, increasing $D$ in (7)--(8)
+ensures the gap after division by $\alpha$ exceeds $2u+2\eps$.
+For the bounded arities use the proof of \cite[Section 9]{alphabet}
+at accuracy $2\eps$ and take $u=2h/\sqrt m$ in its notation.
+Here $L=2^h$, $2u\le e_0=\max(2\eps,4h/\sqrt m)$ and the displayed
+probability is again below $0.001$. After both perturbations the
+gap is at least $(13/6-1)e_0>2\eps$. In either case
+the added exceptional mass fits the slack in the testing argument.
+The comparison concerns the full optima only. Induced tables are
+simulated exactly.
+
+\paragraph{One Boolean test per unordered set.}
+For satisfiability testing one can instead take the conjunction
+of all $r!$ predicates on each unordered set.
+An assignment violating $V$ ordered constraints violates at least
+$V/r!$ conjunctions. In particular $V\ge\eps n^r$ implies a loss
+of at least $\eps\binom nr$ unordered constraints. Fully
+satisfying assignments still satisfy every constraint and a probe
+of the induced instance uses exactly the same vertices.
+This gives the lower bound (18) with one Boolean predicate per
+unordered set and the binomial distance, when predicates of
+declared arity $r$ can ignore arguments. Blais and Seth
+\cite[Theorem 1]{blais} use a binomial distance and give an
+upper bound of order $qr^3\log^2(qr/\eps)/\eps$.
+Conjunction does not preserve the scalar optimization problem.
+
+\input{essential}
+
+\paragraph{Independent retention.}
+The upper result also permits Bernoulli sampling as in
+\cite[Theorem 3]{bei}. Use expected size $s$ as in (19) with a
+sufficiently large absolute constant, capped at $n$. At the cap
+the result is exact. Otherwise the realized size $M$ satisfies
+$|M-s|\le4\sqrt s$ except with probability at most $1/16$
+by Chebyshev. Conditional on such a size the subset is uniform
+and the expected absolute error at denominator $M^r$ is at most
+$\eps/8$. Markov gives failure at most $1/4$ at tolerance
+$\eps/2$. Using $s^r$ as denominator costs at most
+$|(M/s)^r-1|\le\exp(4r/\sqrt s)-1\le\eps/2$.
+For unordered tables first apply the conversion above.
+
+\paragraph{Earlier subsampling formulas.}
+A single logarithm of the alphabet size would contradict
+Theorem~\ref{th:joint} even at fixed arity and fixed small error.
+The attached \cite[Section 8]{alphabet} compares specific formulas in
+\cite[Theorems 4.1 and 8.2]{barak} and
+\cite[Theorems 45 and 52]{aim} under their respective normalizations.
+For example, in a two-player free game with $2h^2$ first questions
+and $2^h$ answers per side, the full optimum is $3/4$, whereas
+sampling $s$ first questions gives expected optimum
+$1-(s-1)/(4(2h^2-1))$. This tends to one at $s=O(h)$.
+The discrepancy concerns the stated size guarantees with growing
+alphabets. It has no direct implication for complexity class identities.
+
+\paragraph{What changes with arity.}
+Bernasconi et al.\ \cite[Theorem 3.3]{bcc} give an upper bound
+polynomial in arity and polylogarithmic in the alphabet.
+Their testing discussion raises the question of near-linear
+dependence on arity. The lower bound in Section~\ref{sec:test}
+rules this out uniformly at fixed small error and fixed alphabet
+under the observation rule here. The earlier fixed-arity result
+\cite{alphabet} supplies both the analytical starting point and
+the elementary bounded-arity cases of the lower bound.
+We use standard orthogonal projections for symmetric statistics
+\cite{hoeffding}, Gaussian comparison, and entropy arguments.
+Access to all tables on a sample can require very many queries
+if one must pay per tuple. We do not assert a comparable time
+bound, or a rate for individual table entries.
+
+\begin{thebibliography}{99}
+\bibitem{alphabet} Companion manuscript.
+\emph{The cost of choosing from many labels in a dense constraint
+problem}. Repository path \texttt{../sampling/paper.pdf}.
+\bibitem{barak}
+B. Barak, M. Hardt, T. Holenstein and D. Steurer.
+\href{https://arxiv.org/abs/0911.5526v2}
+{Subsampling mathematical relaxations and average-case complexity}. See also the \href{https://www.dsteurer.org/paper/subsample.pdf}{author copy}, Sections 3, 4 and 8.
+\bibitem{aim}
+S. Aaronson, R. Impagliazzo and D. Moshkovitz.
+\href{https://arxiv.org/abs/1401.6848v1}
+{AM with multiple Merlins}. ArXiv version, Theorems 45 and 52 and Corollaries 46 and 54.
+\bibitem{bcc}
+M. Bernasconi, M. Castiglioni, A. Celli, G. Farina and G. Malavolta.
+\href{https://arxiv.org/abs/2608.00203}
+{A subsampling theorem for constraint satisfaction problems with large
+arity}. Preprint, 2026.
+\bibitem{bei}
+X. Bei and W. Wu.
+\href{https://arxiv.org/abs/2611.03468v1}
+{The optimizer's windfall: Bounding hindsight gain under random
+restrictions}. Preprint, 2026.
+\bibitem{blais}
+E. Blais and C. Seth.
+\href{https://arxiv.org/abs/2403.18777}
+{New graph and hypergraph container lemmas with applications in property
+testing}.
+\bibitem{hoeffding}
+W. Hoeffding.
+\href{https://doi.org/10.1214/aoms/1177730196}
+{A class of statistics with asymptotically normal distribution}. Annals of Mathematical Statistics, 1948.
+\bibitem{liu}
+J. Liu. \href{https://arxiv.org/abs/2508.18682}
+{Simple and sharp generalization bounds via lifting}.
+\end{thebibliography}

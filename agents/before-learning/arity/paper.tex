@@ -1,0 +1,128 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,pdfpages}
+\definecolor{ink}{RGB}{13,64,112}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathbb F}
+\newcommand{\opt}{\operatorname{opt}}
+\newcommand{\rank}{\operatorname{rank}}
+\title{The sharp arity cost of estimating a dense\\constraint optimum from sampled vertices}
+\author{Research manuscript}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For an ordered dense constraint problem of arity $r$ on $n$
+vertices with $q$ labels, we ask for the best score attainable by
+assigning one label to each vertex. All interactions among inspected
+vertices are available. Under the power normalization, for
+$n\ge C_0 r^2$ and small additive error $\eps$, the optimal number
+of inspected vertices is of order
+$\min(n,r^{5/2}\log^2(2q)/\eps^2)$ with absolute constants.
+Uniform sampling attains this rate, and the lower bound allows
+answer-dependent choice of the next vertex. We give a shorter proof
+covering inverse-polynomial accuracy as the arity grows, and a
+second proof extending to arbitrarily high accuracy using a
+conditional approximation estimate in a companion paper.
+For testing satisfiability against at least $\eps n^r$ necessary
+constraint deletions, we also obtain a lower bound of order
+$\min(n,r^2\log^2(2q)/\eps)$.
+\end{abstract}
+
+\section*{Problem and results}
+
+There is one table $A_I:[q]^r\to[-1,1]$ on each ordered list $I$
+of $r$ distinct vertices. Missing lists and lists with repeated
+vertices receive score zero. The target is
+\[
+                    \max_{x\in[q]^n}\frac1{n^r}
+                      \sum_{I} A_I(x_{i_1},\ldots,x_{i_r}).
+\]
+Labels of a vertex must agree in every position and combination.
+One may choose which vertex to inspect next using the entire
+history. Every table on inspected vertices is then available.
+There is no access to data involving an uninspected vertex.
+One seeks an additive $\eps$ estimate with probability at least
+$2/3$ for every input. Cost counts distinct inspected vertices,
+with unrestricted computation. Let $s_*$ denote the smallest
+worst-case budget. The estimator in our upper bounds solves the
+induced instance exactly on a uniform subset of size $s$, replacing
+$n$ by $s$ in the denominator.
+
+\begin{theorem}[Joint dependence]\label{th:joint}
+There are absolute constants $C_0,c_0>0$ such that for $r,q\ge2$,
+$n\ge C_0 r^2$ and $0<\eps\le c_0$,
+\[
+                    s_*\asymp\min\{n,r^{5/2}\log^2(2q)/\eps^2\}.
+\]
+The upper bound works for $0<\eps\le1$ and all $n$.
+The lower bound holds even for Boolean tables.
+\end{theorem}
+
+For one unordered table per set with the binomial normalization,
+the same joint rate holds, including the Boolean lower bound.
+For the unordered sum divided by $n^r$, use $r!\eps$ in place
+of $\eps$, \emph{also in the small-error condition}. Indeed the
+absolute value of the latter score is at most $1/r!$.
+See Section~\ref{sec:scope} for the conversions.
+
+The proof is divided into two routes. Sections~1 and 2 give
+\[
+\begin{aligned}
+ s_* &\ge c\min\{n,r^{5/2}\log^2(2q)/\eps^2\},\\
+ s_* &\le C\min\left\{n,
+       \frac{r^2\log^2(2q)}{\eps^2}
+       \big[\sqrt r+\log(2r)\log^2(2/\eps)\big]\right\}.
+\end{aligned}                                                     \tag{1}
+\]
+The second expression matches the first in particular throughout
+$\log(2/\eps)\lesssim r^{1/4}/\sqrt{\log(2r)}$.
+These estimates do not require the analytic width theorem in
+\cite{alphabet}. For bounded arities we invoke only the elementary
+finite-population construction in Section 9 of that manuscript.
+Section~3 gives another short proof at a larger power of $r$.
+Section~5 completes the sharp bound uniformly in the error using
+the \emph{construction} behind (7) of \cite{alphabet}. In particular
+it requires the averaged exponential estimate, beyond the numerical
+bound on the Rademacher width. We include the shorter route so
+that the dependence on this more involved step is explicit.
+The complete companion manuscript is attached after the references
+with its own numbering.
+
+\paragraph{Why the exponent is fractional.}
+In the lower bound a threshold on a count near its mean amplifies
+a change in a fraction of vertices by $\sqrt r$. Meanwhile there
+are order $r^2$ opportunities to see a forbidden pair inside a tuple.
+Together these permit order $r^{3/2}$ independent groups, with the
+remaining factor of $r$ coming from the squared amplification.
+The upper bound deals with a centered first projection of a
+symmetric kernel evaluated at maximizing labels. At log description
+cost $O(b\log^2(2q))$, the error has terms
+$\sqrt{\log(2r)/b}$ and $r/b$. At the first useful resolution
+$b\asymp r^{3/2}$ the latter matches the projection's radius.
+
+\input{lower}
+\input{coarse}
+\input{quick}
+\input{testing}
+\input{refine}
+\input{application}
+\input{scope}
+\clearpage
+\pdfbookmark[1]{Companion proof with original numbering}{companion.full}
+\includepdf[pages=-,pagecommand={\thispagestyle{empty}}]{../sampling/paper.pdf}
+\end{document}

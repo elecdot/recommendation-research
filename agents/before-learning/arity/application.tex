@@ -1,0 +1,241 @@
+\subsection{Application to the centered score problem}
+
+We now prove the bound
+\[
+ \mathbb E\sup_{f_x\in\mathcal F_\eta}
+    \left|m^{-1/2}\sum_i\xi_i f_x(i)\right|
+       \le C\eta^{-1/2} r^{1/4} Q,\qquad Q=\log(2q).          \tag{30}
+\]
+Fix a maximizing choice of \(x\) for each sign vector. Compactness
+holds by taking the finite union over deterministic labelings
+with the closed weight and best response conditions. In (27)
+take \(c_i=m^{-1/2}\). All the following choices can be made
+deterministically for the selected finite list of targets.
+
+\paragraph{Coarse approximation.} Put \(b=(2r)^{16}\). Up to this
+resolution the proof of (17) gives expected signed maximum
+\(C\eta^{-1/2}Q[r^{1/4}+\log^{3/2}(2r)]\) for the final
+approximants \(f^0\) alone, with normalization as in (30).
+Indeed use the same dyadic nets through resolution comparable
+to \(b\), with no residual and with the independent sign
+variance proxy \(\|g\|_m^2\). A fixed enlarged constant in
+\(b\) is harmless if necessary in (9). We have
+\[
+             \|f_x-f^0\|_m\le
+                   C\eta^{-1/2}\sqrt{\log(2r)/b}.            \tag{31}
+\]
+Use class elements for the net centers as in the packing proof.
+
+For each target we will record as well estimates \(c_h\in[-2,2]\)
+of \(g_x(h)\), and \(s_h^0\in[0,C\sqrt r]\) of \(s_h\), with
+\[
+  |s_h^0-s_h|\le1,\qquad
+  |c_h-g_x(h)|\le C(1+s_h)/\sqrt b                           \tag{32}
+\]
+on every action of all but a fraction \(\rho_*=(2r)^{-40}\)
+of the rows. Here \(h=(i,a)\). To see this use medians of
+\(C\log(2rq)\) copies of (11) and (12) on batches of size
+\(b\), clipping the estimates to the stated ranges.
+The single-copy failure probabilities are at most \(1/32\)
+by Chebyshev and the choice of \(b\), increasing the absolute
+multiplicative constant if needed. The median and union bounds
+give expected exceptional row fraction at most \(\rho_*/2\).
+The event that at most \(\rho_*\) of rows fail has probability
+at least half. Against uniform auxiliary observations the joint
+divergence is \(O(b Q\log(2rq))\), so each target has a
+successful set of observations of prior mass at least
+\(\exp[-C b Q\log(2rq)]\).
+
+To produce common estimates without a union bound over targets,
+pack the actual pairs \((g_x,s(x))\) by disjoint
+sets of estimates successful in (32). Choose a maximal disjoint
+family. It has the above exponential cardinality bound by prior
+mass. Any other pair shares a successful estimate with a center.
+Off the union of the two exceptional sets, its true \(s_h\)
+differs from the center's by at most two and its true \(g_x(h)\)
+by at most \(C'(1+s_h)/\sqrt b\). Use the \emph{true center
+values} for the recorded estimates. Thus (32) holds with two in
+place of one, larger absolute constants, and \(2\rho_*\)
+exceptional rows. No knowledge of the exceptional set is recorded.
+
+Record these two estimates and \(f^0\) in the root partition
+with \(k_T\asymp b Q\log(2rq)\). In particular the first cost
+in (27) from (31) is at most \(C\eta^{-1/2}Q\log(2r)\).
+We call the rows where the final version of (32) holds good.
+
+\paragraph{A bounded main term and a rare residual.} For a list \(W\)
+of \(b\) labeled observations put
+\(Y_h(W)=U(K^h)-U(K)\). It has mean \(g_x(h)\) when the law
+is \(x^b\). Let
+\[
+    \tau_h=C_1\log(2r)(1+s_h^0)/\sqrt b,\qquad
+    B_*=(2r)^{80}.
+\]
+For every action on a good row,
+\[
+     \Pr_{x^b}(|Y_h-c_h|>\tau_h)\le B_*^{-2}.                 \tag{33}
+\]
+Here and below \(C_1\) is a sufficiently large absolute constant.
+For details, the first-order term of \(Y_h-g_x(h)\) is a mean of
+centered variables of variance \(s_h^2\) bounded by \(4r\).
+At tail parameter \(p=C\log(2r)\) its deviation is at most
+\(C(s_h\sqrt{p/b}+rp/b)\) off probability \(2e^{-p}\),
+by the scalar Bernstein bound. This bound follows by expanding
+the centered exponential series, using
+\(\mathbb E|v|^j\le(4r)^{j-2}\mathbb E v^2\) for \(j\ge2\),
+then optimizing the exponential Markov bound for the sum.
+
+For completeness the higher-order terms can be handled by
+counting. For an order-\(a\) canonical projection of a bounded
+kernel, the pointwise bound is \(2^a\) by inclusion-exclusion.
+For even \(p\) expand the \(p\)-th moment of its average over
+ordered distinct \(a\)-tuples in a batch. A coordinate appearing
+exactly once in the \(ap\) slots kills the expectation by
+centering. The remaining patterns use at most \(ap/2\) batch
+indices and there are at most \((ap)^{ap} b^{ap/2}\) assignments,
+by encoding the equality pattern and then its distinct indices.
+With denominator \([b]_a^p\) the \(L^p\) norm is at most
+\((C ap/\sqrt b)^a\). After the binomial coefficients for either
+kernel are included, the sum for \(a\ge2\) is
+\(O((rp/\sqrt b)^2)\), since \(\binom ra\le(er/a)^a\).
+This is \(O(1/\sqrt b)\) at our choice of \(b\), increasing
+its fixed multiplier as needed. Markov at \(e\) times that norm,
+(32), and a sufficiently large even \(p\asymp\log(2r)\)
+prove (33).
+
+Use the main score
+\[
+ c_h+\tau_h\,\mathbb E_{x^b}
+           \operatorname{clip}((Y_h-c_h)/\tau_h,-1,1).
+\]
+The two missing terms are four times the expectations of
+\((\pm(Y_h-c_h)-\tau_h)_+/4\), with opposite signs.
+Each such variable takes values in \([0,1]\) and has mean at
+most \(B_*^{-2}\) on good rows. We represent each small mean
+by a series of bounded expectations with rapidly decreasing
+coefficients.
+
+\paragraph{Representation of a small mean.} Start from either variable
+\(V_0\) above. Put \(m_j=B_*^{3^j}\), \(j\ge0\).
+Given \(V_j\), use \(m_j\) independent input blocks, taking
+conditionally independent Bernoulli variables with probabilities
+the values of \(V_j\) on those blocks. If \(R\) is the count
+of successes, set
+\[
+ A_j=\mathbb E[\min(R,4)/4\mid\text{input blocks}],\qquad
+ V_{j+1}=\mathbb E[(R-4)_+/m_j\mid\text{input blocks}].
+\]
+These are deterministic table entries in \([0,1]\), and
+\(p_j=\mathbb E V_j\) satisfies
+\[
+ p_j=(4/m_j)\mathbb E A_j+p_{j+1},\qquad
+ p_{j+1}\le m_j^4 p_j^5 .
+\]
+For the second inequality use \((R-4)_+\le\binom R5\)
+and the binomial factorial moment. If \(p_j\le m_j^{-2}\)
+then \(p_{j+1}\le m_{j+1}^{-2}\). The number of input
+observations for \(A_j\) is
+\(n_j=b\prod_{i=0}^j m_i\le b m_j^{3/2}\).
+
+Add the corrections for \(j=0,\ldots,J\) to the main score,
+using the difference of the two \(A_j\)'s with coefficient
+\(16/m_j\) and law \(x^{n_j}\). Call the resulting affine score
+\(G_h\), where affine refers to the separate product laws as
+column probabilities. For all good rows and all actions,
+\[
+                  |G_h-g_x(h)|\le e_J:=8 m_{J+1}^{-2}.       \tag{34}
+\]
+All coefficients are fixed on each root atom and all resulting scores are
+uniformly bounded even at arbitrary simplex inputs. The raw score
+\(g_h=g_x(h)\) itself can be written as a linear form in \(x^r\)
+with entries bounded by two, subtracting the full kernel from
+the one with its first argument replaced by \(h\).
+
+\paragraph{Suppressing the raw score except on exceptional rows.}
+It would be costly to insist on (34) simultaneously at all
+vertices. Put \(\gamma=\sqrt{e_J}\) and charge each action the
+same small cost in both the raw and approximate scores,
+\[
+ g'_h=g_h-\gamma(1+s_h^0),\qquad
+ G'_h=G_h-\gamma(1+s_h^0).
+\]
+Use the two convex maxima
+\[
+ P_i=\max(0,\max_a[G'_{ia}-g'_{ia}]-e_J),\qquad
+ F_i=\max(\max_a G'_{ia},\max_a g'_{ia}+P_i-e_J).
+\]
+After distributing the second maximum, these have at most
+\(q^2+2q+1\) actions each. Their difference differs from
+\(\max_a g'_{ia}\) by at most \(e_J\) at \emph{every} row.
+Indeed \(\max_a G'_{ia}\le\max_a g'_{ia}+P_i+e_J\), and the
+second branch gives the reverse lower bound after subtracting
+\(P_i\). Thus their difference has uniform error at most
+\(e_J+C\gamma\sqrt r\) from \(f_x\).
+
+On a good row choose the zero action for \(P_i\) and the first
+branch for \(F_i\), both optimal by (34). The raw score has
+zero coefficient at both chosen actions. Furthermore the
+maximizing action \(a\) of \(G'\) satisfies
+\[
+               s^0_{ia}\le s^0_{i,a_i}+2e_J/\gamma,            \tag{35}
+\]
+because \(a_i\) maximizes the true \(g\), and (34) holds at
+both actions. This is the purpose of charging the small cost.
+It controls the estimated variance even if several true actions
+tie. All coefficients are determined on the root atom.
+
+\paragraph{Accounting in (27).} Give both maxima the same enlarged action
+count \(u\asymp q^2\) by duplication. A zero coefficient can be
+represented by \(d_h=0\). A component can include the sum or
+difference of at most two raw scores by dividing the corresponding
+matrix by a constant. Each expanded action involves at most one
+approximate score \(G'\). The intercepts include the known
+costs in (35). For a law \(x^a\) we may use \(D=aQ\)
+and the uniform product prior. All norms in (26) are for
+\(\mu_i=1/m\).
+
+\begin{itemize}
+\item For the main term use \(l=0\),
+  \(\lambda=C\eta^{-1/2}\log(2r)/\sqrt b\), and the
+  nonnegative multiplier \(d_h=\tau_h/\lambda\) where present.
+  Then \(B_j\le C\sqrt r\), and (26) holds at the chosen
+  winners by (35), (32), and
+  \(m^{-1}\sum_i s_{i,a_i}^2\le C/\eta\) from (11).
+  The bad rows add at most \(C r\rho_*\) before scaling.
+  Since \(U_j\le C(Q+\log(2r))\), \(U_j\ge cQ\),
+  \(D_j=bQ\), and \(L_j\le C\log(2r)\), the total cost
+  of these terms in (27) is at most
+  \(C\eta^{-1/2} Q\log^2(2r)\).
+\item For the raw term use \(l=0\),
+  \(\lambda=C(2r)^{-10}\) with \(B_j=(2r)^{10}\), absorbing
+  the factor at most four of the raw matrices into the constant.
+  Only the bad rows can have nonzero multiplier at the chosen
+  winners, so (26) follows from \(2\rho_*B_j^2\le1\).
+  With \(D_j=rQ\), this costs at most \(C Q\) in (27).
+\item For correction \(j\) use \(l_j=j+1\), multiplier at most
+  one and \(\lambda_j=16/m_j\). Here \(D_j=n_j Q\),
+  \(U_j\asymp Q\), and \(L_j\le C\log(2 b m_j)\).
+  Consequently their costs sum to at most
+  \[
+    C Q\sqrt b\sum_{j\ge0}
+      (j+2)2^{j/2}m_j^{-1/4}\sqrt{\log(2 b m_j)}
+          \le C Q
+  \]
+  by \(m_j=(2r)^{80\cdot 3^j}\) and \(b\asymp(2r)^{16}\).
+
+\end{itemize}
+The hypotheses of (27) are now satisfied, with initial error
+bounded by (31) plus \(e_J+C\gamma\sqrt r\).
+Take \(J\to\infty\) at fixed finite parameters, so the last
+uniform error times either \(\sqrt{k_T}\) or \(\sqrt m\)
+vanishes. Combining the coarse bound and (27), and using
+\(\log^2(2r)\le C r^{1/4}\), proves (30).
+
+Finally in the exchange-pair symmetrization of Section~2.4 each oriented
+list uses independent signs. Its expected supremum is bounded by
+that for the full list by inserting independent mean-zero signs
+on the unused indices and applying Jensen. Apply (30) separately
+to the two lists. Since \(l\ge m/2\), (16) now costs
+\(C r^{5/4}Q/\sqrt m\) after integration. The doubling argument
+gives the same order with \(s\) in place of \(m\). This proves
+(19) and Theorem~\ref{th:joint}.

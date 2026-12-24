@@ -1,0 +1,21 @@
+{
+  "base": [
+    "3.12.16",
+    "projections 120",
+    "mixture 1 1 17/16",
+    "mixture 2 1 65/64",
+    "mixture 1 2 577/576",
+    "slopes 3682",
+    "maxima 19600 3600",
+    "recurrence 320"
+  ],
+  "graphs": [
+    "defect graphs 512",
+    "parity 0 labelings 256 min violations 0 0",
+    "parity 1 labelings 256 min violations 288 15"
+  ],
+  "corrections": [
+    "all, good, winner pairs, pairs with raw tie 10000 2704 3456 1224",
+    "binomial corrections 25"
+  ]
+}

@@ -1,0 +1,41 @@
+\paragraph{Requiring every argument of a test to matter.}
+If absent constraints are allowed, (18) in fact holds with a
+single predicate depending on \emph{every} one of its arguments on
+each constrained set. For $r\ge4$, reserve $a=\lfloor n/r\rfloor$
+extra vertices and set $M=\lfloor(r-2)/2\rfloor$ in
+Section~\ref{sec:test}, retaining its $m,h,\delta$ formulas.
+Make $2M$ equal pools in the remaining $N'=n-m-a$ vertices.
+Use only nonzero column words, since uniform nonzero words
+detect every nonzero difference with probability at least half.
+
+Constrain only sets meeting exactly one row, exactly one reserved
+vertex and both requested pools of that row. Check (3) on
+\emph{all} hit columns in the two requested pools. In addition,
+the raw labels on the remaining positions other than the row
+(including the reserved vertex) must not all equal 2.
+The planted labeling sets the reserved labels to 1.
+Changing the requested bit of a checked column can destroy
+satisfaction. To demonstrate sensitivity to the row, on a hit column with
+word $w$ add a vector with dot product one against $w$ to that
+side's word, then adjust the other side to keep the sum equation.
+The two nonzero $y$'s allow this adjustment. Every unchecked
+position can switch the second condition when all the other
+unchecked labels are 2. These witnesses can start with all
+column checks passing by setting just the requested bits.
+
+The probability of exactly one row and one reserved vertex on
+a uniform $r$-set is
+\[
+       \frac{[r]_2ma[N']_{r-2}}{[n]_r}\gtrsim rm/n .
+\]
+Conditional on these two positions, each requested pool is missed
+with probability at most $\exp(-(r-2)\lfloor N'/(2M)\rfloor/N')$,
+and the exponent in absolute value is at least $0.99$.
+A uniformly chosen hit within a requested pool is uniform over
+that pool. Requiring all hits to pass only increases rejection.
+The proof of (18) thus applies after adjusting constants. Reserved
+types convey no additional information in (4). For $r=3$ use
+one row and a column on each side with nonzero words, omitting
+the extra condition. For $r=2$ keep the constrained pairs of
+\cite[Section 9]{alphabet}. Both arguments of its test (22) are
+essential.
