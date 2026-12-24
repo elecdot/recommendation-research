@@ -1,0 +1,96 @@
+{
+  "two_triples": {
+    "all_report_laws_equal": 64,
+    "max_last_identity_tv": "1",
+    "max_one_tag_at_last_tv": "3/7",
+    "max_one_tag_at_each_tv": "3/7",
+    "target": {
+      "answers": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1
+      ],
+      "last_identity_laws": [
+        [
+          "1/4",
+          "0",
+          "1/4",
+          "1/4",
+          "0",
+          "1/4"
+        ],
+        [
+          "0",
+          "1/2",
+          "0",
+          "0",
+          "1/2",
+          "0"
+        ]
+      ],
+      "last_identity_tv": "1",
+      "one_tag_at_each_tv": "0",
+      "t_tags_at_last_tv_starting_at_zero": [
+        "0",
+        "0",
+        "2/49",
+        "24/343",
+        "244/2401",
+        "2130/16807",
+        "2288/16807",
+        "2610/16807",
+        "141264/823543"
+      ]
+    }
+  },
+  "five_and_one": {
+    "all_report_laws_equal": 64,
+    "max_last_identity_tv": "2/3",
+    "max_one_tag_at_last_tv": "25/84",
+    "max_one_tag_at_each_tv": "3/7",
+    "target": {
+      "answers": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        1
+      ],
+      "last_identity_laws": [
+        [
+          "1/12",
+          "0",
+          "1/2",
+          "0",
+          "1/12",
+          "1/3"
+        ],
+        [
+          "0",
+          "1/3",
+          "0",
+          "1/3",
+          "0",
+          "1/3"
+        ]
+      ],
+      "last_identity_tv": "2/3",
+      "one_tag_at_each_tv": "0",
+      "t_tags_at_last_tv_starting_at_zero": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "16/2401",
+        "30/2401",
+        "330/16807",
+        "60/2401",
+        "29608/823543"
+      ]
+    }
+  }
+}

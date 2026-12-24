@@ -1,0 +1,172 @@
+\section{Designing the channel}\label{sec:design}
+
+We give linear left inverses, useful when the same statistic
+must serve every possible direction. For $T\ge d$ we construct
+a design with $AP=I_n$, $\|A\|_{1\to1}\le L$, where
+\begin{equation}\label{eq:left}
+           L\le \exp(C d^2/T)\quad(d\le T\le S),\qquad
+           L\le2\quad(T\ge C S).
+\end{equation}
+A bound on the TV ratio alone would not provide such an
+extension of the inverse to the entire output space.
+A left inverse immediately gives $\beta_T(p)\ge1/L$.
+The design may depend on $T$.
+
+\subsection{A grid and two decoders}
+
+\paragraph{Near the degree threshold.}
+Use $n$ lattice points on the simplex with denominator $d$.
+For $\alpha$ of total $d$ put
+\[
+                    L_\alpha(x)=\prod_{j=0}^{r}
+                                      \binom{d x_j}{\alpha_j}.
+\]
+These polynomials are one at their grid point and zero at the
+others. Interpolate prescribed values bounded in magnitude by
+one, using zero at unused points. To bound the degree-$d$
+Bernstein coefficients, homogenize each falling product by
+replacing a subtracted integer by that integer times $\sum_j x_j$.
+Absolute coefficients are dominated by the corresponding sum
+of rising products. By the rising factorial convolution, that
+majorant is
+\[
+                   \binom{2d-1}{d}\big(\sum_j x_j\big)^d .
+\]
+Indeed multiply the formal generating functions
+$(1-t\sum_i x_i)^{-d x_j/\sum_i x_i}$ over $j$ and extract
+the coefficient of $t^d$.
+Thus the Bernstein coefficients are bounded by $4^d$.
+The transpose of the linear map from prescribed values to
+those coefficients is a left inverse of $P$ at $T=d$.
+Later draws can always be ignored, covering $T\le C_0d$
+for any fixed $C_0$ in the first range.
+
+\paragraph{Constant stability.}
+If a decoder has maximum error at most $1/4$, its matrix
+$D$ has $\|DP-I\|_{1\to1}\le1/2$. Take $A=(DP)^{-1}D$,
+with norm at most two by the geometric series.
+When $r\ge C_* d$ for a sufficiently large absolute $C_*$,
+put equal mass on sets of $4d$ symbols with pairwise intersection
+less than $2d$. A random set has intersection at least $2d$
+with a given one with probability at most
+$\binom{4d}{2d}(4d/(r+1))^{2d}$. The reciprocal exceeds
+$B(r,d)$ by $B(r,d)\le(e(1+r/d))^d$ and our choice of $C_*$.
+Greedy packing therefore gives $n$ sets.
+Seeing more than $2d$ distinct symbols determines the item,
+and failure has probability at most $2^{4d-T}$ by a union bound.
+
+For $r\le C_*d$ choose $n$ square root probability vectors on
+the positive orthant of $\mathbb S^r$, separated by angle
+$a=c_*\min(1,r/d)$. A cap of radius $a$ has uniform probability
+at most $(C a)^r$ by polar integration. Greedily exclude a cap
+and its $2^{r+1}$ sign reflections at each step. The bound
+$B(r,d)\le[e(1+d/r)]^r$ permits this with sufficiently small absolute $c_*$.
+The empirical square root frequency vector has expected squared
+Euclidean error at most $(r+1)/T$ by comparing
+$\E(\sqrt{\widehat p}-\sqrt p)^2$ to
+$\operatorname{Var}(\widehat p)/p$ on nonzero cells.
+Chord distance is at least $2a/\pi$ between the centers.
+Nearest-center decoding therefore has error at most $1/4$
+for $T\ge C r/a^2$, and $r/a^2\lesssim S$ in this range.
+This proves \eqref{eq:stable}.
+
+\subsection{Bounded scores for intermediate depths}
+
+It remains to cover $C_0d\le T\le d^2/r$ when $r\le d$.
+Use the preceding separated centers. We need a bounded polynomial
+with an accurate interpolation property and a bound on its
+coefficients in a higher degree.
+
+\begin{lemma}\label{lem:approx}
+There is a linear map taking real values $v_i$ at the centers
+to a polynomial $F_v$ of degree $l\le C d$ on the simplex.
+It has $\|F_v\|_\infty\le\|v\|_\infty$. The map
+$v\mapsto(F_v(p_i))_{i\le n}$ is a stochastic matrix with
+all diagonal entries at least $3/4$.
+\end{lemma}
+\begin{proof}
+On $\mathbb S^r$ use the value at the nearest center after taking
+absolute coordinates, with fixed tie breaking. Average this
+function against the normalized nonnegative zonal kernel at
+angle $\theta$,
+\[
+           \left(\frac{\sin(J\theta/2)}
+                   {J\sin(\theta/2)}\right)^{4r},
+                         \qquad J=\lceil C/a\rceil.
+\]
+The kernel is polynomial in the cosine of degree at most
+$2r(J-1)$ by the squared geometric sum. Its normalized mass at
+distance above $a/3$ is at most $1/4$. Indeed the polar integral
+on $[0,1/J]$ is at least
+$(2/\pi)^{4r}(2/\pi)^{r-1}/(r J^r)$ up to the common constant.
+Beyond $a/3$ integrate
+$(\pi/(J\theta))^{4r}\theta^{r-1}$. The ratio to the preceding
+bound is at most $(C'/(Ja))^{3r}$.
+Taking absolute coordinates cannot increase angular distance
+to a positive center, proving the diagonal guarantee.
+The average is invariant under coordinate sign changes, so we may
+symmetrize its representing polynomial. It is then polynomial
+in the squared coordinates, of degree at most $r(J-1)\le C'd$.
+\end{proof}
+
+\begin{lemma}[Degree elevation on the simplex]\label{lem:elevation}
+Let a polynomial $F$ of degree $l\le T/4$ be bounded in
+absolute value by one on the simplex. All its degree-$T$
+Bernstein coefficients have absolute value at most
+$\exp(Cr+C l^2/T)$.
+\end{lemma}
+\begin{proof}
+Constants are immediate. For a complex vector $y$ of sum one,
+choose square roots $u+i v$ coordinatewise. The real vectors
+$u,v$ are orthogonal with lengths $\cosh t,\sinh t$ for some
+$t\ge0$, with $\cosh(2t)=\rho=\sum |y_i|$.
+Restrict $F(w_0^2,\ldots,w_r^2)$ to the great circle in these
+two directions. The resulting trigonometric polynomial of degree
+at most $2l$ is bounded by one on real angles. At imaginary
+angle $it$ its modulus is at most $e^{2lt}$ by multiplying the
+Laurent polynomial by $z^{2l}$ and applying the maximum principle
+at $z=e^{-t}$. The case $v=0$ is direct. Thus, in agreement with the homogeneous extremal function
+in \cite[Theorem 2.1]{baran},
+\[
+                    |F(y)|\le(\rho+\sqrt{\rho^2-1})^l .
+\]
+
+Extract the coefficient of $z^\alpha$ from the polynomial
+$(\sum z_i)^T F(z/\sum z_i)$ on the torus
+$z_i=x_i e^{i\theta_i}$, $x_i=\alpha_i/T$, restricting to
+the face of nonzero coordinates. With $V=|\sum z_i|$,
+the modulus there is bounded by
+\[
+        V^{T-l}(1+\sqrt{1-V^2})^l
+                          \le V^{T/2}\exp(2l^2/T)
+\]
+using $\log V\le-(1-V^2)/2$ and completing the square.
+Use continuity at zero. With independent uniform phases the
+desired coefficient $b_\alpha$ in the multinomial basis satisfies
+\[
+   |b_\alpha| P_{x,T}(\alpha)\le e^{2l^2/T}\E V^{T/2}.
+\]
+Take $s=\lfloor T/4\rfloor$. Fourier orthogonality gives
+\[
+ \E V^{T/2}\le \E V^{2s}=\sum_\gamma P_{x,s}(\gamma)^2
+     \le\max_\gamma P_{x,s}(\gamma)\le e^{Cr}P_{x,T}(\alpha).
+\]
+For the last comparison, Stirling bounds the denominator below
+by $c^{r+1}\sqrt T/\prod_i\sqrt{\max(1,T x_i)}$.
+For the numerator bound independent Poisson probabilities with
+means $s x_i$ by their largest point masses, and divide by the
+probability that their sum equals $s$. This gives
+$C^{r+1}\sqrt s/\prod_i\sqrt{\max(1,s x_i)}$.
+Use $s\ge T/8$ to conclude.
+\end{proof}
+
+Choose $C_0$ large enough for the degree in
+Lemma~\ref{lem:approx} to be at most $T/4$.
+If $F$ denotes the linear map from $v$ to the degree-$T$
+coefficients, then $P^\top F$ is the matrix in
+Lemma~\ref{lem:approx} and has inverse of maximum absolute row
+sum at most two. Thus
+$A=(F(P^\top F)^{-1})^\top$ is a left inverse with
+$\|A\|_{1\to1}\le 2\exp(C r+C'd^2/T)$ by
+Lemma~\ref{lem:elevation}. Since $r\le d^2/T$,
+this proves \eqref{eq:left} and \eqref{eq:lower}.

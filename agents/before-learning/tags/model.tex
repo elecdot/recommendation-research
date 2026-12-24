@@ -1,0 +1,146 @@
+\section{Queries, reports and a last choice}\label{sec:base}
+
+There are $n\ge m+1$ items and $m\ge2$ report symbols
+$0,\ldots,m-1$. A table $x$ specifies one symbol for each item. Fix any external
+context, fitted rules, and the tag kernel before varying $x$.
+A policy selects $m$ items sequentially, without replacement,
+using private randomization and its previous choices and answers.
+When it selects $I_j$ it learns $x_{I_j}$. It cannot inspect
+unread entries. The recorded word is
+$W=(x_{I_1},\ldots,x_{I_m})$. A separate recording device can
+observe item identities and release random tags. These are
+conditionally independent given the table and chosen list, use the same
+known kernel in both policies and never affect the choice process.
+
+A pair of policies \emph{matches reports} if $W$ has the same
+distribution under both on every fixed table. Write $q_i(x)$
+for the difference in the probabilities of $I_m=i$ in the order
+first policy minus second. With $\TV$ equal to half the $\ell_1$
+distance, set
+\[
+ R_x=\tfrac12\|q(x)\|_1,\quad R=\max_x R_x .
+\]
+On each table $R_x$ equals the largest last-position expectation
+difference over all $[0,1]$ outcomes assigned to the items.
+The optimizing outcome can depend on the table.
+All quantities concern the distributions induced by randomizing
+policies on pre-existing answers. Existence examples may select a
+pair and a table together. Once fixed, each rule is applied
+without advance access to the unread entries on any table.
+
+We give the needed finite geometry from the companion study
+\cite{matched} to make the observation results self-contained.
+Feed a policy a forced report prefix $h$ of length $m-1$ and
+write $D_h(i_1,\ldots,i_m)$ for the difference of the policy
+probabilities of the indicated ordered list under this input.
+It vanishes on repeated items. On a real table the appropriate
+row is selected by $h_j=x_{i_j}$. Call a row a cycle if it is
+alternating and sums to zero along its final coordinate with
+the others fixed. It then sums to zero in each coordinate.
+Hereafter $|D|_1$ counts \emph{all orders} of the tuple.
+An alternating array also has mass $\|D\|_{\rm set}=|D|_1/m!$
+when counted on increasing tuples only.
+
+\begin{lemma}\label{lem:finite}
+Assume the pair matches reports. Prefixes with repeated symbols
+contribute zero to each $q_i(x)$. Every distinct-symbol $D_h$
+is a cycle. Write $\epsilon_h$ for the parity of $h$ completed
+by its missing symbol, relative to $(1,\ldots,m-1,0)$,
+and set it to zero for repeated prefixes. There is a cycle
+$c=\sum_h\epsilon_h D_h$ of mass $\|c\|_{\rm set}\le2$ such that
+for every table and real score vector $y$,
+\begin{equation}\label{eq:obj}
+ q(x)^\top y=\sum_{|F|=m} c(F)
+       \det[\one\{x_i=1\},\ldots,\one\{x_i=m-1\},y_i]_{i\in F},
+\end{equation}
+with $F$ in increasing order. Conversely any such $c$ can be
+realized with $D_h=\epsilon_h c/m!$.
+\end{lemma}
+\begin{proof}
+If two symbols are missing from $h$, merge the first missing
+symbol into the second everywhere and then give just item $i$
+the first missing symbol. Paths giving $h$ and ending in $i$
+are unchanged and are now exactly one reported word.
+For distinct $h$, assign $m-1$ specified items its symbols,
+give one further item the symbol $h_j$ and all other items
+the missing symbol. Exactly two lists give the word $(h,h_j)$,
+interchanged at $j,m$. These transpositions generate every
+permutation. Giving all remaining items the missing symbol
+after assigning the first $m-1$ proves the zero-sum property.
+
+For each distinct $h$, expansion over the orders of $F$ gives
+the determinant with the first $m-1$ indicator columns ordered
+as in $h$. A constant column contracts to zero against a cycle,
+by expansion along that column. The $m$ indicator columns sum
+to a constant. Thus changing the omitted column and order gives
+the factor $\epsilon_h$. Each row has ordered mass at most two
+and there are $m!$ distinct-symbol rows. This proves
+\eqref{eq:obj} with the stated mass.
+
+For the converse let $P$ be any distribution on ordered lists
+majorizing $|c(i)|/(2m!)$ pointwise. Use path masses
+$P(i)\pm\epsilon_h c(i)/(2m!)$ for the two policies.
+They are nonnegative with unchanged marginals on all earlier
+choices by the zero-sum property. Sample that earlier prefix
+from the common marginal, then normalize the appropriate row
+for the last step. Repeated final reports cancel by exchanging
+the two like positions, and the only possible new final symbol
+then cancels by the prefix total. This proves matching.
+\end{proof}
+
+For a table with every symbol present set $C_a=\{i:x_i=a\}$,
+$z_a=\sum_{i\in C_a}(q_i)_+$.
+\begin{lemma}\label{lem:projection}
+For a report-matched pair, any missing symbol implies $q(x)=0$.
+Otherwise the set of attainable $q$ at this table consists exactly
+of the vectors satisfying
+\begin{equation}\label{eq:range}
+       \sum_{i\in C_a}q_i=0\quad(\text{all }a),\qquad
+       2\max_a z_a+(m-1)\sum_a z_a\le2 .
+\end{equation}
+In particular the largest possible $R$ under matching is
+\[
+ R_*=\frac{2j_*}{2+(m-1)j_*},\qquad j_*=\min(m,n-m).
+\]
+\end{lemma}
+\begin{proof}
+The indicator columns in \eqref{eq:obj} can omit any one
+symbol, paying only a sign. Retain a missing one to get zero.
+Balance is necessary by equality of the last report laws.
+Fix a class $a$ and score the positive entries of $q$ in it
+by one, the rest by zero. Omit $a$. Only sets with one item
+of each symbol contribute, at absolute weight at most one per
+unit mass. Their subcollection through the positive entries
+must carry mass at least $z_a$, and the complement another
+$z_a$ by balance. Now omit $b\ne a$. A contributing set needs
+two items of $a$, none of $b$, and one of each other class.
+Its determinant is a signed difference of two scores so has
+magnitude at most one. These sets are disjoint across ordered
+pairs $(a,b)$ and from the first collection. Counting mass
+proves necessity.
+
+For sufficiency use one representative per symbol in order
+$(1,\ldots,m-1,0)$. Append a new representative of a single
+class. Take the alternating sum of the $m+1$ lists formed by
+deleting one entry, using coefficient $-(-1)^{m+1-i}$ for
+deletion $i$ with the remaining list in written order.
+Interpret each list as an oriented $m$-set.
+Double deletions cancel, so this is a cycle. The all-distinct
+faces are the new list minus the old one, in symbol order.
+For each coordinate omit its own report column in
+\eqref{eq:obj}. Only all-distinct faces can contribute, showing
+that one unit moves exactly from the old to the new item.
+Perform this operation successively in $j$ classes. Intermediate
+lists cancel and the set mass is at most $2+(m-1)j$.
+
+For $0<u\le\max_a z_a$ activate the classes with $z_a\ge u$.
+In each active class draw old and new representatives from the
+negative and positive parts of $q$, respectively, each normalized
+to a probability. Use fixed representatives elsewhere. Integrate
+the expected cycles over $u$. There are only finitely many
+active sets. The resulting vector is $q$ and the total set mass
+is at most the left side of \eqref{eq:range}. Lemma~\ref{lem:finite}
+implements this single cycle on every table.
+At most $j_*$ classes can have two or more items. Equal transfers
+in $j_*$ such classes maximize the sum of transfers, giving $R_*$.
+\end{proof}

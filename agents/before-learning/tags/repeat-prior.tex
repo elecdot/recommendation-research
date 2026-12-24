@@ -1,0 +1,149 @@
+\section{Precedents and scope}
+
+\paragraph{Identities and observations.}
+The condition number in \eqref{eq:ratio} is a restricted
+observable-mixture coefficient, with close analogues in
+collaborative filtering \cite{ks}, topic models \cite{arora}
+and partially observable Markov decision processes with informative
+emissions
+\cite{pomdp}. The conditioning of submatrices after erasures
+has a separate literature \cite{erasure}.
+Allman, Matias and Rhodes \cite[pp.~25--26]{allman} already
+use powers of the same row and the binomial rank count.
+Guo et al.\ \cite[Definition 2, Theorem 9]{hindsight} study
+a common left inverse of repeated emissions at a fixed
+dictionary. We optimize the dictionary before the support
+or the pair of mixtures is chosen. A question about
+identifiability of unknown mixture components from grouped
+samples \cite{group} has different quantifiers.
+
+\paragraph{Multinomial codes and approximation.}
+Tang \cite{tang} studies channel capacity and Cohen and Yaakobi
+\cite{cohen} optimize ordinary decoding of individual messages.
+Reliable decoding gives a sufficient design for constant TV
+gain. Even necessity at constant gain has a connection to
+the classical Shtarkov sum \cite{szp,bania}. Assign a balanced
+random sign vector to $N'=2\lfloor N/2\rfloor$ columns and divide
+by $N'$. For each output the mean squared signal is bounded
+by the sum of the squared column probabilities divided by $N'^2$,
+since the off-diagonal sign covariances are nonpositive.
+By Cauchy--Schwarz, first in probability, then over counts,
+$\beta_T^2\le \sum_s\max_u P_{u,T}(s)/N'$ where $u$ varies over
+the simplex. This argument uses only an average direction.
+The intermediate regime here concerns the conditioning of
+\emph{all} mixture differences even when that gain is small.
+We use the classical multinomial posterior spectrum
+\cite{ditzian}. See also \cite[Lemma 1]{lee} for a univariate
+statistical application. Our trace bound works for an arbitrary catalog
+of atoms by using the diagonal kernels of entire degree blocks.
+The coefficient argument is related to the univariate
+Bernstein estimates in \cite{vin,zhang}.
+In the growing-dimensional calculation it matters that the
+coefficient cost be exponential only in $r+l^2/T$.
+
+\paragraph{Statistical experiments.}
+Low-eigenvalue alternatives and second moments in channel
+testing appear in Acharya, Canonne and Tyagi \cite{act}.
+The transfer from an arbitrary reference to the uniform-catalog
+predictive law and the bounded perturbations on a large subspace
+make such alternatives available here. A realizable policy family
+is needed so that the report prefix cannot defeat the resulting
+information bound.
+For classical outputs, equality of several relative expansion
+coefficients has a direct precedent \cite[Theorem 4.5]{iyer}.
+Equation~\eqref{eq:private} gives the exclusive-output formula
+for the larger class of generators considered here.
+Full-collection decoding of uniform subsets has been studied
+as an erasure channel \cite{soko}. At central-binomial catalog
+size the divergence guarantee forces this requirement
+even with arbitrary nonuniform tag probabilities.
+
+The experimental budget in Theorem~\ref{th:runs} counts resets
+of a policy on one known table. It does not count the number of
+people needed in a changing environment. In particular a known,
+highly sparse baseline, tags with shared randomness or a device
+allowed to change its tag law between readings could change the
+cost. The effect on actual recommendations requires an additional
+decision and outcome model.
+
+\begin{thebibliography}{99}
+\bibitem{matched} Companion manuscript.
+\emph{Changing a recommendation while preserving every user's
+feedback distribution}. Sections 2--3.
+\bibitem{ks} J. Kleinberg and M. Sandler.
+\href{https://www.cs.cornell.edu/home/kleinber/stoc04-mixture.pdf}
+{Using mixture models for collaborative filtering}. STOC, 2004.
+\bibitem{arora} S. Arora et al.
+\href{https://proceedings.mlr.press/v48/arorab16.pdf}
+{Provable algorithms for inference in topic models}. ICML, 2016.
+\bibitem{pomdp} N. Golowich, A. Moitra and D. Rohatgi.
+\href{https://arxiv.org/abs/2201.04735}
+{Planning in observable POMDPs in quasipolynomial time}.
+\bibitem{erasure} M. Fickus and D. G. Mixon.
+\href{https://arxiv.org/abs/1202.4525}
+{Numerically erasure-robust frames}.
+\bibitem{allman} E. S. Allman, C. Matias and J. A. Rhodes.
+\href{https://arxiv.org/abs/0809.5032}
+{Identifiability of parameters in latent structure models with
+many observed variables}.
+\bibitem{hindsight} J. Guo et al.
+\href{https://proceedings.iclr.cc/paper_files/paper/2024/file/4958a8ad01f524de2ec5274678ffa5a4-Paper-Conference.pdf}
+{Sample-efficient learning of POMDPs with multiple observations
+in hindsight}. ICLR, 2024.
+\bibitem{group} R. A. Vandermeulen and R. Saitenmacher.
+\href{https://arxiv.org/abs/2207.11164}
+{Generalized identifiability bounds for mixture models with grouped samples}.
+\bibitem{tang} J. Tang.
+\href{https://web.mit.edu/jstang/www/papers/multinomial_isit2025.pdf}
+{Bounding the capacity of the multinomial channel using
+KL divergence covering and packing}. ISIT, 2025.
+\bibitem{szp} W. Szpankowski and M. J. Weinberger.
+\href{https://www.cs.purdue.edu/homes/spa/papers/minimax10.pdf}
+{Minimax redundancy for large alphabets}.
+\bibitem{bania} M. Baniasadi, A. Favano, L. Barletta and A. Dytso.
+\href{https://arxiv.org/abs/2612.21294}
+{Sharper capacity bounds for the multinomial channel}.
+Equation (22) and Theorem 2.
+\bibitem{baran} M. Baran.
+\href{https://www.journals.anstar.edu.pl/index.php/sti/en/article/download/238/279}
+{On the homogeneous extremal function for the standard simplex}.
+Science, Technology and Innovation, 3(2), 35--42, 2018.
+\bibitem{lee} J. Lee and E. H. Kennedy.
+\href{https://arxiv.org/abs/2610.04135}
+{Minimax rates for learning smooth populations of parameters}.
+\bibitem{vin} R. K. Vinayak, W. Kong, G. Valiant and S. M. Kakade.
+\href{https://arxiv.org/abs/1902.04553}
+{Maximum likelihood estimation for learning populations of parameters}.
+Proposition 4.2.
+\bibitem{cohen} T. Cohen and E. Yaakobi.
+\href{https://arxiv.org/abs/2505.09533}
+{Optimizing the decoding probability and coverage ratio of
+composite DNA}.
+\bibitem{ditzian} Z. Ditzian.
+\href{https://www.acta.hu/download.phtml?id=2283}
+{Multidimensional Jacobi-type Bernstein--Durrmeyer operators}.
+Acta Sci. Math. (Szeged), 60, 225--243, 1995.
+\bibitem{zhang} J. Zhang, X. Wen and Y. Chen.
+\href{https://arxiv.org/abs/2612.08876}
+{Statistical limits and adaptive estimation of pass@$N$}.
+See Lemma A.1.
+\bibitem{act} J. Acharya, C. L. Canonne and H. Tyagi.
+\href{https://arxiv.org/abs/1812.11476}{Inference under information
+constraints I: Lower bounds from chi-square contraction}.
+\bibitem{dgpp} I. Diakonikolas, T. Gouleakis, J. Peebles and E. Price.
+\href{https://arxiv.org/abs/1708.02728}{Optimal identity testing
+with high probability}. Theorem 2.
+\bibitem{chan} S.-O. Chan, I. Diakonikolas, G. Valiant and P. Valiant.
+\href{https://arxiv.org/abs/1308.3946}{Optimal algorithms for
+testing closeness of discrete distributions}. Theorem 1.
+\bibitem{iyer} S. Iyer, P. Wu, P. Belzig and G. Smith.
+\href{https://arxiv.org/abs/2510.06183}
+{Quantum $f$-divergences and their local behaviour: An analysis
+via relative expansion coefficients}.
+\bibitem{lubell} D. Lubell.
+\href{https://doi.org/10.1016/S0021-9800(66)80035-2}
+{A short proof of Sperner's lemma}. 1966.
+\bibitem{soko} R. Sokolovskii et al.
+\href{https://arxiv.org/abs/2406.04141}{Coding over coupon
+collector channels for combinatorial motif-based DNA storage}.
+\end{thebibliography}

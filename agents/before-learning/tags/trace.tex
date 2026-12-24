@@ -1,0 +1,111 @@
+\section{A low-information subspace for every design}\label{sec:trace}
+
+The observations needed to distinguish mixtures can be much
+greater than those suggested by a rank count. We show that
+many independent directions are attenuated at once. The
+argument uses the spectrum of a Bernstein--Durrmeyer operator
+\cite{ditzian}.
+
+Take any $N$ columns and temporarily write $P$ for this submatrix,
+$v_s$ for its $s$th row transposed. Write $\nu_s$ for the
+predictive count probability under $\omega$, the symmetric
+Dirichlet law with each parameter $1/2$. All $\nu_s$ are positive.
+Set
+\[
+         K=P^\top\diag(1/\nu)P,\qquad
+         G=P^\top\diag(1/b)P,\qquad b=P\one/N ,
+\]
+omitting zero rows in the second expression.
+The latter law $b$ is the observation if the hidden item is
+uniform on these columns. Always $G\preceq NI$ by weighted
+Cauchy--Schwarz in each row.
+
+\begin{lemma}\label{lem:spectral}
+For $d_0\le T\le c_m S$ with sufficiently small $c_m>0$,
+there is an orthogonal projection $Q$ onto a subspace of
+$\one^\perp$ of dimension at least $N/2$, with
+\begin{equation}\label{eq:trace}
+            \tr(QK)\le N^2\exp(-2a_m d^2/T)
+\end{equation}
+for some $a_m>0$. On a further subspace of dimension at least
+$N/4$, the compression of $G$ has operator norm at most
+$N\exp(-a'_m d^2/T)$.
+\end{lemma}
+
+\begin{proof}
+Since $d\le d_0+m-1\le m d_0$, our range requires
+$\min(d,r)\le mc_m d$. We can therefore assume $r$ is small
+compared with $d$ and $d$ is sufficiently large in terms of $m$.
+Take $L=\lfloor d/(8m)\rfloor$ and project off the evaluations
+of polynomials of degree at most $L$ on the chosen points.
+Since $B(r,L)/B(r,d-1)\le(L+1)/d$ and $N\ge n/m$,
+this removes at most $N/2$ dimensions.
+
+For simplex points $x,y$ consider the symmetric kernel
+\[
+        K_T(x,y)=\sum_s P_{x,T}(s)P_{y,T}(s)/\nu_s
+\]
+in $L^2(\omega)$. Its matrix of evaluations is $K$.
+The integral operator draws a count $s$ at $x$ and averages the
+input function against the posterior Dirichlet law with parameters
+$s_j+1/2$. It preserves polynomials of degree at most $a\le T$
+and acts modulo lower degrees by the scalar
+\[
+        \lambda_a=\prod_{j=0}^{a-1}
+             \frac{T-j}{T+(r+1)/2+j}
+                   \le \exp(-a^2/(2T)).
+\]
+Indeed a monomial of degree $a$ has posterior moment with rising
+factorials in $s_j+1/2$, divided by the product of denominators.
+The leading multinomial factorial moments supply the numerators.
+Use $\log(1+1/T)\ge1/(2T)$ and sum $j/T$ in the numerator
+bound. Self-adjointness makes the scalar action exact on the
+orthogonal degree layer. There is no degree above $T$ in the
+kernel. The resulting orthogonal expansion holds at all points
+by polynomiality, including boundary sites.
+
+For every orthonormal basis of all layers $A\le a<2A$, the
+sum of its squared values at any point is at most $B(r,4A)$.
+Substitute $x_j=w_j^2$ on the unit sphere $\mathbb S^r$ with
+uniform probability. Its image is $\omega$, as seen by normalizing
+an independent standard Gaussian vector. The lifted functions are
+still orthonormal, and all belong to the restriction of homogeneous
+polynomials of degree $4A$ by multiplying lower monomials by
+powers of $\sum_j w_j^2$. The containing space has diagonal
+projection kernel constant by rotation invariance, equal to its
+dimension $B(r,4A)$ by integration. It is important to apply
+this to a whole block of degrees at once.
+
+Write $\phi_{a,j}$ for an orthonormal basis of the layer $a$
+and $\Phi_{a,j}$ for its evaluation vector. Then
+\[
+ \tr(QK)=\sum_{a>L}\lambda_a\sum_j\|Q\Phi_{a,j}\|_2^2
+ \le N\sum_{A} e^{-A^2/(2T)} B(r,4A),
+ \qquad A=2^j(L+1),\quad j\ge0 .
+\]
+Since $B(r,4A)/N\le m(1+4A/d)^r$, the corresponding terms of
+the normalized trace are at most
+$m\exp(-c'_m 4^j d^2/T+C_m(j+1)r)$.
+Taking $c_m$ small gives \eqref{eq:trace} by summation, because
+$d^2/T\ge r/c_m$.
+
+The reference $\nu$ need not be attainable from the catalog.
+To transfer the bound use $\|Qv_s\|_2\le N b_s$ to get
+\[
+          \tr(QG)=\sum_{s:b_s>0}\frac{\|Qv_s\|_2^2}{b_s}
+          \le N\sum_s\|Qv_s\|_2\le N\sqrt{\tr(QK)} .
+\]
+Remove from the range of $Q$ the eigendirections of $QGQ$
+above $4N\exp(-a_m d^2/T)$. At most $N/4$ are removed.
+Absorb the four by making $c_m$ small, proving the lemma.
+\end{proof}
+
+For a uniform random sign vector $u$, Khintchine's inequality
+gives $\E\|Qu\|_1\gtrsim\sum_i\sqrt{Q_{ii}}\ge N/2$,
+with an absolute implicit factor.
+Also $\E\|PQu\|_1\le\sum_s\|Qv_s\|_2\le\sqrt{\tr(QK)}$.
+Thus some nonzero $Qu$ has norm ratio at most a constant
+times $\exp(-a_m d^2/T)$. Every such direction sums to zero.
+Lemma~\ref{lem:mix} proves \eqref{eq:upper} and the necessary
+order of $T$ for constant stability, with the rank bound when
+the indicated interval is empty.

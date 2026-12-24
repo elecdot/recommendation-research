@@ -1,0 +1,158 @@
+\section{Controlling the amplitude after normalization}
+\label{sec:intermediate}
+
+For $r\le C d$ we show the matching upper bound in
+\eqref{eq:main}. The construction also gives a bound for all
+$r$. Keep $J,D_0$ and $S$ from Section~\ref{sec:upper}.
+Assume $k$ is sufficiently large depending on $m$, since
+otherwise the example with $R=R_*$ suffices. The main difficulty
+with \eqref{eq:mult} is the potential cost in ordered mass.
+We combine two polynomial projections so that it is the ratio of
+their dimensions that matters.
+
+\subsection{A weighted contraction}
+
+Let $l=\lfloor a k\rfloor$ for a sufficiently small fixed $a>0$,
+$1\le h\le l$, and put
+\[
+           t=B(r,l),\qquad u=B(r,l+h),\qquad b=u/t.
+\]
+Then $u\le e^{J/100}$ and $\log b\le C_a h D_0$.
+Indeed $\log B(r,2l)\le 2l\log(e(1+r/(2l)))$
+and $b=\prod_{j=1}^h(1+r/(l+j))$.
+We can assume general position. Every choice of $u$ rows
+of monomials of total degree at most $l+h$ in the first $r$
+coordinates, evaluated on the original catalog,
+can be made independent since these monomials are independent
+functions in the open simplex. Each such determinant therefore
+has a dense nonvanishing set, and there are finitely many.
+Perturb before selecting $S$. For a limit of kernels take a
+convergent subsequence of the resulting policies. Finite
+products of behavioral probability simplices are compact,
+matching is closed and all the discrepancies are continuous.
+The proof gives positive lower bounds on the chosen amplitude
+uniform in these perturbations.
+
+On $S$ consider the polynomial evaluation spaces of degrees
+at most $j$, scaled by a common positive diagonal matrix.
+Write $Q_j$ for the orthogonal projections in the ordinary
+Euclidean inner product. We can make every diagonal entry of
+$Q_{l+h}$ equal $u/N$. To see this, write $F$ for the $N$ by
+$u$ evaluation matrix before scaling. Minimize
+\[
+            \log\det(F^\top\diag(e^{y_i})F),\qquad
+                              \sum_i y_i=0.
+\]
+Cauchy--Binet expresses the determinant as a positive weighted
+sum of $\exp(\sum_{i\in T}y_i)$ over \emph{all} sets of size $u$.
+On the zero-sum unit sphere the maximum of these subset sums has
+strictly positive minimum since $1\le u<N$. Hence a minimum
+exists. The gradient consists of the diagonal entries of the
+projection for scaling $\diag(e^{y_i/2})$, so they are all
+equal. This is a special case of the standard radial
+isotropy argument \cite{barthe}.
+
+Take $P=Q_l$, $w_i=P_{ii}$ and
+$A=h^{-1}\sum_{j=l}^{l+h-1}Q_j$. Fix $0<\xi<1/2$ small
+depending only on $m$, put $\gamma=1-\xi$, and define
+\[
+          \mu_i=\gamma w_i/t+\xi/N,\qquad
+          C_{ij}=\frac{\gamma P_{ij} A_{ij}}{t\mu_i}.
+\]
+Thus $\sum\mu_i=1$, $\xi/N\le\mu_i\le b/N$.
+For $F_f=\sqrt\gamma\diag(f)P$ and the inner product
+weighted by $\mu$,
+\[
+  \langle f,Cg\rangle_\mu=t^{-1}\tr(F_f^\top A F_g),\qquad
+  t^{-1}\|F_f\|_{\rm F}^2\le\|f\|_\mu^2.
+\]
+Here $\|\cdot\|_{\rm F}$ is the Frobenius norm. Consequently
+$C$ is a self-adjoint contraction on this weighted space.
+Since $AP=P$, $(C\one)_i=1-\xi/(N\mu_i)$ and
+$\|C\one-\one\|_\mu^2\le\xi$. By Cauchy--Schwarz and
+$A^2\preceq Q_{l+h}$ its absolute row sums obey
+\begin{equation}\label{eq:row}
+           \sum_j|C_{ij}|
+             \le\frac{\gamma\sqrt{w_i(A^2)_{ii}}}{t\mu_i}
+             \le\sqrt{b/\xi}=:H_1 .
+\end{equation}
+
+\subsection{Moving a tag score through the contraction}
+
+Put $X=\diag((K_i-\overline K_S)\cdot z)$.
+For $\|f\|_\mu,\|g\|_\mu\le1$ with
+$\|f\|_\infty,\|g\|_\infty\le H_1^m$ we claim
+\begin{equation}\label{eq:shift}
+      |\langle f,[C,X]g\rangle_\mu|\lesssim_m
+         \frac1h\min\{k/d,\delta\sqrt{1+\log b}\}.
+\end{equation}
+The left side is $t^{-1}|\tr(F_f^\top [A,X]F_g)|$.
+The common diagonal scaling commutes with $X$.
+For $E_j=Q_j-Q_{j-1}$, affine multiplication and
+self-adjointness give
+\[
+             [Q_j,X]=E_j X E_{j+1}-E_{j+1} X E_j .
+\]
+On one band, by Frobenius Cauchy--Schwarz and orthogonality,
+\[
+ \frac1t\left|\sum_{j=l}^{l+h-1}
+       \tr(F_f^\top E_j X E_{j+1}F_g)\right|
+ \le \left(\sum_i a_i X_{ii}^2\right)^{1/2},\qquad
+ a_i=\frac1t\sum_{j=l}^{l+h-1}\|e_i^\top E_{j+1}F_g\|_2^2 .
+\]
+We have $\sum_i a_i\le1$ and
+$a_i\le H_1^{2m}u/(Nt)$ from $\|F_g\|_{\op}\le H_1^m$
+and the diagonal of $Q_{l+h}$. Apply \eqref{eq:subset}
+and exchange $f,g$ for the other band, then divide by $h$.
+This proves \eqref{eq:shift}. The input bounds matter. We have
+not asserted an improved operator norm on arbitrary vectors.
+
+\subsection{Making the perturbation feasible}
+
+The image of $C$ has dimension at most $tu$, since entrywise
+products have rank bounded by the product of ranks.
+Put $\mathcal U=\operatorname{span}(\one,\operatorname{im}C)$.
+Choose successive cube-section vertices $\sigma_j$ as
+in Section~\ref{sec:upper}, requiring each
+$v=\sigma_j$ or $v=\sigma_j\sigma_i$, $i<j$, to be orthogonal
+in the $\mu$ inner product to every pointwise product of two
+vectors of $\mathcal U$. The number of unsaturated coordinates
+at each step is at most $m(1+tu)^2$. Their total $\mu$ mass is
+at most $m(1+tu)^2 b/N=o(1)$ by $u\le e^{J/100}$ and
+$N\ge e^{J/4}$. By self-adjointness $Cv=0$ and
+$C\diag(v)C=0$.
+
+Use \eqref{eq:mult} with $C$ in the $\mu$ inner product and
+antisymmetrize as before. Extend the resulting cycle $D$ by
+zero outside $S$. Again at the $\sigma_j$ inputs only the
+identity permutation contributes. Successively replacing
+each contraction and multiplication by $\sigma_j^2$ with the identity
+shows the value is at least
+$1-(m-1)\sqrt\xi-m\sqrt{o(1)}\ge1/2$.
+Indeed, each operator on the left has norm at most one,
+and on its right the already replaced factors leave $\one$.
+When moving a tag score, each vector on either side of a
+commutator has weighted norm at most one and maximum norm at
+most $H_1^m$ by \eqref{eq:row}. The common shift of the tag
+score cancels. Thus \eqref{eq:shift} applies at every move.
+Expanding the coefficient sum and using \eqref{eq:row} repeatedly
+also gives $|D|_1\le m! H_1^{m-1}$.
+
+Consequently Lemma~\ref{lem:events} gives policies with
+\[
+ R\ge c_m e^{-C_m hD_0},\qquad
+ \eta/R\lesssim_m \min\{k/(dh),\,\delta\sqrt{D_0/h}\}.
+\]
+For $p=\log(2/\rho)\ge A_m D_0$ take
+$h=\min(l,\lfloor c'_m p/D_0\rfloor)$.
+Choosing $c'_m$ small and then $A_m$ large gives $R\ge\rho$.
+When $h=l$ the first term gives $O_m(1/d)$, and otherwise
+$h\asymp_m p/D_0$. For smaller $p$ or bounded $k$ use
+the example attaining $R_*$. In all cases we have
+\[
+ \mathcal V(\rho)\lesssim_m
+ \min\left\{\delta,\max\left\{1/d,
+            \min\{\delta D_0/\sqrt p,kD_0/(dp)\}\right\}\right\}.
+\]
+In particular $D_0\asymp_C1$ when $r\le Cd$.
+This proves \eqref{eq:main}.

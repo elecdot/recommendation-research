@@ -1,0 +1,117 @@
+\section{Relation to earlier work and limits}
+
+\paragraph{Signals and mixtures.}
+Indistinguishability against every opposing action already
+appears in Hillas and Liu \cite[Definition 8]{hillas}.
+Apply their definition with a query tree and a fixed table
+as actions and the complete recorded word as a signal.
+The companion study \cite{matched} determines the feasible
+probability changes under exact word matching. Here those
+changes have to survive an additional test at one specified
+position. On a single table, linear dependence of the tag
+vectors is a classical convex-hull obstruction. Comparing two
+\emph{mixtures} before and after an observation channel is
+also a standard notion of observability \cite{pomdp}.
+What requires a sequential argument is implementing the
+mixtures with the exact mass bound and matching the untagged reports
+on every other table.
+
+\paragraph{A quantitative precedent.}
+For a fixed kernel the unconstrained-amplitude ratio is
+the inverse square root of a worst-case alignment constant
+of the form in Kirschner, Lattimore and Krause
+\cite[Section 2.2 and Appendix A.1]{kirschner}. Indeed use
+deterministic query trees as coordinates. Take directions
+of total weight zero, restricted if desired to the common
+kernel of the untagged report tests. Every such nonzero
+direction can be scaled to a difference of mixtures of trees.
+Use as rewards the indicators of last-item events across
+all tables, and as scalar observations all signed tests of
+the tagged record on all tables. Pair the two indices freely.
+The largest difference of two reward scores is $2R$ by
+complementation. The largest absolute observation is $2\eta$
+by TV duality. Taking their squared ratio gives the stated
+reduction. We optimize over recording kernels and also impose
+a minimum amplitude \emph{after} probability normalization.
+In contrast to domain compression with a public random seed
+\cite[Definition 4]{domain}, our guarantee must hold for the
+same kernel against every policy pair, with no shared random
+seed revealed in the record.
+
+\paragraph{Polynomial subspaces and scaling.}
+The neighboring-degree structure of coordinate multiplication
+is standard for discrete multivariate orthogonal polynomials
+\cite{xu}. Belovs \cite[Section 3.4, Eq.~(13) and Claim 13]{belovs}
+uses a linearly decreasing weighting of degree layers to control
+one query. We use the analogous weighting for every linear
+test of a tag. The diagonal balancing in
+Section~\ref{sec:intermediate} is classical
+\cite{barthe,frame}. The difficulty for probability changes
+is to combine a small commutator with a large alternating
+contraction that sums to zero along every slot, and to retain
+enough of it after normalization. The entrywise product of
+the two projections controls that last cost by a dimension
+ratio.
+
+\paragraph{Coefficient mass.}
+The mixed norm bound is an instance of a Littlewood inequality
+\cite{littlewood}. The $n^{(m-1)/2}$ coefficient growth also
+occurs in homogeneous Boolean polynomial inequalities
+\cite[Theorem 6.6]{sidon}. Our construction must preserve
+alternation and the zero sums of a realizable policy change.
+A multiscale weighting of the oriented boundaries gives the
+extra square root of a logarithm at the two critical pairs
+of parameters.
+
+\paragraph{Interpretation.}
+One independent tag per queried item can hide a maximal
+discrepancy on one table. A single bit can still force
+equality of the last identity on every table if agreement
+holds on all of them. The relative bound specifies the price
+of using nearly equal distributions in this second test.
+No algorithm for finding a revealing table, no computation
+bound for optimizing the kernel, and no privacy guarantee
+are implied. A simulator that knows all answers and an
+experimental system that can only sample participants have
+different observation rights. For $r/d$ unbounded and the
+required amplitude tending to zero, we have not established
+the exact uniform order between our two limiting regimes.
+
+\begin{thebibliography}{99}
+\bibitem{matched} Companion manuscript.
+\emph{Changing a recommendation while preserving every user's
+feedback distribution}. Sections 2--3.
+\bibitem{hillas} J. Hillas and M. Liu.
+\href{https://econwpa.ub.uni-muenchen.de/econ-wp/game/papers/9605/9605001.pdf}
+{Repeated games with partial monitoring: The stochastic signaling case}.
+\bibitem{pomdp} N. Golowich, A. Moitra and D. Rohatgi.
+\href{https://arxiv.org/abs/2201.04735}
+{Planning in observable POMDPs in quasipolynomial time}.
+\bibitem{xu} Y. Xu.
+\href{https://arxiv.org/abs/math/0401418}
+{On discrete orthogonal polynomials of several variables}.
+\bibitem{belovs} A. Belovs.
+\href{https://doi.org/10.4230/LIPIcs.TQC.2024.11}
+{A direct reduction from the polynomial to the adversary method}.
+TQC, 2024.
+\bibitem{barthe} F. Barthe.
+\href{https://arxiv.org/abs/math/9705210}
+{On a reverse form of the Brascamp--Lieb inequality}.
+\bibitem{frame} D. Dadush and A. Ramachandran.
+\href{https://arxiv.org/abs/2402.04799}
+{Strongly polynomial frame scaling to high precision}.
+\bibitem{littlewood} D. Pellegrino.
+\href{https://arxiv.org/abs/1501.00965}
+{The optimal constants of the mixed $(\ell_1,\ell_2)$-Littlewood inequality}.
+\bibitem{sidon} A. Defant, M. Masty{\l}o and A. P\'erez Hern\'andez.
+\href{https://arxiv.org/abs/2107.10131}
+{Variants of a multiplier theorem of Kislyakov}.
+\bibitem{kirschner} J. Kirschner, T. Lattimore and A. Krause.
+\href{https://proceedings.mlr.press/v125/kirschner20a/kirschner20a.pdf}
+{Information directed sampling for linear partial monitoring}.
+COLT, 2020.
+\bibitem{domain} J. Acharya et al.
+\href{https://proceedings.mlr.press/v125/acharya20a/acharya20a.pdf}
+{Domain compression and its application to randomness-optimal
+distributed goodness-of-fit}. COLT, 2020.
+\end{thebibliography}

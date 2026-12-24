@@ -1,0 +1,127 @@
+\section{What changes if the answer table is held fixed?}
+\label{sec:position}
+
+Choose one position $s\in[m]$ and a common tag kernel
+$K_i$, a probability vector on $r+1$ symbols for each item $i$,
+$r\ge1$. Record $U\sim K_{I_s}$ along with $W$.
+Write $\eta_s(x)$ for the TV distance of these two joint
+record laws at table $x$ and $\eta=\max_x\eta_s(x)$.
+A single output of the kernel is recorded per run.
+
+\paragraph{Exact agreement on all tables.}
+Suppose $\eta=0$. By Lemma~\ref{lem:finite} the distinct-prefix
+rows are cycles. On the two-list test in its proof,
+if $s<m$ take $j=s$, and if $s=m$ use any $j<m$.
+Writing $\tau=(j,m)$, equality of the tagged word probability
+vectors implies
+\[
+             D_h(i)(K_{i_s}-K_{i_{\tau s}})=0.
+\]
+Permuting the list shows that every nonzero entry in a distinct-prefix row uses only items
+with identical kernels. Conversely, cycles entirely within such
+groups can be added in the last decision subject to nonnegativity.
+The prefix sums and all word differences cancel separately in
+each group. With at most $m$ items per group no such nonzero
+cycle exists. In particular, a single bit with distinct item
+probabilities suffices to imply $R=0$ from $\eta=0$.
+
+\begin{theorem}[The price of an earlier tag]\label{th:position}
+Fix a realizable family $q(\cdot)$ for report-matched policies.
+Let
+\[
+ V_x=\frac12\sum_a\left\|\sum_{i\in C_a}q_i(x)K_i\right\|_1,
+ \qquad V=\max_x V_x .
+\]
+Among report-matched pairs giving exactly this family, the minimum
+of $\eta$ is $V$ at $s=m$ and $(2/m)V$ at any earlier position.
+One pair attains both formulas simultaneously.
+\end{theorem}
+\begin{proof}
+Write $q^h$ for the signed last-item probability restricted to
+a distinct prefix $h$. It is the projection of $\epsilon_hD_h$
+in \eqref{eq:obj}. Thus $q=\sum_h q^h$. Permuting report names
+by $\pi$ multiplies $q^h$ by $\sgn\pi$ with $h$ held fixed,
+because the indicator columns sum to a constant.
+Set $v_{h,a}=\sum_{i\in C_a}q_i^h K_i$.
+At the last position project to the last report and tag to obtain
+$\eta_m(x)\ge V_x$. At $s<m$ and final report equal to $h_s$,
+swapping these two positions shows that the signed vector of tag
+probabilities for the word is $-v_{h,h_s}$. Other repeat choices
+give zero since the transposition keeps the tag fixed. The total
+over final reports vanishes by the zero-sum property, so the
+missing symbol contributes $+v_{h,h_s}$. Hence
+\[
+     \eta_s(x)\ge\sum_{h\ {\rm distinct}}\|v_{h,h_s}\|_1 .
+\]
+Apply this on $\pi x$ and average over all permutations of the
+symbols. The index $\pi^{-1}(h_s)$ is uniform, giving
+$\eta\ge m^{-1}\sum_{h,a}\|v_{h,a}\|_1\ge(2/m)V_x$.
+
+Take the realization in Lemma~\ref{lem:finite} with each distinct
+row contributing $q^h=q/m!$ and repeated rows zero. The tag
+vectors for the last position align within each report, giving
+$\eta_m(x)=V_x$. For an earlier position every symbol occurs
+there in $(m-1)!$ distinct prefixes. Thus
+$\eta_s(x)=(2/m)V_x$.
+\end{proof}
+
+\begin{theorem}[Agreement on one table]\label{th:fixed}
+Require exact matching of untagged reports on every table, but
+agreement of the tagged records on just one table $x$.
+If every report occurs, the attainable vectors $q(x)$ satisfy
+exactly \eqref{eq:range} and
+\[
+                  \sum_{i\in C_a}q_i(x)K_i=0\quad(\text{all }a).
+\]
+This holds both with one tag at the last position and with
+independent tags at \emph{every} position from the same kernel.
+After optimizing the kernel to limit the largest hidden $R_x$
+over tables and pairs of policies, that largest value is
+\[
+          \frac{2j}{2+(m-1)j},\qquad
+           j=\min\{m,\lfloor(n-m)/(r+1)\rfloor\}.
+\]
+\end{theorem}
+\begin{proof}
+Necessity follows by retaining only the last report and tag.
+For sufficiency use the level construction of
+Lemma~\ref{lem:projection}. At each level each active class
+has two abstract items, the other classes one each.
+For the $j'$ active classes use abstract policies moving
+$2/(2+(m-1)j')$ in each. Draw actual representatives as
+in that lemma, independently. Positive and negative parts
+have disjoint supports and induce the same tag distribution
+within each class. Do not reveal representatives to the
+abstract policies. Conditional on representatives, every new
+table induces an abstract table, so the report laws always match.
+At the designated table the abstract path is independent of
+the representative draws. Given the path the whole tag law
+is a product depending only on the reports, since every
+representative is used at most once. Mixing with weight
+$(2+(m-1)j')\,du/2$ realizes the desired vector, using a
+common policy for any slack.
+
+For a given table the classes permitting any movement are exactly
+those whose tag vectors are linearly dependent. Their coordinates
+sum to one, so any linear dependence has coefficients of sum zero.
+With $j$ such classes, \eqref{eq:range} is saturated by equal
+transfers on these dependencies. Every class needs at least one
+item. Each additional $r+1$ items in a class forces a dependence.
+Conversely choose distinct $t_i>0$ and normalize
+$(1,t_i,\ldots,t_i^r)$ to have sum one. Any $r+1$ or fewer
+are independent by the Vandermonde determinant, proving the count.
+\end{proof}
+
+If $n\ge m(r+2)$, a suitable table can therefore hide all of
+$R_*$ even under the best kernel.
+For example, with two answers and six items, put three in each
+answer class. On each triple take three distinct tag probabilities
+and express the middle as a mixture of the other two.
+These two dependencies permit $R_x=1$ with identical records
+on this table, including both tags. This is identity TV. A
+mutual approval objective only uses one answer class and has
+maximum discrepancy $2/3$ by \eqref{eq:range}. The two tag probabilities
+in a mixture can differ greatly. No statistical test on the
+designated table can separate those record laws. Whether the
+same policies can be distinguished on \emph{other} tables is
+the question we address next.

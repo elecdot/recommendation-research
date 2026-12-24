@@ -1,0 +1,88 @@
+\section{A common recording design}\label{sec:grid}
+
+We construct a single kernel with three properties.
+Its entries have denominator $32d$. For each pair of distinct
+items the vector $v=32d (K_i-K_j)_{1:r}$ satisfies
+\begin{equation}\label{eq:sep}
+                     \sum_{b=1}^r\log(1+v_b^2)\ge k/100 .
+\end{equation}
+Finally put $a=\min(r,\lfloor2/(m-1)\rfloor+1)$.
+A Euclidean ball of radius $u\ge1/(32d)$ contains at most
+$C_m n u^a$ of the selected vectors.
+
+To see existence set $t=16d$ and consider the lattice points
+\[
+     \frac{(\alpha,\beta,2t-\|\alpha\|_1-\|\beta\|_1)}{2t},
+\quad
+ \alpha\in\mathbb Z_{\ge0}^{a},\quad
+ \beta\in\mathbb Z_{\ge0}^{r-a},\qquad
+ \|\alpha\|_1,\|\beta\|_1\le t .
+\]
+There are $P=B(a,t)$ choices of $\alpha$ and
+$Q=B(r-a,t)$ choices of $\beta$, with $PQ\ge B(r,t)$.
+In greedy selection stop using an $\alpha$ once it has
+$\lceil2n/P\rceil$ points. Also exclude differences failing
+\eqref{eq:sep}. For $\lambda=6+2\log(1+r/k)$ the number of
+forbidden integer differences per center is bounded by
+\[
+ V\le e^{\lambda k/100}
+       \left(\sum_{j\in\mathbb Z}(1+j^2)^{-\lambda}\right)^r,
+ \qquad
+ \log V\le \lambda k/100+4r2^{-\lambda}
+            <(k/3)\log(1+r/k).
+\]
+Use $1+j^2\ge2|j|$ and $\sum_{j\ge1}j^{-\lambda}\le2$,
+then $4r2^{-\lambda}\le k/16$ and $\log(1+r/k)\ge\log2$.
+On the other hand,
+\[
+ \frac{B(r,2d)}{B(r,d)}
+       \ge (1+r/(2d))^d\ge(1+r/k)^{k/3},\qquad
+ \frac{B(r,16d)}{B(r,2d)}\ge\frac{16d+1}{2d+1}>5 .
+\]
+For $d\le r$ use $(1+x/2)^2\ge1+x$, and for $d>r$ use
+monotonicity of $x\log(1+r/(2x))$ in $x$.
+Thus $PQ>5nV$. At most half the groups are full and the
+other exclusions cover fewer than $PQ/5$ points, so the
+selection succeeds. Since $n>B(r,d-1)\ge d^a/a!$, we have
+$P\asymp_m d^a\lesssim_m n$. The ball meets $O_m((du)^a)$
+groups, each with at most $C_m n/d^a$ selections.
+This proves the third property.
+
+\paragraph{Detecting a change of identity.}
+Fix a distinct-prefix $D=D_h$ and real inputs bounded by one.
+For a tag score $z$ put
+\[
+          F_z(t)=D(e^{itM_z}f_1,e^{-itM_z}f_2,f_3,\ldots,f_m).
+\]
+The derivative has magnitude at most $4\Gamma(D)$ by splitting
+the first two inputs into real and imaginary parts.
+Let the entries of $z$ be independent uniform on $[-1,1]$.
+At time $\pi(32d)$ every off-diagonal coefficient averages
+to zero by the nonzero integer difference between rows of
+the design. There is no diagonal contribution. Integration
+and Lemma~\ref{lem:events} give $R\lesssim_m d\eta$.
+
+At time $32d\tau$, $0\le\tau\le1$, the expected phase for
+a distinct pair has magnitude at most
+\[
+ \prod_{b=1}^r(1+\tau^2 v_b^2/8)^{-1/2}
+       \le \exp(-\tau^2 k/1600).
+\]
+Indeed $(\sin x/x)^2\le(1+x^2/8)^{-1}$, by the Taylor
+bound through order four on $[-2,2]$ and $|\sin x|\le1$
+outside. Drop the last coordinate and apply concavity of
+the logarithm and \eqref{eq:sep}. Since $|D|_1\le2$,
+\[
+        R\le C_m((1+d\tau)\eta+\exp(-\tau^2 k/1600)).
+\]
+For positive $R$ take
+$\tau=40\sqrt{\log(2C_m/R)/k}$ if this is at most one.
+Here $d\tau$ is bounded below by a positive constant, taking
+$C_m\ge1$. Otherwise the bound at time $\pi(32d)$ suffices.
+This gives, with one design for all amplitudes,
+\begin{equation}\label{eq:guarantee}
+             \frac{\eta}{R}\gtrsim_m
+             \max\left\{\frac1d,\frac{\delta}{\sqrt{\log(2/R)}}\right\}.
+\end{equation}
+Together with the third bound of Lemma~\ref{lem:events} this
+proves all the lower guarantees of Theorem~\ref{th:main}.

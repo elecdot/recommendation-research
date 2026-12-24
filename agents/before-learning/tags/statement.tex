@@ -1,0 +1,77 @@
+\section{Uniform stability when one can change tables}
+\label{sec:results}
+
+Take the maxima in $\eta$ and $R$ independently over all answer
+tables. A pair can now be caught on a table other than the one
+where its last choice changes most. Choose the recording kernel
+before the pair. Define
+\[
+ \mathcal V_*=\sup_K\inf_{R>0}\eta/R,\qquad
+ \mathcal V(\rho)=\sup_K\inf_{R\ge\rho}\eta/R,\qquad
+ \mathcal L=\sup_K\inf_{L>0}\eta/L ,
+ \quad L=\max_{h\ {\rm distinct}} |D_h|_1 .
+\]
+Here $L$ asks about whole ordered lists after \emph{forcing} a
+prefix of distinct reports. It does not count repeated-prefix
+rows or weight them by how likely they are to occur in a
+population. Fix the marked position $s$. We allow arbitrary
+policy pairs. One may alternatively restrict each infimum to
+pairs matching reports exactly. All the following order bounds
+hold in both versions unless stated otherwise.
+All logarithms are natural. Constants with a subscript $m$ may
+depend on the number of reports, which is also the number of queries.
+
+Put
+\[
+   B(r,j)=\binom{r+j}{j},\qquad
+   d=\min\{j\ge1:B(r,j)\ge n\},\qquad
+   k=\min(r,d),\qquad \delta=\sqrt k/d .
+\]
+Thus $d$ is the first common denominator allowing $n$ distinct
+lattice points on the simplex of $r+1$ output probabilities.
+
+\begin{theorem}[Last identity]\label{th:main}
+For all $r\ge1$ and $n\ge m+1$,
+\[
+       \mathcal V_*\asymp_m 1/d,\qquad
+       \mathcal V(\rho)\asymp_{m,\rho_0}\delta
+         \quad(0<\rho_0\le\rho\le R_*).
+\]
+For any fixed $C$ and $r\le C d$, uniformly in $0<\rho\le R_*$,
+\begin{equation}\label{eq:main}
+    \mathcal V(\rho)\asymp_{m,C}
+        \max\left\{\frac1d,\frac{\delta}{\sqrt{\log(2/\rho)}}\right\}.
+\end{equation}
+The lower bound in \eqref{eq:main} holds for arbitrary $r$.
+For unrestricted policies and $\rho_0\le\rho\le1$, $\rho_0>0$,
+the fixed-amplitude formula becomes
+$\mathcal V(\rho)\asymp_{m,\rho_0}\delta+(\rho-R_*)_+$.
+\end{theorem}
+
+\begin{theorem}[Forced lists]\label{th:mass}
+For all $r,n$ in the same range,
+\[
+ \mathcal L\asymp_m
+ \begin{cases}
+    n^{-1}, &(m,r)=(2,1),\\
+    (n^{m-1}\log n)^{-1/2}, &(m,r)=(2,2),(3,1),\\
+    n^{-(m-1)/2}, &r(m-1)>2 .
+ \end{cases}
+\]
+A single choice of $K$ achieves all the lower guarantees in
+both theorems for every marked position considered separately.
+\end{theorem}
+
+For fixed $r$, $d\asymp_r n^{1/r}$. A bit can therefore protect
+only order $1/n$ of the last-identity change uniformly. When
+$r\asymp\log n$, the optimal factors are $1/\log n$ for
+arbitrarily small changes and $1/\sqrt{\log n}$ for fixed
+positive changes. For example at $\rho=1/\log n$ the factor
+is of order $1/\sqrt{\log n\,\log\log n}$. The restriction
+$r=O(d)$ is equivalent to $r=O(\log n)$ by the elementary
+bounds on $B(r,d-1)$ and $B(r,d)$. In the last-identity question for $\mathcal V_*$ or for thresholds
+up to $R_*$, a guarantee bounded away from zero is equivalent
+to bounded $d$,
+or equivalently $r\ge n^c$ eventually for some $c>0$.
+These are distributional statements. They do not tell an auditor
+how many tables it must try to find a separating one.

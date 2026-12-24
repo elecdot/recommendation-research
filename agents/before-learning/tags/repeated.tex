@@ -1,0 +1,83 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{13,64,112}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\op}{\rm op}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\snorm}[1]{\|#1\|_{\square}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{How many independent tags preserve\\a change of recommendation on a fixed table?}
+\author{Research manuscript}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+An auditor sees the answers elicited by a sequential policy and
+a sequence of independent tags of its last choice. The auditor
+knows a table of fixed answers but cannot change it. We compare
+policies whose untagged answer laws agree on every possible
+table, in the worst case over which table is used. We ask how to
+design the recording channel so a change in the identity distribution
+cannot disappear. With $n$ items, $r+1$ tag symbols, and
+$d=\min\{j:\binom{r+j}j\ge n\}$, put $S=d^2/\min(d,r)$.
+For a fixed number of queries equal to the number of answer
+symbols, the optimal number of tags to preserve half of every
+total variation difference is of order $S$. At $T$ readings in
+the possibly empty range $d\le T\le c_m S$, the best possible worst-case ratio
+is $\exp(-\Theta(d^2/T))$. In that range the same spectral estimate gives
+an exponential factor in independent policy replays for checking
+a known identity distribution and for estimating the new one.
+A different obstruction appears for relative entropy.
+For $2k$ symbols and $\binom{2k}{k}$ items, preserving half of
+every relative entropy difference requires $k\log k+O(k)$ tags,
+compared with order $k$ in total variation.
+\end{abstract}
+
+\section{When a label replaces an identity}
+Suppose a log records a selected item's category rather than
+its name. If two items share a category, transferring probability
+between them can disappear entirely. One could randomize the
+category according to the selected item. Distinct probabilities
+are still insufficient for arbitrary mixtures of items.
+A further design choice is how many times the recording device
+may independently tag the \emph{same} choice before discarding
+its identity. Copying one draw many times would retain just
+the information of one draw.
+
+The model here treats the answer table as fixed and known
+to an auditor. The identity distribution induced by a black-box
+policy is unknown. We compare laws at this same table, even
+when other possible tables could separate the two policies.
+No repeated human response is needed to generate a tag.
+If the recorder can send the full identity to the auditor,
+using it directly avoids the cost. Independent tagging is a
+specific measurement restriction, with no implied privacy,
+storage or computational guarantee.
+
+\input{model}
+\input{channel}
+\input{trace}
+\input{design}
+\input{runs}
+\input{single}
+\input{divergences}
+\input{repeat-prior}
+\appendix
+\input{onset}
+\end{document}

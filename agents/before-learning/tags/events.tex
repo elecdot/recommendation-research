@@ -1,0 +1,131 @@
+\section{Turning report events into tests of policy coefficients}
+\label{sec:events}
+
+For an array $D$ on lists write
+\[
+ \snorm{D}=\sup_{\|f_j\|_\infty\le1}|D(f_1,\ldots,f_m)|,\qquad
+ D(f_1,\ldots,f_m)=\sum_i D(i)\prod_{j=1}^m f_j(i_j)
+\]
+with real inputs. Write $M_z=\diag(K_i\cdot z)$ for
+$\|z\|_\infty\le1$, and $DM_z^{(a)}$ for the form with
+$M_z$ applied to its $a$th input. Put
+\[
+       \Gamma(D)=\sup_{a,b,z}
+              \snorm{D(M_z^{(a)}-M_z^{(b)})}.
+\]
+
+\begin{lemma}\label{lem:events}
+For arbitrary policies,
+\[
+ \max_{h\ {\rm distinct}}\Gamma(D_h)\lesssim_m\eta,\quad
+ R\lesssim_m\eta+\max_{h\ {\rm distinct}}\snorm{D_h},\quad
+ R\le R_*+C_m\eta .
+\]
+Conversely any nonzero cycle $D$ yields report-matched policies
+with $L=2$ and
+\begin{equation}\label{eq:inverse}
+          R\gtrsim_m\snorm{D}/|D|_1,\qquad
+          \eta\lesssim_m\Gamma(D)/|D|_1.
+\end{equation}
+\end{lemma}
+\begin{proof}
+Fix a distinct prefix $h$, write $D=D_h$ and let
+$\tau=(j,m)$. Give each of $m-1$ disjoint sets the corresponding
+report of $h$, and use the missing symbol everywhere else.
+Test the word $(h,h_j)$ against tag score $z$. Its signed
+expectation has magnitude at most $2\eta$. Thus for the
+symmetric combination
+\[
+       A_z=DM_z^{(s)}+D^\tau M_z^{(\tau s)}
+\]
+the contraction against the corresponding indicators has
+magnitude at most $4\eta$. Here superscript $\tau$ on $D$
+permutes positions, and $j,m$ take the same indicator.
+For that indicator take the union of two disjoint sets, then
+subtract the results on the separate sets. The remaining
+contraction is twice that on the two disjoint inputs.
+Hence every disjoint rectangle has value at most $6\eta$
+in magnitude. To recover an arbitrary rectangle, independently
+assign each item uniformly to one of $m$ bins. Intersect each
+position's set with its bin. The expected value is $m^{-m}$
+times the desired value because repeated identities have
+coefficient zero. Expanding signs into differences of
+indicators now gives $\snorm{A_z}\le 6(2m)^m\eta$.
+
+Using the constant tag score shows $\snorm{D+D^\tau}\lesssim_m\eta$.
+Composing last-position transpositions gives
+$\snorm{D^\pi-\sgn(\pi)D}\lesssim_m\eta$ for every permutation.
+Choose $j=s$ for $s<m$, otherwise $j=1$.
+Subtract $A_{\one} M_z^{(\tau s)}$ from $A_z$ and use
+the permutation bounds to obtain all the terms in $\Gamma(D)$.
+
+For $R$ fix a last-position subset $S$ and a table.
+Each distinct-prefix contribution is a rectangle.
+If the prefix misses symbols $a,b$, first merge $a$ into $b$.
+Independently with probability $1/m$ for each item rewrite its
+symbol, to $a$ inside $S$ and to $b$ outside. The expected
+signed probability of $(h,a)$ on the new table equals the
+original signed probability of $h$ and $I_m\in S$ times
+$(1-1/m)^{m-1}/m$. Every earlier item on those paths must
+escape rewriting, and the final item must be rewritten. No
+new prefix can be created. The expected difference has magnitude
+at most $\eta$. This proves the second bound.
+
+To control the excess above $R_*$, classify items by their
+report and membership in $S$. Sum each distinct-prefix array
+in each coordinate over these at most $2m$ classes. This gives
+an array $B$ on class tuples, possibly with repeated classes.
+The preceding permutation bounds applied to the corresponding
+rectangles show that $B$ differs from its alternating part
+$A=(m!)^{-1}\sum_\pi\sgn(\pi) B^\pi$ in ordered mass by at
+most $C_m\eta$. The same holds for the mass of its boundary
+$\partial B$, meaning the sum over its final slot. Indeed for
+disjoint first $m-1$ sets their contraction with $\partial D$
+is the difference in the probability of prefix $h$ under the
+corresponding coloring. Independent bins again extend the bound
+to all rectangles, and there are at most $(2m)^{m-1}$ entries
+to add after aggregation.
+
+Put $G=\partial A$. Then $|G|_1\lesssim_m\eta$ and
+$\partial G=0$. For any fixed class $v$,
+\[
+    H(i_1,\ldots,i_m)=\sum_{j=1}^m(-1)^{m-j}\one\{i_j=v\}
+                         G(i_1,\ldots,\widehat i_j,\ldots,i_m)
+\]
+is alternating, has boundary $G$ and ordered mass at most
+$m|G|_1$. Thus $A-H$ is a cycle at distance $O_m(\eta)$
+from the class array. Its mass is at most $2+O_m(\eta)$.
+Substitute these cycles for all distinct rows, incurring
+error $O_m(\eta)$ in the chosen event. Repeated rows cost
+$O_m(\eta)$ as before. The argument of \eqref{eq:obj}
+combines the $m!$ rows into a single cycle of set mass at
+most $2+O_m(\eta)$. Embed each class back at one representative
+item. Scaling the set mass to at most two and applying
+Lemma~\ref{lem:projection} gives $R_x\le R_*+C_m\eta$
+on taking the best subset $S$.
+
+For the converse take a single distinct forced prefix.
+Use the normalized positive and negative parts of $D$
+on this row, each with multiplier $2/|D|_1$. They have
+the same marginal on the first $m-1$ items, so use this
+common draw and use identical final rules on all other prefixes.
+The proof of Lemma~\ref{lem:finite} gives matching.
+Before scaling, for each item $i$ independently give it
+symbol $h_j$ with probability $(1+f_j(i))/(2(m-1))$
+for $j<m$, assigning the rest to the missing symbol.
+Use last-item score $(1+f_m)/2$. Averaging the signed change
+over the colorings gives
+$D(f_1,\ldots,f_m)/(2^m(m-1)^{m-1})$, because each constant
+input vanishes. This proves the bound for $R$.
+
+On a word repeating an earlier symbol at the last step,
+average the tagged difference with its value after exchanging
+these equal positions. The result is zero or half a contraction
+in $\Gamma(D)$. For the missing symbol subtract all such terms
+from the total over final reports. This total vanishes for $s<m$.
+For $s=m$ it is $D(\ldots,M_z\one)$ with the earlier indicator
+inputs, which is bounded by $\Gamma(D)$ by subtracting the
+zero contraction with $M_z$ on the first slot and constant
+last input. Taking the tag dual separately for every word
+and restoring the multiplier proves \eqref{eq:inverse}.
+\end{proof}

@@ -1,0 +1,161 @@
+\section{How any recording design can fail}\label{sec:upper}
+
+The construction for small discrepancies uses multiplication
+on polynomial evaluations. To control the discrepancy after
+normalizing to probabilities, we will subsequently use a large
+subset on which every single tag test is concentrated.
+
+\subsection{A change nearly commuting with all tag tests}
+
+For bounded $d$ (bound depending only on $m$), use
+$R=R_*\ge2/(m+1)$ and $\eta\le1$.
+Otherwise take $p=\lfloor d/(16m^3)\rfloor\ge1$. Then
+$N_0=B(r,2p-2)\le n/(4m^3)$ since
+$B(r,j)/B(r,d-1)\le(j+1)/d$ for $0\le j<d$.
+
+Let $V_j$ be the space of evaluations at the $n$ tag vectors
+of polynomials of total degree at most $j$ in the first $r$
+coordinates, with $V_{-1}=0$. Put $P_j$ equal to the orthogonal
+projection onto $V_j\ominus V_{j-1}$ and
+\[
+                A=\sum_{j=0}^{p-1}(1-j/p)P_j .
+\]
+This self-adjoint contraction fixes the constant vector.
+Since $M_z$ is affine multiplication,
+$M_z V_j\subseteq V_{j+1}$. Self-adjointness gives a block
+tridiagonal matrix, treating $V_{p-1}^\perp$ as the last
+block. Neighboring weights of $A$ differ by $1/p$.
+Each off-diagonal band has norm at most one because its blocks
+have orthogonal sources and orthogonal images. Hence
+\begin{equation}\label{eq:comm}
+                 \|AM_z-M_zA\|_{\op}\le2/p .
+\end{equation}
+
+Choose $\sigma_j$ in succession for $1\le j\le m$ as vertices
+of the cube sections
+\[
+ [-1,1]^n\cap
+   \left(V_{2p-2}+\sum_{\ell<j}\diag(\sigma_\ell)V_{2p-2}\right)^\perp .
+\]
+At most $mN_0$ coordinates of each have absolute value less than
+one, since any more would permit a nonzero two-sided perturbation.
+For $v=\sigma_j$ or $v=\sigma_j\sigma_\ell$, $\ell<j$,
+we have
+\[
+                   A v=0,\qquad A\diag(v)A=0 .
+\]
+Indeed products of two vectors in the range of $A$ belong to
+$V_{2p-2}$. All vector products here are coordinatewise.
+
+Form the multilinear expression
+\begin{equation}\label{eq:mult}
+ H(f_1,\ldots,f_m)=
+ \left\langle\sigma_1 f_1,\,
+ A\diag(\sigma_2 f_2)A\cdots\diag(\sigma_{m-1} f_{m-1})
+                  A(\sigma_m f_m)\right\rangle
+\end{equation}
+with just one $A$ for $m=2$. Antisymmetrize by summing over
+the permutations of its inputs with signs to get $D$.
+Any constant input kills each term, so $D$ is a cycle.
+At inputs $f_j=\sigma_j$, every nonidentity permutation
+vanishes because some factors are mismatched.
+Replacing the factors $\sigma_j^2$ in the identity term with
+ones, from right to left, changes it by at most
+$m\sqrt{nmN_0}$. At each step the right-hand remainder is the
+constant one, while the left vector has norm at most $\sqrt n$.
+Thus $\snorm{D}\ge n/2$.
+
+To bound $\Gamma(D)$ move $M_z$ between two positions in each
+summand. It commutes with the diagonal factors. Moving past one
+$A$ costs at most $2n/p$ by \eqref{eq:comm} and the two endpoint
+norms. Hence $\Gamma(D)\le2m!(m-1)n/p$.
+Lemma~\ref{lem:events} gives the upper bound for $\mathcal V_*$.
+Normalizing the policy probabilities here could make $R$ small.
+
+\subsection{A common subset for all tag scores}
+
+Put $J=d\log(1+r/d)$ and $D_0=\log(1+r/k)$, so
+$J\asymp kD_0$. We show for sufficiently large $d$ depending
+on $m$ that a subset $S$ of $N\ge\max(2m,e^{J/4})$ items
+satisfies the following bound. For each $\|z\|_\infty\le1$ put
+$X_i=(K_i-\overline K_S)\cdot z$. Then for any weights
+$w_i\ge0$ of sum at most one with $\max_i w_i\le M/N$, $M\ge1$,
+\begin{equation}\label{eq:subset}
+          \sum_{i\in S}w_i X_i^2
+          \lesssim_m \min\{(k/d)^2,\delta^2\log(2M)\}.
+\end{equation}
+The subset is chosen before the score, while the weights
+may depend on it.
+
+Let $q=\lfloor(d-1)/(128m^2)\rfloor$. Group the points by
+the floors of their first $r$ coordinates multiplied by $q$.
+There are at most $B(r,q)$ groups, so the largest has size
+\[
+ N_1\ge n/B(r,q)>B(r,d-1)/B(r,q)
+    \ge\max\{d/(q+1),(1+r/(d-1))^{d-1-q}\}.
+\]
+In particular $N_1\ge(2m)^2$ and $\log N_1\ge J/2$.
+Within this group subtract the common lower endpoints
+of the first $r$ coordinates and divide the remainders by
+$c=\min(1,r/q)$. Add the last coordinate to make a probability
+vector $u_i$. Then $K_i-K_j=c(u_i-u_j)$.
+With reference $\nu=(1/(2r),\ldots,1/(2r),1/2)$,
+\[
+     \KL(u_i\Vert\nu)\le H_0=\log(2\max(1,r/q)).
+\]
+
+Maximize over nonempty subsets $S$ of this group
+\[
+          \KL(\overline u_S\Vert\nu)+\lambda\log|S|,
+              \qquad \lambda=2H_0/\log N_1 .
+\]
+Comparison to the full group gives $N=|S|\ge\sqrt{N_1}$.
+For any nonempty proper subset $T\subset S$ write $w=|T|/N$.
+Average the two optimality inequalities for $T$ and
+$S\setminus T$ with weights $w,1-w$. Entropy decomposition
+and nonnegativity give
+\[
+           w\KL(\overline u_T\Vert\overline u_S)
+                 \le\lambda[-w\log w-(1-w)\log(1-w)]
+                 \le\lambda w\log(e/w).
+\]
+Apply Pinsker to the positive and negative tail sets of $X_i$.
+Since $c\lesssim_m k/d$, $H_0\lesssim_m D_0$, we have
+$c^2\lambda\lesssim_m\delta^2$. The fraction of entries with
+$|X_i|>v$ is bounded by $2e\exp(-c_m v^2/\delta^2)$.
+Integrating this tail multiplied by $M$ and capped at one,
+and using $|X_i|\le2c$, proves \eqref{eq:subset}.
+
+\subsection{A fixed positive discrepancy}
+
+In the large-$d$ case partition $S$ into $2m$ sets with sizes
+differing by at most one. Implement the extremal matched pair
+of Lemma~\ref{lem:projection} on $2m$ abstract items, drawing an
+independent uniform representative from each set before querying.
+Given the representatives the report laws match on every table.
+Making every set monochromatic in the designated extremal table
+gives $R=R_*$.
+
+Replacing all tag laws by $\overline K_S$ gives exact matching
+of the joint record. On a fixed table, for any one word and any
+fixed tag test $z$, the change in expected word-restricted score
+for either policy is bounded by
+\[
+             \sum_{G}\frac1{|G|}\sum_{i\in G}|X_i|
+                       \lesssim_m \delta,
+\]
+where $G$ runs over the $2m$ sets. Indeed the chance that the
+marked item is $i$ is at most $1/|G|$ and $|G|\ge N/(4m)$.
+Apply \eqref{eq:subset} at uniform weights. Take the dual norm
+separately for each of the $m^m$ words. Thus $\eta\lesssim_m\delta$
+at the largest matched amplitude, proving the fixed positive
+upper bound. Bounded $d$ is covered by the trivial bound as before.
+
+If $\rho>R_*$ in the unrestricted question, fix an extremal
+table and event giving signed difference $R_*$. With weight
+$(\rho-R_*)/(1-R_*)$ mix the two policies with deterministic
+lists ending inside and outside this event, respectively.
+Convexity gives $R=\rho$ by the designated event, and
+$\eta\lesssim_m\delta+(\rho-R_*)$. Here $1-R_*$ is bounded
+away from zero in terms of $m$ whenever this case occurs.
+This proves the remaining fixed-amplitude assertion.

@@ -1,0 +1,253 @@
+\section{When there are slightly fewer count patterns than items}
+\label{sec:narrow}
+
+Assume $d_0\le T<d$, write $t=T$, $D=B(r,t)$,
+$q=n-D\in[1,m-1]$ and $H=t+\log D\asymp_m d+\log n$.
+Throughout this appendix constants in $e^{CH}$ can change
+from line to line and depend only on $m$.
+
+\paragraph{Unavoidable loss.}
+Take a unit $\ell_1$ vector in the nullspace of the full count
+matrix. Delete the $m-1$ coordinates of smallest magnitude,
+of combined mass at most $(m-1)/n$. Restore zero sum by adjusting
+one remaining coordinate. For $n>2(m-1)$,
+\[
+                \beta_T\le \frac{2(m-1)}{n-2(m-1)} .
+\]
+If $t\le c_m S$, \eqref{eq:upper} also gives exponential decay
+in $d$ since $t<d$. Otherwise $r\gtrsim_m d$, so
+$\log n\gtrsim_m d$ by $n>B(r,d-1)$ for large $d$.
+For bounded $n$ adjust constants using $\beta_T<1$ by compactness,
+since $n>D$ forces two items sharing a symbol, and the count
+consisting solely of that symbol occurs in both columns.
+
+\paragraph{Target of the construction.}
+We will obtain an inverse of norm at most $e^{CH}$ in
+$\ell_1$ on \emph{every} $D$-column submatrix for the same
+choice of points. A known support of size at most $N$ can then
+be padded to $D$. This proves the remaining direction of
+\eqref{eq:narrow} and supplies the inverse needed for replays.
+For $r=1$ use $n$ equally spaced points on the interval.
+The denominator of the $j$th Lagrange polynomial on any
+ordered $t+1$ of them has magnitude at least
+$(n-1)^{-t} j!(t-j)!$, counting from zero.
+After homogenization on the two-symbol simplex, the numerator
+is a product of linear forms with coefficients bounded by one.
+Summing the Bernstein coefficient bounds gives
+$(2(n-1))^t/t!\le e^{C_m t}$, since $n=t+1+q$.
+Suppose henceforth $r\ge2$.
+
+\subsection{A relative derivative estimate}
+
+Consider at most $e^{CH}$ polynomials in at most $e^{CH}$
+real variables with degree in each variable at most $e^{CH}$.
+Make the variables independent uniform on intervals of lengths
+between $e^{-CH}$ and $e^{CH}$. For each fixed positive integer $b$, with
+probability at least $9/10$ the polynomials simultaneously satisfy
+\begin{equation}\label{eq:deriv}
+       |\partial^\eta F|\le e^{C_b H}|F|
+                            \qquad (|\eta|\le b).
+\end{equation}
+Indeed condition on all but one variable. The logarithmic
+derivative of a nonzero polynomial is a sum of reciprocals
+of distances with sign to its complex roots. Exclude intervals
+of radius $e^{-K H}$ about their real parts, taking $K$
+sufficiently large. Identically zero sections are harmless.
+Apply this argument also to all derivatives of orders below $b$,
+with every next coordinate. There are only $e^{O_b(H)}$
+comparisons. Union bound, then multiply the estimates along
+each derivative sequence. This proves \eqref{eq:deriv}.
+
+In particular, when the total degree is at most $b$, if at a
+point of coordinate distances at most $e^{CH}$ from the
+sampling box the magnitude is at least $e^{-CH}$, the magnitude
+at the sampled point on the same good event is at least
+$e^{-C'_b H}$. Use Taylor's formula about the sampled point
+and \eqref{eq:deriv} to bound the value at the given point.
+
+\subsection{An interpolating grid and its additional columns}
+
+Use the affine coordinates
+\[
+ x_0=t-\sum_{j=1}^r x_j,\qquad
+ p_j=\frac{x_j+\tau_j}{t+\sum_i\tau_i},\qquad
+ \tau_0=1,\quad \tau_j=\min(1,t/r)\ (j>0).
+\]
+Put $\mathcal G=\{\alpha\in\mathbb Z_{\ge0}^{r+1}:
+\sum\alpha_i=t\}$. The polynomial vector
+$L_\alpha(x)=\prod_i\binom{x_i}{\alpha_i}$ for
+$\alpha\in\mathcal G$ gives the identity matrix on the grid
+$x=\alpha$. Converting a count probability column to $L(x)$
+has $\ell_1$ operator norm at most $e^{Ct}$.
+Indeed after homogenizing in $p$, each falling factor in
+coordinate $i$ is dominated coefficientwise in absolute value
+by $(t+\sum\tau_j)p_i+(\tau_i+h)\sum p_j$ at step $h$
+counting from zero. Sum the rising products over $\alpha$ as
+in Section~\ref{sec:design}. The coefficient bound in the
+multinomial basis is $\binom{2t+2\sum\tau_j-1}{t}\le e^{Ct}$.
+
+Take $q$ extra independent points with $x_i$ uniform on
+$[-\tau_i/2,-\tau_i/4]$ independently for $i\ge1$.
+These still correspond to probabilities. At every extra point
+and for every multi-index $c$ of size at most $t$,
+\[
+             e^{-CH}\le \left|\prod_i\binom{x_i}{c_i}\right|
+                         \le e^{CH}.
+\]
+The upper bound is from rising products, and the lower from
+$\binom{x_0}{c_0}\ge1$, $|\binom{-u}j|\ge u/j$ for $u>0$,
+$j\ge1$, $\prod_{c_i>0}c_i\le e^t$, and $t\log\max(1,r/t)\le\log D$.
+
+Write $E$ for the $D$ by $q$ matrix of these extra columns in
+the $L$ coordinates. We can choose the points so that every
+square minor of $E$ whose row indices have $\ell_1$ diameter
+at most $a=12q^2$ has magnitude at least $e^{-CH}$.
+For any $h$ such rows let $c$ be their coordinatewise minimum,
+so $t-|c|\le(h-1)a$. Factor $L_c$ from each column, using the
+same product definition at this smaller total. Each entry left is
+\[
+          L_\alpha/L_c=
+           \prod_i\left[\binom{x_i-c_i}{\alpha_i-c_i}\Big/\binom{\alpha_i}{c_i}\right].
+\]
+The remaining determinant has degree bounded in terms of $q$
+only. Assign its columns to the grid points of its own row
+indices. The absolute determinant there is at least $2^{-ht}$
+because the original submatrix is the identity and
+$L_c(\alpha)\le2^t$. The number of minors and the reciprocal
+interval lengths are at most $e^{CH}$. Apply the Taylor
+consequence of \eqref{eq:deriv} and fix a successful choice.
+
+\subsection{Nearby derivatives away from an arbitrary missing set}
+
+For $t<2q$ the whole grid has diameter at most $a$ and
+the preceding construction already suffices by eliminating
+the identity columns. Assume $t\ge2q$.
+Fix $h\le q$ missing rows $M\subset\mathcal G$, $h\ge1$.
+For each Euclidean unit vector $y$ of length $h$ let
+$f=y^\top L_M$. There exist $h$ points of $\mathcal G$
+outside $M$, with mutual diameter at most $a$, at each of which
+\begin{equation}\label{eq:jet}
+        |\partial^\eta f|\ge e^{-CH}
+             \qquad\text{for some }1\le|\eta|\le6q^2 .
+\end{equation}
+Use free coordinates $x_1,\ldots,x_r$ for differentiation.
+
+First, at any grid point the sum of absolute Taylor coefficients
+of all $L_\alpha$ is at most
+$\binom{2t+2r-1}{t}\le e^{CH}$.
+For a perturbation vector $v$ in the free coordinates with
+absolute coefficient radii one, each affine coordinate has
+constant part $\alpha_i$ and linear coefficient norm one
+except $x_0$, where it is $r$. Dominate falling products by
+rising ones starting at these sums of absolute coefficients
+and use the convolution above. The last bound follows from
+$\binom bt\le(eb/t)^t$ and $D\ge(1+r/t)^t$.
+Order the nonzero $|y_i|$ from largest to smallest and truncate
+at the first adjacent ratio (next over current) below
+$e^{-K H}$. The smallest retained magnitude $u$ is at least
+$e^{-q K H}/\sqrt q$, and omitted coefficients are at most
+$u e^{-K H}$. We prove \eqref{eq:jet} for the retained terms
+with lower bound $u e^{-C_0 H}$, $C_0$ independent of $K$.
+Taking $K$ large absorbs the omitted terms by the Taylor bound.
+
+If some retained index has an entry at least $3q$, select two
+coordinates including that entry. Among the retained indices
+take one maximizing the total $b$ on these two coordinates.
+Fix the exterior coordinates at its values. Every surviving
+term must have each exterior index at most the fixed value,
+hence equal by maximality of $b$. On this line the retained
+polynomial $g(w)$ has degree at most $b$, and on
+$0,\ldots,b$ is nonzero at a set $U$ of at most $q$ points.
+Factor it as
+\[
+     g(w)=R(w)V(w),\qquad
+     R(w)=\frac1{b!}\prod_{j\in\{0,\ldots,b\}\setminus U}(w-j).
+\]
+Then $\deg V\le|U|-1$ and $|V(j)|\ge u$ for some $j\in U$,
+since $|R(j)|\le1$. Among $0,\ldots,3q-1$ at least $2q$
+points remain after removing the points of $M$.
+There $|R'(l)|\ge2^{-b}(1+b)^{-q}$ by multiplying the
+integer spacings. Fewer than $|U|$ of those points have
+$|V(l)|<u/(2q(1+b)^q)$, by interpolating back to $j$.
+The remaining points thus have large enough derivative $g'(l)$.
+The line derivative is one free-coordinate derivative up to
+sign, or the difference of two. The selected points on that line
+have diameter at most $6q$.
+
+Otherwise every retained entry is less than $3q$.
+Choose a retained index $\alpha$ and at most $2q$ coordinates
+with combined mass at least $2q$, using at least two coordinates.
+Hold all others fixed at $\alpha$. The surviving terms on this
+section have degree at most $6q^2$, since the individual exponents
+on these coordinates are below $3q$. There are at least $2q+1$
+grid points in the section, of diameter at most $12q^2$.
+Choose any $h$ outside $M$. At each, the value is zero.
+The Taylor expansion back to $\alpha$, where its magnitude is at
+least $u$, gives a nonconstant derivative of magnitude
+at least $c_q u$ in these coordinates. Section directions are
+free directions or differences thereof, proving \eqref{eq:jet}.
+
+\subsection{All deleted-column minors}
+
+Perturb each grid point independently in the free coordinates
+on $[-\delta,\delta]^r$ with $\delta=e^{-K_1H}$. Write $W$
+for the perturbed square grid matrix in the $L$ coordinates,
+$\widetilde L=W^{-1}L$ and $\widetilde E=W^{-1}E$.
+Take $K_1$ sufficiently large in terms of previous constants.
+All resulting probabilities remain positive, and $W$ and
+$W^{-1}$ differ from the identity in maximum column sum by at
+most $e^{CH}\delta$ by the Taylor bounds. Those same bounds,
+with $K_1$ chosen after \eqref{eq:jet}, preserve both the
+nearby minor bound for $\widetilde E$ and \eqref{eq:jet}
+for $\widetilde L$ at the corresponding perturbed points,
+uniformly in the unit vector $y$. Here the change in any
+bounded-order derivative is $O(e^{CH}\delta)$ by Taylor
+expansion and multiplication by $W^{-1}$.
+
+For row and extra-column sets $M,J$ of size $h$ define
+$B=\widetilde E_{M,J}$ and let $G_{M,J}$ be the determinant
+of $W$ with columns $M$ replaced by $E_J$. It is a nonzero
+polynomial in the perturbations. Indeed $E_J$ has independent
+columns by the nearby minor bound, and the movable grid
+evaluations in each open box span the whole space by polynomial
+independence. Here $h$ nearby grid indices exist, for example
+on a line of length $t\ge2q$. Almost surely all determinants
+are nonzero. Require \eqref{eq:deriv} through order $6q^2$
+for these determinants simultaneously. This is possible
+\emph{after} fixing $K_1$, since the new constant can depend
+on it.
+
+By induction on $h$ we show $\|B^{-1}\|_{\op}\le e^{CH}$ for
+every such minor. At $h>1$ any $(h-1)$-submatrix already
+bounds the second-smallest singular value below by $e^{-CH}$
+by singular-value interlacing. Write
+\[
+   B^{-1}=\sigma^{-1}v y^\top+R,\qquad
+      \sigma=\sigma_{\min}(B),\quad \|R\|_{\op}\le e^{CH},
+\]
+with unit singular vectors, taking $R=0$ for $h=1$.
+Use $y$ in \eqref{eq:jet}. The nearby minor bound and
+entry bounds give a point $\beta$ in the resulting patch with
+$|\widetilde E_{\beta,J}v|\ge e^{-CH}$. At this point choose
+the promised derivative $z=\partial^\eta\widetilde L(x_\beta)$,
+differentiating the polynomial with $W^{-1}$ frozen.
+Thus $|y^\top z_M|\ge e^{-CH}$.
+Differentiating the single column at $\beta$ in the determinant,
+\[
+     \frac{\partial^\eta_\beta G_{M,J}}{G_{M,J}}
+          = z_\beta-\widetilde E_{\beta,J}B^{-1}z_M .
+\]
+Indeed after multiplying on the left by the current $W^{-1}$
+the other original columns are coordinate vectors. The
+coefficients on the extra columns solving for the changed column
+are $B^{-1}z_M$. The left side is bounded by \eqref{eq:deriv},
+while the $R$ term and $z_\beta$ are bounded by $e^{CH}$.
+It follows that $\sigma^{-1}e^{-CH}\le e^{C'H}$. The induction
+has bounded length since $q\le m-1$.
+
+Any $D$ chosen columns can now be inverted by applying the
+count-to-polynomial transform, multiplying by $W^{-1}$,
+and eliminating coordinate columns. Only an $h\le q$ matrix
+of the type just considered remains. There are at most
+$e^H$ rows, so all norm conversions and products above cost
+at most $e^{C_m H}$ in total. This proves \eqref{eq:narrow}.

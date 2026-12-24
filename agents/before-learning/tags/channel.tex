@@ -1,0 +1,141 @@
+\section{The observation channel and results}\label{sec:channel}
+
+Throughout we require the two policies to match reports on
+\emph{every} table. Given their last choice $i$, a device makes
+$T\ge0$ independent draws from a probability vector $p_i$ on
+$r+1$ symbols, $r\ge1$. The collection $p=(p_i)_{i\le n}$
+is chosen before the policies and the table, and is the same
+on both sides. The auditor sees $W$ and all $T$ tags.
+Conditional on their count vector, the order is uniformly random
+under both laws. We may work with the multinomial matrix $P$ with
+entries
+\[
+     P_{s i}=P_{p_i,T}(s)=\binom Ts \prod_{j=0}^r p_{i,j}^{s_j},
+                \qquad s\in\mathbb Z_{\ge0}^{r+1},\
+                       \sum_j s_j=T.
+\]
+Put $N=n-m+1$. For this channel let $\beta_T(p)$ be the infimum
+over tables and report-matched policy pairs with $R_x>0$ of
+the record TV divided by $R_x$ on the same table. Define
+$\beta_T=\max_p\beta_T(p)$.
+All logarithms are natural. Subscript $m$ on order notation
+permits dependence only on the fixed report alphabet size.
+Write
+\[
+ B(r,j)=\binom{r+j}j,\quad
+ d(v,r)=\min\{j:B(r,j)\ge v\},\quad
+ d_0=d(N,r),\quad d=d(n,r).
+\]
+The critical scale will be
+\[
+                            S=d^2/\min(d,r).
+\]
+
+\begin{lemma}[Reduction to signed mixtures]\label{lem:mix}
+For every design,
+\begin{equation}\label{eq:ratio}
+   \beta_T(p)=\min_{\substack{\|\gamma\|_1=1,\ \one^\top\gamma=0\\
+                              |\supp\gamma|\le N}}\|P\gamma\|_1 .
+\end{equation}
+The minimum can be attained with $R_x=2/(m+1)$.
+Moreover $\beta_T>0$ exactly when $T\ge d_0$.
+\end{lemma}
+
+\begin{proof}
+Project to the final report and count vector.
+For every realized report class $C_a$ this contributes
+$\|P_{C_a} q_{C_a}\|_1/2$ to the projected TV, where the
+subscript selects columns or coordinates. Each class balances
+and, when the discrepancy is nonzero, has size at most $N$
+by Lemma~\ref{lem:projection}. Conversely take a minimizing
+direction, put its support inside one class of size $N$, and
+give the remaining $m-1$ items the other symbols.
+The vector $q=4\gamma/(m+1)$ satisfies \eqref{eq:range}.
+In the realization of Lemma~\ref{lem:finite} the signed
+last-item vector on each distinct prefix is $q/m!$, and
+the other rows have zero difference. Keeping the prefix
+thus preserves exactly the projected TV.
+
+The minimum on the right of \eqref{eq:ratio} is continuous
+in the design by compactness, hence the maximum exists.
+The $B(r,T)$ count probabilities are a polynomial basis
+on the simplex. Homogeneous monomials of total degree $T$
+are independent there by scaling to the positive cone.
+If $B(r,T)<N$, every $N$ columns have a dependence, necessarily
+of sum zero. Otherwise any specified $N$ columns have full
+rank on a dense open set of designs. Indeed one can choose
+points successively by independence of the basis functions,
+and a nonzero minor is polynomial. Intersect the finitely
+many full-rank sets. This is the familiar degree count
+for repeated rows \cite{allman}.
+\end{proof}
+
+\begin{theorem}[Stability]\label{th:stability}
+The first $T$ giving $\beta_T\ge1/2$ is of order $S$.
+There are constants $C,c_m,c'_m>0$ with
+\begin{align}
+       \beta_T &\ge\exp(-C d^2/T)
+                                 &&(d\le T\le S),\label{eq:lower}\\
+       \beta_T &\le\exp(-c'_m d^2/T)
+                                 &&(d_0\le T\le c_m S),\label{eq:upper}\\
+       \beta_T &\ge 1/2           &&(T\ge C S).\label{eq:stable}
+\end{align}
+In the possibly empty interval $d_0\le T<d$,
+\begin{equation}\label{eq:narrow}
+                       -\log\beta_T\asymp_m d+\log n .
+\end{equation}
+\end{theorem}
+
+At one output bit the first nonzero guarantee takes $N-1$
+draws, while a constant guarantee takes order $n^2$. With
+order $\log n$ possible symbols both counts have order $\log n$.
+There is still a distinction between algebraic identifiability
+and a well-conditioned inverse. For example if there are $n-1$
+symbols the onset can be a single tag with worst-case gain
+of order $1/n$. Appendix~\ref{sec:narrow} treats the small
+difference between $N$ and $n$.
+
+\paragraph{Independent policy runs.}
+Each run now resets all private randomness. The table and recording
+design are known. Given the reference distribution $\mu_0$ of
+the last choice at that table, an auditor gets independent records
+of the second policy, with last-choice law $\mu$. Consider
+testing $\mu=\mu_0$ against $\TV(\mu,\mu_0)\ge\eps$, or estimating
+$\mu$ to TV error $\eps$. Take error probability at most $1/3$.
+The worst case includes the reference, with no support information
+beyond the known table and $\mu_0$. Denote the optimal numbers
+of runs by $B_{\rm test}, B_{\rm est}$, respectively, minimizing
+over designs before the table and pair are selected.
+
+\begin{theorem}[Replays]\label{th:runs}
+Let $0<\eps\le c_m$ be sufficiently small. Below $d_0$ neither
+task admits a finite guarantee. In the following ranges the
+entries give bounds on the indicated scales.
+Write $v=d^2/T$.
+\begin{center}
+\begin{tabular}{@{}lll@{}}
+\toprule
+Readings per run & $B_{\rm test}\eps^2$ & $B_{\rm est}\eps^2$\\
+\midrule
+$d_0\le T<d$ &
+$\sqrt n \exp(\Theta_m(d+\log n))$ &
+$\exp(\Theta_m(d+\log n))$\\
+$d\le T\le c_m S$ &
+$\sqrt n \exp(\Theta_m(v))$ &
+$n\exp(\Theta_m(v))$\\
+$T\ge C S$ & $\sqrt n$ & $n$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The constants in the exponents can differ between upper and lower
+bounds. For example each entry of the second row, divided by
+$\sqrt n$ for testing or $n$ for estimation, lies between
+$c_m e^{a_m v}$ and $C_m e^{A_m v}$ for positive constants.
+The first estimation row does not assert
+another polynomial factor beyond $n$ when $d$ is bounded.
+\end{theorem}
+
+The ranges may be empty. We make no matching assertion at all
+constant multiples of $S$ in the transition. The same table is
+queried in each independent run. Observations from new people
+would generally have a different law.

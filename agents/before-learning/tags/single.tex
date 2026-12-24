@@ -1,0 +1,89 @@
+\section{One draw with almost as many names as items}
+\label{sec:single}
+
+The number of report classes changes what one can infer when
+the count matrix has just a few columns more than rows.
+The following special case sharpens the exponent notation.
+
+\begin{proposition}\label{prop:single}
+For $T=1$ let $q=n-(r+1)$ be either one or two and suppose
+$q\le m-1$. For sufficiently small $0<\eps\le c_m$,
+\[
+        \beta_1\asymp_m n^{-q},\qquad
+        B_{\rm test}\asymp_m B_{\rm est}
+                       \asymp_m n^{2q-1}/\eps^2 .
+\]
+\end{proposition}
+\begin{proof}
+Set $D=r+1$. Use the $D$ vertices of the probability simplex
+and the uniform column $u$. For $q=2$ also use the column
+\[
+               v_j=\frac1{2D}+\frac{j}{D(D+1)},\qquad 1\le j\le D .
+\]
+Each report class has size at most $N\le D$ when all reports
+occur. If it contains $e$ of the extra columns it misses at least
+$e$ vertices. Use $e$ of the missing symbols to recover
+the extra masses. One coefficient is at least $1/(2D)$,
+and the two-by-two determinant at rows $j,l$ has absolute
+value $|j-l|/(D^2(D+1))$ when both extra columns are present.
+Thus the inverse has maximum column sum in absolute values
+$O(D^e)$. Subtract the recovered contributions to obtain
+the other masses. This gives the lower bound on $\beta_1$.
+
+For statistical recovery use the joint frequencies of the
+last report and tag. Each of the missing symbols within a
+class has joint probability at most $3/(2D)$. Its empirical
+frequency therefore has expected absolute error $O(1/\sqrt{DB})$.
+The sum of expected errors in the recovered extra masses is
+$O_m(D^{q-1/2}/\sqrt B)$. The original frequencies add at
+most $O_m(\sqrt{D/B})$ and subtracting the extra contributions
+costs at most their total error again. Projection onto the
+simplex in $\ell_1$ costs a factor at most two. This proves
+both upper bounds by Markov, taking a small constant fraction of
+the requested accuracy for testing.
+
+The case $q=1$ follows in the reverse direction from the
+proof before full rank and $\beta_T\lesssim_m1/n$ in
+Appendix~\ref{sec:narrow}. For $q=2$ choose $f,g\in\ker P$
+of $\ell_1$ norm one with $\langle g,\sgn f\rangle=0$.
+For $a^2+b^2=1$ we have
+\[
+        1/\sqrt5\le\|af+bg\|_1\le\sqrt2
+\]
+since the norm dominates $|a|$ and $|b|-|a|$. At least half
+of the vectors $(f_i,g_i)$ have length at most $4/n$.
+Among them choose $m-1$ indices $J$ with directions in an
+arc of length $O_m(1/n)$ by pigeonholing on the circle.
+Zero vectors may be given any direction. Here we take $n$
+sufficiently large in terms of $m$.
+
+Let $y,h$ be the coordinate vectors along the center and
+normal of this arc. Both belong to the kernel, $y_J\ge0$
+and $|h_J|\lesssim_m y_J/n$ entrywise. For $C=J^c$,
+$A=P_J y_J$, $s=\one^\top h_C$, we have
+\[
+ P_C |y_C|\ge A,\qquad |P_C h_C|\lesssim_m A/n,\qquad
+ \|A\|_1=O_m(1/n),\quad |s|=O_m(1/n^2).
+\]
+Normalize $|h_C|+|y_C|$ to a probability $\pi$ and put
+$w=h_C-s\pi$, $b=P_C\pi$. Then $\one^\top w=0$,
+$\|w\|_1\gtrsim1$, $|w|\le4\pi$ and $b\gtrsim A$.
+Consequently $\|P_C w\|_1=O_m(1/n^2)$. Also for
+$0<\theta\le1/4$,
+\[
+ \chi^2(P_C(\pi+\theta w)\Vert b)
+ \lesssim_m \theta^2\left(n^{-2}
+               \sum_{j:b_j>0}A_j^2/b_j+s^2\right)
+       \lesssim_m\theta^2/n^3 .
+\]
+The two-mixture construction with $\theta=C_m\eps$ therefore
+gives both lower bounds by the product second moment.
+For the finitely many smaller $n$, adjust constants and use
+two probabilities on a pair of items, with parameters
+$1/2$ and $1/2+C_m\eps$ even if identities are observed.
+\end{proof}
+
+Thus a worst TV contraction factor cannot simply be squared
+and applied to the original sample complexity. The statistical
+price reflects the probabilities of the outputs needed for
+inversion.

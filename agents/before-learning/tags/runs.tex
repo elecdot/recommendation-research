@@ -1,0 +1,185 @@
+\section{Independent replays with a known reference}\label{sec:runs}
+
+\subsection{Realizing observation channels with policies}
+
+Put $\lambda=2/(m+1)$. Fix a report class $C$ of size $N$
+with report zero and $m-1$ anchors with the other reports.
+For any two distributions $\pi,\pi'$ on $C$ one can design
+a report-matched policy pair having the following records on
+this table.
+With probability $\lambda$ the last report is zero, its identity
+has law $\pi$ or $\pi'$ and the report prefix is uniform over
+the $m!$ distinct-symbol prefixes independently of this choice.
+The tag counts are drawn from the relevant column of $P_C$.
+The remaining branch is common and independent of the two
+distributions. In particular the identity TV is
+$\lambda\TV(\pi,\pi')$, and samples from $P_C\pi,P_C\pi'$
+suffice to simulate the entire records, respectively.
+
+Here are explicit policies. Draw an ordered pair $(i,j)$
+from any coupling of $\pi,\pi'$. Each policy can draw this
+pair privately. On the anchors and the two distinct items
+$i,j$, use a uniform ordered list of length $m$ as a baseline.
+Let $c_{ij}$ be the oriented boundary moving one unit from
+$j$ to $i$ in Lemma~\ref{lem:projection}, appending $j,i$
+after the anchors. For each list $a$ on these items and each
+forced prefix $h$ use masses
+\begin{equation}\label{eq:implement}
+               \frac{1\pm\epsilon_h c_{ij}(a)}{(m+1)m!} .
+\end{equation}
+The two policies match the baseline on every possible table
+by the zero sums and alternation. At the designated table,
+each distinct prefix with final zero has exactly two lists,
+one ending in $i$ and one in $j$. The signs keep only $i$
+in the first policy and only $j$ in the second. This also
+follows by the equal contribution of each distinct prefix in
+Lemma~\ref{lem:finite}. With final report different from zero,
+the word fixes the terminal anchor, and all those word
+probabilities are independent of the pair. If $i=j$ use another
+item of $C$ as auxiliary and use the same policy selecting
+$i$ on the zero branch on both sides.
+
+\paragraph{A common reference policy.}
+For the main lower bounds even the entire reference policy can
+be kept fixed. Choose an ordered distinct pair uniformly from
+$C$ and use the unaltered baseline. For $z\in[-1,1]^N$ with
+$\one^\top z=0$ and $0\le\theta\le1/2$, use the plus sign
+in \eqref{eq:implement} multiplied on the perturbation by
+$2\theta(N-1) z_i/N$. This is feasible, report matched and
+gives the conditional last identity
+\[
+                        \pi_z=(\one+\theta z)/N .
+\]
+Indeed the conditional adjustment on any of the contributing
+words before averaging the pair is
+$\theta(N-1)z_i(e_i-e_j)/N$, and
+$\E[z_i(e_i-e_j)]=z/(N-1)$.
+This common-baseline statement is stronger than realizing
+one signed contrast at a time. It is an existence construction,
+without a performance assertion for a particular baseline
+specified by a platform.
+
+\subsection{Sufficient replays}
+
+If a symbol is absent, return the known reference or accept
+since $R_x=0$. Otherwise use the last report to identify the
+class. On that class apply a left inverse as in
+\eqref{eq:left} or Appendix~\ref{sec:narrow}, padding with
+zeros outside the class. Thus from one observation we can
+produce a signed vector $Y$ with
+$\E Y=\mu$ and $\|Y\|_1\le L$. Project the mean of $B$ such
+vectors onto the probability simplex in Euclidean norm.
+The mean square Euclidean error is at most $L^2/B$, so
+$O(nL^2/\eps^2)$ runs suffice by Cauchy--Schwarz and Markov.
+
+To test equality, instead randomly output
+$(i,\sgn Y_i)$ with probability $|Y_i|/L$ for each $i$,
+and a blank for the remaining probability.
+The resulting distribution on $2n+1$ symbols is known under
+$\mu_0$ because each conditional column and the item's report
+are known. For each $i$ the difference of the positive and
+negative probabilities is $\mu_i/L$. Thus TV is at least
+$\TV(\mu,\mu_0)/L$ on this new alphabet. A known-distribution
+test \cite{dgpp} takes $O(\sqrt n L^2/\eps^2)$ samples.
+Testing equality of the original complete records directly
+could give false positives when the identities at the last
+position have the same law but histories differ.
+
+\subsection{Necessary replays in the full-rank ranges}
+
+Apply the common-reference construction. By
+Lemma~\ref{lem:spectral} there is a subspace $V\subset\one^\perp$
+of dimension at least $N/4$ with orthogonal projection $\Pi$
+satisfying $\|\Pi G\Pi\|_{\op}\le N\kappa$, with
+$\kappa=\exp(-a'_m d^2/T)$ in its specified range.
+For arbitrary $T$ the full zero-sum subspace works with
+$\kappa=1$. We use two arguments on $K=V\cap[-1,1]^N$.
+
+\paragraph{Estimation.}
+The volume of $K$ in $V$ is at least $e^{-CN}$.
+Indeed the projection of the cube onto $V^\perp$ has volume at
+most $e^{CN}$ by the radius-$\sqrt N$ ball bound and Stirling.
+One parallel section therefore has volume at least $e^{-C'N}$.
+Translating a point of that section to zero and halving puts it
+in $K$. The same ball bound in dimension $\dim V\ge N/4$
+permits a packing of $K$ by $e^{4N}$ points of pairwise
+Euclidean separation $c\sqrt N$, for small absolute $c$,
+by comparing to the volume of the balls of a maximal packing.
+Their $\ell_1$ distances are at least $c^2 N/2$ since every
+coordinate difference is at most two.
+
+The divergence of $P_C\pi_z$ from $b=P_C\one/N$ is bounded by
+its chi-square divergence $\theta^2 z^\top Gz/N^2\le\kappa\theta^2$.
+Set $\theta=C_m\eps\le1/2$ giving pairwise separation above
+$2\eps$ in the unconditional identity distributions.
+Under the uniform packing prior, Fano's inequality and the
+simulation imply $B\gtrsim_m N/(\kappa\eps^2)$.
+
+\paragraph{Testing.}
+Let $Z$ be a standard Gaussian on $V$ conditioned on $K$.
+The original probability of $K$ is at least $e^{-C N}$
+by its volume and the minimum density there. Hence
+$\Pr(\|Z\|_2<c\sqrt N)\le0.01$ for small enough $c$
+by comparison with the ball volume.
+Outside this event $\|Z\|_1\ge\|Z\|_2^2\ge c^2 N$.
+Also for $w\in V$,
+\[
+             \E\exp(w^\top Z)\le\exp(\|w\|_2^2/2).
+\]
+Completing the square reduces this to the Gaussian mass
+of a translate of $K$ being no larger than at zero.
+For each density superlevel ball, intersect its two translates
+by $\pm w$ with $K$. The intersections have equal volume
+and their Minkowski average is contained in the unshifted
+intersection. Apply Brunn--Minkowski and integrate over levels.
+
+For $Z'$ an independent copy of $Z$, the second moment of
+the alternative mixture likelihood against $b^{\otimes B}$ is
+\[
+ \begin{aligned}
+ \E\left(1+\frac{\theta^2}{N^2}Z^\top G Z'\right)^B
+ &\le \E\exp\left(\frac{B\theta^2}{N^2}Z^\top\Pi G\Pi Z'\right)\\
+ &\le \exp\left(\frac{B^2\theta^4\kappa^2}{2N}\right).
+ \end{aligned}
+\]
+Condition on $Z'$ and use its squared length at most $N$.
+Pick $\theta=C_m\eps$ so that at least $99\%$ of the prior
+has identity TV at least $\eps$ from the reference.
+Do not condition again on this event. If
+$B\le c_m\sqrt N/(\kappa\eps^2)$, the mixture TV is below
+$1/4$ for small enough $c_m$ by Cauchy--Schwarz.
+The required difference in rejection probabilities is at least
+$0.99(2/3)-1/3>1/4$, a contradiction.
+
+\paragraph{Before full rank.}
+For $T<d_0$ use Lemma~\ref{lem:mix} to obtain an invisible
+change of identity of TV $\lambda$. Alternatively match
+the baseline to itself. These data cannot distinguish the
+two cases at $\eps<\lambda/2$.
+For $d_0\le T<d$ take a minimizing mixture direction and let
+$P_+,P_-$ denote its two record laws at identity TV $\lambda$.
+Use their equal mixture as the reference policy, and mix with
+weights $(1+\theta)/2,(1-\theta)/2$ for the second policy.
+Their record chi-square divergence is at most
+\[
+       \frac{\theta^2}2\sum_y
+           \frac{(P_+(y)-P_-(y))^2}{P_+(y)+P_-(y)}
+                \le\theta^2\lambda\beta_T(p),
+\]
+with zero terms omitted. Taking $\theta=C_m\eps\le1$
+gives identity separation exceeding $2\eps$.
+Both tasks therefore require at least $c_m/(\eps^2\beta_T)$
+runs by the product second moment. In this range
+$\beta_T\lesssim_m 1/n$ by Appendix~\ref{sec:narrow}.
+Take the geometric mean of this $n$ factor and the exponential
+factor in \eqref{eq:narrow} for the first testing row.
+These arguments prove Theorem~\ref{th:runs} since $N\ge n/m$.
+
+If only two black boxes are available, with the same upper
+limit $B$ on runs of each, at $T\ge C S$ the corresponding
+closeness testing rate is
+$\Theta_m(n^{2/3}/\eps^{4/3}+\sqrt n/\eps^2)$ per arm.
+Apply the two-sample theorem \cite{chan} on the randomized
+output alphabet above. For the reverse bound simulate the two
+records from arbitrary $N$-point distributions via
+\eqref{eq:implement}. This claim concerns equal budgets only.

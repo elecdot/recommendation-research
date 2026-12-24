@@ -1,0 +1,96 @@
+\section{Comparing full forced lists}\label{sec:lists}
+
+We prove Theorem~\ref{th:mass}. Let $a$ be the dimension
+parameter in Section~\ref{sec:grid}.
+
+\paragraph{A guarantee on every distinct prefix.}
+For $D=D_h$ and $b=2,\ldots,m$, view
+$D(M_z^{(1)}-M_z^{(b)})$ as an $(m+1)$-linear form including
+the input $z$. Lemma~\ref{lem:events} and the mixed Littlewood
+inequality \cite{littlewood} give
+\[
+ \sum_{i_1}\left(\sum_{i_2,\ldots,i_m}
+ D(i)^2\|K_{i_1}-K_{i_b}\|_2^2\right)^{1/2}\lesssim_m\eta .
+\]
+Indeed take independent sign vectors on the other $m$ inputs,
+then optimize the first input by row signs. For each row the
+second moment is its squared Euclidean coefficient norm. The
+fourth moment is at most $3^m$ times the squared second moment,
+by conditioning on one block at a time, expanding the fourth
+power and applying Cauchy--Schwarz. Interpolation proves the
+inequality. Treating the tag as one more input avoids any factor
+growing with its alphabet.
+
+Sum over $b$ to control the corresponding quantity with the
+difference replaced by $u_i=\max_{b\ge2}\|K_{i_1}-K_{i_b}\|_2$.
+On each first-coordinate row, Cauchy--Schwarz gives
+\[
+ |D|_1\lesssim_m\eta\max_{i_1}
+ \left(\sum_{i_2,\ldots,i_m\ {\rm completing\ a\ distinct\ list}}
+                           u_i^{-2}\right)^{1/2}.
+\]
+For the design of Section~\ref{sec:grid}, group distances in
+dyadic shells down to $1/(32d)$. The sum within parentheses
+is bounded by
+\[
+          C_m n^{m-1}\sum_{j=0}^{\lceil\log_2(32d)\rceil}
+                         2^{(2-a(m-1))j}.
+\]
+Indeed for a shell of outer radius $u$ there are at most
+$(C_m n u^a)^{m-1}$ possible completions. If $a(m-1)>2$
+the series is bounded. In the remaining cases $a=r\le2$
+and $d\asymp_m n^{1/r}$, giving the stated powers and the
+logarithmic correction in the two critical cases.
+
+\paragraph{A counterexample for every design.}
+First suppose $r(m-1)\le2$, so $r\le2$, and $n\ge4m$.
+Partition the unit cube of the first $r$ coordinates dyadically
+down to depth $J=\lfloor\log_2(n/(4m))/r\rfloor$, assigning
+boundary points consistently. For every $m$-set $F$ find
+the deepest cube containing it and at least $2m$ items.
+Write $j_F$ for its depth and put $w_F=4^{j_F}$.
+At level $j$ the cubes containing fewer than $2m$ items
+account for less than $n/2$ items. In the remaining at most
+$2^{jr}$ cubes, convexity and $\binom um\gtrsim_m u^m$
+for $u\ge2m$ give at least $c_m n^m2^{-jr(m-1)}$ sets
+contained in one such cube. Since $\sum_{j\le j_F}4^j\le
+(4/3)w_F$, we obtain
+\[
+          W_0=\sum_F w_F\gtrsim_m
+                      n^m\sum_{j=0}^J 2^{(2-r(m-1))j}.
+\]
+
+Mark each item independently active or an anchor with probability
+one half each. Keep $F$ when all its members are active and
+its chosen cube contains an anchor. Its retention probability
+is at least $2^{-m}(1-2^{-m})$, so some marking keeps a
+constant fraction of the weight. To each retained $F$ append
+one anchor from its cube. Take the oriented boundary of this
+list of $m+1$ items as in Lemma~\ref{lem:projection}. Sum
+the boundaries with independent random signs and weights
+$w_F$ to form a cycle $D$. Each boundary's unique all-active
+face is its own $F$, so $|D|_1\gtrsim_m W_0$ regardless
+of cancellations.
+
+Fix the two positions of a tag difference and sign vectors
+in all input slots including the tag score. The contribution
+of one boundary has magnitude at most $C_m w_F 2^{-j_F}$,
+since tag laws within the cube have $\ell_1$ distance at most
+$2r2^{-j_F}$. The sum of squared bounds is $O_m(W_0)$.
+An independent-sign tail and union bound over at most
+$m^2 2^{mn+r+1}$ tests give a realization with
+$\Gamma(D)\lesssim_m\sqrt{nW_0}$. These tests suffice by
+multilinearity. By \eqref{eq:inverse} there are matched policies
+with $L=2$ and $\eta/L\lesssim_m\sqrt{n/W_0}$, as needed.
+For smaller $n$ absorb the finite range with one simplex boundary.
+
+Finally if $r(m-1)>2$, first use the complete identity as the
+tag. Use only depth zero in the same construction with all
+weights one. There are now at most $m^2 2^{mn+n}$ tests,
+the tag distance is at most two and $W_0=\binom nm$.
+This gives $\eta/L\lesssim_m n^{-(m-1)/2}$.
+An arbitrary tag is a common randomized postprocessing of
+the identity and cannot increase TV. For $n<2m$ a single
+simplex boundary again suffices, with constants depending on $m$. This proves the remaining
+case with constants independent of the tag dimension.
+\hfill$\square$

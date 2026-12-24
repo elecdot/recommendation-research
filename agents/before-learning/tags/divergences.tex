@@ -1,0 +1,105 @@
+\section{A different requirement for relative entropy}\label{sec:f}
+
+Consider a convex, finite, nonzero function $f$ on $(0,\infty)$
+with $f(1)=f'(1)=0$. Use
+$D_f(\mu\Vert\mu')=\sum_i\mu'_i f(\mu_i/\mu'_i)$
+with the lower semicontinuous perspective extension at zero.
+In the preceding same-table comparison, replace TV in both
+numerator and denominator by this divergence and require a finite
+strictly positive denominator. This includes relative entropy,
+squared Hellinger and Pearson chi-square. The TV generator is
+not differentiable at one.
+
+\begin{theorem}[Exclusive outputs]\label{th:unique}
+For any design the infimum of this ratio over report-matched
+pairs on the same table equals
+\begin{equation}\label{eq:private}
+ \min_{\substack{|C|=N\\i\in C}}
+ \Pr_{p_i}\{U\not\subseteq A_j\text{ for every }j\in C\setminus\{i\}\},
+\end{equation}
+where $A_j=\supp p_j$ and $U$ is the set of symbols observed
+in the $T$ readings. A strictly positive guarantee is possible
+at some finite $T$ if and only if
+$n\le\binom{r+1}{\lfloor(r+1)/2\rfloor}$.
+\end{theorem}
+
+\begin{proof}
+Project the record to the final report and tag counts, using
+data processing. Both policies have the same total probability
+in each report class. Thus the projected divergence is a common
+weighted sum of within-class divergences, as is the identity
+divergence. Each class can be extended to $N$ items. Outputs
+possible from just one item in that extended class contribute
+its exact input term times their conditional probability.
+Other terms are nonnegative. This proves the lower bound.
+
+Conversely choose $C,i$ attaining the minimum. Let $\nu$ have
+positive probabilities exactly on $C\setminus\{i\}$. Take
+$c>0$ with $f(c)>0$ and put
+\[
+      \pi=(1-c\gamma)\nu+c\gamma e_i,\qquad
+      \pi'=(1-\gamma)\nu+\gamma e_i .
+\]
+As $\gamma\downarrow0$ the input divergence is
+$\gamma f(c)+o(\gamma)$. Each output with positive probability
+under $P_C\nu$ has likelihood ratio $1+O(\gamma)$ and contributes
+$o(\gamma)$. The remaining positive outputs are exclusive to $i$
+and contribute precisely $\gamma f(c)$ times their combined
+probability under column $i$. Implement the two mixtures as
+in Section~\ref{sec:runs}. Both divergences acquire the same
+factor $\lambda$, yielding \eqref{eq:private}.
+
+Since any two items can share a class of size $N$, positive
+gain requires an antichain of supports. A random permutation
+of the $r+1$ symbols has at most one prefix set in an antichain.
+Taking expectations gives
+$\sum_i\binom{r+1}{|A_i|}^{-1}\le1$ \cite{lubell}.
+Conversely, distinct supports of the central size, uniform
+on each, permit an exclusive output once all symbols in the
+support are observed.
+\end{proof}
+
+\paragraph{A sharp example.}
+If $r+1=2k$ and $n=\binom{2k}k$, $k\ge m$, equality
+in the antichain bound forces all $k$-sets as supports whenever
+the gain is positive. If even one symbol of the support is
+missing, at least $k$ other supports remain possible, of
+which at most $m-1$ are excluded from $C$. Hence success
+requires all $k$ symbols. Uniform probabilities on each
+support are optimal. Indeed at fixed combined mass of any two
+symbols, condition on the number $h$ of draws in the pair
+and all the other observations. For $h\ge1$ the probability
+of seeing both is $1-p^h-(1-p)^h$, with $p$ the conditional
+probability of the first. It is maximized at $p=1/2$, and for
+$h=0$ it is always zero. Iterate such averaging and use
+continuity. The best ratio is exactly
+\[
+                \sum_{j=0}^k(-1)^j\binom kj(1-j/k)^T .
+\]
+The first $T$ giving at least one half is $k\log k+O(k)$.
+Indeed the number missing has mean $k(1-1/k)^T$ and variance
+at most the mean, by pairwise nonpositive covariances.
+Use Markov above and Chebyshev below the indicated window.
+Here $d\asymp k$ by the binomial bounds, so TV needs order
+$k$ tags. One more item makes any positive uniform guarantee
+for the smooth divergences impossible.
+
+\paragraph{What role do rare weights play?}
+For a fixed TV difference $0<\eps<\lambda$ between the two
+last-choice laws, the relative entropy and Pearson chi-square
+ratios still have infimum \eqref{eq:private}.
+In the construction take $c\gamma=\eps/\lambda+\gamma$.
+Before policy simulation the divergences between the conditional
+mixtures $\pi,\pi'$ grow as
+$(\eps/\lambda)\log(1/\gamma)$ and
+$(\eps/\lambda)^2/\gamma$, respectively. The terms shared
+with $P_C\nu$ remain bounded, and the exclusive outputs retain
+their fraction of the leading term. Policy simulation multiplies
+both the input and the output divergences by $\lambda$.
+For $H^2=\sum_i(\sqrt{\mu_i}-\sqrt{\mu_i'})^2$ the ratio at
+TV at least $\eps$ is instead at least $\eps\beta_T(p)^2/2$
+by $\TV^2\le H^2\le 2\TV$.
+The unrestricted equality is sensitive to probabilities being
+exactly zero. Adding any positive mass of a full-support
+distribution to all items destroys all exclusive observations
+at every finite depth.

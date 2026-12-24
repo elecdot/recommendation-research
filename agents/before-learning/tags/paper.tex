@@ -1,0 +1,89 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{13,64,112}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\op}{\rm op}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\snorm}[1]{\|#1\|_{\square}}
+\newcommand{\supp}{\operatorname{supp}}
+\title{What can a randomized item tag reveal\\about an adaptive policy?}
+\author{Research manuscript}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two policies can return identically distributed answers on every
+possible table while querying different items. We add one random
+tag of a queried identity to the record. A single bit with distinct
+success probabilities makes equality on all tables imply equality
+of the last choice laws. The quantitative cost of this implication
+can be large. For $n$ items, a tag with $r+1$ possible outputs
+and a fixed number $m$ of answer symbols and queries,
+put $d=\min\{j:\binom{r+j}j\ge n\}$. The best uniform lower
+bound on the ratio of the maximum record discrepancy to the
+maximum last-choice discrepancy is of order $1/d$ in total
+variation. If the latter discrepancy is bounded away from zero and no
+larger than the maximum $R_*$ under exact report matching, the optimal order is
+$\sqrt{\min(r,d)}/d$. We determine the intermediate dependence
+when $r=O(\log n)$ and give a different sharp rate for the
+discrepancy of entire query lists after forcing a prefix
+of distinct reports. On a single fixed table
+even the maximum possible last-choice change can be invisible
+with a tag at every position.
+\end{abstract}
+
+\section{Two meanings of protection}
+
+Consider an evaluation rule that sees a sequence of answers
+and discards the identities of the items being evaluated.
+One can augment the score by saving a feature of the chosen
+item. For example, if a participant answered yes about candidate
+$i$, one could weight the yes by that candidate's reference
+fraction $b_i$ of affirmative responses to other people.
+Saving just an independent bit with conditional mean $b_i$ instead
+gives the same expected score. The features must be available to
+the recorder. The additional variance at an affirmative answer
+is $b_i(1-b_i)$. In the archive comparison of \cite[Section 6]{matched}
+this rate uses the other bilateral records in the event, excluding
+the focal participant in both directions and adding one to the
+count of approvals and two to the denominator. It need not
+precede the focal event or be different for every item.
+
+Can a small record detect every meaningful difference in the
+identities selected by two rules? It matters whether the investigator
+can vary the answers. A software auditor with simulated response
+tables may do so. An analyst of an existing record generally
+has only the table that actually arose.
+We study both guarantees, allowing for the earlier answers to
+influence later selections. We do not infer the welfare of the
+person from a discrepancy between two item distributions.
+If the full identity is available at the scoring stage, no
+compression of this kind is needed for that identity.
+
+\input{model}
+\input{position}
+\input{statement}
+\input{events}
+\input{grid}
+\input{upper}
+\input{intermediate}
+\input{mass}
+\input{literature}
+\end{document}
