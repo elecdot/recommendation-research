@@ -1,0 +1,120 @@
+\section{Choosing the order and probabilities from past answers}
+
+A sequential experiment processes each named object once.
+The next unprocessed index may be chosen from the entire past and
+private randomness. Conditional on that history and that choice,
+assume
+\begin{equation}\label{eq:cap}
+        \E[\zeta_i\mid\text{past},i]=p_i,\qquad
+                  0\le\zeta_i\le b_i^*
+\end{equation}
+for deterministic $0\le p_i\le b_i^*<\infty$.
+Other information may be acquired along the way subject to this
+same conditional requirement and fixed payoffs.
+For positive caps let $\xi_i$ be independent endpoint weights
+taking the values $0,b_i^*$ with means $p_i$.
+A zero cap gives the deterministic zero.
+
+The following endpoint comparison is a special case of the
+separately convex inequality for multiplicative systems in
+\cite[Theorem 1.1 and Remark 1.1]{karagulyan}. We give a short
+proof to specify the conditional sampling model.
+
+\begin{theorem}[Sequential envelopes]\label{th:adaptive}
+Any continuous function $f$ separately convex in the individual
+weights satisfies $\E f(\zeta)\le \E f(\xi)$.
+Every multiaffine function has expectation equal to its value at
+$p$. Consequently
+\begin{equation}\label{eq:adaptive}
+ 0\le \E\val(\zeta)-\val(p)
+        \le \E\val(\xi)-\val(p)\le C_r\cL_r(\xi).
+\end{equation}
+For $r=2$, the worst expected optimism over sequential experiments
+satisfying \eqref{eq:cap} and over the payoff class of
+Theorem~\ref{th:pair} is between $\cL_2(\xi)/4$ and
+$C_2\cL_2(\xi)$.
+\end{theorem}
+\begin{proof}
+Given the processed weights, evaluate the conditional completion
+potential by averaging $f$ over independent endpoint weights for
+all unprocessed indices. Its initial value is $\E f(\xi)$.
+At the next selected index the potential with this one coordinate
+left free is convex in that coordinate, since the remaining
+independent variables are averaged with a fixed law. Its chord
+between the endpoints dominates it. Averaging with the prescribed
+conditional mean thus gives at most the preceding potential,
+regardless of the order chosen. Induction proves the comparison.
+Multiaffine functions and their negatives satisfy the same condition
+and have independent endpoint expectation equal to their value at
+the means. The optimum is a supremum of multiaffine functions,
+hence separately convex. For its lower bound use the fixed decision
+optimal at $p$. Independent endpoints are themselves allowed by
+\eqref{eq:cap}, which gives the asserted sharp worst case.
+\end{proof}
+
+The comparison also holds for the positive part of the excess
+over any threshold, since a convex nondecreasing function of the
+optimum is separately convex. It need not hold for the vector
+Hausdorff distance of nonlinear images in
+Proposition~\ref{pr:vector}. That statement was for independent
+weights. For example let the first weight $t$ have mean $1/8$
+and cap one, and two other weights be one. Use domains
+$\{1\},\{1\},\{-1,1\}$ and pair coefficients $A_{13}=2$,
+$A_{23}=-1$. The convexified image is
+$[-|2t-1|,|2t-1|]$. Its Hausdorff distance to the mean-weight
+image is $1/4$ at both endpoints. Taking $t=1/2$ with probability
+$1/4$ and zero otherwise gives expected distance $3/8$.
+
+\paragraph{Feedback-dependent inclusion.}
+If $I_i$ is drawn with conditional probability
+$\pi_i\ge\underline\pi_i>0$ at the time of processing, the weight
+$p_i I_i/\pi_i$ satisfies \eqref{eq:cap} with $b_i^*=p_i/\underline\pi_i$.
+For the worst expected excess, it suffices to analyze independent
+retention at the lower probabilities, then use \eqref{eq:head}.
+In particular the same lower bound on probabilities protects
+against arbitrary feedback-dependent choices of the order.
+This is a comparison at given coverage floors. It does not assert
+that every design has the same bias or expected number of retained
+objects. Under a fixed number of retained objects it may be
+impossible to maintain the stipulated conditional probabilities
+all the way to the last object.
+
+\paragraph{Why the condition is conditional.}
+Let two objects be processed in order. Retain the first with
+probability $1/2$. Retain the second with probability $3/4$ after
+a first success and $1/4$ otherwise. Both marginal probabilities
+are $1/2$. On a pair of unit value the product of weights formed
+from these marginal probabilities has expectation
+$4(1/2)(3/4)=3/2$. With the two actual conditional probabilities
+the expectation is one. No optimization was involved.
+Entrywise inverse weighting in data with feedback requires specifying
+what is observed before the draw and what constitutes a fresh
+draw. This problem already arises for fixed decisions.
+
+Even after correct conditional weighting the two marginal retention
+probabilities need not control the bias from optimizing.
+Let the available scores be $s\zeta_1(\zeta_2-1)$ for $s=\pm1$,
+using conditional inverse weights. The mean-weight optimum is zero.
+For conditional probability $v$ on the second draw,
+$\E[|\zeta_2-1|\mid\text{past}]=2(1-v)$.
+Thus the expected optimum is $1/2$ in the preceding design.
+Reversing the second probabilities, so it uses $1/4$ on a first
+success, gives $3/2$. Both designs have the same marginal retention
+rates. Independent sampling at those rates gives one.
+The upper bound in \eqref{eq:adaptive} uses conditional floors.
+
+\paragraph{A design implication.}
+For independent inverse sampling with target weights one,
+let $d_i^2=\sum_{e\ni i} a_e^2$. Cauchy--Schwarz gives
+\[
+             L_r^2\le\binom n{r-1}
+                            \sum_i d_i^2(1/\pi_i-1).
+\]
+Given positive $d_i$ and an expected sample size $s<n$, the
+right side is minimized by $\pi_i=\min(1,\lambda d_i)$ with
+$\lambda$ chosen for $\sum_i\pi_i=s$. Indeed the Lagrange
+conditions of the separable convex objective give this form.
+Zero-energy coordinates require no budget in this bias surrogate,
+but may matter for other goals. The rule optimizes only this
+upper bound. It presumes that incidence energy is available
+before sampling.

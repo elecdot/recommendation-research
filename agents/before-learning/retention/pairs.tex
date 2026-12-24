@@ -1,0 +1,145 @@
+\section{The full pairwise profile}
+
+\begin{proof}[Proof of Theorem~\ref{th:pair}]
+For every vertex take $x_i=(1,s_i)/\sqrt2$ with $s_i=\pm1$.
+Draw independent fair signs $u_{ij}$ for all ordered pairs.
+For an unordered pair $ij$ use the bilinear form
+\[
+       \frac{a_{ij}}{\sqrt2}
+          (u_{ij}x_{i,1}x_{j,0}+u_{ji}x_{i,0}x_{j,1}) ,
+\]
+of Frobenius norm $a_{ij}$. Choose the individual linear scores
+to subtract $(2\sqrt2)^{-1} s_i\sum_{j\ne i}a_{ij}u_{ij}p_j$
+at each vertex. Thus at $w$ the entire score equals
+\[
+          \frac1{2\sqrt2}\sum_i w_i s_i
+                  \sum_{j\ne i} a_{ij}u_{ij}(w_j-p_j).
+\]
+Every decision has value zero at $p$. At the random weights the
+optimal sign $s_i$ aligns with its own inner sum. Independence
+allows averaging $w_i$ separately, giving $p_i$. For fixed remaining
+weights the expected absolute sign sum over $u$ is at least
+$1/\sqrt2$ times its Euclidean coefficient norm
+\cite{haagerup}. For the short parity proof in
+\cite[Section 3.1]{de}, expand the absolute sum in products
+of the signs. It is even, so every nonconstant term is counted
+at least twice by the sum of expected squared half-differences.
+This sum is bounded by the squared coefficient norm by the reverse
+triangle inequality. By orthogonality the variance is thus at most
+half the second moment. The mean has the stated lower bound.
+Averaging gives $\cL_2/4$, so some deterministic choice of $u$
+attains it. For the simultaneous claim set all $u_{ij}=1$. On each row put
+$X_j=a_{ij}(\zeta_j-p_j)$ and use independent copies $X'_j$.
+The differences are independent and symmetric, allowing insertion
+of independent signs. Hence
+\[
+  2\E\left|\sum_j X_j\right|\ge
+       \E\left|\sum_j(X_j-X'_j)\right|
+       \ge\frac{\E\|X-X'\|_2}{\sqrt2}
+       \ge\frac{\E\|X\|_2}{\sqrt2}
+\]
+by conditional Jensen in the last step. This gives the asserted
+factor $1/8$ without choosing the payoffs from higher moments of
+the weights. The upper bound follows from Theorem~\ref{th:ind}.
+\end{proof}
+
+As a consequence, consider any nonempty class of independent
+weight designs with the same means and any prescribed pair envelope.
+Writing $D$ for a design, $P$ for a payoff instance, and $G(P,D)$
+for its expected excess, we have
+\[
+ \tfrac18\inf_D\cL_2(D)
+   \le\sup_P\inf_D G(P,D)
+   \le\inf_D\sup_P G(P,D)
+   \le C_2\inf_D\cL_2(D).
+\]
+The first inequality uses the very same centered witness across
+designs. Thus even being told the payoffs before selecting an
+independent design cannot improve this worst-case order. The
+ordering statement does not include feedback-dependent designs.
+
+In this example the total score at a realized sample separates
+across decisions. It shows sharpness even when solving the sample
+problem is computationally simple. The individual terms offset
+the mean of a local field. Removing these terms would define a
+different class. The theorem does not assert equality of the
+instance-by-instance gap and its envelope.
+
+\subsection{A computable expression for inverse sampling}
+
+Let $\zeta_i=p_i I_i/\pi_i$ with independent
+$I_i\sim\operatorname{Ber}(\pi_i)$ and $0<\pi_i\le1$.
+For fixed $J$, write
+\[
+         c_i=a_{J\cup\{i\}}p_i/\pi_i,\qquad
+         s_i=2\pi_i(1-\pi_i)\quad (i\notin J).
+\]
+The expectation in \eqref{eq:L} for this $J$ is comparable, with
+absolute constants, to
+\begin{equation}\label{eq:head}
+    \min_U\left\{\sum_{i\in U}s_i c_i+
+                     \left(\sum_{i\notin J\cup U}s_i c_i^2\right)^{1/2}
+            \right\},
+\end{equation}
+where $U$ ranges over subsets of indices outside $J$.
+Let $H$ be this minimum and $S$ the expectation for $J$
+in \eqref{eq:L}. Then $S\le H\le4S$.
+Computing $H$ requires only sorting the $c_i$ in decreasing order
+and trying each prefix, including the empty and full ones.
+Indeed $\sqrt v=\inf_{t>0}(t/2+v/(2t))$ gives
+\[
+     H=\inf_{t>0}\left\{\frac t2+
+                       \sum_i s_i\min(c_i,c_i^2/(2t))\right\}
+\]
+with the indices outside $J$. For fixed $t$, the first choice
+is cheaper when $c_i\ge2t$. Two-part descriptions of sums of
+independent variables are classical \cite{js,montgomery}.
+
+To prove the comparison, replace $\zeta_i-p_i$ by
+$\zeta_i-\zeta'_i$ with an independent copy. By conditional Jensen
+and the triangle inequality the resulting expectation $R$ is
+between $S$ and $2S$. It equals $\E\|X\|_2$ where $X_i=c_iD_i$
+and the $D_i$ are independent Bernoulli variables of means $s_i$.
+Every split in \eqref{eq:head} bounds $R$ from above by the
+triangle inequality on the first part and Jensen on the rest.
+If $R>0$, with zero summands interpreted as zero,
+\[
+  R=\sum_i\E\frac{X_i^2}{\|X\|_2}
+       \ge\sum_i s_i\frac{c_i^2}{c_i+R}.
+\]
+Condition on $D_i=1$, use
+$\|X\|_2\le c_i+\|X_{-i}\|_2$, then Jensen and independence.
+Taking $t=R$ in the infimum and using
+$\min(c,c^2/(2R))\le3c^2/[2(c+R)]$ gives $H\le2R$.
+If $R=0$ every quantity is zero.
+
+For a single contributor the first-moment quantity is exactly
+$2a_{J\cup\{i\}} p_i(1-\pi_i)$.
+The variance expression is
+$a_{J\cup\{i\}} p_i\sqrt{(1-\pi_i)/\pi_i}$.
+Thus the latter can diverge while the sharp expected pairwise
+bias remains bounded as inclusion becomes rarer. Large deviations
+of the scores can still matter. The statement here concerns means.
+
+\subsection{A family requiring the nonuniform scale}
+
+For fixed $r$ take one group $I$ of even size $m$ and $r-1$
+other groups $D_1,\ldots,D_{r-1}$ each of size $N=m h^2$
+with integer $h\ge2$. Retain vertices by independent unscaled
+Bernoulli weights of means $1/2$ on $I$ and $1/h$ elsewhere.
+Give only the members of $D_1$ a choice of sign. Other local
+sets are $\{1\}$. On every transversal with $i\in I$ use
+coefficient $s_i=\pm1$ with $\sum_{i\in I}s_i=0$, and set all
+other coefficients to zero.
+At the mean weights the optimum is zero. The sample optimum is
+\[
+          \left|\sum_{i\in I}s_i\zeta_i\right|
+                  \prod_{k=1}^{r-1}\sum_{j\in D_k}\zeta_j .
+\]
+Its expectation is of order $\sqrt m(mh)^{r-1}$:
+the doubled signed sum is distributed as a sum of $m$ fair signs.
+Here $\|A\|_{\mathrm F}^2=mN^{r-1}$,
+$\sum_i p_i^2=(r-1+1/4)m$ and $\sigma_*=1/2$.
+Corollary~\ref{cor:bei} therefore has the correct order.
+Substituting $\sum_i\E\zeta_i^2=m/2+(r-1)mh$ instead of
+$\sum_i p_i^2$ costs an extra factor of order $h^{(r-1)/2}$.

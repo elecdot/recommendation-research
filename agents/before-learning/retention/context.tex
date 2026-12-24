@@ -1,0 +1,127 @@
+\section{What the bounds do and do not detect}
+
+\paragraph{A particular instance.}
+The exact criterion for zero expected excess is also useful.
+Given unbiasedness for every fixed assignment, take an assignment
+maximizing the mean-weight problem. Its expected shortfall from
+the random optimum is precisely the expected excess. This
+nonnegative shortfall vanishes in expectation if and only if
+that assignment is optimal almost surely.
+
+For example, suppose only order-$r$ interactions appear and each
+variable independently has a positive weight or is absent, with
+both outcomes of positive probability. Keeping just the $r$
+members of any particular interaction is possible. Thus zero excess
+is equivalent to the existence of an assignment maximizing
+each local payoff separately. For pure binary pair payoffs
+$J_{ij}s_i s_j$, the condition says that every cycle of nonzero
+coefficients has positive sign product. Necessity follows by
+multiplication. For sufficiency, assign a root sign in each
+component and propagate along a spanning tree. Every non-tree
+edge then agrees by the cycle condition.
+All forests pass, even with large or heterogeneous coefficients.
+Adding individual scores can change this conclusion.
+
+On a single cycle of $l$ equally weighted edges with negative sign
+product, take independent retention at a common probability $\pi$
+and weight each vertex by the retention indicator divided by $\pi$.
+Every proper induced subgraph is a forest. Before sampling, the
+loss relative to individually maximizing every edge is two units,
+since exactly one edge can be left unsatisfied. After sampling
+the only loss is $2/\pi^2$ on retaining all $l$ vertices.
+The expected excess is exactly $2(1-\pi^{l-2})$. The quantity
+in Theorem~\ref{th:pair} measures the worst case permitted by a
+strength profile, including the freedom to choose individual scores.
+
+\paragraph{Prior work.}
+Bei and Wu \cite[Theorems 1, 2, 8 and Section 8]{bei}
+bound the expected excess for independent weights in terms of
+second moments and give a sharper comparison for uniform retention.
+Their nonuniform question asks whether the sum of squared means
+can play the role of the sum of second moments in the general
+estimate. Corollary~\ref{cor:bei} proves this and
+Theorem~\ref{th:pair} gives a more local characterization.
+Even the incident-variance refinement in their Theorem 8 retains
+the larger power on the heterogeneous example above.
+
+The minimax and symmetrization argument has a close predecessor
+in Bender and Krauthgamer \cite[Section 2]{bk}. Their maximum
+cut estimator samples vertices with replacement. In particular,
+it already uses a swap-invariant enlargement and obtains a sum of
+rowwise terms depending on sampling probabilities. The variance
+scale there agrees up to constants with \eqref{eq:v} for pairs
+with independent Poisson counts scaled to mean one.
+Their multinomial model has dependent counts. Here we use disjoint
+index sets in the block comparisons, allow arbitrary fixed
+individual scores, and obtain matching first-moment bounds for
+each pairwise profile. The vector and minimax steps use classical
+results \cite{sion,maurer}.
+
+For adaptive sampling the square-free product calculations
+are closely related to graph estimation in \cite{ahmed}.
+The endpoint comparison itself is covered by \cite{karagulyan}.
+More generally the same endpoint proof applies to any law with
+the same square-free moments as the independent endpoint law,
+by replacing each coordinate by its affine chord.
+Estimation of fixed graph features and policy learning from
+adaptive observations have their own assumptions
+\cite{motifs,zhan}. Our statement uses one weight per processed
+object with deterministic conditional target and a fixed payoff
+array. It does not justify using marginal propensities when
+the conditioning history changes, or using the same weight twice
+in a self-interaction.
+
+\begin{thebibliography}{99}
+\bibitem{bei}
+X. Bei and W. Wu.
+\href{https://arxiv.org/abs/2611.03468}
+{The optimizer's windfall: Bounding hindsight gain under random
+restrictions}. Preprint, 2026.
+\bibitem{bk}
+I. Bender and R. Krauthgamer.
+\href{https://arxiv.org/abs/2611.03205}
+{Optimal sample complexity for Max-Cut}. Preprint, 2026.
+\bibitem{maurer}
+A. Maurer.
+\href{https://arxiv.org/abs/1605.00251}
+{A vector-contraction inequality for Rademacher complexities}. Theorem 3.
+\bibitem{sion}
+M. Sion.
+\href{https://msp.org/pjm/1958/8-1/pjm-v8-n1-p14-p.pdf}
+{On general minimax theorems}. Corollary 3.3.
+\bibitem{karagulyan}
+G.~A. Karagulyan.
+\href{https://arxiv.org/abs/2212.05431}
+{Sharp inequalities involving multiplicative chaos sums}. Theorem 1.1.
+\bibitem{haagerup}
+U. Haagerup.
+\href{https://www.isibang.ac.in/~soumyashant/misc/collected-works-of-haagerup/1980s/1982_The_best_constants_in_the_Khintchine_inequality.pdf}
+{The best constants in the Khintchine inequality}.
+\bibitem{de}
+A. De, I. Diakonikolas and R.~A. Servedio.
+\href{https://arxiv.org/abs/1207.2229}
+{A robust Khintchine inequality, and algorithms for computing optimal
+constants in Fourier analysis and high-dimensional geometry}. Section 3.1.
+\bibitem{js}
+W.~B. Johnson and G. Schechtman.
+\href{https://doi.org/10.1214/aop/1176991427}
+{Sums of independent random variables in rearrangement invariant function
+spaces}.
+\bibitem{montgomery}
+S. Montgomery-Smith.
+\href{https://arxiv.org/abs/math/0106114}
+{Rearrangement invariant norms of symmetric sequence norms of independent
+sequences of random variables}.
+\bibitem{ahmed}
+N.~K. Ahmed, N. Duffield, J. Neville and R. Kompella.
+\href{https://nesreenahmed.com/papers/ahmed-kdd14.pdf}
+{Graph sample and hold: A framework for big-graph analytics}. KDD, 2014.
+\bibitem{motifs}
+J.~M. Klusowski and Y. Wu.
+\href{https://arxiv.org/abs/1802.07773}
+{Counting motifs with graph sampling}.
+\bibitem{zhan}
+R. Zhan, Z. Ren, S. Athey and Z. Zhou.
+\href{https://arxiv.org/abs/2105.02344}
+{Policy learning with adaptively collected data}.
+\end{thebibliography}

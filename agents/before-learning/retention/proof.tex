@@ -1,0 +1,134 @@
+\section{Comparing two linear images}
+
+Here is a common proof of Theorem~\ref{th:ind} and
+Proposition~\ref{pr:vector}. Its starting point is to differentiate
+the multilinear payoff before taking absolute values. The resulting
+radii are random, but each depends on precisely the vertices
+absent from the random sum it will multiply.
+
+\subsection{The deterministic comparison}
+
+Write $Z_w=\prod_i w_i\operatorname{conv}(K_i)$ and
+$F(y)=\sum_e A_e(y_e)$. For each $(r-1)$-set $J$ let $B_{Ji}$
+be the flattening of $A_{J\cup\{i\}}$ from $E_i$ into the tensor
+product of the output space and the spaces $E_j$ for $j\in J$,
+using the same ordering on $J$ for every $i$. Set $B_{Ji}=0$
+when $i\in J$. Put $(By)_J=\sum_i B_{Ji} y_i$.
+Integrate the derivative of $F$ along the segment from
+$z\in Z_p$ to $y\in Z_w$. We obtain
+\begin{equation}\label{eq:path}
+ \|F(y)-F(z)\|\le\sum_J a_J(w,p)\|(B(y-z))_J\|,
+ \quad
+ a_J(w,p)=\int_0^1\prod_{j\in J}((1-t)p_j+t w_j)\,dt.
+\end{equation}
+Indeed all terms with the same other variables $J$ are contracted
+against the same tensor of segment coordinates after summing over
+the differentiated position. Its norm is at most the product of
+the coordinate bounds. In \eqref{eq:path} the symbol $a_J(w,p)$
+is a radius for $r-1$ indices, distinct from $a_e$ on $r$ indices.
+
+For the scalar comparison, write $h_i(u)=\max_{x\in K_i}\langle
+x,u\rangle$. Then
+\begin{equation}\label{eq:support}
+ \val(w)-\val(p)
+ \le \sup_{\|u_J\|\le a_J(w,p)}
+        \sum_i(w_i-p_i) h_i\left(b_i+\sum_J B_{Ji}^*u_J\right).
+\end{equation}
+In detail, the left side is the maximum over $y\in Z_w$ of
+the minimum over $z\in Z_p$ of their difference in scores.
+Bound it from above by replacing the interaction difference by
+\eqref{eq:path}, while keeping the signed individual differences.
+For fixed $y$ the resulting minimum over $z$ has a maximum inside
+over the product of balls for $u$. Interchange minimum and maximum
+by the bilinear minimax theorem on compact convex sets \cite{sion}.
+The remaining maximum over $y$ and minimum over $z$ separate across
+vertices, giving \eqref{eq:support}.
+
+For vectors, $d_+(M(w),M(p))$ uses this same order of
+optimization on the left of \eqref{eq:path}. The argument
+gives \eqref{eq:support} with $b_i=0$. The other direction negates
+the differences $w_i-p_i$ while the radii are unchanged.
+
+\subsection{A swap-invariant enlargement}
+
+Let $\zeta'$ be an independent copy of $\zeta$.
+In the expected right side of \eqref{eq:support}, conditional
+Jensen allows replacement of $p$ by $\zeta'$ in the differences
+$\zeta_i-p_i$ only. Increase the radii to
+\[
+      b_J^*=\int_0^1\prod_{j\in J}
+             ((1-t)p_j+t\max(\zeta_j,\zeta'_j))\,dt .
+\]
+Now the set of directions is unchanged by any swaps of the pairs
+$(\zeta_i,\zeta'_i)$. In the unconditional expectation insert
+independent signs $\xi_i$ in front of $d_i=\zeta_i-\zeta'_i$.
+This step would in general fail with the original radii.
+The maxima are measurable by parametrizing every ball by a scaled
+unit ball. In the absolute bound on the sum, each $|d_i|$ only
+multiplies a fixed norm or radii using indices outside $i$,
+so these quantities are integrable.
+
+Condition on both lists of weights. Each $h_i$ is 1-Lipschitz.
+The vector contraction inequality \cite{maurer} gives, for
+independent standard Gaussian vectors $g_i$ in $E_i$,
+\begin{align}
+ &\E_\xi\sup_{\|u_J\|\le b_J^*}
+     \sum_i \xi_i d_i h_i\left(b_i+\sum_J B_{Ji}^*u_J\right)
+ \nonumber\\
+ &\quad\le\sqrt{\pi/2}\,\E_g
+        \sum_J b_J^*\left\|\sum_i d_i B_{Ji} g_i\right\|
+ \le\sqrt{\pi/2}\sum_J b_J^*
+            \left(\sum_{i\notin J}d_i^2 a_{J\cup\{i\}}^2\right)^{1/2}.
+ \label{eq:vector}
+\end{align}
+For a direct verification, keep every other term fixed as $f_u$.
+Twice the average over one sign of the supremum with term
+$\xi d h(b+T_u)$ equals
+\[
+             \sup_{u,v}(f_u+f_v+d[h(b+T_u)-h(b+T_v)]) .
+\]
+Bound the last term by
+$|d|\|T_u-T_v\|=\sqrt{\pi/2}\,\E_g|d\langle g,T_u-T_v\rangle|$.
+Move the supremum inside, and swap $u,v$ as needed to remove the
+absolute value. The two remaining suprema have identical expectations
+by Gaussian symmetry. Iterate and maximize linearly over each ball.
+This proves the first inequality in \eqref{eq:vector}, including the
+arbitrary translations by $b_i$. The second follows by Gaussian
+second moments.
+
+Each $b_J^*$ uses only the random pairs in $J$ and its accompanying
+root uses only those outside $J$. Their expectations factor.
+Independence and $\E\max(\zeta_i,\zeta'_i)\le2p_i$ give
+\[
+       \E b_J^*\le p_J\int_0^1(1+t)^{r-1}\,dt
+                         =p_J(2^r-1)/r .
+\]
+The triangle inequality bounds the expected root by twice the
+corresponding expectation in \eqref{eq:L}. This needs only first
+moments. With second moments Jensen bounds it by $\sqrt2$ times the
+root in \eqref{eq:v}. This proves the first choice in the constants.
+
+\subsection{Improved arity dependence by grouping}
+
+Assign each vertex independently and uniformly to one of $r$ groups.
+Starting with the mean vector, replace the weights of one group at
+a time by their realizations. Telescope the scalar differences or
+use the directed triangle inequality for vector images.
+
+For a step with group $U$, condition on the grouping and all
+weights outside $U$. Repeat the previous argument within $U$.
+Coordinates outside are fixed in the radii and have zero differences.
+On averaging out the outside coordinates their products yield
+products of means. The factor for each $J$ apart from $p_J$ is now
+at most
+\[
+       \int_0^1 (1+t)^{|J\cap U|}\,dt ,
+\]
+multiplying a root that uses only $i\in U\setminus J$.
+Under the random group assignments the factor and the root are
+again independent. The factor has mean
+$\int_0^1(1+t/r)^{r-1}\,dt=(1+1/r)^r-1\le e-1$.
+For fixed weights the root averaged over the grouping costs at
+most $1/\sqrt r$ times the unrestricted root by Jensen.
+Sum over $r$ steps. This proves the second choice and concludes
+the independent upper bounds.

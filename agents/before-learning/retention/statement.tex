@@ -1,0 +1,86 @@
+\section{Bounds at fixed weight laws}
+
+Define
+\begin{align}
+ \cL_r&=\sum_{|J|=r-1} p_J\,\E
+       \left(\sum_{i\notin J}a_{J\cup\{i\}}^2
+                                      (\zeta_i-p_i)^2\right)^{1/2},\label{eq:L}\\
+ L_r&=\sum_{|J|=r-1} p_J
+       \left(\sum_{i\notin J}a_{J\cup\{i\}}^2
+                                      \Var(\zeta_i)\right)^{1/2}.\label{eq:v}
+\end{align}
+The second expression is used only with finite second moments.
+In the first the expectation is inside the sum but outside the
+root. A rare large weight can make the two expressions very different.
+
+\begin{theorem}[Independent weights]\label{th:ind}
+For every such problem
+\[
+       0\le \E\val(\zeta)-\val(p)\le C_r\cL_r .
+\]
+One may take
+\[
+ C_r=\sqrt{2\pi}\min\{(2^r-1)/r,(e-1)\sqrt r\}.
+\]
+With finite second moments the upper bound also holds with
+$C_r\cL_r$ replaced by $C_r L_r/\sqrt2$. The constants do not
+depend on the $b_i$, on the numbers of local choices or on their
+dimensions.
+\end{theorem}
+
+\begin{corollary}[Nonuniform retention]\label{cor:bei}
+Write $\|A\|_{\mathrm F}^2=\sum_e a_e^2$ and
+$\sigma_*=\max_i\sqrt{\Var(\zeta_i)}$. The excess is at most
+\[
+       \frac{C_r}{\sqrt2}\sqrt{\frac{r}{(r-1)!}}\,
+       \|A\|_{\mathrm F}\left(\sum_i p_i^2\right)^{(r-1)/2}
+       \sigma_* .
+\]
+For Bernoulli retention $\sigma_*=\max_i\sqrt{p_i(1-p_i)}$,
+giving the requested dependence in \cite[Section 8]{bei}.
+\end{corollary}
+\begin{proof}
+Apply Cauchy--Schwarz in \eqref{eq:v}. Each $e$ appears $r$ times,
+and $(r-1)!\sum_{|J|=r-1}p_J^2\le(\sum_i p_i^2)^{r-1}$.
+\end{proof}
+
+For the next statement, prescribe arbitrary nonnegative upper bounds
+$a_{ij}$ on the pair norms. Use them in \eqref{eq:L}. Let $\mathcal B$
+be the supremum of the expected excess over all problems of the given
+size with these norm bounds and arbitrary fixed individual scores,
+keeping every weight distribution fixed.
+\begin{theorem}[Sharpness at every pair profile]\label{th:pair}
+When $r=2$,
+\[
+       \tfrac14 \cL_2\le\mathcal B\le C_2\cL_2 .
+\]
+The lower bound needs just two choices per vertex in dimension two.
+It holds with each pair norm exactly the prescribed upper bound.
+With $1/8$ instead of $1/4$, one fixed instance attains the lower
+bound simultaneously for every independent weight law with the
+same means.
+\end{theorem}
+
+This is a minimax statement about the bias of optimizing the
+specified random score. The upper bound is valid for each instance.
+The lower bound selects payoffs and local sets for the given
+weights. It does not quantify the error of every possible estimator
+of the full-population optimum.
+
+\paragraph{A vector form.}
+Suppose the $A_e$ instead take values in a finite-dimensional
+Euclidean space, including the output dimension in $a_e$. Omit
+the individual scores. Let $M(w)$ be the set of attainable output
+vectors when local decisions range over $\operatorname{conv}(K_i)$.
+For compact sets define
+$d_+(U,V)=\max_{u\in U}\min_{v\in V}\|u-v\|$.
+\begin{proposition}\label{pr:vector}
+Each of $\E d_+(M(\zeta),M(p))$ and
+$\E d_+(M(p),M(\zeta))$ is at most $C_r\cL_r$, or $C_r L_r/\sqrt2$
+with second moments. Therefore the expected Hausdorff distance
+is bounded by twice either estimate.
+\end{proposition}
+The images themselves need not be convex. For discrete labelings
+with vector payoffs, replacing the local sets by their convex hulls
+changes the question. For one scalar maximum it is exact by
+separate linearity.

@@ -1,0 +1,98 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor}
+\definecolor{ink}{RGB}{13,64,112}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\KL}{\operatorname{KL}}
+\newcommand{\one}{\mathbf1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\F}{\mathbb F}
+\newcommand{\opt}{\operatorname{opt}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\val}{\operatorname{Val}}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\ess}{\operatorname{ess}}
+\title{How much optimism can unequal sampling create\\in a pairwise decision?}
+\author{Research manuscript}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+After weighting a sample to give an unbiased score for every
+fixed decision, optimizing on the same sample can still overstate
+what is attainable. For independent nonnegative weights we bound
+this excess using only first moments and the interaction strengths
+incident to each set of variables. For pairwise decisions the bound
+is sharp up to constants for every prescribed strength envelope
+and every collection of weight laws, allowing arbitrary fixed
+individual scores. The general result answers a question of Bei
+and Wu on nonuniform retention. Under sequential sampling with
+prescribed conditional means and weight caps, independent endpoint
+weights maximize expected optimism, even if the order depends on
+previous answers.
+\end{abstract}
+
+\section{The statistical question}
+
+Suppose we can inspect only a subset of people and items.
+A retained pair contributes to a score when both endpoints are
+in the sample. A designer may choose a label for each participant
+and score pairs according to their two labels. Even when weighting
+makes each fixed assignment unbiased, there is a gap between
+two expectations. For example, give a center the choice of sign
+$x=\pm1$. Two other objects of fixed type have equal mean weights
+and opposite effects on this choice. At the mean weights
+$1,1$ either choice earns zero. After independent retention
+with probability $1/2$ and inverse probability weighting, the
+two weights are $0$ or $2$. Choosing the better sign of their
+difference earns one in expectation.
+
+We study this excess for arbitrary bounded local decision sets,
+arbitrary fixed individual preferences and interactions of fixed
+order. We distinguish the freedom to optimize after seeing the
+weights from estimating a particular score. Neither estimate by
+itself gives the regret of applying the chosen policy to future
+people.
+
+\paragraph{Model.}
+Let $K_i$ be a nonempty compact subset of the Euclidean unit ball
+of a finite-dimensional space $E_i$, $i=1,\ldots,n$.
+Write $a_i(x_i)=\langle b_i,x_i\rangle$ for a fixed individual
+score. For every $r$-set $e$ of distinct indices, $r\ge2$,
+let $A_e$ be a multilinear form on their local spaces. Put
+$a_e=\|A_e\|_{\mathrm F}$ for its Frobenius norm in orthonormal
+bases. For deterministic $w\ge0$ set
+\[
+ \val(w)=\max_{x_i\in K_i}
+        \left(\sum_i w_i a_i(x_i)
+            +\sum_{|e|=r}\left(\prod_{i\in e}w_i\right)A_e(x_e)\right).
+\]
+The decision rule may be chosen from this entire class after
+observing the weights. Everything about the payoff functions
+and the available local choices is fixed in advance.
+Missing interactions have $A_e=0$.
+Let $\zeta_i$ be independent nonnegative integrable weights with
+means $p_i$. Put $p_J=\prod_{j\in J}p_j$. The optimist's excess is
+\[
+                   \E\val(\zeta)-\val(p).
+\]
+The score of every fixed assignment has expectation equal to its
+value at $p$ by independence. Thus this excess is nonnegative.
+All expectations are finite under just these hypotheses.
+
+\input{statement}
+\input{proof}
+\input{pairs}
+\input{adaptive}
+\input{context}
+\end{document}
