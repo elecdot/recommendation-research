@@ -1,0 +1,371 @@
+\section{A common optimum and simple spectrum at once}
+\label{sec:simple}
+
+This appendix strengthens the sharpness example in
+Theorem~\ref{th:main} and proves the sharpness assertion
+of Theorem~\ref{th:simple}. We keep $t$ fixed throughout.
+The following three features will hold on the \emph{same} two
+half-regular binary tables.
+\begin{itemize}
+\item All labeled intersections through order $t$ agree on both axes.
+\item Both tables have simple positive singular spectrum.
+\item All optimal splits coincide and there is a unique one up
+to simultaneous reversal.
+\end{itemize}
+The large gain can still be any sufficiently small positive
+rational $b$, and the smaller is at most $C_t b^2\log^3(e/b)$.
+We first force the optimizer by adding a polynomial of degree
+three to the observation construction. We then perturb the
+spectrum while constraining every change of a row or column
+to have small mass. Finally an adjustable sign array sets the
+precise value of the larger gain.
+
+\subsection{A bounded polynomial to orient every layer}
+
+Use the fixed-order construction of Section~\ref{sec:layers}
+with moment degree $T=3t$ and the following changes. For $0\le i\le d$
+put
+\[
+  r_i=\min\{(i+1)^2,(d+1-i)^2,d\},\qquad
+  W_i=\min\{(i+1)^2,d\}a^{2i},\qquad
+  \tau_k=1/(4r_k).
+\]
+Keep the grid for interpolation in $[1/2,1]$ on every selected
+coordinate. All nonzero entries of both moment lists that
+require correction contain the first coordinate of the new tail
+with positive exponent. Hence the first coordinate of every
+new tail has magnitude at least $1/2$, also after reflection.
+The original energy estimate holds since
+$\sum_k r_k^{-1}$ is bounded by the two sums of inverse squares
+and $(d+1)/d$. We get
+$p_k\le C_t r_k a^{2k}$ for all layers, still with the distinguished
+atom of probability at least $c_t>0$. The relevant head parameters
+are zero or of magnitude $1/(4r_k)$ for new nonempty heads,
+and zero or of magnitude one for layer zero.
+
+For $x$ in this construction set $D_j=x_j-a x_{j+1}$
+with $x_{d+1}=0$. Define
+\[
+ G(x)=a^{2d}+\sum_{j=1}^d W_j D_j^2,\qquad
+ H(x)=x_1\sum_{j=1}^d r_j a^{-j} W_j D_j^2,\qquad
+ \beta(x)=(G(x)+8192H(x))/C_1
+\]
+for a large enough absolute positive integer $C_1$.
+Writing $i=d-k$ for the length of the head, we claim
+\begin{equation}\label{eq:poly}
+ \begin{gathered}
+ |\beta(x)|\le \min\{1,C W_i\},\qquad
+ |\beta(x)|\ge c W_i\ \ (x\ne0),\\
+ s(x):=\sgn\beta(x)=
+ \begin{cases}\sgn x_1,&x_1\ne0,\\+1,&x_1=0.\end{cases}
+ \end{gathered}
+\end{equation}
+Indeed $D_j=0$ for $j<i$ and for $n\ge0$ with $i+n\le d$,
+\[
+ W_{i+n}\le(n+1)^2 a^{2n}W_i,\quad
+ r_{i+n}\le(n+1)^2 r_i,\quad
+                r_i a^{-i}|x_1|\le1 .
+\]
+The last estimate uses $r_i=r_k$ or $i=0$. Thus
+$G(x)\le W_i(1+(1+a)^2\sum_{n\ge0}(n+1)^2a^{2n})<4W_i$
+and $|H(x)|\le W_i(1+a)^2\sum_{n\ge0}(n+1)^4a^n$.
+
+For $0<i<d$, $|D_i|=a|u-x_{i+1}|\ge1/16$. At $i=d$
+and $x\ne0$ we have $|D_d|=a$. At $i=0$ we have
+$|D_1|\ge1/2-a$ and $W_1\ge W_0/8$. Consequently
+$G(x)\ge W_i/256$ for nonzero points. If $x_1\ne0$ and
+$i\ge1$, $r_i a^{-i}|x_1|\ge1/4$, so the term at $i$ gives
+$|H(x)|\ge W_i/1024$. For $i=0$ use the term at one instead.
+Every nonzero term of $H$ has the sign of $x_1$. These estimates,
+including $G(0)>0$, prove \eqref{eq:poly}.
+In particular
+\begin{equation}\label{eq:costg}
+ 0< g:=\E|\beta(x)|\lesssim_t
+              \sum_{k=0}^d r_k a^{2k}W_{d-k}\lesssim d^3 a^{2d}.
+\end{equation}
+
+\subsection{The same unique split on both sides}
+
+Use $C_e$ of \eqref{eq:two} with $L=2(T+2)$. On layers
+$k+l<d$ the formula for the bracket in $K$ telescopes to
+$K(x,y)=a^{d+1-k-l}u u'$ for the two head parameters.
+Indeed on its support $j\le k+1$, the factor
+$a^{-(d+1-j)}y_j$ is constant at $a^{-l}u'$,
+and the remaining sum of differences is $a^{-d}x_1=a^{-k}u$.
+Thus $s(x)s(y) C_e(x,y)\ge0$ on these pairs.
+On the remaining pairs, for each row on layer $k$ the adverse
+absolute row average is bounded by
+\[
+ q_e(x):=\E_y |C_e(x,y)|\one\{k+l\ge d\}
+ \le C_t\sum_{l\ge i}r_l a^{2l}\le C'_t W_i,\qquad i=d-k .
+\]
+Also $q_e(0)=0$. By \eqref{eq:poly} choose a fixed
+rational $0<\gamma_t\le1$, independent of $d$, with
+$\gamma_t q_e(x)\le|\beta(x)|/2$ for both kernels.
+The same bound holds on columns.
+
+Give each old side half the mass, putting the other half
+on one new anchor. On the two enlarged spaces take
+\[
+              J_e=\begin{pmatrix}
+                 \gamma_t C_e(x,y)&\beta(x)\\
+                 \beta(y)&g
+              \end{pmatrix}.
+\]
+For this optimization argument only, change coordinates on
+the \emph{test signs} by $s(x),s(y)$, leaving the anchors positive.
+In these coordinates the coefficients incident to anchors
+are strictly positive. We do not multiply the observed answers
+by these orientation functions. Write $D_{xy}$ for the indicator of disagreement
+of two arbitrary test signs in these coordinates, using $*$
+for an anchor. The path through both anchors gives
+$D_{xy}\le D_{x*}+D_{**}+D_{*y}$. Dropping the common block
+mass $1/4$ and the factor two in the loss from changing a sign,
+the adverse part of this loss is at most
+\[
+ \tfrac12\E_x|\beta(x)|D_{x*}
+     +\tfrac12 gD_{**}+\tfrac12\E_y|\beta(y)|D_{*y}.
+\]
+The entries at the anchors contribute twice this amount in
+the favorable direction. Consequently every optimizing pair
+is constant on both sides in the oriented coordinates and
+has the same sign on both. By \eqref{eq:costg} and the bounds
+of Section~\ref{sec:layers},
+\[
+         D(J_-)\lesssim_t d^3 a^{2d},\qquad
+         D(J_+)\asymp_t a^{d+1}.
+\]
+The lower bound again tests the distinguished point.
+
+Implement the ordinary block by \eqref{eq:sign} with the row
+means $f_{ij}(x)$ multiplied by $\gamma_t$. Give anchors the
+same uniform names and indices. For each ordinary row also
+give independent word blocks of mean $\beta(x)$ indexed by
+the anchor column names. Its entry at an anchor column is
+the corresponding letter. Use separate independent blocks for
+the reverse direction with mean $\beta(y)$. Use a common $J$
+clearing all required denominators for the word lengths.
+Between anchors use a common regular sign array of mean $g$
+on fresh coordinates. As in Lemma~\ref{lem:binary}, all margins
+on atom pairs are exact and all residual norms can be made
+arbitrarily small. The mixed strips need only the centered
+word covariance estimate.
+
+To verify the moments, take a list of $j_o$ ordinary and $j_a$
+anchor rows, $j_o+j_a\le t$. The only possible difference is on
+ordinary columns with an odd number of selected bits $P_{ij}=1$
+among the ordinary factors. The remaining expectation is over
+a column sign $\sigma$ times a polynomial in $y$ of degree
+at most $j_o+3j_a\le T$, since the additional word means are
+cubic. This vanishes by \eqref{eq:all}. The reversed test works
+in the same way. This calculation is conditional on the role,
+name and index of the averaged point, and also its regular-array
+coordinate when it is an anchor.
+
+We use a useful quantitative form of uniqueness. For any finite
+kernel $H$ with a unique maximizing sign pair up to reversal,
+orient it by that pair and let $\zeta>0$ be the smallest loss
+over nonmaximizing pure sign pairs. For test vectors $p,q$ in
+the unit boxes in these coordinates, take independent random
+pure sign vectors with the indicated means. A disagreement at
+an independent pair of indices implies a nonmaximizing pair.
+Therefore the loss is at least
+\begin{equation}\label{eq:unique}
+       \zeta\,(1-\bar p\bar q)/2
+                  \ge\zeta(2-\|p\|_2^2-\|q\|_2^2)/4 ,
+\end{equation}
+where the bars are means on the two spaces.
+This proves \eqref{eq:strict} in this case as well. The same
+conditional-margin argument with residual norm below $\zeta/2$
+preserves the exact optima and forces every fine optimizer to
+be constant within atoms. Apply this to $J_+,J_-$. We now have
+a pair of finite sign arrays with the same unique optimum in
+the sense of the optimizing labels, and with the stated orders
+of their two values.
+
+\subsection{Separating the positive singular values}
+
+We give a perturbation which preserves the preceding conclusions,
+including the labels of the optimum. Call the role, name, index
+and any anchor regular-array coordinate of a point its
+\emph{public index} for this construction. This terminology
+only concerns the proof. Write $r,s$ for public row and column
+indices. The remaining variables of a point, including the
+ordinary atom and all its words, are conditional on that index.
+Two properties have been arranged.
+\begin{enumerate}
+ \item On each public block the plus kernel is a product
+ $u_{rs}v_{rs}$ of a row sign and a column sign. The minus
+ kernel differs by a fixed sign throughout this block.
+ In the ordinary block use
+ $u_{rs}=z(j,c)\kappa^{P_{ij}}$ and
+ $v_{rs}=w(i,b)\sigma^{P_{ij}}$. On the other blocks this is
+ immediate from the construction.
+ \item Each required moment agrees even conditionally on the
+ public index of the averaged variable, as just proved.
+\end{enumerate}
+Split each public index into as many equal named copies as
+needed, keeping the old conditional laws. Small variations of
+the public probabilities $p_r,q_s$ preserve the second property.
+Add private sign vectors $\xi=(\xi_s)_s$ on rows and
+$\chi=(\chi_r)_r$ on columns, independently of everything else.
+Use only sign vectors differing from all ones on at most two
+coordinates. Give all such vectors strictly positive rational
+probabilities, with the total nonconstant perturbation probability
+$\Pr(\xi\ne\one)$ and $\Pr(\chi\ne\one)$ as small as desired.
+Multiply both arrays by $\xi_s\chi_r$ on block $r,s$.
+The moment equalities persist. For a fixed list of rows,
+condition on $s$ and the new column vector. The new multiplier
+is fixed and the second property applies. Use the reversed
+argument for columns.
+
+\paragraph{Uniform control of the optimizer.}
+First take the unperturbed public masses and the old entries
+extended constantly over the new variables. Use $\zeta$ as
+in \eqref{eq:unique} for the finite sign arrays \emph{before}
+adding the copies and vectors, taking the smaller of the two
+gaps. Against any new signs the loss is at least $\zeta D$,
+where $D$ is the probability of disagreement of the two test
+signs relative to the optimal signs under the extended product
+law. This follows by conditioning each test on its original
+index and applying the first inequality of \eqref{eq:unique}.
+The bound is independent of the number and masses of copies.
+
+With relative changes in the public probabilities at most
+$\eta<1/4$, the density ratio of the new product law to the old
+differs from one by at most $3\eta$. The change of the loss
+before changing entries is at most $6\eta D$, since only
+disagreements contribute. Write $D'$ for the new disagreement
+mass, so $D'\le(1+3\eta)D$. Conditional on any new row, the
+fraction of columns where the entry is flipped is at most
+$2\max_s q_s+\Pr(\chi\ne\one)$, and analogously on every column.
+By first taking enough copies and then choosing small perturbations,
+make both bounds at most $\eta$. After a possible simultaneous
+reversal, the fractions $u,v$ of tests differing from their
+respective optimizing signs satisfy $u+v\le1$. Hence
+$D'=u+v-2uv\ge(u+v)/2$. The mass of changed entries that can
+affect the loss is at most $\eta(u+v)\le2\eta D'$. Flipping
+one entry changes its integrand in the loss by at most four.
+Taking $\eta$ sufficiently small relative to $\zeta$ preserves
+strict optimality whenever $D>0$. It also changes each value
+by at most $5\eta$ by direct comparison of scores.
+Choose $\eta$ small enough to preserve both order bounds.
+There is no requirement of a dimension-independent gap.
+At this step we no longer need exact conditional margins on
+the original atom pairs. The loss comparison works directly
+on the whole arrays.
+
+\paragraph{A nonvanishing polynomial.}
+Let $N_0$ be the number of public pairs $(r,s)$.
+Use the ordinary Euclidean inner product on $\R^{N_0}$ and the
+probability inner products on the new row and column spaces.
+Define $F$ from $\R^{N_0}$ to the new row space by sending
+each coordinate vector to the row function
+$\one_r u_{rs}\xi_s$, with $\one_r$ restricting to index $r$.
+Define $G$ on the column side by $\one_s v_{rs}\chi_r$.
+The plus kernel is $F G^*$ and the minus kernel inserts a
+diagonal sign matrix between the factors. By the rectangular
+product identity the nonzero eigenvalues of
+$(F^*F)(G^*G)$ are the squared positive singular values of
+the plus array, with multiplicities. This identity follows,
+for instance, by computing the determinant of a block matrix
+with identity diagonal blocks in either order.
+
+The entries of the product are polynomial in all public
+probabilities and the two laws of the new vectors. On the
+affine spaces where each law has total mass one, the determinant
+times the characteristic-polynomial discriminant is not
+identically zero. To check this it suffices to allow signed
+weights on the chosen vectors. Their second-moment matrices
+span affinely all symmetric matrices with unit diagonal.
+Indeed for coordinates $i\ne j$ take the outer products of
+vectors flipping respectively $\{i,j\},\{i\},\{j\},\varnothing$
+with coefficients $1,-1,-1,1$. Only entries $(i,j),(j,i)$
+change, by four. Thus we can test the polynomial with both
+second moments equal to identity. At this test point $F^*F$
+and $G^*G$ are diagonal with entries $p_r$ and $q_s$
+respectively. Choose masses proportional to successive powers
+of two on one side and of three on the other. The products
+$p_r q_s$ are positive and distinct.
+
+The nonzero polynomial cannot vanish on the whole relatively
+open set of strictly positive probabilities obeying the preceding
+smallness constraints. Choose rational values there off the zero
+set. Then the plus array has rank $N_0$ with all positive
+singular values simple, and so does the minus array by equality
+of the two Grams. Only the polynomial test used signed weights.
+
+\subsection{Scaling without collisions}
+
+Call the resulting arrays $S_+,S_-$ and their common positive
+singular values $s_i$. As in Section~\ref{sec:exact} choose the
+largest $d$ with $c_t a^{d+1}\ge2b$ for a sufficiently small
+constant $c_t$. We can ensure $D(S_+)\ge 2b$. Take
+$\theta=2b/D(S_+)\in(0,1]$, using the actual optimum after
+the perturbation. It is rational. The new base for the last
+scaling step consists of these complete perturbed arrays. For $\theta=1$
+no rescaling is needed. Otherwise we require a regular sign
+array $J$ of mean $\theta$ whose remaining singular values are
+small and whose products with $s_i$ have no positive coincidences.
+
+Choose arbitrarily large even $h\ge8$ such that $h(1+\theta)/2$
+is an integer between $2$ and $h-2$. On $h/2$ vertices take a
+path with edge weights $2,4,8,\ldots$ and graph Laplacian $G$.
+Group $h$ positions into pairs corresponding to the vertices.
+Define a symmetric $h$ by $h$ matrix $D$ with zero diagonal,
+entries $G_{ii}$ between the members of pair $i$ and entries
+$G_{ij}/2$ between distinct pairs $i,j$. Its row sums vanish.
+On pair constants it acts by $G$, whose positive eigenvalues
+are simple by the tridiagonal recurrence and the nonzero edges.
+The kernel of $G$ consists of constants by its sum of squares
+form. The pair differences have distinct negative eigenvalues
+$-G_{ii}$. Thus $D$ has nonzero simple spectrum on the
+orthogonal complement of the constants.
+
+Use a uniform column from the $h$ positions. For rows start with
+a uniform sign word $z$ of length $h$ and mean $\theta$. The
+entry at column $i$ is $z_i$. Multiply the probability of each
+word by
+\[
+                 1+\tau\sum_{i<j}D_{ij}z_i z_j
+\]
+with $\tau$ rational and sufficiently small. This preserves
+normalization and all single-position means by the row sums and
+exchangeability. The second moment matrix changes by
+$\tau(1-2\rho_2+\rho_4)D$, where $\rho_l$ is the original
+expected product at $l$ distinct positions. Indeed for
+a fixed pair $i,j$ the sums of coefficients on that pair, on
+pairs sharing just one position, and on disjoint pairs are
+$D_{ij},-2D_{ij},D_{ij}$ respectively. The multiplier of
+$\tau D$ is strictly positive since it equals
+$\E(1-z_1z_2)(1-z_3z_4)$ under the original law.
+Hence the squared singular values of $J$ on the orthogonal
+complement of the constants are
+\[
+                      \frac{1-\theta^2}{h-1}+\tau\gamma_j
+\]
+for nonzero distinct slopes $\gamma_j$. The constant singular
+value is $\theta$. The factor $1/h$ in the column operator is
+included in the slopes.
+
+Tensor both arrays with $J$. The squared positive singular
+values become
+\[
+            s_i^2\theta^2,\qquad
+            s_i^2\left(\frac{1-\theta^2}{h-1}+\tau\gamma_j\right).
+\]
+For the second list the intercepts differ when $i$ differs,
+and for each fixed $i$ the slopes differ. A member of the first
+list meets any member of the second at most once. By taking $h$
+large and $\tau$ small and avoiding finitely many values, retain
+simple spectrum and make the residual norm of $J$ arbitrarily
+small. In particular we can preserve
+the exact values and unique optimizers for $\theta S_\pm$ by
+\eqref{eq:unique}. The moment agreements persist by independence.
+Replication and orientation doubling preserve the uniqueness by
+the same product-support argument. The new singular value $1/2$
+from the constant term is distinct from all the others, which
+are the old values halved. Indeed the sign array had
+Hilbert--Schmidt norm one and rank at least two.
+The gains are $b$ and $O_t(b^2\log^3(e/b))$, completing the
+simultaneous construction.

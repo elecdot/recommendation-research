@@ -1,0 +1,160 @@
+\section{An inverse action preserving signs}\label{sec:backward}
+
+Work with real kernels between two finite probability spaces.
+Discard any points of mass zero. All norms use probability
+normalization, in particular
+\[
+   (Ag)(i)=\E_j A(i,j)g(j),\qquad
+   D(A)=\|A\|_{\infty\to1}
+       =\max_{|x|,|y|\le1}\langle x,Ay\rangle .
+\]
+The maximum can be taken over signs by linearity in each variable.
+Without indices on the operator norm we use $L^2$ on both sides.
+Adjoints are with respect to the two probability measures.
+
+\begin{theorem}\label{th:operator}
+Suppose $|A|,|B|\le1$ entrywise, $AA^*=BB^*$,
+$A^*A=B^*B$ and there is a kernel $C$ with $|C|\le1$ such that
+\begin{equation}\label{eq:triple}
+                          AA^*B=AC^*A.
+\end{equation}
+Then for $\alpha=D(A)$ and $b=D(B)>0$,
+\[
+                    \alpha\gtrsim b^2\log^3(e/b).
+\]
+\end{theorem}
+
+To see when \eqref{eq:triple} holds, let $U$ be the isometry
+on the common range of $A,B$ taking $Ah$ to $Bh$.
+The two Gram identities ensure the common range and equality
+of the required inner products. Extend by the identity on
+its orthogonal complement. We have $B=UA$,
+$UAA^*=AA^*U$, and hence \eqref{eq:triple} with
+\[
+                            C=U^{-1}A .
+\]
+We need to check the entry bound. For simple positive singular
+values $U$ acts by signs on one-dimensional spaces, so $C=B$.
+This proves sufficiency of that condition for general real kernels.
+
+Suppose instead that $A,B$ have entries $\pm1$ and every product
+of four specified columns has the same mean on both tables,
+permitting repetitions. Then
+$\|Ah\|_4^4=\|Bh\|_4^4$ for every $h$ by expansion. Thus $U$
+is an $L^4$ isometry on the range of $A$, and so are all its
+integer powers. Each column belongs to the range since it is the
+image of a suitably scaled point indicator. Its second and fourth
+moments both remain one. Its square therefore has zero variance
+and equals one at every point. In particular $U^{-1}A$ is again
+a sign kernel. The same conclusion for the norm inequality follows
+by transposing if we know the corresponding products of rows.
+
+\paragraph{Returning to balanced gains.}
+The following reduction removes any condition on the margins.
+Apply the isometry argument to the \emph{original} binary
+tables $X,Y$, giving $Y=UX$. Equality of the column sums
+follows from the column Gram diagonals. Thus $U$ preserves
+the mean on the range of $X$ and, by its extension, fixes
+$\one$. Let $P,Q$ subtract means on the two spaces. In particular
+$UP=PU$. Put
+\[
+                 A=PXQ/2,\qquad B=PYQ/2 .
+\]
+Both have entries bounded in magnitude by one by expanding the
+two centerings. They have identical Grams since
+$4AA^*=P(XX^*-(X\one)(X\one)^*)P$ and the analogous formula
+holds on columns, with both vectors of margins known from the
+original Grams. Also $B=UA$ so $U$ commutes with $AA^*$.
+
+If the original positive singular spectrum is simple, then
+$U^2=I$. We do not need simplicity after centering. If instead
+the item histograms agree through order four, then $U$ and
+$U^{-1}$ preserve the first four moments on the range of $X$
+by expansion. For any column $v$ of $X$, the vector $w=U^{-1}v$
+satisfies
+\[
+                  \E w^2(1-w)^2=\E v^2(1-v)^2=0.
+\]
+Hence $U^{-1}X$ is binary and
+$C=U^{-1}A=P(U^{-1}X)Q/2$ is bounded in magnitude by one.
+In both cases \eqref{eq:triple} holds. Transpose if fourth
+moments are available on the other axis.
+
+For $D_0$ the balanced version of $D$,
+\[
+            \Delta(X)/2=D_0(A)\le D(A)\le 4D_0(A).
+\]
+For the last step center each test sign vector and divide by
+two. Zero margins of $A$ remove all constant terms.
+The mean-zero part of the unit box is the convex hull of
+balanced signs, since at most one coordinate can be fractional
+at a vertex and parity rules out even one.
+For $0<u\le v\le1$,
+$u^2\log^3(e/u)\lesssim v^2\log^3(e/v)$ by writing $u=v e^{-s}$
+and bounding $e^{-2s}(1+s)^3$. Thus Theorem~\ref{th:operator}
+implies both stated lower bounds.
+
+\subsection{From three steps to one}
+
+Put $M=AA^*/\alpha$. Since $\|A\|_{1\to\infty}\le1$,
+$\|A^*\|_{\infty\to1}=\alpha$, we have
+$\|M\|_{\infty\to\infty}\le1$ and the spectrum of $M$ lies
+in $[0,1]$. In particular $b\le\|B\|\le\sqrt\alpha$.
+The extra factorization \eqref{eq:triple} gives
+$\|MB\|_{\infty\to1}\le\alpha$.
+For a function $Q$ with $Q(0)=1$ and $R(z)=(1-Q(z))/z$
+continuous at zero, the identity
+$B=Q(M)B+R(M)MB$ gives
+\begin{equation}\label{eq:filter}
+ b\le\sqrt\alpha\,\max_{0\le z\le1}\sqrt z\,|Q(z)|
+           +\alpha\|R(M)\|_{\infty\to\infty}.
+\end{equation}
+The first term bounds the $L^2$ operator norm using
+$BB^*=\alpha M$. In the second, $R(M)$ is self-adjoint so
+its $1\to1$ and $\infty\to\infty$ norms are equal.
+
+\begin{lemma}[Weighted resolvent bound]\label{lem:rational}
+For each integer $m\ge1$ and polynomial $P$ of degree at most
+$C_0 m$ with absolute coefficient sum at most $e^{C_0 m}$,
+\[
+ Z=(I+m M)^{-1}\qquad\Longrightarrow\qquad
+        \|P(Z)\|_{\infty\to\infty}\le e^{C m}\alpha^{-1/5}.
+\]
+Here $C$ depends only on $C_0$.
+\end{lemma}
+
+\begin{proof}[Proof of Theorem~\ref{th:operator} given the lemma]
+Let $T_j(\cos\theta)=\cos(j\theta)$ be the Chebyshev polynomial.
+For a positive integer $m$ use
+\[
+ H_m(x)=\frac{(-1)^m T_{2m+1}(\sqrt x)}
+                     {(2m+1)\sqrt x},\qquad
+ w=(1+m z)^{-1},\qquad Q(z)=w H_m(1-w).
+\]
+The polynomial $H_m$ has degree $m$ and constant term one by
+the derivative at zero. We have
+\[
+           \sqrt z\,|Q(z)|\le
+                       \frac{\sqrt w}{(2m+1)\sqrt m}\le m^{-3/2}.
+\]
+The rational change of variable contributes the extra
+$m^{-1/2}$ relative to using $H_m$ directly.
+Also $R(z)=m w(1-wH_m(1-w))/(1-w)$ is a polynomial in $w$
+of degree at most $m+1$, with absolute coefficient sum
+at most $e^{C_0m}$. Indeed the recurrence
+$T_{j+1}=2xT_j-T_{j-1}$ gives a coefficient sum at most $3^j$.
+Substituting $1-w$ in $H_m$ adds a factor at most $2^m$.
+Division by $1-w$ takes finite partial sums since the numerator
+vanishes at one. Thus \eqref{eq:filter} gives
+\[
+                 b\le\sqrt{\alpha}\,m^{-3/2}
+                           +e^{C m}\alpha^{4/5}.
+\]
+For small $\alpha$ take $m=\lfloor\log(1/\alpha)/(10C)\rfloor$
+with $C\ge1$. The second term is then at most the first for
+sufficiently small $\alpha$. This yields
+$\alpha\gtrsim b^2\log^3(e/\alpha)$, sufficient if $\alpha\le b$.
+If $\alpha>b$ use $b^2\log^3(e/b)\lesssim b$.
+The case where $\alpha$ is bounded below follows by adjusting
+the absolute constant.
+\end{proof}

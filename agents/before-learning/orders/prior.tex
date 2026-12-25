@@ -1,0 +1,125 @@
+\section{Interpretation and related work}
+
+\paragraph{What the observations determine.}
+A common pair of Gram matrices does not automatically imply
+ambiguity for any particular table. For instance, put
+$G=XX^\top$, $H=X^\top X$ in ordinary matrix notation.
+Since $X\one=\diag G$, we know $X H^j\one=G^j\diag G$ for
+every $j\ge0$. If the positive powers of $H$ applied to $\one$
+span its range, $X$ is determined on that range. On $\ker H$
+it vanishes. The companion study \cite{grams} finds this
+sufficient condition at all nine thresholds of a ranking survey.
+In our half-regular examples the powers see only the constant
+direction. Knowing one maximizing split may also suffice to
+choose a policy long before it suffices to value it.
+
+\paragraph{The question beyond nonuniqueness.}
+The use of both projections to represent two-mode data and the
+possibility of information loss appear in \cite{everett,kirkland}.
+Kim and Kirkland \cite[Propositions 3.1 and 3.6]{kim} describe
+orthogonal changes within the singular spaces of Gram mates
+and the sign-change case. Aksoy et al.\ \cite[Section 4.2.3]{aksoy}
+show a difference in tensor centralities. LaRock and Lambiotte
+\cite{larock} investigate families with the same node
+co-occurrences. The present question is a sharp comparison of
+an optimized functional with fixed row and column labels.
+In particular the remaining ambiguity in
+Appendix~\ref{sec:simple} survives disclosing all maximizers and
+forbidding rotations between repeated positive singular directions.
+
+\paragraph{An implication for training.}
+Higher-order co-occurrence tensors are standard \cite{bischof}.
+For a concrete use, consider the pair features in
+Steck and Liang \cite[Sections 3.1--3.2]{steck},
+$Z_{u,(i,j)}=X_{ui}X_{uj}$. Fix the pairs, the coefficient
+constraints and the regularization. Expanding the squared error
+for predicting $X$ from $X B+Z C$ requires only
+$X^\top X$, $X^\top Z$ and $Z^\top Z$. Each entry is an item
+intersection of order at most four. Thus the entire training
+loss agrees at every parameter value in our fourth-order
+examples. The learned coefficients can still be applied to a
+specific user's own row. This comparison gives no bound on
+that model's test ranking. Also, the lower bound in
+Theorem~\ref{th:main} uses the user Gram in addition to those
+item-side counts.
+
+\paragraph{Operator methods.}
+The elementary comparison by $b^2$ is related to spectral
+inequalities for the cut norm of a single matrix \cite{nikiforov}.
+Our proof uses the real Grothendieck factorization
+\cite{groth,tropp} and a Combes--Thomas argument.
+Exponential conjugation and perturbative control of an inverse
+are standard, for example in \cite[Lemma 2.2]{chen}.
+Local weights depending on block norms also occur in
+\cite[Theorem 3.1]{janas}. Here the distance between blocks
+comes from two densities in a factorization of the smaller
+kernel. We charge all flattened intervals to their total
+mass. This lets us estimate a polynomial of growing degree
+in the resolvent in the maximum row-sum norm. The extra
+logarithms require both this estimate and a reason that the
+backward action has bounded entries.
+
+\paragraph{Scope.}
+The examples give worst cases among all finite sizes. The sharp
+logarithmic exponent does not give tight constants. In particular
+the comparison at high observation orders should be read with
+the explicit range in \eqref{eq:joint}. The exact sign condition
+is used to turn fourth moments into an entry bound.
+Appendix~\ref{sec:approx} gives a separate result with finite
+precision. We have no distributional prior on possible tables,
+and no claim that a particular logging or recommendation system
+discards the information in these examples.
+
+\begin{thebibliography}{99}
+\bibitem{grams} Companion manuscript.
+\emph{How much can both Gram matrices hide? A sharp bound for
+the value of a split}. Theorems 1 and 2.
+\bibitem{precision} Companion manuscript.
+\emph{Estimating and choosing a split from joint answer counts}.
+
+\bibitem{everett}
+M.~G. Everett and S.~P. Borgatti.
+\href{https://doi.org/10.1016/j.socnet.2012.05.004}
+{The dual-projection approach for two-mode networks}. Social Networks, 2013.
+\bibitem{kirkland}
+S. Kirkland.
+\href{https://server.math.umanitoba.ca/~kirkland/actor_event_paper_revised.pdf}
+{Two-mode networks exhibiting data loss}. Journal of Complex Networks, 2018.
+\bibitem{kim}
+S. Kim and S. Kirkland.
+\href{https://arxiv.org/abs/2304.07868}
+{Gram mates, sign changes in singular values, and isomorphism}. Linear Algebra and its Applications, 2022.
+\bibitem{aksoy}
+S.~G. Aksoy, I. Amburg and S.~J. Young.
+\href{https://sinanaksoy.com/publication/aksoy-2023-scalable/aksoy-2023-scalable.pdf}
+{Scalable tensor methods for nonuniform hypergraphs}. SIAM Journal on Mathematics of Data Science, 2024.
+\bibitem{larock}
+T. LaRock and R. Lambiotte.
+\href{https://arxiv.org/abs/2506.01479}
+{Exploring the non-uniqueness of node co-occurrence matrices of
+hypergraphs}.
+\bibitem{groth}
+S. Friedland, L.-H. Lim and J. Zhang.
+\href{https://arxiv.org/abs/1711.10595}
+{An elementary and unified proof of Grothendieck's inequality}.
+\bibitem{tropp}
+J.~A. Tropp.
+\href{https://arxiv.org/abs/0806.4404}
+{Column subset selection, matrix factorization, and eigenvalue
+optimization}. Theorem 5.3.
+\bibitem{nikiforov} V. Nikiforov.
+\href{https://arxiv.org/abs/0912.0336}{Cut-norms and spectra of matrices}.
+\bibitem{bischof} B. Bischof.
+\href{https://arxiv.org/abs/2002.06285}{Higher order co-occurrence
+tensors for hypergraphs via face-splitting}.
+\bibitem{steck} H. Steck and D. Liang.
+\href{https://doi.org/10.1145/3460231.3474273}
+{Negative interactions for improved collaborative filtering:
+Don't go deeper, go higher}. RecSys, 2021.
+\bibitem{chen} H. Chen and C. Ortner.
+\href{https://arxiv.org/abs/1505.05541}{QM/MM methods for crystalline
+defects. Part 1. Locality of the tight binding model}.
+\bibitem{janas} J. Janas, S. Naboko and L. O. Silva.
+\href{https://arxiv.org/abs/1905.04688}{Green matrix estimates of
+block Jacobi matrices II. Bounded gap in the essential spectrum}.
+\end{thebibliography}

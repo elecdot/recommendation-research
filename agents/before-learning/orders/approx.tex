@@ -1,0 +1,147 @@
+\section{Sensitivity to imperfect counts}\label{sec:approx}
+
+The inverse action on signs used exact equalities. The inequality
+itself still holds with a tolerance. Here we also give an
+example explaining the scale at which a common precision
+guarantee must fail.
+
+For finite real kernels $|A|,|B|\le1$ on the same spaces let
+$\alpha=D(A)$, $b=D(B)>0$ and $T=\log(e/b)$.
+Set $E=AA^*-BB^*$ and $F=B^*B-A^*A$. Let $\zeta$ be the maximum
+absolute difference of the fourth mixed moments of columns,
+averaged over rows, including repeated columns.
+
+\begin{proposition}\label{prop:approx}
+For a sufficiently small absolute $c>0$ suppose
+$\zeta\le c b^2/T^6$ and either
+\begin{enumerate}
+\item both $E,F$ have operator norm at most $c b^2/T^3$, or
+\item both $E,F$ have every entry of magnitude at most $c b^2$.
+\end{enumerate}
+Then $\alpha\gtrsim b^2 T^3$.
+\end{proposition}
+
+For binary half-regular inputs use centered signs and the transfer
+at the end of Section~\ref{sec:backward}'s first part.
+A difference $\rho$ or less between the tables on every all-positive
+intersection probability through order four gives mixed fourth
+moment error at most $3^4\rho$ by expansion. For a common report with error at most
+$\rho$ on each input, use $2\rho$ for their difference. The Gram entries
+here are averages over the other axis. Count differences must be
+divided by the size of that axis before using these bounds.
+
+\begin{proof}
+In either case let $u$ be the corresponding bound on the errors
+$E,F$. It also bounds both operator norms.
+Since $b^2\le\alpha+u$, we have $\alpha\ge b^2/2$.
+It suffices to consider $\alpha\le b$.
+Use $M,Z,Q,R$ from Section~\ref{sec:backward}.
+For $z\in[0,1]$ we have
+\[
+              |Q(z)|\le1,\qquad 0\le R(z)\le3m^3,\qquad
+                      zR(z)^2\le6m^3 .
+\]
+Indeed with $\sin^2\theta=1-w$ the polynomial
+$H_m(1-w)$ equals
+$(1+2\sum_{j=1}^m\cos(2j\theta))/(2m+1)$.
+Use $|\sin(j\theta)|\le j|\sin\theta|$ to bound
+$1-H_m(1-w)\le(2m(m+1)/3)(1-w)$, and $1-w\le mz$.
+Finally $zR(z)=1-Q(z)\le2$.
+
+For any $1\le m\le T$ with $u m^3\le\alpha$,
+$\|Q(M)B\|\le\sqrt\alpha\,m^{-3/2}+\sqrt u$
+by $BB^*\preceq\alpha M+uI$.
+To control the other term, for row and column signs $f,g$ set
+$x=R(M)f$, $h=B^*x$, $U=Ah$, $V=Ag$, $W=Bh$. Then
+\begin{align*}
+  \|x\|_2&\le3m^3,\\
+  \|h\|_2^2&\le\alpha\langle x,Mx\rangle+u\|x\|_2^2
+                     \le6\alpha m^3+9u m^6\lesssim\alpha m^3,\\
+  \|W\|_2&\le 2\alpha+3u m^3,\qquad
+  \|U\|_2^2\le \|W\|_2^2+u\|h\|_2^2\lesssim\alpha^2.
+\end{align*}
+For $W$ we used $M R(M)=I-Q(M)$.
+Now
+\[
+  \langle x,AA^*B g\rangle
+  =\langle U,V\rangle+\langle x,E B g\rangle+\langle h,Fg\rangle.
+\]
+In case 1, after division by $\alpha$, the last two terms together
+are $O(u m^3/\sqrt\alpha)$ since $\|B\|\le\sqrt{\alpha+u}$.
+In case 2 use $\|Bg\|_1\le b$ and the entry bounds to get
+$O(u m^3 b/\alpha+u m^{3/2}/\sqrt\alpha)$ instead.
+
+Hölder's inequality with exponents $4,4,2$ yields
+\[
+ |\langle U,V\rangle|
+       \le\|U\|_2^{1/2}\|UV\|_2^{1/2}\|V\|_1^{1/2}
+       \lesssim\alpha\|UV\|_2^{1/2}.
+\]
+Expanding the four moments,
+$\|UV\|_2^2\le\|W(Bg)\|_2^2+\zeta\|h\|_1^2\|g\|_1^2$.
+In $W=AA^*x-E x$ the first term has sup norm at most
+$\alpha\|x\|_\infty\le e^{Cm}\alpha^{4/5}$ by
+Lemma~\ref{lem:rational}. Multiply this by
+$\|Bg\|_2\le\sqrt{\alpha+u}$. For $E x$ use its $L^2$ bound
+$3u m^3$ and $\|Bg\|_\infty\le1$ in case 1. In case 2
+its sup norm is at most $3u m^3\le3\alpha$, so the contribution
+can be included in the first bound.
+Thus the decomposition $B=Q(M)B+R(M)MB$ gives
+\[
+ b\lesssim \sqrt\alpha\,m^{-3/2}+\sqrt u+
+        e^{Cm}\alpha^{13/20}+(\zeta\alpha m^3)^{1/4}
+          +\begin{cases}
+             \sqrt u\,m^{3/2},&\text{case 1},\\
+             u m^3 b/\alpha+u m^{3/2}/\sqrt\alpha,&\text{case 2}.
+            \end{cases}
+\]
+In case 1 we used $u m^3/\sqrt\alpha\le\sqrt u\,m^{3/2}$.
+
+For $m\le c_1 T$ with $c_1$ sufficiently small, the exponential
+term is at most an absolute constant times the first term
+by $\alpha\le b$. Fix a large absolute $K$ and consider
+$m=\lceil(K\alpha/b^2)^{1/3}\rceil$. If $m>c_1 T$, then
+$\alpha\gtrsim b^2 T^3$, since $\alpha/b^2\ge1/2$.
+Otherwise $m^3\le 8K\alpha/b^2$ and $u m^3\le\alpha$ upon
+choosing $c$ small. The first term is at most $b/\sqrt K$.
+The fourth-moment term is $O(c^{1/4} b)$ since
+$\alpha\le m^3 b^2/K$ and $m\le T$.
+The remaining error terms are $O((\sqrt c+K c)b)$ in both
+cases. First choose $K$ large, then $c$ small to reach a
+contradiction.
+\end{proof}
+
+\paragraph{An obstruction to larger common tolerances.}
+Fix a small positive rational $b$ and any fixed order $t\ge4$.
+For arbitrarily large $n$ clearing the denominators, take two
+sign words of length $n$ of exact means zero and $b$. They can
+be chosen so the average product of any $j\le t$ distinct
+cyclic shifts is within $\eta$ of the corresponding $j$th
+power of the mean, for any prescribed $\eta>0$.
+Indeed first draw independent signs of the desired mean.
+For each shift set each summand shares a coordinate with at most
+$t^2$ others. Greedily color the overlap graph with $t^2+1$
+colors. Within each color the bounded summands are independent,
+so the chance of total error exceeding $n\eta$ is at most
+$2(t^2+1)\exp(-n\eta^2/(2(t^2+1)^2))$ by a union bound
+and the bounded exponential moment inequality. This still
+vanishes exponentially after a union over $O_t(n^t)$ shift sets.
+The exact required count is a binomial mode, hence has probability
+at least $1/(n+1)$.
+
+Use the two circulant sign tables, one shifted word per row.
+On constants the two normalized Grams have eigenvalues zero
+and $b^2$ respectively. On the orthogonal complement both
+have norm at most $1/n+\eta$ by comparison with the Gram
+having the appropriate off-diagonal value zero or $b^2$. The calculation
+is the same on both sides. If $1/n+\eta<b^2$, the constant tests attain $D(B)=b$,
+while $D(A)\le\sqrt{1/n+\eta}$ can be arbitrarily small.
+Double orientations as before, giving binary gain $b/2$ for
+the second table. Odd moments
+vanish and repeated positions cancel in pairs in even moments.
+With $\eta\le b^2$ all joint histograms through fixed order $t$
+on both sides have TV differences $O_t(b^2)$ by expansion.
+Consequently a common tolerance of order $b^2$ with an unrestricted
+constant need not give any positive guarantee on the smaller
+value. The optimal logarithmic factors for approximate inputs
+remain open.

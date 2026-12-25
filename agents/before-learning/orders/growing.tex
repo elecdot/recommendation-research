@@ -1,0 +1,188 @@
+\section{When the observation order grows}\label{sec:growing}
+
+Here we prove \eqref{eq:joint}. Throughout this appendix the
+constants in the value bounds are absolute. Dimensions of
+intermediate constructions need not be uniform in the order.
+
+\subsection{A lower bound from one side}
+
+Let $d=\lfloor t/2\rfloor$ and take $x=\sin\theta$, $|\theta|\le\pi/2$.
+The cosine series of $|\sin\theta|$ gives
+\[
+ P_d(x)=\frac4\pi\sum_{j=1}^d\frac{1-\cos(2j\theta)}{4j^2-1},
+ \qquad c\min\{d x^2,|x|\}\le P_d(x)\le |x|.
+\]
+This polynomial has degree $2d$ since $\cos(2\theta)=1-2x^2$.
+The upper bound follows by retaining nonnegative terms of the
+absolutely convergent series. Its coefficients follow by
+integrating $\sin\theta\cos(2j\theta)$ on $[0,\pi]$.
+For the lower bound at nonzero $x$ keep
+$j\le\min(d,\lfloor\pi/(2|\theta|)\rfloor)$.
+Each term is at least $c x^2$ since
+$|\sin(j\theta)|\ge2j|\theta|/\pi$ there.
+
+Take an optimal balanced item vector $y$ for $Y$, and let
+$c$ be a median of $Xy$ in the probability convention.
+Subtracting a median and dividing the users at that median
+shows $\Delta(X)\ge\E|Xy-c|$. Also $\E|Yy-c|\ge b$ by testing
+on the optimal user vector for $Y$. Both shifted variables
+lie in $[-1,1]$. Matching item intersections through order $t$
+gives their identical first $t$ moments. Hence
+\[
+ \Delta(X)\ge\E P_d(Xy-c)=\E P_d(Yy-c)
+             \gtrsim \frac{d b^2}{1+d b}.
+\]
+Indeed $d u^2/(1+d u)$ is increasing and convex on $u\ge0$
+and bounded by $\min(d u^2,u)$. This proves the first bound.
+
+\subsection{A finite derivative formula}
+
+We adapt Section~\ref{sec:layers} to avoid a growing cost for
+interpolating all the monomials. For $p=1,2$ there are finite
+rational weights and nodes $s\in[-1,1]\cap\mathbb Q$ such that
+for every polynomial of degree at most $t$,
+\begin{equation}\label{eq:der}
+ P^{(p)}(0)=\sum_s c_{p,s}P(s),\qquad
+                  \sum_s |c_{p,s}|(1+t|s|)\lesssim t^p .
+\end{equation}
+Indeed interpolate polynomials of degree $d=\lfloor t/2\rfloor$
+in $s^2$ at zero from the $d+1$ extrema of the Chebyshev
+polynomial on $[1/t^2,1]$. The Lagrange coefficients alternate
+in sign by the product formula. Their absolute sum is therefore
+\[
+ \left|T_d\left(-\frac{t^2+1}{t^2-1}\right)\right|
+   =\cosh\left(d\log\frac{t+1}{t-1}\right)\le\cosh 2.
+\]
+By continuity choose distinct nearby rational squares with an
+absolute coefficient sum at most five and $1/t\le s\le1$.
+Apply these coefficients to
+\[
+    \frac{P(s)-P(-s)}{2s},\qquad
+    \frac{P(s)+P(-s)-2P(0)}{s^2}
+\]
+respectively. The quotients are polynomials in $s^2$ of degree
+at most $d$, with the desired derivatives as their constant
+terms. Since $(1+ts)/s^p\le 2t^p$, this proves \eqref{eq:der}.
+
+We also use finite positive rational quadrature for polynomials
+of degree at most $t$ on $[0,1]$ against the densities $1$ and
+$1-q$. Start with midpoint nodes on $N$ equal subintervals
+and weights equal to the density there divided by $N$.
+The errors on all required monomials are $O_t(N^{-2})$
+by Taylor expansion. Let $N$ grow through odd multiples of
+$t+1$. The $t+1$ original midpoint nodes at size $t+1$ stay
+present. Correct their weights by solving the fixed Vandermonde
+system for the errors, giving rational corrections $O_t(N^{-2})$.
+Each weight being corrected is initially at least $1/(2(t+1)N)$,
+so positivity holds for large $N$. Only the fixed total mass
+of these quadratures enters our estimates.
+
+\subsection{Weighted layers}
+
+Return to the layer notation $a=1/4$, $d\ge2$ now the chain
+length, $j=j_k=d+1-k$. Use head parameters of magnitude at
+most $1/t$, still zero on negative atoms.
+Maintain slack $r(x)=1-\|x\|_1>0$. For a tail $v$ write
+\[
+                  Q(v)=\sum_{l\ge1}a^{l-1}|v_l|,\qquad
+                  F(v)=\max(1,tQ(v)).
+\]
+Start with weights $1/2,1/2,-1$ at $x^0,-x^0,0$ with
+$x_i^0=a^{d+1-i}/t$. Before step $k$, write $z=x_j$ and
+$v=(x_{j+1},\ldots,x_d)$ for each old atom. We require
+\[
+ \int P(v)\,d\nu=0\quad(\deg P\le t),\qquad
+ \int zP(v)\,d\nu=0\quad(\deg P\le t-1).
+\]
+Both hold initially. We have $|z|\le a/t$.
+Track the quantity $E_j=\int z^2 r(x)^{-2} F(v)\,d|\nu|$.
+Initially $E_d\lesssim a^2/t^2$.
+
+For each old atom separately, of mass $m$ with its sign, form
+two lists of signed weights $b_w,h_w$ on new tails $w=(z',v)$
+satisfying
+\begin{align*}
+ \sum_w b_wP(w)&=-m[P(z,v)-P(0,v)-z\partial_1 P(0,v)]
+                              &&(\deg P\le t),\\
+ \sum_w h_wP(w)&=-mz[P(z,v)-P(0,v)]
+                              &&(\deg P\le t-1).
+\end{align*}
+At $j=1$ omit the second list. For $r=r(x)$ we can achieve
+\[
+ \sum_w|b_w| F(w)\lesssim |m|z^2(t/r)^2 F(v),\qquad
+ \sum_w|h_w| F(w)\lesssim |m|z^2(t/r) F(v).
+\]
+To see this, factor out $-mz^2$ and express the remainders as
+integrals of the respective derivatives at $(qz,v)$ against
+$(1-q)dq$ and $dq$. Use the positive quadratures and apply
+\eqref{eq:der} in $s$ to $P(qz+(r/2)s,v)$ at each node, scaling
+by $(2/r)^p$. Then $z'=qz+(r/2)s$ and
+\[
+       F(w)\le 1+t|z|+tr|s|/2+a t Q(v)
+                       \le C F(v)(1+t|s|).
+\]
+This gives the asserted bounds with all choices rational.
+
+Use $\tau_k=(k^{-2}+d^{-1})/2$ and put $\lambda=\tau_k r/t$.
+At each new tail add weights $|h_w|/\lambda$ and
+$b_w-|h_w|/\lambda$ with head parameters
+$\lambda\sgn h_w$ and zero respectively.
+As in Section~\ref{sec:layers}, summing the two identities over
+the old atoms cancels the new tail moments and the next linear
+moments. In particular the final signed measure kills every
+polynomial through degree $t$. The new points $x'$ have
+$r(x')\ge r-r/2-a\lambda/(1-a)\ge r/3$. Only the positive
+first weight can contribute to the next energy, and per old
+atom this costs at most
+\[
+   9a^2\lambda r^{-2}\sum_w |h_w|F(w)
+                       \lesssim a^2\tau_k |m|z^2 r^{-2}F(v).
+\]
+For the old atoms $F((z,v))\le F(v)$ by $t|z|\le a$ and
+$2a\le1$. Thus $E_{j-1}\le a^2(1+C\tau_k)E_j$ for $j>1$,
+so $E_j\lesssim a^{2k}/t^2$. The new absolute mass weighted
+by $F(w)$ is at most $Ct^2 E_j/\tau_k$ after summation.
+
+After normalizing absolute masses write
+$F_k(x)=F((x_{j_k},\ldots,x_d))$ and
+$M_k=\E[\one_{\text{layer } k} F_k(x)]$.
+We have $M_0\le1$ and
+$M_k\lesssim\min(k^2,d)a^{2k}$ for $1\le k\le d$.
+The original atom $x^0$ retains probability bounded below
+by a positive absolute constant.
+
+\subsection{Values and realization}
+
+Use $K$ and \eqref{eq:two} with $L=2$, sufficient since
+$\|x\|_1<1$, $\|Ry\|_1\le(1+a)\|y\|_1$. Put
+$u_i=a^{-(d+1-i)}x_i$, $v_i=a^{-(d+1-i)}y_i$, $u_{d+1}=0$.
+The first $d-k$ entries of $u$ are constant of magnitude at most
+$a^{-k}/t$. The absolute sum on its tail is
+$a^{-k}Q((x_{j_k},\ldots,x_d))\le a^{-k}F_k(x)/t$.
+Therefore $\sum_i |u_i-u_{i+1}|\le3a^{-k} F_k(x)/t$,
+and similarly $\max_j|v_j|\le a^{-l}F_l(y)/t$ on layer $l$.
+It follows that
+\[
+ |K(x,y)|=a^{d+1}\left|\sum_{j=1}^d
+                  (u_{d+1-j}-u_{d+2-j})v_j\right|
+           \le3 t^{-2}a^{d+1-k-l}F_k(x)F_l(y).
+\]
+Again $C_-=0$ on pairs with $k+l<d$. Thus
+\begin{align*}
+ D(C_-)&\lesssim t^{-2}a^{d+1}
+             \sum_{k+l\ge d}M_kM_l a^{-k-l}
+             \lesssim t^{-2}d^3 a^{2d+1},\\
+ D(C_+)&\lesssim t^{-2}a^{d+1}
+             \Big(\sum_k M_k a^{-k}\Big)^2
+             \lesssim t^{-2}a^{d+1}.
+\end{align*}
+The matching lower bound on $D(C_+)$ follows from the point $x^0$
+where $K(x^0,x^0)=a^{d+1}/t^2$.
+Apply the sign realization of Section~\ref{sec:binary} with
+anchor mass below $t^{-2} a^{2d+2}$ and choose the largest $d$
+with $c_1 t^{-2}a^{d+1}\ge2b$ for a sufficiently small absolute
+$c_1$. Then $a^{d+1}\asymp t^2 b$ and
+$d\asymp\log(e/(t^2 b))$. The exact scaling and doubling step
+proves the second bound in \eqref{eq:joint}.
+This uniform refinement does not impose unique optimality
+or simple spectrum.

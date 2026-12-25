@@ -1,0 +1,182 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,tikz}
+\definecolor{ink}{RGB}{13,64,112}
+\definecolor{accent}{RGB}{0,117,106}
+\definecolor{oxide}{RGB}{172,71,24}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bD}{\mathcal D}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\diagop}{\operatorname{diag}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\title{What a fourth overlap changes\\in a binary interaction table}
+\author{Research manuscript}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Two binary tables have identical joint counts on every set of
+$t$ or fewer columns, and likewise on rows. How far apart can
+the values of an optimal two-way split be? We use the gain from
+splitting both axes into equal halves and sampling uniformly
+within matched halves. If one gain is $b$, the smallest compatible gain has
+order $b^2\log^3(e/b)$ for every fixed $t\ge4$ as $b$ tends
+to zero. At orders two and three the logarithm has power one.
+The stronger lower bound requires just the two Gram matrices
+and the fourth moments on one side. The inverse orthogonal transformation
+then sends each original binary column to a binary column.
+Removing the margins leaves a bounded kernel. A weighted resolvent estimate
+then yields the third power. We match it with signed moment
+corrections along a chain and a construction preserving all the
+required counts exactly on finite binary tables. The examples can simultaneously have simple
+positive singular spectrum and an identical unique split
+up to simultaneous reversal of signs.
+\end{abstract}
+
+\section{From pair counts to a decision}
+
+Suppose that, for every group of four users, we know how often
+they agreed and how often each possible pattern of disagreement
+occurred. We also know the analogous statistics for every group
+of four items. A large discrepancy in the value of personalization
+might then seem to require an unusual coincidence. We ask for
+the worst discrepancy these observations permit, allowing
+an arbitrary number of users and items. Counts always carry
+the identities of the users or items in their index set.
+
+\input{setting}
+
+\subsection{The order of the smallest compatible gain}
+
+\begin{theorem}\label{th:main}
+Let $X,Y$ be binary tables of the same even dimensions,
+with both Gram matrices identical. Put $b=\Delta(Y)>0$.
+If the joint counts through order four also agree on either
+one of the two axes, then for an absolute constant $c>0$,
+\begin{equation}\label{eq:main}
+                  \Delta(X)\ \ge\ c b^2\log^3(e/b).
+\end{equation}
+For each fixed integer $t\ge4$ and every sufficiently small
+positive rational $b$, there are square half-regular tables with
+$\Delta(Y)=b$, equal counts through order $t$ on \emph{both}
+axes and
+\[
+                  \Delta(X)\ \le\ C_t b^2\log^3(e/b).
+\]
+\end{theorem}
+
+The gain of a finite table is rational. The construction may
+require a large finite population and can use repeated rows.
+The constants in the displayed lower bound are uniform over all
+dimensions. All logarithms are natural unless specified.
+
+\begin{theorem}\label{th:simple}
+Instead of requiring fourth moments in Theorem~\ref{th:main},
+suppose that all positive singular values of $X$ are simple.
+Then \eqref{eq:main} holds and the order is sharp within this
+class for every sufficiently small positive rational $b$.
+\end{theorem}
+
+Simplicity here allows zero singular values of any multiplicity.
+In fact the two sharpness statements can be realized
+\emph{simultaneously}. The example can even have a common
+unique maximizing split, up to simultaneous reversal.
+Disclosure of the best split therefore leaves the order of
+the ambiguity intact.
+
+\begin{table}[ht]
+\centering
+\caption{Smallest compatible gain when the larger gain is $b$.
+The comparison is over arbitrary finite dimensions at small positive
+rational $b$. Each order is required on all sets up to that size.}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Equal observations or common restriction & Sharp order\\
+\midrule
+Item pairs only \cite{grams} & $b^2$\\
+Pairs or triples on both axes \cite{grams} & $b^2\log(e/b)$\\
+Pairs on both axes, order four on one & $b^2\log^3(e/b)$\\
+Any fixed order $t\ge4$ on both axes & $b^2\log^3(e/b)$\\
+Pairs on both axes, simple positive spectrum & $b^2\log^3(e/b)$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the first two rows of the table, the half-regular examples
+from \cite{grams} still supply sharpness. Its two-Gram inequality
+for bounded real kernels applies to the double centering in
+Section~\ref{sec:backward}, giving the pair lower bound without
+a margin assumption. The median argument in
+Appendix~\ref{sec:growing} gives the one-sided lower bound.
+
+There is a difference between small absolute error and small
+relative error. No fixed order yields a uniform multiplicative
+comparison. The companion paper on precision \cite{precision}
+shows that the worst \emph{additive} error decreases as $1/t$,
+and also treats approximate counts. For growing $t$ we give
+partial relative results here. With exact counts on both sides,
+\begin{equation}\label{eq:joint}
+ \Delta(X)\gtrsim \min\{t b^2,b\},\qquad
+ \inf_{X,Y:\,\Delta(Y)=b}\Delta(X)
+              \lesssim t^2 b^2\log^3\!\frac{e}{t^2 b}
+                        \quad(0<b\le c_0/t^2)
+\end{equation}
+with absolute constants. The infimum in the second statement
+is over the half-regular class and $b$ is rational.
+The two bounds need not match uniformly as $t$ grows.
+See Appendix~\ref{sec:growing}.
+
+\paragraph{Structure of the proof.}
+At order two, the relation between two tables can be described
+by an orthogonal map inside each positive singular space.
+At order four a further property becomes available. Iterating
+the map in either direction still gives binary columns.
+Double centering these tables preserves an entry bound.
+There is then an exact factorization of a three-step operator
+of the larger table through two copies of the smaller table.
+The three-step operator may have cancellations. We construct a
+rational approximation to recover the original table up to
+a controlled remainder. Bounding this approximation in the
+maximum row-sum norm requires a change of weights that is flat
+near the heavy parts of a Grothendieck factorization.
+
+In the other direction, the large value lives on the first
+layer of a signed construction. In the smaller table every
+interaction must reach the end of a chain of length about
+$\log(1/b)$ before it can contribute. A second-moment recurrence
+keeps the sum of the costs under control even as the chain
+grows. We give the short fixed-order construction first.
+Sections~\ref{sec:layers}--\ref{sec:binary} and the lower
+bound together prove Theorem~\ref{th:main}.
+Appendix~\ref{sec:simple} refines the construction to prove
+Theorem~\ref{th:simple} with both requirements at once.
+
+\input{backward}
+\input{resolvent}
+\input{layers}
+\input{binary}
+\input{prior}
+\appendix
+\input{growing}
+\input{simple}
+\input{approx}
+\end{document}

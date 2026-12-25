@@ -1,0 +1,184 @@
+\section{A matching construction at every fixed order}\label{sec:layers}
+
+Fix $t\ge2$. Constants with subscript $t$ may depend on this
+integer. We first build a rational signed measure with a constraint
+on the location of its negative part. We then turn it into two
+kernels. A final step will make their entries binary, preserving
+both optima and all the stated coincidences exactly.
+
+Write $a=1/4$ and use a chain of $d\ge2$ coordinates.
+The two relevant scales are $a^{d+1}$ and $d^3 a^{2d}$.
+Here the length $d$ can grow arbitrarily with $t$ fixed.
+In the construction it matters that no constant raised to the
+power $d$ is hidden in the comparison of these two scales.
+
+\subsection{Representing finitely many moments}
+
+A moment list $L$ on $p$ coordinates through total degree $t$
+assigns a real number $L_\gamma$ to each monomial $w^\gamma$,
+$|\gamma|\le t$. Write $|L|=\sum_\gamma |L_\gamma|$.
+
+\begin{lemma}\label{lem:sparse}
+Any rational list $L$ has a rational signed representing measure
+on $[-1,1]^p$, supported on rational vectors with at most $t$
+nonzero coordinates, of total variation mass at most $C_t |L|$.
+The constant is independent of $p$.
+\end{lemma}
+\begin{proof}
+For one monomial, recover its coefficient in a polynomial by
+setting the coordinates outside its support to zero and using
+tensor product interpolation on its support. There are at most $t$
+coordinates there. Use $t+1$ fixed distinct rational points of
+$[-1,1]$ on each. The resulting coefficient functional is a
+linear combination of point evaluations with sum of absolute
+coefficients at most $C_t$. For the constant monomial use zero.
+Add these measures weighted by the specified list.
+\end{proof}
+
+\subsection{The signed layers}
+
+We construct a probability law of $(x,\kappa,k)$ on rational
+vectors $x$, signs $\kappa$ and layers $0\le k\le d$.
+All probabilities are rational. Put $j_k=d+1-k$. We require
+\begin{align}
+ &\E[\kappa x^\gamma]=0 \quad (|\gamma|\le t),\qquad
+           |x_i|\le1,\quad \|x\|_1\le t+2,                \label{eq:all}\\
+ &x_i=a^{j_k-i}u\quad(i<j_k),\qquad
+        |u|\le1,\qquad u=0\ \text{if }\kappa=-1,          \label{eq:head}\\
+ &p_k=\Pr\{\text{layer }k\}\le C_t\min(k^2,d)a^{2k}
+                                            \quad(k\ge1). \label{eq:layer}
+\end{align}
+The positive point $x^0_i=a^{d+1-i}$ on layer zero must have
+probability at least $c_t>0$. Repeated atoms with different names
+are allowed.
+
+Construct an unnormalized signed list $\nu$, retaining each atom
+separately. Its absolute mass list is $|\nu|$. Start with weight
+$+1$ at $x^0$ and $-1$ at zero on layer zero.
+At step $k=1,\ldots,d$ put $j=j_k$. Before adding this layer
+all earlier points have the form
+\[
+      x_i=a^{j-i} z\quad(i\le j),\qquad
+      z=x_j,\quad v=(x_{j+1},\ldots,x_d).
+\]
+The invariants, for monomials of the indicated total degrees, are
+\[
+ \int v^\gamma\,d\nu=0\quad(|\gamma|\le t,\ |\gamma|
+     \text{ even}),\qquad
+ \int z v^\gamma\,d\nu=0\quad(|\gamma|\le t-1,\ |\gamma|
+     \text{ odd}).
+\]
+They hold at the first step by total signed mass zero.
+Set $E_j=\int z^2\,d|\nu|$. The first value is $E_d=a^2$.
+
+In the new tail $w=(z,v)$, define two moment lists by
+\[
+ L_0(w^\gamma)=-\int w^\gamma\,d\nu
+            \quad (|\gamma|\le t,\ |\gamma|\text{ even}),
+ \qquad
+ L_1(w^\gamma)=-\int z w^\gamma\,d\nu
+            \quad (|\gamma|\le t-1,\ |\gamma|\text{ odd}).
+\]
+Set unspecified entries to zero. In $L_0$ the terms of degree
+zero or one in $z$ vanish by the invariants. In $L_1$ the terms
+without $z$ in $w^\gamma$ vanish as well. All surviving integrands
+have a factor $z^2$. Their absolute values sum at each point to
+at most $C_t z^2$, since $\|x\|_1\le t+2$ and
+$\sum_{|\gamma|=l}|x^\gamma|\le\|x\|_1^l$. Consequently
+$|L_0|+|L_1|\le C_t E_j$.
+
+Represent the lists by weights $b_w,h_w$, respectively, on
+a common sparse grid as in Lemma~\ref{lem:sparse}.
+Choose
+\[
+           \tau_k=\frac{1}{2k^2}+\frac{1}{2d}.
+\]
+For each point $w$ of the new tail add the following two atoms,
+ignoring zero weights. The head $i<j$ follows \eqref{eq:head}.
+\begin{center}
+\begin{tabular}{@{}cc@{}}
+\toprule
+Signed weight & Head parameter $u$\\
+\midrule
+$|h_w|/\tau_k$ & $\tau_k\,\operatorname{sgn} h_w$\\
+$b_w-|h_w|/\tau_k$ & $0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus all negative atoms have zero head. Each new point satisfies
+the bound on $\|x\|_1$ by sparsity and the geometric sum on the
+head. The two atoms contribute $b_w$ on the tail and $h_w$
+when weighted by $u$. Thus the new tail has all the required
+even moments zero. If $j>1$, the next prefix ends in
+$x_{j-1}=a z$ at earlier atoms and in $a u$ at the new ones.
+The invariant for linear terms at the next step follows too.
+At $j=1$ only the first list is needed and one may set $h_w=0$.
+
+For $j>1$ the energy at the next step is
+\[
+ E_{j-1}=a^2\left(E_j+\tau_k\sum_w|h_w|\right)
+              \le a^2(1+C_t\tau_k) E_j .
+\]
+The factor $\tau_k$ rather than its reciprocal is the key to
+the construction. Its sum over all steps is bounded by two,
+so $E_j\le C'_t a^{2k}$ uniformly in the length of the chain.
+The new mass at step $k$ is at most
+$C_t E_j/\tau_k\le C'_t\min(k^2,d)a^{2k}$.
+Its sum over all layers is bounded in terms of $t$ alone.
+
+After the final step all even moments through degree $t$ vanish.
+Replace each atom by equal halves at $x,-x$ with the original
+sign, making the odd moments vanish as well. Sample with weights
+proportional to absolute mass, retaining the sign as $\kappa$.
+This proves \eqref{eq:all}--\eqref{eq:layer} and the mass
+requirement on $x^0$.
+
+\subsection{Why the two values separate}
+
+On two independent copies of the law define a symmetric bilinear form
+\[
+  K(x,y)=x^\top R y
+   =\sum_{i+j=d+1} x_i y_j
+       -a\sum_{i+j=d+2} x_i y_j
+   =\sum_{j=1}^d(x_{d+1-j}-a x_{d+2-j})y_j ,
+        \qquad x_{d+1}=0.
+\]
+Both indices in each of the first two sums belong to $[d]$.
+Use the real kernels, with $L=2(t+2)$ and signs $\kappa,\sigma$
+of the two atoms,
+\begin{equation}\label{eq:two}
+             C_e(x,y)=L^{-2}K(x,y)\one\{e\kappa\sigma=1\},
+                  \qquad e=\pm1 .
+\end{equation}
+We suppress the signs and layer numbers from the arguments.
+Both $|K|$ and the two factors
+$\|x\|_1,\|Ry\|_1$ are bounded in terms of $t$.
+In fact $\|x\|_1,\|Ry\|_1\le L$.
+
+If $x,y$ are on layers $k,l$ with $k+l<d$, all summands
+with $j\ge k+2$ vanish by the geometric head of $x$.
+For $1\le j\le k+1$ the entry $y_j$ is in the head of $y$.
+Thus $K=0$ when $\sigma=-1$ and otherwise
+$|K|\le 2\sum_{j=1}^{k+1} a^{d+1-l-j}\le C a^{d-k-l}$.
+By symmetry, $K$ also vanishes if $\kappa=-1$ in this range.
+Consequently
+\begin{align*}
+ D(C_-)&\le \sum_{k+l\ge d}p_kp_l
+     \le C_t d^3 a^{2d},\\
+ D(C_+)&\le C_t d^3 a^{2d}
+      +C_t a^d\Big(\sum_{k=0}^d p_k a^{-k}\Big)^2
+      \le C'_t a^{d+1}.
+\end{align*}
+In the first line use the individual cap $C_t d a^{2k}$ on
+each probability and at most $d+1$ pairs for each total.
+In the second use the bounds $C_t k^2 a^{2k}$ to control the sum
+independently of $d$. Testing with the indicator of the distinguished
+positive point on both sides yields
+\[
+            D(C_+)\ge c_t a^{d+1}
+       \qquad\text{since}\qquad K(x^0,x^0)=a^{d+1}.
+\]
+Indicator tests are allowed because the sign norm equals the
+maximum over the two unit boxes. The three powers of $d$ in the
+first line have paid for two individual masses and the number of
+ways for two layers to reach the end of the chain.

@@ -1,0 +1,193 @@
+\section{Turning the layers into binary answers}\label{sec:binary}
+
+Ordinary rounding could destroy the intersection equalities.
+We use one sign vector to select two linear forms, encode their
+means by sign words and randomize which interactions receive a
+sign change. Random variables in the construction specify the
+multiplicities of points of two finite sets. Each rational
+distribution can be implemented by uniform sampling after replication.
+
+\subsection{A regular array for distributing a finite list}
+
+For any integer $q\ge2$, make an array with row and column names
+$(a,x),(b,y)$ independently uniform on
+$(\mathbb Z/q\mathbb Z)^{r+1}$, for an arbitrary positive integer $r$.
+Use the label
+\[
+             a+b+\sum_{\ell=1}^r x_\ell y_\ell\pmod q.
+\]
+It is uniform in every row and column. For any function $f$ on
+the labels with $|f|\le1$, the array of $f$ minus its overall
+mean has operator norm at most $2^{-r/2}$ in probability units.
+
+Indeed expand in cyclic characters. Each mode $k\ne0$ acts
+from the frequency $-k$ on the first column coordinate to
+frequency $k$ on the first row coordinate. These input spaces
+are mutually orthogonal, as are the output spaces. Its coefficient
+has absolute value at most one. For the remaining kernel
+$\exp(2\pi\mathrm i k\langle x,y\rangle/q)$, multiplication by
+its adjoint gives the indicator that $x=x'$ modulo
+$q/\gcd(k,q)$ in every coordinate. It has constant row and
+column mean $(\gcd(k,q)/q)^r\le2^{-r}$. Its operator norm is
+that mean by averaging over the corresponding partition. Take
+square roots and the maximum over modes. In particular any
+rational mean in $[-1,1]$ can be realized by a regular sign
+array with arbitrarily small residual norm.
+
+\subsection{A sign array with the required moment identities}
+
+For now use just the original atoms in \eqref{eq:two}. Give each
+row an extra uniform name $i$ and each column an extra uniform
+name $j$ from such an array with $q=2^{d+1}$. Interpret its labels
+as all pairs $(\epsilon_{ij},P_{ij})$ of a sign vector of length
+$d$ and a bit. Write $h=q^{r+1}$ for the number of names.
+For atoms $x,y$ set
+\[
+      f_{ij}(x)=\epsilon_{ij}^\top x/L,\qquad
+      g_{ij}(y)=\epsilon_{ij}^\top R y/L .
+\]
+These rational means are bounded in magnitude by one.
+Choose an integer $J\ge2$ so all their positive fractions
+$(1+f_{ij}(x))/2,(1+g_{ij}(y))/2$ have denominator dividing $J$.
+
+Besides its atom and name, a row carries a uniform index $b\in[J]$
+and a word $z$ indexed by $(j,c)\in[h]\times[J]$. For each $j$
+independently, the $J$ letters are a uniform permutation of signs
+with exact mean $f_{ij}(x)$. Conditional on the atom and name,
+the word is independent of $b$. A column analogously carries
+a uniform $c$ and a word $w$ indexed by $(i,b)$, with each block
+of mean $g_{ij}(y)$. Define the sign kernels
+\begin{equation}\label{eq:sign}
+        T_e=z(j,c) w(i,b) (e\kappa\sigma)^{P_{ij}} .
+\end{equation}
+
+\begin{lemma}\label{lem:binary}
+The two arrays agree on every product of up to $t$ named
+rows averaged over columns, and also with the sides interchanged.
+For every pair of atoms the conditional row and column means
+of $T_e$ are exactly $C_e$. Moreover
+\[
+                  \|T_e-C_e\|\le 2^{-r/2}+2\sqrt{2/(hJ)}.
+\]
+\end{lemma}
+\begin{proof}
+Fix a list of at most $t$ rows and a column name and index
+$(j,c)$. The product can differ only for an odd sum of $P_{ij}$.
+Then it is a fixed constant for each kernel times $\sigma$
+times a product of letters of $w$. Conditional on the column atom,
+in each block cancel repeated positions in pairs. The mean of
+the product of $l$ distinct letters of a word of mean $g$ is
+\[
+           \binom Jl^{-1}\sum_{s=0}^l(-1)^s
+                 \binom{J(1-g)/2}{s}\binom{J(1+g)/2}{l-s}.
+\]
+This is a polynomial of degree at most $l$. Independence over
+blocks yields a polynomial in $y$ of total degree at most $t$.
+Its expectation times $\sigma$ vanishes by \eqref{eq:all}.
+The same reasoning on the other side uses linearity of $f_{ij}$
+and the moment identity for $x$. This proof allows arbitrary
+collisions of names, indices and atoms.
+
+For a fixed pair of atoms and a fixed fine row, averaging over the
+column word and $c$ replaces $z,w$ by $f_{ij}(x),g_{ij}(y)$.
+The average over $j$ now gives \eqref{eq:two} since
+$\E\epsilon\epsilon^\top=I$ and the bit is independent.
+The conditional column means are the same.
+
+Write $f=f_{ij}(x),g=g_{ij}(y)$ and $D=(e\kappa\sigma)^{P_{ij}}$.
+In $T_e-C_e$ the term $fgD-C_e$ has norm at most $2^{-r/2}$
+for every pair of atoms by the regular array estimate.
+The difference left is $(z-f)wD+f(w-g)D$.
+For the first term, apply the kernel to a unit $L^2$ vector
+on the columns. Fix the row atom, $i,b$. The output is
+\[
+            \frac1{hJ}\sum_{j,c}(z(j,c)-f_{ij}(x))\,u(j,c)
+\]
+where $u$ is the conditional average of the column vector times
+$w(i,b)D$ given $j,c$. Thus $\sum_{j,c}|u(j,c)|^2\le hJ$.
+The covariance of each word block has eigenvalue zero on
+constants and $(1-f^2)J/(J-1)\le2$ on their orthogonal
+complement, by exchangeability and the exact mean. Distinct
+blocks are independent. The mean square output is at most
+$2/(hJ)$. Transpose for the second term. Conditional block
+bounds also hold globally by applying Cauchy--Schwarz on the
+two atom spaces, proving the norm estimate.
+\end{proof}
+
+\subsection{Fixing the larger value exactly}\label{sec:exact}
+
+Take a target rational $b>0$ sufficiently small depending on $t$.
+Adjoin one anchor atom of the same positive rational mass
+$\rho<a^{2d+2}$ on each side, scaling the other masses by
+$1-\rho$. All entries incident to either anchor are $+1$
+for both signs $e$. Use this convention on the coarse kernels
+$C_e$ and the arrays $T_e$, and denote the results by
+$\widetilde C_e,\widetilde T_e$. Lemma~\ref{lem:binary} still
+holds since fixed anchors drop out of products on ordinary atoms,
+and averaging over an anchor adds the same term on both sides.
+The norm bound on the residual cannot increase.
+
+The change in either optimum is at most $4\rho$ by separating
+the two anchor strips. The larger optimum is at least
+$c_t a^{d+1}$ after reducing $c_t>0$ if necessary, by testing
+on the same distinguished atoms. Choose the largest $d\ge2$
+with $c_t a^{d+1}\ge 2b$. Then $a^{d+1}\asymp_t b$ and
+$d\asymp_t\log(e/b)$. For each coarse row and each vector of
+pure column signs, its signed row average is affine in $\rho$,
+nonzero at $\rho=1$. Likewise on the other side. Avoid the
+finitely many exceptional values of $\rho$ for both kernels.
+In particular every pure maximizing pair has strictly positive
+signed margins in all coordinates.
+
+Let $\theta=2b/D(\widetilde C_+)$, a rational number in $(0,1]$.
+Multiply both sign arrays by the same independent regular sign
+array of mean $\theta$ with arbitrarily small residual norm, using
+fresh coordinates. The product is a tensor product. Each required
+moment equality persists by independence. The new coarse kernels
+are $H_e=\theta\widetilde C_e$ with exact conditional margins,
+and the new residuals have arbitrarily small norm by
+Lemma~\ref{lem:binary} and the triangle inequality.
+
+We check that sufficiently small residuals preserve both optima
+\emph{exactly}. For either $H=H_e$ there is a constant $\delta_H>0$
+such that for vectors $p,q$ in the two unit boxes,
+\begin{equation}\label{eq:strict}
+ D(H)-\langle p,Hq\rangle\ge
+             \delta_H (2-\|p\|_2^2-\|q\|_2^2).
+\end{equation}
+Indeed every maximizing pair is pure. Express each vector as a
+mixture of sign vectors and take the product of these mixtures.
+For a maximum, every pair in this product support is maximizing.
+Against each pure vector the other side has a unique best response
+by the nonzero margins. This forces singleton supports. In a
+neighborhood of each maximizing vertex pair, the linear term of
+the loss bounds below a positive constant times the sum of the
+two $L^1$ distances to that pair. The bilinear remainder is at most
+the product of those distances by $|H|\le1$. Also $1-x^2\le
+2|x-s|$ for $|x|\le1$, $s=\pm1$. Off these finitely many
+neighborhoods use compactness and the strict gap.
+
+For any fine signs let $p,q$ be their conditional means on atoms.
+The conditional residual margins are zero, so the contribution
+of the residual of norm $\delta$ has magnitude at most
+$\delta\sqrt{(1-\|p\|_2^2)(1-\|q\|_2^2)}$.
+Take $\delta<2\delta_H$ for both coarse kernels. Then
+\eqref{eq:strict} bounds this contribution by the loss, and
+constant extension of an optimal pair on atoms realizes equality
+of the optima.
+
+Finally replicate to uniform sets, and double every row and column
+with signs $\eta,\tau=\pm1$. Replace a sign entry $S_{ij}$ by
+$(1+\eta\tau S_{ij})/2$. Every row and column is half positive.
+Moments of the centered signs still agree and expansion gives all
+the required binary joint counts. Balanced signs on these sets
+give half the original form on the half-differences of their
+labels between opposite copies. These differences are in the
+unit boxes, and every pair of original signs is realized by using
+opposite labels on the two copies. Thus the binary gains are
+exactly $D(H_e)/2$. They equal $b$ on the plus side and at most
+$C_t d^3 a^{2d}\le C'_t b^2\log^3(e/b)$ on the minus side.
+All lists can be replicated to equal square dimensions by taking
+a common multiple. This proves the required sharpness for every
+fixed order. We do not assert that the optimal splits in this
+last construction coincide.

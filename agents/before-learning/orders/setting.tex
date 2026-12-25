@@ -1,0 +1,34 @@
+\subsection{What the summaries record}\label{sec:setting}
+
+Let $X$ be an $N$ by $M$ table of zeros and ones, with both
+sizes even and both sets of names fixed. One can think of a
+one as an affirmative response by a user to an item. On each
+specified set of at most $t$ items we observe the histogram of
+their answer patterns over uniform users. On the other axis we
+can observe the histogram on each specified set of users over
+uniform items. At exact precision this is equivalent to knowing
+the counts of all-positive intersections through order $t$.
+Expand each zero indicator as one minus its positive indicator.
+In particular at order two on both sides we have the labeled Grams
+$XX^\top$ and $X^\top X$, including their diagonals.
+
+Consider a uniform user and a uniform item. An alternative splits
+the users and items into equal halves, giving them balanced signs
+$x,y$. A user receives an item uniformly from the half of the
+catalogue with the same sign. Overall every item still has
+probability $1/M$. Each cell is drawn with probability
+$(1+x_i y_j)/(NM)$, so the best gain in affirmative rate is
+\begin{equation}\label{eq:split}
+  \Delta(X)=\max_{\substack{x\in\{\pm1\}^N,\ y\in\{\pm1\}^M\\
+                         \sum x_i=\sum y_j=0}}
+                      x^\top X y/(NM).
+\end{equation}
+Reversing both signs leaves the decision unchanged. We call a
+table half-regular if every row and column has mean $1/2$.
+
+We study a static response table and allow arbitrary computation.
+A blank in a log need not mean a negative answer, and a recorded
+response could change under a different exposure. Theorems about
+these summaries concern only algorithms with the specified
+inputs. A recommender may use the original edges or other
+information beyond the summaries.

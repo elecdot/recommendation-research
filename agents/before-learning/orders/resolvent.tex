@@ -1,0 +1,165 @@
+\section{A change of weights for the resolvent}\label{sec:res}
+
+\subsection{Two bounds on each block}
+
+Write $\mu,\nu$ for the row and column probability laws.
+We use the classical real Grothendieck factorization \cite{groth,tropp}.
+There are nonnegative densities $r_0,c_0$ with $\int r_0\,d\mu=\int c_0\,d\nu=1$
+and a contraction $W_0$ such that
+\begin{equation}\label{eq:fact}
+              A=K\alpha\,r_0^{1/2} W_0 c_0^{1/2},
+               \qquad K=\frac{\pi}{2\operatorname{arsinh}(1)}<1.8 ,
+\end{equation}
+where densities denote multiplication operators.
+For completeness, the finite argument uses Gaussian rounding and
+separation. Write $a_{ij}=\mu_i\nu_j A_{ij}$.
+Given unit vectors $u_i,v_j$, the odd tensor powers of degree
+$2k+1$ with coefficients
+$\sqrt{s^{2k+1}/(2k+1)!}$, $s=\operatorname{arsinh}(1)$, define
+unit vectors in their direct sum since $\sinh s=1$. Include the
+sign $(-1)^k$ on the second side. The new cross inner products
+are $\sin(s\langle u_i,v_j\rangle)$. A random hyperplane on their
+finite span gives signs of expected product
+$2s\langle u_i,v_j\rangle/\pi$ by the angle formula.
+Hence $|\sum a_{ij}\langle u_i,v_j\rangle|\le K\alpha$.
+Vectors in the unit ball can be padded on orthogonal coordinates.
+
+Now consider block matrices with diagonal blocks
+$K\alpha\diag(p)$ and $K\alpha\diag(q)$ for probability vectors
+$p,q$, and off-diagonal blocks $-a,-a^\top$. If this compact convex
+set missed the positive semidefinite cone, strict separation and
+self-duality would give a positive semidefinite witness with strictly
+negative trace pairing on the entire set. Write the witness as a
+Gram matrix of vectors $u_i,v_j$. Maximizing the pairing over $p,q$
+would imply
+\[
+  K\alpha(\max_i\|u_i\|^2+\max_j\|v_j\|^2)
+                 < 2\sum a_{ij}\langle u_i,v_j\rangle ,
+\]
+contradicting the previous bound after rescaling each side by its
+maximum norm. Evaluating the resulting positive quadratic form on
+$(t f,t^{-1}g)$ and optimizing over $t>0$ gives \eqref{eq:fact}
+with $r_{0,i}=p_i/\mu_i$, $c_{0,j}=q_j/\nu_j$. A zero-density
+row or column vanishes for $A$ by the quadratic form, and one
+can set the corresponding part of $W_0$ to zero.
+
+To control both extremes set $r=1+\min(r_0,\alpha^{-2})$
+and $c=1+\min(c_0,\alpha^{-2})$, with integrals at most two.
+Then
+\[
+           A=\alpha r^{1/2} W c^{1/2},\qquad \|W\|\le K+2 .
+\]
+In fact for $W=r^{-1/2}A c^{-1/2}/\alpha$, the submatrix on
+unclipped rows and columns satisfies the original bound by
+contraction on both sides. Clipped rows against all columns and
+unclipped rows against clipped columns cost at most one each,
+since the corresponding inverse square root is at most $\alpha$
+and $\|A\|\le1$.
+
+Put $Y=A/\sqrt\alpha$, so $M=YY^*$. Bin the rows by
+$e^i\le r<e^{i+1}$ for integers $i\ge0$ and write $R_i$
+for the integral of $r$ over this bin. Similarly use $j,c,C_j$
+on columns. Discard empty bins. Associate locations
+\[
+           a_i=i-\tfrac12\log R_i,\qquad
+           h_j=-j-\log\alpha+\tfrac12\log C_j .
+\]
+The block from column bin $j$ to row bin $i$ satisfies
+\[
+ \|Y_{ij}\|\lesssim
+       \min\left\{\sqrt{\alpha e^{i+j}},
+             \frac{\sqrt{R_i C_j}}{\sqrt{\alpha e^{i+j}}}\right\}
+          =(R_i C_j)^{1/4}\exp(-|a_i-h_j|/2).
+\]
+Use the factorization for the first bound and the Hilbert--Schmidt
+norm with the entry bound and the two bin masses for the second.
+
+Regroup by $k=\lfloor a_i\rfloor$ and $l=\lfloor h_j\rfloor$.
+Let $U_k,V_l$ be the sums of $R_i,C_j$ in each new group.
+Within a row group $e^{2(i-k-1)}<R_i\le e^{2(i-k)}$.
+Geometric summation from its largest $i$ therefore gives
+$\sum_i R_i^{1/4}\lesssim U_k^{1/4}$ there.
+Similarly $\alpha^2 e^{2(l+j)}\le C_j<\alpha^2 e^{2(l+j+1)}$
+within a column group. The triangle inequality now gives
+\begin{equation}\label{eq:group}
+             \|Y_{kl}\|\le C_1 (U_k V_l)^{1/4}e^{-|k-l|/2}
+\end{equation}
+for the regrouped blocks. The absolute constant $C_1$ is
+independent of the number of bins in a group.
+
+\subsection{Spend the change of weights away from the heavy groups}
+
+We want a weight growing exponentially in this new coordinate.
+Growth at a fixed exponent around a block of large norm could
+destroy a resolvent estimate at scale $1/\sqrt m$. We flatten
+the weight there. The total lost length can be charged to the
+total mass, which is at most four.
+
+Take a small absolute $\eta>0$. At each integer $k$ with
+$U_k+V_k>0$ use the closed interval centered at $k$ of radius
+\[
+        t_k=10\max\{0,\log(m(U_k+V_k)/\eta)\}.
+\]
+The union $E$ of these intervals has length at most $80m/\eta$,
+using $\log_+(u)\le u$. Define
+\[
+ \phi(t)=\int_0^t\one\{u\notin E\}\,du,\qquad
+ s=2/5,\qquad d_k=\exp(s\phi(k)),\qquad e_l=\exp(s\phi(l)).
+\]
+Let $d,e$ be the respective row and column multiplication
+operators. Then $\phi$ is $1$-Lipschitz with
+$|\phi(t)-t|\le80m/\eta$. We claim that
+\begin{equation}\label{eq:change}
+     \|dYe^{-1}-Y\|,\quad\|eY^*d^{-1}-Y^*\|\le 1/(2\sqrt m).
+\end{equation}
+Indeed if $\phi(k)\ne\phi(l)$ then
+$|k-l|\ge\max(t_k,t_l)$, giving
+$(U_k V_l)^{1/4}\le(\eta/m)^{1/2}\exp(|k-l|/20)$.
+The multipliers $d_k/e_l-1$ and $e_l/d_k-1$ have absolute
+value at most $2\exp(2|k-l|/5)$. By \eqref{eq:group}, each
+block difference has norm at most
+$2 C_1\sqrt{\eta/m}\exp(-|k-l|/20)$, including zero differences.
+Blocks with the same $k-l$ have disjoint input and output spaces.
+Sum the bound over offsets and choose $\eta$ small enough.
+
+The matrix
+\[
+                \begin{pmatrix}
+                   I&\sqrt m Y\\-\sqrt m Y^*&I
+                  \end{pmatrix}
+\]
+is identity plus skew-adjoint. Its inverse has norm at most one,
+and the upper left block of the inverse is $Z=(I+mM)^{-1}$.
+Conjugating the original matrix by $\diag(d,e)$ adds a
+perturbation of norm at most $1/2$ by \eqref{eq:change}.
+The new inverse has norm at most two by the geometric series.
+In particular
+\begin{equation}\label{eq:conjugate}
+                         \|d Z d^{-1}\|\le2 .
+\end{equation}
+
+\begin{proof}[Proof of Lemma~\ref{lem:rational}]
+We use
+\[
+ \|d\|_{\infty\to2}\le e^{C m},\qquad
+ \|M d^{-1}\|_{2\to\infty}\le e^{C m}\alpha^{-1/5}.
+\]
+On row bin $i$, up to factors $e^{\pm C m}$ the weight $d$
+is $e^{s a_i}=e^{s i} R_i^{-s/2}$. Integrate its square and
+use $\sum_{i\ge0}e^{(2s-1)i}R_i^{1-s}\lesssim1$, since $R_i\le2$.
+Also $\sup \sqrt r/d\le e^{C m}\alpha^{-1/5}$ by $r\le2\alpha^{-2}$
+and $1/2-s=1/10$. Now use $M=A c^{1/2} W^* r^{1/2}$.
+The first two factors $A c^{1/2}$ together map $L^2$ to $L^\infty$
+at cost at most $\sqrt2$ by the kernel bound.
+
+Set $G(w)=m w(P(w)-P(1))/(1-w)$. This polynomial has degree
+$O(m)$ and absolute coefficient sum $e^{O(m)}$ by partial
+summation of coefficients. Since
+\[
+       P(Z)=P(1)I+M G(Z)
+           =P(1)I+(M d^{-1})(d G(Z)d^{-1})d ,
+\]
+the two displayed bounds and
+$\|d G(Z)d^{-1}\|\le e^{O(m)}$ from \eqref{eq:conjugate} give
+the result.
+\end{proof}
