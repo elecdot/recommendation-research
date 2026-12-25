@@ -1,0 +1,298 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[UTF8,fontset=none,scheme=plain]{ctex}
+\usepackage[left=22mm,right=22mm,top=18mm,bottom=18mm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,tabularx,array,tikz,xcolor}
+\usepackage{hyperref}
+\setCJKmainfont{Noto Serif CJK SC}[BoldFont=Noto Serif CJK SC Bold]
+\setCJKsansfont{Noto Sans CJK SC}[BoldFont=Noto Sans CJK SC Bold]
+\setCJKmonofont{Noto Sans Mono CJK SC}
+\setmainfont{TeX Gyre Pagella}
+\setsansfont{TeX Gyre Heros}
+\setmonofont{Latin Modern Mono}
+\definecolor{ink}{HTML}{123A55}
+\definecolor{accent}{HTML}{007363}
+\definecolor{oxide}{HTML}{AE452C}
+\definecolor{body}{HTML}{192F3C}
+\definecolor{light}{HTML}{E9EFF0}
+\definecolor{side}{HTML}{446172}
+\definecolor{rulecol}{HTML}{C7D4D7}
+\hypersetup{colorlinks=true,urlcolor=accent,linkcolor=ink,unicode=true,
+ pdftitle={在推荐系统开始学习之前，我们已经替它决定了什么？},
+ pdfsubject={推荐系统的观察、选择与验证}}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\setlength{\tabcolsep}{5pt}
+\renewcommand{\arraystretch}{1.36}
+\newcommand{\sans}{\sffamily\bfseries}
+\newcommand{\key}[1]{{\sans\color{ink}#1}}
+\newcommand{\spot}[1]{{\sans\color{accent}#1}}
+\newcommand{\warm}[1]{{\sans\color{oxide}#1}}
+\newcommand{\meta}[1]{{\sffamily\fontsize{9.4}{14.8}\selectfont\color{side}#1\par}}
+\newcommand{\head}[2]{%
+ \pdfbookmark[1]{#2}{p#1}
+ {\sffamily\fontsize{10}{12}\selectfont\color{side}
+  \textbf{\color{accent}研究报告}\enspace / \enspace 推荐与测量\hfill #2\quad\textbf{#1}\enspace / \enspace06\par}
+ \vspace{5pt}{\color{rulecol}\hrule height .7pt}\vspace{9pt}}
+\newcommand{\titleline}[1]{{\sffamily\bfseries\color{ink}\fontsize{22}{30}\selectfont #1\par}\vspace{1pt}}
+\newcommand{\sub}[1]{\par\vspace{5pt}{\sffamily\bfseries\color{ink}\fontsize{13.7}{19}\selectfont #1\par}\vspace{-3pt}}
+\newcommand{\lead}[1]{{\sffamily\color{ink}\fontsize{12.6}{19.6}\selectfont #1\par}}
+\newcommand{\src}[2]{\vfill{\color{rulecol}\hrule height .7pt}\vspace{1pt}
+ \meta{#1 \hfill {\small\ttfamily #2}}}
+\newcommand{\note}[1]{\par\vspace{3pt}\begingroup\setlength{\fboxsep}{0pt}%
+ \noindent\colorbox{light}{\parbox{\linewidth}{\vspace{5pt}\hspace*{.035\linewidth}\begin{minipage}{.93\linewidth}\sffamily\color{ink}\fontsize{11.3}{17.5}\selectfont #1\end{minipage}\par\vspace{6pt}}}\endgroup\par}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{R}[1]{>{\raggedleft\arraybackslash}p{#1}}
+\input{orders/cells.tex}
+\begin{document}
+\fontsize{11}{17.4}\selectfont\color{body}
+\head{01}{问题与反例}
+{\sffamily\bfseries\fontsize{25}{33}\selectfont\color{ink}
+ 在推荐系统开始学习之前，\\
+ 我们已经替它决定了什么？\par}
+\lead{我们规定了哪些经历算同一件事、什么结果值得追求，也决定了以后还能用什么证据发现自己错了。}
+
+把一次收听写成“一个账户听过一首歌”，可以让不同人的记录相互借鉴。它也可能合并了睡前循环和主动发现。若所有检验只看合并后的次数，预测得再准，也无法据此检验被合并的情境是否需要不同推荐。
+
+\sub{从一项可以算清的决定开始}
+设每人对每件物品都有一项固定的肯定或否定。把用户平分为两组，物品也平分为两组。每人从同组物品中均匀获得一件。用户等权时，每件物品总体被推荐的机会不变。我们关心相比从全目录均匀抽取，肯定率最多能提高多少。
+
+\sub{哪怕知道能提高多少，也可能选错}
+有 32 人，12 件物品预先配成六对，人人在每对中恰好肯定一件。下图把同一批用户放在相同位置。深色代表肯定，两张表只交换了第一对物品。
+
+\begin{center}
+\begin{tikzpicture}[x=2.18mm,y=2.18mm,font=\sffamily\small]
+\foreach \shift/\flag/\name in {0/0/甲,38/1/乙}{
+\begin{scope}[shift={(\shift,0)}]
+ \fill[light] (0,0) rectangle (32,12);
+ \foreach \j in {0,...,31}{
+    \foreach \i in {0,...,4}{
+       \pgfmathtruncatemacro{\v}{mod(floor(\j/(2^\i))+ifthenelse(\i==0,\flag,0),2)}
+       \fill[ink] (\j,11-2*\i-\v) rectangle ++(1,1);
+    }
+    \pgfmathtruncatemacro{\v}{mod(\j+floor(\j/2)+floor(\j/4)+floor(\j/8)+floor(\j/16),2)}
+    \fill[ink] (\j,1-\v) rectangle ++(1,1);
+ }
+ \draw[white,line width=.22pt,step=1] (0,0) grid (32,12);
+ \foreach \i in {2,4,6,8,10} \draw[white, line width=1pt] (0,\i)--(32,\i);
+ \draw[oxide,line width=1.05pt] (0,10) rectangle (32,12);
+ \node[text=ink] at (16,14.6) {表\name\quad 最佳增益 18.75 个百分点};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\meta{每列一位用户，每行一件物品。每两行一对。合成表的 924 套平分都已穷举。}
+
+只提供任意至多五件物品的联合回答次数，另给任意多位用户在所有物品上的联合回答次数。即使知道每个集合的成员，两张表的上述记录也完全相同。两张表连所有最优用户分组的集合都相同，物品分法却不能通用。
+
+在甲表，每人肯定的六件物品中，来自各对第一件的总数必为偶数。乙表则必为奇数。只看五对，任一组答案都能由剩下的一对补成指定的奇偶性。甲表上最优的物品分法用在乙表上，增益只能有 12.50 个百分点，反过来也一样。
+
+\note{先定物品组，随后允许看全表再分用户。无论采用什么策略，总有一张表的平均损失\textbf{至少为 3.125 个百分点}。从两表各取一套最优分法，等概率抽签恰好达到这个界。若要区分两表，只需补问六对中各自第一件被一起肯定了几次。}
+
+\src{2026 年 12 月 25 日 \quad 内部研究稿 \quad 合成例与证明}{orders/precision.pdf\quad App.\ B}
+
+\newpage
+\head{02}{联合计数}
+\titleline{有了最佳分组，仍可能算错收益}
+\lead{哪些答案被放在一起记录，会改变分组收益能被估准到什么程度。把最优动作交给算法，也不一定能补上缺的证据。}
+
+又取两张人工表，各有 102 人和 102 件物品。每人肯定 51 件，每件都得到 51 人肯定。保留每组至多五位用户、每组至多五件物品的完整回答频数。两张表的这些记录逐项相同，唯一最佳分组也一样，允许同时对调组名。
+
+\begin{center}
+\begin{tikzpicture}[x=.622mm,y=.622mm,font=\sffamily\small]
+\foreach \x/\plotcells/\lab/\success in
+    {0/\panelPlus/{甲}/4282,126/\panelMinus/{乙}/4210}{
+\begin{scope}[shift={(\x,0)}]
+ \fill[light] (0,0) rectangle (102,102);
+ \plotcells
+ \draw[black!60,line width=.25pt] (0,0) rectangle (102,102);
+ \draw[accent, line width=.90pt] (0,51) rectangle (51,102)
+              (51,0) rectangle (102,51);
+ \foreach \xx in {35,86}
+   \foreach \yy in {0,51}
+      \draw[oxide,line width=.84pt] (\xx,\yy) rectangle ++(16,16);
+ \node[text=ink] at (51,109) {表\lab\quad \success\,/\,5202};
+\end{scope}}
+\end{tikzpicture}
+\end{center}
+\meta{每行一位用户，每列一件物品。深色表示肯定。四个橙框内的答案全部翻转。两块绿框是同一套最优分组允许推荐的 5,202 个格子。}
+由此得到的肯定率是 82.31\% 和 80.93\%，相差约 \spot{1.38 个百分点}。同一个值无法同时描述这两个世界。两表能在某些六件物品的联合计数上被分开。
+
+\sub{为什么第四阶值得单独研究？}
+记最大增益为 $b$。在一个世界能有这么多增益的情况下，记录完全相同的另一个世界，增益最少还剩多少？以下比较允许表长变化，考察 $b$ 趋近零时的量级。
+
+{\sffamily\small
+\begin{tabularx}{\linewidth}{@{}Y R{39mm}@{}}
+\toprule
+\key{两个世界都保留且完全相同的记录} & \key{最低可能增益的量级}\\
+\midrule
+只看物品，保留每件及每两件的共同肯定数 & $b^2$\\
+用户和物品两侧都保留到二阶或三阶 & $b^2\log(e/b)$\\
+两侧都保留到四阶，或任意更高的固定阶数 & $b^2\log^3(e/b)$\\
+\bottomrule
+\end{tabularx}\par}
+
+\meta{三行均有证明和能达到相应量级的构造。最后一行的常数可依赖阶数。对一般构造，即使要求正奇异值无重复、每行每列恰好一半肯定、两表具有同一唯一最优解，最后一行的量级仍能达到。图中小表只演示估值差异。
+
+\key{为什么会变？} 四阶计数能检验把一组列重新组合后是否仍然只含零和一。这个约束把另一个原本未必有界的反向变换也限制住了。两边都只给到三阶时，这一步可能失败。}
+\src{第四阶定理及其证明 \quad 图例见估值稿第 3 页}{orders/paper.pdf\quad orders/precision.pdf}
+
+\newpage
+\head{03}{问卷检验}
+\titleline{为还没确定的部分，补问一个数}
+\lead{把同一份问卷按不同方式汇总，我们可以证明手里的资料究竟够不够用。}
+
+\href{https://www.kamishima.net/sushi/}{SUSHI 问卷}让受访者给同一份十件菜单排序。沿用 2,000 人的开发样本，每人前五名算肯定。继续研究同一项等曝光分组。若只给物品间的共同肯定人数，以及每人恰有五个肯定的事实，有哪些同样符合这些计数的人群？
+
+\sub{从二阶加到四阶，收益的不确定性怎样缩小？}
+\meta{横轴为相对均匀推荐的肯定率增益，单位为百分点。横线连接可以达到的最小值与最大值，未断言内部每一点都可取。竖虚线是原始问卷上的 14.40。}
+
+\begin{center}
+\begin{tikzpicture}[x=1.78cm,y=1.02cm,font=\sffamily\small]
+ \foreach \x in {12,...,18}{
+   \draw[rulecol,line width=.45pt] (\x,.25)--(\x,3.33);
+   \node[text=side] at (\x,-.05) {\x};
+ }
+ \draw[oxide,dashed,line width=1pt] (14.4,.20)--(14.4,3.49);
+ \foreach \y/\a/\b/\label in {2.95/12.81/17.79/二阶,1.89/13.65/15.75/三阶,0.82/14.34/14.52/四阶}{
+   \node[anchor=east,text=ink] at (11.80,\y) {\textbf{\label}};
+   \draw[ink,line width=2.6pt,line cap=round] (\a,\y)--(\b,\y);
+   \fill[ink] (\a,\y) circle(2.8pt);
+   \fill[ink] (\b,\y) circle(2.8pt);
+   \node[anchor=east,text=ink,fill=white,inner sep=1pt] at (\a-.09,\y) {\a};
+   \node[anchor=west,text=ink,fill=white,inner sep=1pt] at (\b+.09,\y) {\b};
+   \fill[oxide] (14.4,\y) circle(1.8pt);
+ }
+\end{tikzpicture}
+\end{center}
+
+\key{先看分法。}每套物品平分都可以在事后给用户作最合适的分组。只知道三阶计数、事先确定一套物品分法，最坏损失最低也有 1.93 个百分点。若允许抽签，则为约 1.72 个百分点。给到四阶，同一个物品分法在每个相容人群中都至少增益 14.34，其他分法最多 14.27。现在已经能确定唯一最佳的物品分组。
+
+\key{再看价值。}四阶时，所有可能的最优增益恰好是 14.34、14.40、14.46、14.52 四个数。每一个都有精确的整数解，证明它能来自满足约束的 2,000 份答卷。
+
+\note{只要再问持有答卷的一方，\textbf{有多少人恰好把最佳分组里指定的那五件全排在前五名？} 这一问能区分四个值。只允许回答是否超过阈值，两问足够且必要。}
+
+为什么够用？在指定的半份菜单中，个人肯定数只有零到五共六种可能。总人数加上一阶到四阶的计数已经给出五个独立等式。补上五件都肯定的人数，就能解出其余五格，从而算准增益。
+
+\sub{只靠重合次数，有时也能确定原表}
+如果还给出带名字的用户两两重合数，线性代数检验表明，前一名到前九名这九种口径，二阶信息就分别足以确定整张表。这里只检验充分性，没有从摘要还原个人记录。用户侧完整重合表的格子数是原表的 200 倍。
+
+\meta{这是旧问卷上的静态决策分析。各个名次口径分别计算，未假定替代人群在不同口径下要出自同一份排名。高阶端点检验先记方案，定向补测与最坏损失数值属追加分析。}
+\src{开发样本上的汇总与整数证书 \quad 方案 e33c509}{orders/survey.tex\quad orders/referee-game.md}
+
+\newpage
+\head{04}{训练目标}
+\titleline{换一个损失，能学回什么？}
+\lead{用其余物品的回答预测目标物品。去掉目标本身，可以避免把答案直接交给预测器。这也决定了哪一种变化对完整训练目标不可见。}
+
+我们给观察者很强的权限，可以对\key{每件目标物品、每组允许的线性权重和截距}，取得全体用户的平均损失。只看到最后一次拟合的参数，拿不到这里的全部信息。
+
+\sub{四件物品，最后一项差异}
+以下是两个各有八人的人群。每个四位串是一人的答卷。读者可以任选三个位置检查，两边都会得到所有八种三位串，且各自只出现一次。
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\sffamily\small]
+ \foreach \shift/\tag/\rowa/\rowb/\val in
+ {0/肯定数为偶数/{0000,\ 0011,\ 0101,\ 0110}/{1001,\ 1010,\ 1100,\ 1111}/12.50,
+  7.45/肯定数为奇数/{0001,\ 0010,\ 0100,\ 0111}/{1000,\ 1011,\ 1101,\ 1110}/25.00}{
+ \begin{scope}[shift={(\shift,0)}]
+    \fill[light] (0,0) rectangle (7.03,2.84);
+    \node[text=ink,font=\sffamily\bfseries] at (3.515,2.37) {\tag};
+    \node[font=\ttfamily\large,text=ink] at (3.515,1.68) {\rowa};
+    \node[font=\ttfamily\large,text=ink] at (3.515,1.13) {\rowb};
+    \node[text=accent] at (3.515,.46) {最佳分组增益\enspace \textbf{\val}\enspace 个百分点};
+ \end{scope}}
+\end{tikzpicture}
+\end{center}
+
+\key{平方损失。}当所有单件权重都可以各自调整，完整平方训练目标恰好确定每件以及任意两件共同获肯定的次数。因为把平方展开，每项至多用到两个回答的乘积。
+
+\key{逻辑损失。}仍用零一输入，物品数为不小于四的偶数，每个物品的逻辑损失在所有参数处都可知，就能确定任意少于全体物品的联合回答分布。上面的两个人群在每组参数下仍同分。差异只藏在全体物品的奇偶性里。若另外知道肯定了奇数件的用户占比，就能补上最后一项。
+
+\sub{为什么逻辑损失能看到更多？}
+在零点对不同权重一起求偏导数，能取回多个回答的乘积均值。若项数是奇数，重复其中一个位置就能凑成偶数，零一值的平方仍是自己。关键在于每次还得在这些位置之外找到一件物品当目标。只剩最后的全体交集无法这样读取。
+
+\sub{即使能分辨，读数精度也可能不够}
+在已知奇偶均值、每个读数允许绝对误差 $\delta$ 的模型中，令归一化逻辑损失的逆温度 $T=1/\delta$。这让平滑损失越来越接近折线。若允许各人肯定的件数不同，即使另给各人的件数，汇总损失能支持的最坏估值误差仍为 $\delta^{3/4}$ 量级。若每人恰好肯定同样多件，或可读取所有参数处的梯度，损失降至 $\delta$ 量级。
+
+\note{\textbf{可以保留预测限制，只改汇总。} 对一个固定目标，把回答为零和为一的两部分损失分别累计，都除以总人数。允许分别查询这两套函数，就能在上面的精度比较中消除额外损失。}
+
+\meta{取 $z=w^\top X-c$，排除目标，权重绝对值之和与截距绝对值均不超过一。读数是以总人数为分母的平均 $T^{-1}\log(1+\exp(-2TYz))$，其中目标符号 $Y$ 为正负一。这里比较的是 $0<\delta\le1/4$ 时不同表长中的最坏损失。实际精度和测量成本需要另测。不能从这些比较推断两种训练法在线上的排序表现。}
+\src{精确常数、精度曲线与按回答分别汇总的试验}{loss/paper.pdf\quad Thm.\ 1--2, Prop.\ 7}
+
+\newpage
+\head{05}{独立结果与实验设计}
+\titleline{让旧评分打平，再看另一项结果}
+\lead{如果评测沿用了训练时的同一种简化，换算法之后得分相同，可能只是因为评测没有记录能区分后果的那一项。}
+
+在三份双向意愿档案中，分析双方已给出的继续接触意愿。抽一个人，先后查询其对两位不同对象的回答。若本人答应，再核对另一方的记录。结果看两次之内能否查到至少一次双方同意。
+
+\sub{主动挑一对旧评分分不出的规则}
+第一项比较先排除当事人的所有双向记录，根据其他人之间的回答把候选排成圈。均匀选起点，按第一个回答决定向前还是向后走一步。另一条规则把方向反过来。无论这位当事人怎样回答，两条规则得到“否否、否是、是否、是是”的四个概率都逐一相同。只看两个回答，评分分布和期望必然相同，单次结果仍可能不同。
+
+\key{在留出档案上的查得率}\hfill{\sffamily\small 871 个参加人次，26 组，三来源等权}
+
+{\sffamily\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+\key{比较目的} & \key{第一条规则} & \key{第二条规则} & \key{差值（百分点）}\\
+\midrule
+专门设计一对规则，揭示评分盲点 & 33.99\% & 41.75\% & \spot{+7.76}\\
+保持指定随机基准的回答分布，改进它 & 39.81\% & 40.89\% & \spot{+1.08}\\
+\bottomrule
+\end{tabular*}\par}
+
+两项比较都在打开留出组前确定。各有 22 组为正，变差的是同样四组。第一项中 153 人次变好、32 人次变差，其余不变。每人两次查询的背后，原方案平均还用到其他人之间的 140.5 份双向记录。
+
+\sub{反过来检验这项发现}
+若放宽保持单方回答分布的要求，沿用相同的首次抽法、最后只核对一位对象，查得率可达 47.82\%。平均反向核对 0.766 次，低于保持原分布的替换即使提前停止仍需的 0.839 次。再给评分者一个候选人对别人答应的参考比例，已能看出两项总体差异的方向，但在第二项上有 137 人次的方向判断相反。
+
+\note{一次精心设计的比较可以否定“现有评分足够”。它不能凭此证明旧约束值得保留，也不能证明判断对每个人都正确。}
+
+\sub{多问同一种反馈何时不再够用？}
+另一个理论实验假定代理与目标两种二元读数分开采集，每人对同一选项的重复回答独立且稳定。对两个选项，把目标成功率之差的绝对值超过代理反馈率之差的绝对值的部分记为 $G$，不足零时取零。即便每个人各有一套换算，也可能无法用跨度不超过一的评分解释这部分差异。
+
+每人只能测两次或三次目标结果时，把代理读数从九次加到十次，能让所有实验记录与 $G$ 全为零的人群同分布的最大平均 $G^2$ 降到 $1/16$。再多测代理不会降低此极限，仍可能提高有限样本下的检验功效。
+
+\meta{档案比较只说明对既有答卷的查证能力。没有改变会面顺序，没有验证真实约见、下次互动或长期福利。重复测量的理论实验是另一套假设。}
+\src{冻结比较 79eaf1c \quad 留出结果 87c6564}{application/results.md\quad surrogates/audit.pdf}
+
+\newpage
+\head{06}{怎样检验一个预设}
+\titleline{把需要的证据写进问题}
+\lead{算法可以搜索分组、选择有鉴别力的测试，也可以报告哪些判断还定不下来。要做到这些，先要说明允许它观察什么。}
+
+\sub{同一张表，三个问题，三种读取代价}
+现在不用汇总，允许逐格读取完整的静态反应表，格子可取零到一之间的值。考察充分小的误差和至少三分之二的成功概率，计算量不计。令用户数为 $N$、物品数为 $M$，两者都是不小于充分大常数乘 $\varepsilon^{-2}$ 的偶数。
+
+{\sffamily\small
+\begin{tabularx}{\linewidth}{@{}Y R{38mm}@{}}
+\toprule
+\key{要完成的判断} & \key{最少格子数的量级}\\
+\midrule
+区分完全无增益和增益至少为 $\varepsilon$ & $1/\varepsilon$\\
+把最大增益估到误差 $\varepsilon$，或区分至多 $\varepsilon/4$ 和至少 $\varepsilon$ & $1/\varepsilon^4$\\
+交付两边的分组，增益距最优不超过 $\varepsilon$ & $(N+M)/\varepsilon^2$\\
+\bottomrule
+\end{tabularx}\par}
+
+严格零增益意味着表里只有行效应和列效应，四个角上的一次不一致就能推翻。允许少量真实增益后，这个判据失效。最后一行还要对每个名字负责。三行的下界都允许根据刚刚读到的答案决定下一个位置。
+
+\sub{一个独立的图论结果}
+如果事先规定最多能分 $k$ 组，某些对象又不能同组，怎样知道这个要求根本无法满足？把不能同组的对象连边，得到任意无向简单图上的着色检验。普通用户与物品组成的二分图本身总能二着色，这里考察的是另外给定的排斥关系。
+
+在有 $n$ 个顶点的图上，区分可以合法分组和至少要删 $\varepsilon n^2$ 条边才能合法分组。当 $k\ge2$，$0<\varepsilon\le c/k$ 且 $c$ 是足够小的绝对常数时，最坏需要观察的顶点数量级为
+\[
+                    \color{ink}\frac{\log^2(2k)}{\varepsilon}.
+\]
+要求至少三分之二的成功概率。抽到的点之间的边都可见，不限制计算。下界还允许自适应选点和双侧误判，要求总体足够大。该结果与
+\href{https://drops.dagstuhl.de/storage/00lipics/lipics-vol392-approx-random2026/html/LIPIcs.APPROX-RANDOM.2026.35/LIPIcs.APPROX-RANDOM.2026.35.html}{Kushnir 与 Shapira 的猜想 1.3}
+预测的单个对数因子矛盾。它没有给出逐边查询成本。
+
+\sub{把哪些判断交给学习？}
+候选分法、该在哪一处加测、什么证据足以修改初始规则，都可以让算法在明确的权限和评价条件下寻找。不能凭同一份汇总猜回从未记录的机会。若缺的是人对另一种安排的反应，就要让新实验真的改变安排，并独立测量结果。
+
+\note{\textbf{实践顺序。} 先定下谁受影响、哪项结果算数。再找两个现有记录分不开的候选情形，检查是否会选错。如果会，就寻找能区分它们的最小新增观察。记录无法决定谁的利益应当优先。}
+
+\meta{以上为委托内研究和独立复核后的判断，未经外部同行评议。阶数量级不等于有限样本的预算建议。逐项证明、运行条件、先例和未决问题见研究目录。}
+\src{研究版本 \quad 2026 年 12 月 25 日}{queries/paper.pdf\quad coloring/paper.pdf}
+\end{document}
