@@ -1,0 +1,107 @@
+\section{What if even the optimal value is known?}\label{sec:decision}
+
+We now give a different pair of tables. They have the same
+optimal value and the same set of optimal user assignments.
+Every joint histogram of users, even of \emph{all} users, is
+identical. The tables differ only by a permutation of the items.
+This can still force an item decision error at the rate of
+Theorem~\ref{th:risk}, since actions must be assigned to the
+named items.
+
+\subsection{One undetermined orientation}
+
+Use the law of $(S,\kappa,Z)$ in the exact or localized
+construction. Write $q$ for a uniform word position, $b=\E\kappa>0$.
+We use the facts that $S=\E_q Z_q\ge g$ on every word,
+$\E Z_q=\E S$ at every position, and
+$\rho=\|Z_q-S\|<g/8$ as an operator on the two probability
+spaces. Increase the word length as necessary to ensure this.
+Set $h=g/2$.
+
+Take the word law on rows. On the column side use the word
+positions uniformly with total mass $1/(1+h)$ and a single
+extra type $*$ of mass $h/(1+h)$. Apply the same orientation
+doubling on both sides. The centered signs in world $e=\pm1$
+are
+\[
+                    \eta\tau Z_q\quad\text{at }q,\qquad
+                    e\eta\tau\kappa\quad\text{at }* .
+\]
+Replicate rational masses and equalize dimensions to obtain
+half-regular square binary tables. Interchanging the two
+orientations at $*$ is a permutation of the columns taking
+one table to the other. In particular the best gain at every
+fixed user assignment is the same in both worlds.
+
+For the item histograms all responses on a specified list are
+functions of the corresponding distinct letters multiplied by
+$\eta$, and possibly $e\eta\kappa$. At exact precision any product
+that can differ must include an odd number of extra factors
+and an odd number of letters after cancellation.
+Equation~\eqref{eq:letters} gives equality. For the localized
+construction both conditional error bounds of
+Section~\ref{sec:noisy} apply directly. They were proved on
+the word law itself, with no use of its previous mass $1/4$.
+In particular a specified pattern with more than $M_0$ distinct
+letter positions still prescribes at least $M_0$ letters for
+fixed orientation.
+
+For the remaining term $\delta$ use a single positive letter,
+$S=g=1$, $\rho=0$, and a sign $\kappa$ of rational mean
+$b=1/\lceil2/\delta\rceil$. The two laws of $e\kappa$ have
+$\ell_1$ distance $2b\le\delta$, so the entire response-row
+laws do also. This gives the required comparisons at every order.
+
+\subsection{Solving the two-table decision}
+
+Fix an item assignment. Denote by $v_q,u\in[-1,1]$ its label
+half-differences at positions $q$ and at $*$ respectively,
+first averaging over duplicates. The optimal user response gives
+\[
+      2(1+h)F_{X_e}(y)=\E\,|T+e h\kappa u|,\qquad
+                          T=\E_q Z_q v_q .
+\]
+Indeed the paired users can take opposite signs following their
+respective contrasts, with arbitrary opposite signs at ties.
+All pure choices of the half-differences are implementable.
+Reverse the item labels if necessary so $s=\E_q v_q\ge0$.
+Write $T=sS+D$. The residual mapping annihilates constants
+and has zero column means, so
+\[
+                 \E D=0,\qquad
+                 \E D^2\le\rho^2(1-s^2).
+\]
+
+If $s\ge3/4$, then $x=sS+e h\kappa u\ge g/4$. Using
+$(-x-D)_+\le D^2/(4x)\le D^2/g$ gives
+\[
+ \E|T+e h\kappa u|
+      \le s\E S+e h u b+2\rho^2(1-s^2)/g
+      \le \E S+e h u b .
+\]
+The second inequality is strict for $s<1$.
+If $s<3/4$, convexity instead gives
+\[
+  \E|T+e h\kappa u|
+       \le s(\E S+h b)+(1-s)h+\rho < \E S+h b .
+\]
+Here $(1-s)(\E S+h b-h)>g/8$. The average over the two worlds
+in this case is
+$\E\max(|T|,h|u|)\le3\E S/4+\rho<\E S$.
+
+The unique optimum in world $e$ up to reversal therefore
+requires $v_q=1$ for every position and $u=e$. All the resulting
+contrasts have strict sign $\eta$, so the users have the same
+unique assignment up to reversal in both cases. The two optimal
+values are the same, while any fixed action averaged over the
+worlds scores at most $\E S/(2(1+h))$. The same bound holds
+in expectation for a random action. Choosing $v_q=1$ and
+randomizing $u$ fairly realizes this score separately in each
+world. Thus
+\[
+      \Delta(X_e)=\frac{\E S+h b}{2(1+h)},\qquad
+      \text{minimax regret on this pair}=\frac{h b}{2(1+h)}.
+\]
+In the exact and localized examples $b>2/3$ and $h=g/2$.
+In the one-letter example $h=1/2$ and $b\asymp\delta$.
+This proves the regret lower bounds in Theorem~\ref{th:risk}.

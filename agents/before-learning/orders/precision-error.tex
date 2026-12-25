@@ -1,0 +1,109 @@
+\section{How much can precision hide?}\label{sec:noisy}
+
+When the two input tables give probability vectors within
+$\delta$ of each other in the required norm at each index set,
+report the true summaries of the first table. The same reports
+are then admissible for the second. We use three constructions
+and take the largest lower bound, equivalent up to absolute
+constants to their sum. The example with exact observations
+already gives the $1/R$ term whenever $R$ is finite.
+
+\subsection{Noise that survives every order}
+
+Take $n=\lceil2/\delta\rceil$, $h=\lfloor n/4\rfloor$.
+Use two sign arrays on $0,\ldots,n-1$ with entries
+$1-2\one\{i+j<h\}$ and $1-2\one\{i+j<h-1\}$.
+Row $i$ of the second equals row $i+1$ of the first for
+$i<n-1$. Pair them after orientation doubling with the same
+orientation. The complete row laws therefore have $\ell_1$
+distance at most $2/n\le\delta$, and similarly for columns.
+This suffices for all lower orders and all $p$.
+Negative entries before doubling are confined to a block of
+two special sets of mass at most $1/4$. The preceding
+disagreement argument with $g=1$ and zero residual gives
+the same unique split up to reversal. The gains differ by
+$h/n^2\gtrsim\delta$ since the arrays differ on $h$ entries
+before doubling.
+
+\subsection{A construction uniform over error norms}
+
+We now prove the two remaining terms in \eqref{eq:risk}.
+If $\lambda=0$ and $R=\infty$ these terms vanish.
+Otherwise set
+\[
+ d=\lceil\log_2(8/\delta)\rceil,\qquad
+ R_0=\lceil8H/\lambda\rceil,\qquad M_0=\min(R,R_0),
+\]
+using $R_0=\infty$ if $\lambda=0$. Here $R_0\ge d$.
+If $M_0<d$, then $R<d=O(H)$ and the exact lower bound suffices.
+Suppose $M_0\ge d$.
+
+Use the nodes of \eqref{eq:hidden} with this $d$, dividing
+all $S$ and $g$ by $u=\lceil8\sqrt{M_0/d}\rceil$.
+Retain the notation $S,g$ for the rescaled values.
+The odd moments still vanish and
+\[
+    g\le S\le1/u\le1/8,\qquad \E S<3g,\qquad
+    g\asymp(M_0d)^{-1/2}
+          \asymp\max\{(RH)^{-1/2},\sqrt\lambda/H\}.
+\]
+Take a uniform fixed-mean word of length $L$ a multiple of
+$64du$, with $L\ge 1+64/g^2+16M_0^2/\delta$.
+Use \eqref{eq:table} with an appropriate regular sign array.
+The exact maximization proof and \eqref{eq:values} apply,
+so the difference in optimum is at least $c g$.
+
+To verify the errors fix at most $R$ named columns and condition
+on the row being special and on its regular coordinate.
+The anchor part has identical laws. Write $r$ for the number
+of distinct anchor positions among the columns in question.
+If no special column is used there is no difference.
+Otherwise the fixed responses are functions of the $r$ selected
+letters multiplied by the row orientation $\eta$, and of
+the single sign $e\eta\kappa$ for special columns.
+
+\paragraph{At most $M_0$ distinct positions.}
+Let $f(\eta W,e\eta\kappa)$ be the indicator of any event,
+where $W$ lists the selected letters. Set $h(w)=f(w,1)-f(w,-1)$.
+The probability difference after averaging $\eta$ is
+\[
+                  \E\,\kappa\, [ h(W)-h(-W)]/2 .
+\]
+The function multiplying $\kappa$ is odd and bounded by one.
+Given $S$, replace the letters by independent signs of mean $S$.
+Coupling draws with and without replacement, the resulting change
+is at most $r(r-1)/L\le\delta/16$.
+
+Expand the odd function on the uniform sign cube in the orthonormal
+basis $\prod_{i\in A}w_i$. The coefficients have squared sum at
+most one. Under the independent law the mean of each term is its
+coefficient times $S^{|A|}$. The terms of degree below $2d$
+vanish after multiplication by $\kappa$ and averaging.
+Cauchy--Schwarz bounds the absolute remaining mean by
+\[
+        \left(\sum_{j\ge2d}\binom rj u^{-2j}\right)^{1/2}
+      \le\left(\sum_{j\ge2d}(e/128)^j\right)^{1/2}
+      \le 2\cdot2^{-d}\le\delta/4,
+\]
+since $r/u^2\le d/64$. This is a bounded-test form of the usual
+binomial mixture argument \cite[Lemma 3]{kwb}.
+The event bound proves that $\ell_1$ distance is at most
+$2(\delta/16+\delta/4)<\delta$.
+
+\paragraph{More than $M_0$ distinct positions.}
+This requires $\lambda>0$ and $M_0=R_0$. A particular pattern
+specifies at least $M_0$ distinct word positions.
+For fixed orientation and $S$, the probability of successively
+satisfying each of the first $M_0$ prescribed letters is
+at most $(9L/16)/(L-M_0)\le2/3$ conditionally on the previous
+successes. Thus every individual cell in this conditional
+comparison has probability at most $(2/3)^{M_0}$ under
+either version. For the difference vector $v$,
+\[
+           \|v\|_p\le\|v\|_1^{1-\lambda}\|v\|_\infty^\lambda
+                     \le2(2/3)^{\lambda M_0}\le\delta .
+\]
+Averaging over all conditioned coordinates cannot increase the
+bound by convexity. By symmetry the same holds on the other
+axis. This proves all value lower bounds in Theorem~\ref{th:risk}.
+The remaining task is to force the choice of items to matter.

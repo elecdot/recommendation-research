@@ -1,0 +1,163 @@
+\section{A value gap with both axes observed}\label{sec:lower}
+
+We give a finite construction with exact observations through
+order $R$. The two tables induce the same unique optimal split,
+up to reversal, yet their gains differ by more than $1/(576R)$.
+All probabilities in this section are rational and are realized
+by replication. Each law describes a list with multiplicities.
+The comparison uses all names on both axes of the same pair of
+tables, without a random permutation after the comparison.
+
+\subsection{Positive means carrying a hidden sign}
+
+Set $d=\lfloor R/2\rfloor$, $h=d-1$, $g=1/(32d)$ and use the
+$d+1$ positive nodes
+\[
+          z_0=1/32,\qquad z_1=1/4,\qquad
+          z_{k+1}=k\quad(1\le k\le h).
+\]
+Put
+\[
+        w_i=\frac{z_0\prod_{j\ne0}(z_0^2-z_j^2)}
+                    {z_i\prod_{j\ne i}(z_i^2-z_j^2)} .
+\]
+In particular $w_0=1$. By comparing the leading coefficient
+in polynomial interpolation on the $z_i^2$,
+$\sum_i w_i z_i P(z_i^2)=0$ for every polynomial of degree
+at most $d-1$. Choose $i$ proportionally to $|w_i|$ and set
+$S=z_i/d$, $\kappa=\sgn w_i$. Then
+\begin{equation}\label{eq:hidden}
+ S\ge g,\quad \E[\kappa S^j]=0\quad
+ (j=1,3,\ldots,2d-1),\qquad \E S<3g,\qquad \E\kappa>2/3.
+\end{equation}
+Indeed by the product formula
+\[
+ |w_1|\le\tfrac18\exp\left(\sum_{k=1}^h(15k^2)^{-1}\right)<1/6,
+ \qquad
+ |w_{k+1}|\le\frac{2}{32\cdot15 k^3}.
+\]
+For the second bound separate the two small nodes and use
+$\prod_{1\le l\le h,\ l\ne k}l^2/|l^2-k^2|=
+  2(h!)^2/((h-k)!(h+k)!)\le2$.
+Thus $\sum_{i>0}|w_i|<7/40$ and
+$\sum_i z_i|w_i|<1/32+1/24+1/120<3/32$.
+
+\subsection{Two kinds of building block}
+
+Take $L$ an arbitrarily large multiple of $64d$.
+Conditional on $S$ let $Z$ be a uniform sign word of length
+$L$ with mean $S$, so the number of positive letters is the
+integer $A=L(1+S)/2$. The matrix of letters $Z_j$ on
+realizations and uniform positions $j$ has row and conditional
+column means $S$. Its residual after subtracting $S$ has
+operator norm at most $1/\sqrt{L-1}$ with probability
+normalization. Indeed for fixed $S$ the ordinary covariance is
+$(1-S^2)L/(L-1)$ times projection off the constants by
+exchangeability. Divide by $L$ in the column operator and
+average over $S$.
+
+For every odd list of $j\le2d-1$ positions, including repetitions,
+\begin{equation}\label{eq:letters}
+                    \E[\kappa Z_{i_1}\cdots Z_{i_j}]=0 .
+\end{equation}
+Cancel repetitions in pairs. For the remaining odd number $l$
+of distinct positions the conditional mean of the product is
+\[
+ \binom Ll^{-1}\sum_{u=0}^l
+          (-1)^{l-u}\binom Au\binom{L-A}{l-u},
+\]
+an odd polynomial of degree at most $l$ in $S$, as seen by
+interchanging the two signs. Use \eqref{eq:hidden}.
+
+Also take a symmetric sign array $F$ with all row and column
+means $g$ and $\|F-g\|$ arbitrarily small, writing $\|\cdot\|$
+for the probability-normalized $L^2$ operator norm.
+For completeness take a sign word $s$ of mean $g$ on
+the cyclic group of order $q=64d$ and put
+$F((a,x),(b,y))=s(a+b+\langle x,y\rangle)$ for
+$x,y$ of length $k$ over that group. For each nonzero Fourier
+mode $l$ the kernel on $x,y$ is
+$\exp(2\pi\mathrm i l\langle x,y\rangle/q)$. Its product
+with its adjoint has entries one for $x=x'$ modulo
+$q/\gcd(l,q)$ and zero otherwise, with norm
+$(\gcd(l,q)/q)^k\le2^{-k}$ by the constant row and column
+sums. Distinct modes act between orthogonal spaces in the
+$a,b$ coordinates, and their coefficients have magnitude
+at most one. Thus $\|F-g\|\le2^{-k/2}$. This argument works
+for any rational mean by choosing $q$ appropriately.
+
+\subsection{The tables and all their labeled observations}
+
+On each axis take anchors of total mass $3/4$, each carrying
+a uniform position $j$, and a special part of mass $1/4$
+carrying $(S,\kappa,Z)$. Every point also carries an independent
+uniform coordinate for $F$. With $u,v$ the respective coordinates
+write the two sign arrays $A_e$ for $e=\pm1$ as
+\begin{equation}\label{eq:table}
+\begin{array}{c|cc}
+ &\text{anchor }j' &\text{special }(S',\kappa',Z')\\ \hline
+ \text{anchor }j& F(u,v)&Z'_j\\
+ \text{special }(S,\kappa,Z)& Z_{j'}&e\kappa\kappa' F(u,v)
+\end{array}
+\end{equation}
+Apply orientation doubling as in Section~\ref{sec:exhibit}.
+
+For a list of at most $R$ named columns consider the product
+of their centered signs over a uniform row. An odd product
+vanishes by orientation. An even product can change only on a
+special row with an odd number of special columns. There is then
+also an odd number of anchor columns, at most $2d-1$.
+Conditional on the regular coordinate of the special row,
+the varying expectation is a constant times \eqref{eq:letters}.
+It vanishes. The same argument on rows gives all the required
+equalities in both directions. Notice that fixed lists may
+include both orientations of the same underlying column.
+
+\subsection{The optimum is exact}
+
+First replace $F$ by $g$ and every word by its mean $S$ in
+\eqref{eq:table}, obtaining the kernel $P_e$. The residual
+$T_e=A_e-P_e$ has zero row and column means, and norm at most
+$g/4$ for sufficiently large $L,k$. Indeed the bounds apply
+on each conditional block. Multiplication by a sign does
+not change a block norm. Extra independent coordinates may
+be averaged out by conditional expectation. To combine the
+bounds, average the products of the two conditional $L^2$
+norms over the block masses and use Cauchy--Schwarz.
+
+For any pair of row and column signs denote their probability
+of disagreement on independent indices by $D$. Write
+$D_{aa},D_{as},D_{sa},D_{ss}$ for its four contributions,
+already weighted by block masses. By comparing special endpoints
+via a fresh anchor column and row,
+\[
+ D_{ss}\le(D_{as}+D_{sa})/3+D_{aa}/9
+                      \le(D-D_{ss})/3.
+\]
+Indeed the conditional disagreement on a special pair requires
+at least one of the three intermediate disagreements, and the
+ratios of the block probabilities give the factors.
+With both anchor masses at least $3/4$ the same inequalities
+hold even if their masses differ.
+
+Outside the special block $P_e\ge g$, and inside it $P_e\ge-g$.
+Thus the loss from departing from the simultaneous constant
+signs is at least $2g(D-2D_{ss})\ge gD$. For signs $f,h$ with
+negative fractions $p,q$, centering both using the zero margins
+gives
+\[
+ |\langle f,T_e h\rangle|
+   \le4\|T_e\|\sqrt{p(1-p)q(1-q)}
+   \le2\|T_e\|D\le gD/2
+\]
+since $D=p(1-q)+q(1-p)$. Hence a maximum requires
+$D=0$, forcing simultaneous constant signs. Their mean scores
+and the doubling formula give the binary gains
+\begin{equation}\label{eq:values}
+             \Delta(X_e)=\frac{9g+6\E S+e g(\E\kappa)^2}{32}.
+\end{equation}
+These are both of order $1/R$. Their difference is
+$g(\E\kappa)^2/16>g/36\ge1/(576R)$.
+The triangle inequality forces expected absolute error at least
+half their difference on one input, even when the common
+maximizer is disclosed. This proves the exact value lower bound.

@@ -1,0 +1,36 @@
+{
+  "side": 102,
+  "changed_cells": 1024,
+  "histograms_by_order": [
+    21,
+    210,
+    1330,
+    5985,
+    20349
+  ],
+  "distinguishing_six_way_counts": [
+    36,
+    35
+  ],
+  "tables": [
+    {
+      "plotted_rectangles": 244,
+      "best_sign_sum": 1681,
+      "assignments_checked_up_to_reversal": 1048576,
+      "optimal_pairs_up_to_reversal": 1,
+      "successes": 4282,
+      "eligible_cells": 5202,
+      "gain": "1681/5202"
+    },
+    {
+      "plotted_rectangles": 244,
+      "best_sign_sum": 1609,
+      "assignments_checked_up_to_reversal": 1048576,
+      "optimal_pairs_up_to_reversal": 1,
+      "successes": 4210,
+      "eligible_cells": 5202,
+      "gain": "1609/5202"
+    }
+  ],
+  "gain_gap": "4/289"
+}

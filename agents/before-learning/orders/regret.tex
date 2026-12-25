@@ -1,0 +1,169 @@
+\section{Choosing the item split before seeing the rows}\label{sec:regret}
+
+The preceding examples have deliberately disclosed an optimal
+split. Hiding the value of that split does not force a decision
+error. We give a transformation under which it does. The item
+split must now be committed using only the supplied summaries.
+After the full table is known the users may be divided optimally
+for that split. We compare to choosing both splits after seeing
+the table. The upper bounds on error already hold for every item
+split simultaneously. Maximizing the estimated values therefore
+gives regret at most twice the estimation bound. We prove matching
+lower bounds even for randomized choices of item split.
+
+\subsection{A stability inequality for the example}
+
+Use a real kernel $P$ on two finite probability spaces.
+Write $D(P)$ for the maximum of $\langle x,P y\rangle$ over
+the two unit boxes, equivalently over signs, and
+$r=P^*\one$. Suppose each side has an anchor part of mass
+at least $3/4$, with the remainder called special. For $g>0$
+assume the following.
+\begin{enumerate}
+\item The entries are at least $g$ outside the special by special
+block, and at least $-g$ inside.
+\item On every anchor column the entry in row $i$ is at least
+$d_i\ge g$, and the row average of $|P|$ is at most $2d_i$.
+\end{enumerate}
+Then $r$ is positive, the constant signs are optimal, and
+for all row labels $|x|\le1$,
+\begin{equation}\label{eq:stability}
+ \big\||P^*x|-r\big\|_1
+              \le8\big(D(P)-\|P^*x\|_1\big).
+\end{equation}
+
+Indeed take column signs $y$ attaining $\|P^*x\|_1$ and
+randomize row signs with means $x$. Use independent row and
+column indices. As in the proof of uniqueness, the probability
+of disagreement inside the special by special block is at
+most a third of the probability outside it. Compare the
+constant-sign score to $\langle x,P y\rangle$. The loss is
+at least $4/3$ times the integral of $|P|$ on disagreements
+outside the special by special block. This proves optimality.
+Let $s$ be a majority sign among anchor columns under $y$.
+Columns there with sign $s$ have mass at least $3/8$.
+On each row the probability of the sign $-s$ is $|x_i-s|/2$.
+The loss is therefore at least $\E_i d_i|x_i-s|/4$.
+By the row average condition,
+$\big\||P^*x|-r\big\|_1\le\|P^*(x-s\one)\|_1
+\le2\E_i d_i|x_i-s|$, as required.
+
+In the main construction $P=P_e$ for $e=\pm$, $d_i=g$ on
+the anchor and $d_i=S_i$ on special rows. The row bound uses
+$\E S<3g$. The column scores $r_e=P_e^*\one$ are
+\[
+ r_e(j)=
+ \begin{cases}
+   3g/4+\E S/4,&j\text{ an anchor},\\
+   3S_j/4+e g\kappa_j\,\E\kappa/4,&j\text{ special}.
+ \end{cases}
+\]
+In particular on a fixed positive mass of columns, those of
+the smallest special type, the two scores straddle $3g/4$ with
+a gap of order $g$ on each side. This is where a decision will
+be required.
+
+\subsection{Giving the same item two competing uses}
+
+Let $A_e$ be a sign realization of $P_e$ as above, with
+$\|A_e-P_e\|$ as small as needed compared with the intended
+regret. This is possible by increasing the number of shifts,
+the regular coordinates or the word length as appropriate.
+The old row and column indices, including the fine variables,
+are retained. Work first before orientation doubling.
+Make two groups of rows, each of mass $1/2$. The first consists
+of the old rows. The second uses a fresh uniform coordinate.
+Each column has an old index $j$, a fair sign $\nu$, a fresh
+coordinate and a role, all independent. The role is shared
+with probability $\omega=1/16$ and ordinary otherwise.
+The first group sees exactly $A_e$ ignoring the extra coordinates.
+The second group sees $\nu$ times a regular sign array on the
+fresh coordinates. Give it mean $h$ on shared columns and
+zero on ordinary columns, with $h=3g/4$ for the main construction.
+The two arrays can use a common alphabet by clearing denominators.
+Finally apply the usual orientation doubling.
+
+All the previous indistinguishability guarantees persist.
+For any specified set of columns, averaging over a row in
+the first group gives a histogram on the original oriented
+columns, possibly with repetitions. Repetitions simply embed
+the distribution in a larger alphabet. The second group gives
+the same histogram in both worlds. For a specified set of rows,
+the original column orientation $\tau$ and $\nu\tau$ are
+independent fair signs. Thus the second group's pattern is
+independent of the first group's pattern with a common law.
+Appending such a pattern cannot increase an $\ell_p$ distance
+of probability vectors, for any $1\le p\le\infty$.
+These arguments work for orders up to the stated cap and also
+when there is no cap.
+
+Compute the sign value first with coarse means exactly, before
+the factor $1/2$ from orientation doubling. The second group's
+row labels can have mean in $[-1,1]$. For an item labeling,
+average out its extra fine coordinates conditional on the old
+index, role and $\nu$. On shared columns write these two
+conditional labels as $a_j+\nu b_j$, so
+$|a_j|+|b_j|\le1$. If the first group's row labels are $x$,
+put $L=\|P_e^*x\|_1$ and $D=D(P_e)$. The objective is at most
+\[
+ \frac12\left[(1-\omega)L+
+     \omega \E_j\{|a_j|r_e(j)+|b_j|h\}+8\omega(D-L)\right]
+ \le \frac12\left[(1-\omega)D+
+     \omega \E_j\{|a_j|r_e(j)+|b_j|h\}\right]
+\]
+by \eqref{eq:stability}. This includes every fractional labeling.
+If the table is known, taking constant row labels and choosing
+either $1$ or $\nu$ on each shared column attains the resulting
+upper bound with the expression inside the expectation replaced
+by $\max(r_e(j),h)$.
+
+Now give the two versions equal probability. Every common item
+labeling, including a randomized one, scores on average at
+most the same expression with the expectation using
+$\max((r_+(j)+r_-(j))/2,h)$. In contrast the oracle averages
+the two separate maxima. The difference of these integrands
+is nonnegative everywhere. At the smallest special type it
+is $g\E\kappa/8$ and that type has probability bounded away
+from zero. Thus average regret is at least $c g$ before lifting.
+Errors in each candidate score and each optimum are bounded
+by the operator norm of the residual. Take the residuals on
+the old array and on both extra blocks sufficiently small,
+using the same block norm estimate as before, and apply the
+factor $1/2$ for the balanced binary objective. The order of
+the lower bound remains $g$. Uniform replication to square
+dimensions is harmless because duplicate indices only embed
+the corresponding histogram.
+
+\subsection{A decision loss even with all orders}
+
+For the term proportional to $\delta$, take $n=32\lceil1/\delta\rceil$,
+$u=n/16$ and $s_0,\ldots,s_{2n-1}$ all $+1$ except as specified by
+\[
+              s_j=(-1)^j,\qquad s_{n+j}=-s_j
+                         \quad(0\le j<u).
+\]
+Use $P_+(i,j)=s_{i+j}$ and $P_-(i,j)=s_{i+j+1}$,
+$0\le i,j<n$. Their oriented row laws agree by a shift on
+$n-1$ out of $n$ rows, and likewise on columns.
+Thus all histogram $\ell_1$ distances are at most $2/n$.
+Each row and column has at most $2u$ negative entries, so
+$r_\pm>0$ and \eqref{eq:stability} still holds. Indeed take
+the same randomized signs as above and reverse both sides if
+necessary so that their negative fractions $p,q$ satisfy
+$p+q\le1$. The disagreement mass $D_0=p+q-2pq$ is at least
+$(p+q)/2$. The disagreement mass on negative entries is at
+most $(2u/n)(p+q)\le D_0/4$. The loss is thus at least
+$D_0$, whereas the left side of \eqref{eq:stability} is at
+most $2p\le4D_0$.
+For $0\le j<u$,
+\[
+    r_+(j)=1-u/n-2\one\{j\text{ odd}\}/n,\qquad
+    r_-(j)=1-u/n-2\one\{j\text{ even}\}/n .
+\]
+The formulas follow by moving the window of $n$ signs by one.
+Use the preceding construction with $h=1-(u+1)/n$.
+On these $u$ indices the advantage of the average of the two
+maxima over the maximum at the average is $1/(2n)$.
+Take the extra residual norms sufficiently small compared with
+$1/n$. This gives a regret lower bound of order $\delta$ on
+two half-regular binary tables even with all orders reported.

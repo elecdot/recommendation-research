@@ -1,0 +1,144 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,tikz}
+\definecolor{ink}{RGB}{13,64,112}
+\definecolor{accent}{RGB}{0,117,106}
+\definecolor{oxide}{RGB}{172,71,24}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bD}{\mathcal D}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\diagop}{\operatorname{diag}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\title{Estimating and choosing a split\\from joint answer counts}
+\author{Research manuscript}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+\begin{abstract}
+A binary response table is released through the joint answer
+frequencies of every set of at most $R$ items and, optionally,
+every set of at most $R$ users. We ask how accurately one can
+value an optimal balanced split, and how much is lost if the
+items must be split before the individual rows are available.
+Over unrestricted finite sizes at exact precision, both worst-case
+errors have order $1/R$ for integer $R\ge2$. At $0<\delta\le1/4$,
+if every histogram has $\ell_p$ error at most $\delta$, write
+$H=\log(1/\delta)$. Both errors have order
+$\delta+1/R+1/\sqrt{RH}+\sqrt{1-1/p}/H$ with absolute constants.
+The upper bounds require only the item side. The lower bounds
+hold on finite half-regular tables with both sides observed.
+The value lower bound persists when the same unique optimum
+is disclosed. The decision lower bound persists when the exact value and
+all optimal user assignments are disclosed.
+A check on recorded rankings illustrates how one more intersection
+can settle the value of an already identified decision.
+\end{abstract}
+
+\section{What is an extra intersection worth?}
+An analyst who knows every pairwise overlap may decide to request
+triple counts, counts of larger sets, or more accurate counts.
+We ask which requests can resolve a concrete decision. We also
+distinguish committing a policy from estimating the largest
+improvement such a policy could achieve.
+\input{setting}
+
+\subsection{Two questions and one rate}\label{sec:results}
+
+An observed histogram is a probability vector for a specified
+set. We permit deterministic error at most $\delta$ in its
+ordinary $\ell_p$ norm, with no division by the alphabet size.
+For $p=1$ this is twice total variation. At $p=\infty$ every
+cell probability has error at most $\delta$. The errors can
+be related across sets in an arbitrary way. The user and item
+counts are known exactly. Write $R\ge2$ for the maximum order,
+allowing $R=\infty$ to mean all orders. Consider the following
+losses.
+\begin{enumerate}
+\item Absolute error for the value $\Delta(X)$.
+\item Regret $\Delta(X)-F_X(y)$ when the item split $y$ must
+be chosen from the supplied summaries, where $F_X(y)$ is
+the best gain for that split after observing the entire user
+population. The user split can therefore respond optimally.
+\end{enumerate}
+
+Take the worst expected loss over dimensions, tables and
+allowable summaries, then the infimum over procedures, including
+randomized ones. The expectation is over the procedure's own
+randomness. The order of the two decisions in the regret
+criterion matters. If both splits must be fixed, even
+complementary tables can have the same histograms of all orders
+on both sides and opposite gains for every fixed pair of signs.
+Take the $2$ by $2$ identity table and its complement.
+
+\begin{theorem}\label{th:risk}
+For $1\le p\le\infty$ and $0<\delta\le1/4$, put
+$H=\log(1/\delta)$ and $\lambda=1-1/p$.
+The two minimax losses each have order
+\begin{equation}\label{eq:risk}
+     \delta+\frac1R+\frac{1}{\sqrt{RH}}+\frac{\sqrt\lambda}{H}
+\end{equation}
+with absolute constants. Terms involving $1/R$ vanish at
+$R=\infty$. At exact precision both losses have order $1/R$
+for finite $R$ and are zero at $R=\infty$.
+\end{theorem}
+
+Only the item histograms are needed for the upper bounds.
+All lower bounds hold even if the reports are the exact
+histograms of one single compatible table, and both axes
+are available. The hard tables are square, binary and
+half-regular. For the value loss we can also disclose the
+common unique optimal split up to simultaneous reversal.
+For regret we can disclose the exact optimal value, the unique
+optimal user assignment up to reversal, and every joint histogram
+of users at every order. The two lower bounds use different pairs.
+
+For instance, at $R=\infty$, knowing every histogram to error $\delta$ in TV
+gives error of order $\delta$, while knowing each probability
+to that precision gives only order $1/\log(1/\delta)$ in the
+worst case. At large orders there can be many individually
+rare cells. For exact counts the table size also matters.
+\begin{theorem}\label{th:size}
+If the two-sided exact observations through finite order $R$
+coincide and the optimal values differ, then each side has
+more than $2^R$ elements. This can occur with fewer than
+$42\cdot 2^R$ elements per side, on half-regular tables with
+a common unique optimum up to reversal.
+\end{theorem}
+Appendix~\ref{sec:decision-size} gives the separate minimum
+sizes for a decision error. At order five, 32 users are already
+enough for positive regret even though the value must then be
+identified. The size example for Theorem~\ref{th:size} need only
+produce a nonzero gap. It makes
+no claim about the best constant in the risk.
+The companion paper \cite{fourth} studies relative ambiguity
+when the gain itself is small.
+
+\input{exhibit}
+\input{precision-upper}
+\input{precision-lower}
+\input{precision-error}
+\input{decision}
+\input{survey}
+\input{prec-prior}
+\appendix
+\input{small}
+\input{min-regret}
+\end{document}

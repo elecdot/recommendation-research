@@ -1,0 +1,66 @@
+[
+  {
+    "k": 4,
+    "order": 3,
+    "original_best_bp": 1519,
+    "minimum_bp": 1427,
+    "maximum_bp": 1529,
+    "minimax_value_error_bp": 51.0,
+    "fixed_items_guarantee_bp": 1412,
+    "minimax_fixed_items_regret_bounds_bp": [
+      92,
+      92
+    ],
+    "original_best_partitions": 1,
+    "best_other_upper_bp": 1508,
+    "witnesses_and_original_checked": 9
+  },
+  {
+    "k": 5,
+    "order": 3,
+    "original_best_bp": 1440,
+    "minimum_bp": 1365,
+    "maximum_bp": 1575,
+    "minimax_value_error_bp": 105.0,
+    "fixed_items_guarantee_bp": 1364,
+    "minimax_fixed_items_regret_bounds_bp": [
+      193,
+      193
+    ],
+    "original_best_partitions": 1,
+    "best_other_upper_bp": 1575,
+    "witnesses_and_original_checked": 9
+  },
+  {
+    "k": 5,
+    "order": 4,
+    "original_best_bp": 1440,
+    "minimum_bp": 1434,
+    "maximum_bp": 1452,
+    "minimax_value_error_bp": 9.0,
+    "fixed_items_guarantee_bp": 1434,
+    "minimax_fixed_items_regret_bounds_bp": [
+      0,
+      0
+    ],
+    "original_best_partitions": 1,
+    "best_other_upper_bp": 1427,
+    "witnesses_and_original_checked": 3
+  },
+  {
+    "k": 6,
+    "order": 3,
+    "original_best_bp": 1542,
+    "minimum_bp": 1492,
+    "maximum_bp": 1564,
+    "minimax_value_error_bp": 36.0,
+    "fixed_items_guarantee_bp": 1492,
+    "minimax_fixed_items_regret_bounds_bp": [
+      50,
+      50
+    ],
+    "original_best_partitions": 1,
+    "best_other_upper_bp": 1546,
+    "witnesses_and_original_checked": 4
+  }
+]

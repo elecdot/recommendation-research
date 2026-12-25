@@ -1,0 +1,96 @@
+\section{A difference first visible at order six}\label{sec:exhibit}
+
+\input{cells}
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[x=.588mm,y=.588mm,font=\small]
+\foreach \x/\plotcells/\lab/\success in
+    {0/\panelPlus/{X_+}/4282,123/\panelMinus/{X_-}/4210}{
+\begin{scope}[shift={(\x,0)}]
+ \fill[black!4] (0,0) rectangle (102,102);
+ \plotcells
+ \draw[accent, line width=1.55pt] (0,51) rectangle (51,102)
+              (51,0) rectangle (102,51);
+ \foreach \xx in {35,86}
+  \foreach \yy in {0,51}
+   \draw[oxide,line width=1.35pt] (\xx,\yy) rectangle ++(16,16);
+ \node[text=ink] at (51,109) {$\lab$\quad $\success/5202$};
+ \draw[black!60,line width=.32pt] (0,0) rectangle (102,102);
+\end{scope}}
+\end{tikzpicture}
+\caption{Two synthetic tables of 102 users by 102 items.
+Dark entries are ones. Orange outlines mark the four blocks
+that change. The two diagonal quadrants marked in green
+are the eligible cells of the unique best split, common to
+both tables. The fractions above are its success rates.
+All histograms through order five are identical, in both directions.}
+\label{fig:102}
+\end{figure}
+
+Here is a small example in which the item identities and even
+the best grouping are retained. On each side use $35$ anchors,
+seven copies of each of five positions, and all $16$ words
+$z\in\{\pm1\}^5$ with positive coordinate sum. Set
+$\kappa(z)=\prod_i z_i$. The two sign arrays have entries one
+between anchors, $z_i$ between a word and position $i$, and
+$\pm\kappa(z)\kappa(z')$ between two words.
+
+\paragraph{Orientation doubling.}
+For a sign array $A$, double both axes and give the two copies
+opposite signs $\eta,\tau$ on the respective sides. Use binary
+entries $(1+\eta\tau A_{ij})/2$. Every margin is exactly half.
+The balanced gain equals half the maximum undoubled sign form
+in probability units. Indeed any balanced labeling gives the
+half-differences of its two labels on each original position,
+hence a test in the two unit boxes. A box test is a mean of
+independently selected pure sign tests on the two axes, and
+every pure test can be realized by opposite labels on the two
+copies. Moreover if the only maximizing pairs are simultaneous
+reversals, a product distribution supported on them must select
+one deterministically. Thus uniqueness up to reversal persists,
+including when a rational mass is realized by repeated points.
+
+\paragraph{Checking the observations.}
+An odd product of the centered signs vanishes on averaging
+the opposite orientation. In an even product through order
+five, a change requires an odd number of word positions.
+On an opposite word the product therefore involves $\kappa$
+times an odd list of at most three anchor letters. This is
+invariant under flipping all five letters. Its average on the
+majority-positive words equals the full cube average, zero by
+the remaining odd multiplicity of some letter. Both axes work
+identically. Expand pattern indicators to obtain all
+histograms. At order six choose the five distinct anchor positions
+and the all-positive word, all with positive orientation.
+The counts of all-positive responses are then $36$ and $35$.
+
+\paragraph{Checking the optimization.}
+On the original sign arrays constant positive labels give raw
+sums $35^2+2\cdot7\cdot30\pm6^2=1681,1609$.
+Indeed the total of the word sums is $30$ and the total of
+$\kappa$ is $6$. If both anchor label sums have magnitude at
+most $16$, the two diagonal blocks give at most $2\cdot16^2$.
+For a mixed block let $a_i$ be the label sum on the seven anchors
+at position $i$. Its contribution is at most
+$\sum_z|\sum_i a_i z_i|\le16\|a\|_2\le16\cdot7\sqrt5$,
+since pair products average to zero on these words.
+The total is then less than $1609$. Thus one anchor sum has
+magnitude above $16$, forcing every opposite anchor to agree,
+then forcing every original anchor as well. Fix their sign positive.
+
+The six words with at most one negative coordinate get an
+anchor contribution of at least $21$ each, forcing their labels
+positive. The other ten words have $\kappa=1$. If their counts
+of negative labels are $a,b$ on the two sides, the loss from
+the constant pair is
+\[
+                         14(a+b)\ \pm [12(a+b)-4ab].
+\]
+It is strictly positive for $a+b>0$ since $ab\le5(a+b)$.
+The gains after doubling are $1681/5202$ and $1609/5202$,
+differing by $4/289$, about $1.384$ percentage points.
+The figure is generated directly from the two arrays by
+\texttt{exhibit.py}, which also checks all histograms through
+order five up to repetitions and complements, and optimizes
+by enumerating $2^{20}$ type labelings on one side up to
+simultaneous reversal.

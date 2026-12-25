@@ -1,0 +1,179 @@
+\section{Minimum sizes for a decision error}\label{sec:decision-size}
+
+We record a contrast to Theorem~\ref{th:size} for general
+binary tables of even side lengths. Let $t=R\ge2$ be a
+finite integer and supply both sets of histograms exactly.
+Positive minimax item regret is possible precisely if some
+observation admits no common optimal item assignment.
+Indeed the action and input sets at given dimensions are finite,
+and zero expected regret requires optimality on the support
+of the action distribution for every compatible input.
+
+\begin{proposition}\label{prop:minimum}
+The smallest possible number of rows, also the smallest possible
+square side, for positive item regret is
+\[
+                     2^t+2\one\{t\text{ even}\}.
+\]
+With arbitrarily many rows the smallest possible number of items
+is $2\lceil t/2\rceil+2$. These are separate minima.
+\end{proposition}
+
+\subsection{Necessary sizes}
+
+For $N<2^t$ the item histograms through order $t$ determine the
+row law by the support argument in Appendix~\ref{sec:small}.
+For $N=2^t$ and even $t$, if two compatible laws differ, use
+the parity description there with $m=t+1$ odd. The two classes
+are interchanged by negating every bit. The contrast at each
+fixed item split is affine in these bits. Its two distributions
+are therefore reflections about a constant, giving the same
+absolute deviation at a median. Every split has the same value
+across the two tables. Applying this pairwise gives the lower
+bound even with more than two possible tables.
+
+If $M\le t$ the full row law is given. For $M=t+1$ the only
+possibly missing Fourier coefficient is the full product.
+But the number of positives of each row is known by the other
+axis's singleton histograms. That number determines the product
+of signs in that row. Average to get the last coefficient.
+The lower bound on even $M$ follows.
+
+\subsection{Odd orders and an explicit 32 by 12 experiment}
+
+For odd $t$ put $m=t+1$ and $s=2^t$. Use all words
+$w\in\{\pm1\}^m$ of product $e$ as rows in world $e$.
+For each coordinate $j$ place $a_j$ copies of the item pair
+$w_j,-w_j$ and convert these centered signs to bits.
+Label rows across versions by flipping their first coordinate.
+All user histograms agree, since swapping the first item
+pairs interchanges the tables. All item histograms through
+order $t$ agree by uniformity of every $t$ coordinates.
+Both margins are half.
+
+Write $A=\sum_j a_j$ and $v_j$ for the item label half-difference
+on pair $j$, averaged over copies. With the optimal user response
+the gain equals
+\[
+                   \frac1{2A}\E_e \left|\sum_j a_j v_j w_j\right|,
+\]
+since global reversal preserves each parity class. All pure
+$v$ are implementable. Maximize the gain, or its average across
+the two worlds, over the entire unit box. Both are convex, so
+it suffices to consider pure signs, where the effective parity
+is $e\prod_j v_j$. For uniform full-cube expectation put
+\[
+ C=\E\left|\sum_j a_j w_j\right|,\qquad
+ B=\E\left[\left|\sum_j a_j w_j\right|\prod_j w_j\right].
+\]
+The optimal gain in each world is $(C+|B|)/(2A)$,
+the best common average $C/(2A)$. Randomizing the parity of
+the labels fairly realizes that average in both worlds. Thus
+the minimax regret on this pair is $|B|/(2A)$.
+
+For one copy per pair,
+\[
+ C=m\binom{m}{m/2}2^{-m},\qquad
+ B=(-1)^{m/2-1}\binom{m-2}{(m-2)/2}2^{-(m-2)} .
+\]
+The first identity follows by summing the binomial tails.
+For the second average the last two signs with their product
+weight. For the even sum $z$ of the others this yields
+$(|z+2|+|z-2|-2|z|)/4=\one\{z=0\}$.
+In particular $m=6$ gives 32 rows and 12 items, gain $3/16$
+and regret $1/32$ with the first five orders identical.
+The 924 balanced actions are checked by \texttt{decision.py}.
+The 32 oriented optimal user assignments form the same set
+in both versions. The uniqueness assertion of
+Section~\ref{sec:decision} concerns the separate word construction.
+
+For a square example take $A=2^{m-2}$ and make the multiplicities
+as equal as possible. Compared with equal real weights $A/m$,
+$B$ changes by at most $\sum |a_j-A/m|\le m/2$.
+For even $m\ge10$ the original magnitude is larger, since
+$\binom{2k}k4^{-k}\ge1/(2\sqrt k)$ by the ratio recursion, and
+$2^{m-2}/(m\sqrt{2(m-2)})>m/2$ at ten and thereafter.
+At $m=4,8$ all weights are integral without rounding.
+At $m=6$ the weights $(2,2,3,3,3,3)$ give $B=3/4$
+by summing the 64 terms. This proves the row and square
+claims for odd orders.
+
+\subsection{Even orders}
+
+Now $m=t+1$ is odd and $s=2^t$. Use the two parity classes
+and item pairs above with $A=s/2+1$, again taking weights as
+equal as possible, with $a_1$ minimal. Append two identical
+rows. All entries of the first pair are positive there.
+Each other pair has signs $(+1,-1)$. We have $N=M=s+2$.
+The first-pair swap leaves these extra rows unchanged, and
+both sets of histograms through order $t$ still agree.
+
+For an item assignment let $u_j$ be the average half-sum on
+the copies of pair $j$. Then $|u_j|+|v_j|\le1$ and
+$\sum_j a_j u_j=0$. In unnormalized units, the ordinary
+contrasts are $\sum_j a_j v_j w_j$. The two extra contrasts are
+\[
+ C=a_1u_1+\sum_{j>1}a_jv_j,\qquad |C|\le K=A-a_1
+\]
+by replacing the first term with $-\sum_{j>1}a_j u_j$.
+The best gain is the top-half sum of contrasts minus the
+bottom-half sum, divided by $2AN$. It is convex in $(v,C)$
+as a maximum of linear forms. Bound this gain and the
+two-world average by maximizing over the larger box
+$|v_j|\le1,|C|\le K$. It suffices to check vertices.
+
+At each vertex the ordinary contrasts come from one parity
+class after absorbing $v_j$ into the word. The two classes
+give opposite multisets. The sign of each sum is the unweighted
+majority. For $m=3,5,7$ the largest $(m-1)/2$ weights sum
+to less than $A/2$ by substitution. For $m\ge9$ use
+$(m-1)\lceil A/m\rceil<A$ since $A/m>m-1$.
+On each parity class the absolute difference in counts of
+positive and negative majorities is
+$\binom{m-1}{(m-1)/2}\ge2$ by the alternating binomial
+prefix identity. Thus one class has middle contrasts
+$0<l\le r$ and the other has $-r,-l$. These lie within
+$[-K,K]$, since only all-equal signs can produce magnitude
+greater than $A-2a_1$.
+
+The sum $D$ of absolute deviations at an ordinary median is
+the same in the two classes. At $C=K$ adding the two extra
+rows leaves the old upper middle a median. The raw values
+become $D+2(K-r)$ and $D+2(K+l)$.
+At $C=-K$ the two values interchange. Both possibilities are
+attained with $u_j=0$, $v_j=1$ for $j>1$ and $v_1=\pm1$,
+which give $C=K$. Thus the box bound is exact for the
+individual and average optima. Mixing those two actions
+fairly gives minimax regret $(l+r)/(2AN)>0$ on this pair.
+
+\subsection{The minimum number of items}
+
+Let $2d=2\lceil t/2\rceil$, $m=2d+1$, $s=2^{2d}$.
+Use the two $s$-row parity classes with the columns
+$(w_1,-w_1,w_2,\ldots,w_m)$, hence $M=2d+2$.
+Add $s$ identical rows positive only at the column of $w_2$.
+Again the first pair can be swapped without changing the
+new rows, and any at most $t$ underlying bits are uniform
+on the original rows.
+
+Orient an item split to give column $w_2$ positive label.
+The new rows have sign dot product two, a median on the
+full population. On original rows the contribution $X$
+of the last $2d$ columns is distributed as a sum of $2d$
+independent signs. If the first two labels agree the
+expected absolute deviation on ordinary rows is
+$L=\E|X-2|$. For opposite labels their contribution is
+$2\mu(-1)^{X/2}$, with $\mu$ the world sign times the first
+label times $(-1)^d$ times the product of the last $2d$
+labels. Writing $p_j=\Pr(X=j)$, pair the positive and negative
+values, leaving changes only at zero and $\pm2$. This gives
+\[
+ \E|X+2\mu(-1)^{X/2}-2|=L+2p_2-2\mu(p_0-p_2).
+\]
+Both signs of $\mu$ can be obtained by switching the first
+two labels and balancing the rest. Since $p_0>p_2>0$ the
+best common average is $L+2p_2$ and each optimum
+is $L+2p_0$, both before dividing by $4M$ for the binary
+conversion and the half-population weight. This gives positive
+regret and completes the proposition. The minimum-column and
+even-order minimum-row examples use general binary tables.

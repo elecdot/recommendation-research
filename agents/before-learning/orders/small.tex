@@ -1,0 +1,91 @@
+\section{When do different values first become possible?}
+\label{sec:small}
+
+We prove Theorem~\ref{th:size}. Here $R\ge2$ is a finite integer.
+
+\subsection{Why equality at the classical support bound does not suffice}
+
+If a nonzero signed measure on the binary cube vanishes on all
+products through order $R$, including constants, then it has
+support at least $2^{R+1}$. At order zero total mass zero needs
+at least two points. Split on a coordinate varying on the
+support. Both slices are nonzero and vanish through order
+$R-1$ by multiplying the test by that coordinate or its complement.
+This proves the bound by induction, a classical trade bound
+\cite[Lemmas 3--4]{trade}.
+
+Suppose the tables have different optimal values. Their
+multisets of rows must differ, so the signed difference of
+the two empirical distributions gives $N\ge2^R$. If $N=2^R$
+the union must contain exactly $2^{R+1}$ distinct rows,
+each occurring once. There is a test of order $m=R+1$
+that differs, or the bound at the next order would apply.
+Recode entries as signs. On these $m$ coordinates the signed
+difference is proportional to parity $\prod_{i=1}^m z_i$,
+since all the other Fourier coefficients vanish.
+Every projected word must therefore appear exactly once
+in the union, each table taking one parity class.
+
+Any remaining column is now a sign function $f$ of these $m$
+bits on their full cube. Testing it against at most $R-1$
+of those coordinates annihilates every Fourier coefficient
+of $f$ of degree at least two, because the difference is
+weighted by parity. Thus $f$ is affine. Comparing coefficients
+in $f^2=1$ shows it is constant or a single coordinate up to
+sign. The centered row sum is of the form
+$a_0+\sum_i a_i z_i$ where $a_i$ is the count of positive
+copies of coordinate $i$ minus the count of negative copies.
+The other axis supplies the individual row sums, so these
+sums have the same distribution under both parity classes.
+With expectation over the uniform full cube,
+\[
+     0=\E_z\Big[\Big(\prod_i z_i\Big)
+              \Big(a_0+\sum_i a_i z_i\Big)^m\Big]
+       =m!\prod_i a_i .
+\]
+Some $a_i$ vanishes. Flipping that bit and exchanging the
+equal groups of opposite columns identifies the two tables
+up to row and column permutations, contradicting different
+values. Thus $N>2^R$, and the same argument gives $M>2^R$.
+
+\subsection{A small pair}
+
+Put $m=2\lfloor R/2\rfloor+1$ and $s=2^{m-1}$.
+On each axis take as special points the $s$ words $w$ of
+length $m$ with product one. Add $a_i$ copies of anchor $i$
+where
+\[
+       a_i=10\cdot 2^{i-1}\ (1\le i<m),\qquad
+       a_m=10(s-2),\qquad A=\sum_i a_i=10(2s-3).
+\]
+Use ones between anchors, $w_i$ between word $w$ and anchor
+$i$, and constant $e=\pm1$ between words. Double orientations.
+In a product of even order at most $R$ a difference requires
+an odd number of special factors and hence an odd number of
+anchor positions, at most $m-2$. After cancellation the remaining
+positions form a nonempty proper subset, with product mean zero
+on the parity class. Odd orders vanish by orientation.
+All required histograms therefore agree.
+
+If the absolute anchor label sums on both sides are at most $s$,
+the raw sign score is at most $2s^2+2sA<A^2-s^2$.
+The latter can be reached or exceeded with all anchors positive
+and word labels given by the sign of $H(w)=\sum_i a_i w_i$.
+Thus one anchor sum must exceed $s$ in absolute value, forcing
+all anchors on both sides to agree. Fix their sign positive.
+
+Read $(1+w_i)/2$ for $1\le i<m$ as binary digits from low to
+high, giving each integer $k=0,\ldots,s-1$ once. For $w_m=1$
+we have $H/10=2k-1$, and otherwise $H/10=2k-2s+3$.
+Both endpoints have $w_m=1$. The sign of $H$ equals $w_m$
+except at $k=0$, so the proposed word labels sum to $-2$.
+Each positive odd value occurs at most three times in
+$|H|/10$. Thus the smallest $r$ absolute fields sum to at
+least $10r^2/3$ by taking three copies of each odd number
+in increasing order. Flipping $r,l$ word labels on the two
+sides loses at least $(20/3)(r^2+l^2)$ from the mixed blocks.
+The absolute change on the special block is at most
+$4(r+l)+4rl\le6(r^2+l^2)$. This proves strict optimality
+unless no label changes. The two gains differ by
+$4/(A+s)^2>0$ and the common side is $2(A+s)<42\cdot2^R$.
+This completes Theorem~\ref{th:size}.

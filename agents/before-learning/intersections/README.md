@@ -1,6 +1,6 @@
 # 两边的所有重合次数都在，究竟还缺什么？
 
-2026-12-25 · [研究使命](../README.md) · [论文](paper.pdf) · [源稿](paper.tex) · [问卷核验前方案](survey-design.md) · [分组的查询成本](../queries/README.md)
+2026-12-25 · [研究使命](../README.md) · [论文](paper.pdf) · [源稿](paper.tex) · [问卷核验前方案](survey-design.md) · [分组的查询成本](../queries/README.md) · [高阶联合计数与定向补测](../orders/README.md)
 
 ## 问题
 

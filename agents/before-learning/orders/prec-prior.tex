@@ -1,0 +1,77 @@
+\section{Related questions and limits}
+
+Two-mode projections and nonunique tables with the same
+pair counts have been studied extensively
+\cite{kirk,kim,larock}. The companion studies
+\cite{grams,fourth} compare how small the gain can be relative
+to a specified positive gain with the same summaries. Here
+the absolute criterion admits a uniform improvement as the
+number of reported orders grows. The minimum support argument
+in Appendix~\ref{sec:small} is classical in the language of
+trades \cite{trade}. The order-one information on the other
+axis is important when asking whether equality at that bound
+can already change the optimized value.
+
+The approximation ingredients have direct precedents.
+Tian, Kong and Valiant \cite[Theorem 3]{tkv} relate moments
+to Wasserstein distance. Korlakai Vinayak, Kong and Kakade
+\cite[Proposition 3.1]{vkk} exhibit matched moments with
+different absolute deviations around a fixed center.
+Zhang, Wen and Chen \cite[Lemma A.1 and Theorem A.5]{zwc}
+provide a Bernstein coefficient bound and a dual formulation
+for scalar functionals under binomial observation.
+The localized moment comparison also has a binomial
+precedent in \cite[Lemma 3]{kwb}. Our lower bounds require
+the hard laws to occur inside the same pair of finite tables,
+with the restrictions on both axes, and must control the
+actual optimum over balanced assignments. In the decision
+problem the optimal action itself has to change.
+For the full family of error norms the upper bound can use
+a different histogram order for each polynomial degree.
+
+The precision calculation treats errors as given. It does not
+count observations required to produce the histograms, impose
+a privacy requirement, or assume a particular perturbation
+mechanism. In a deployment one may be able to read selected
+entries, train on a different population, or observe features
+that distinguish the examples. The appropriate comparison
+then needs to specify that information and the decisions to
+be taken before it arrives.
+
+\begin{thebibliography}{99}
+\bibitem{fourth} Companion manuscript.
+\emph{What a fourth overlap changes in a binary interaction table}.
+\bibitem{grams} Companion manuscript.
+\emph{How much can both Gram matrices hide? A sharp bound for
+the value of a split}.
+\bibitem{kirk} S. Kirkland.
+\href{https://server.math.umanitoba.ca/~kirkland/actor_event_paper_revised.pdf}
+{Two-mode networks exhibiting data loss}.
+\bibitem{kim} S. Kim and S. Kirkland.
+\href{https://arxiv.org/abs/2304.07868}
+{Gram mates, sign changes in singular values, and isomorphism}.
+\bibitem{larock} T. LaRock and R. Lambiotte.
+\href{https://arxiv.org/abs/2506.01479}
+{Exploring the non-uniqueness of node co-occurrence matrices
+of hypergraphs}.
+\bibitem{trade} E. Ghorbani, S. Kamali, G. B. Khosrovshahi and D. S. Krotov.
+\href{https://arxiv.org/abs/1810.02296}
+{On the volumes and affine types of trades}.
+Electronic Journal of Combinatorics, 27(1), P1.29, 2020.
+\bibitem{tkv} K. Tian, W. Kong and G. Valiant.
+\href{https://arxiv.org/abs/1709.02707}{Learning populations of parameters}.
+\bibitem{vkk} R. Korlakai Vinayak, W. Kong and S. M. Kakade.
+\href{https://arxiv.org/abs/1911.12568}
+{Optimal estimation of change in a population of parameters}.
+\bibitem{zwc} J. Zhang, X. Wen and Y. Chen.
+\href{https://arxiv.org/abs/2612.08876}
+{Statistical limits and adaptive estimation of pass@$N$}.
+\bibitem{kwb} L. Kania, L. Wasserman and S. Balakrishnan.
+\href{https://arxiv.org/abs/2504.13977}{Testing random effects for binomial data}.
+\bibitem{sushi} T. Kamishima.
+\href{https://www.kamishima.net/archive/2003-p-kdd.pdf#page=2}
+{Nantonac collaborative filtering: Recommendation based on order responses}.
+KDD, 2003. We used the
+\href{https://www.kamishima.net/sushi/}{SUSHI preference data sets},
+2016 release.
+\end{thebibliography}

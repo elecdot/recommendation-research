@@ -1,0 +1,39 @@
+{
+  "users": 32,
+  "items": 12,
+  "equal_item_histograms_through_order_five": 1585,
+  "different_six_way_histograms": 64,
+  "balanced_item_actions": 924,
+  "common_optimal_user_assignments": 32,
+  "cell_denominator": 384,
+  "score_pairs_and_counts": [
+    [
+      0,
+      0,
+      20
+    ],
+    [
+      32,
+      32,
+      360
+    ],
+    [
+      48,
+      48,
+      480
+    ],
+    [
+      48,
+      72,
+      32
+    ],
+    [
+      72,
+      48,
+      32
+    ]
+  ],
+  "oracle_gain": "3/16",
+  "best_lottery_floor": "5/32",
+  "minimax_expected_regret": "1/32"
+}

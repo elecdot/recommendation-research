@@ -1,0 +1,208 @@
+\section{A finite audit on a ranking survey}\label{sec:survey}
+
+We asked whether additional item intersections would settle a
+split in an existing archive. This is a finite calculation on
+the 2016 SUSHI release \cite{sushi}, reusing the development
+sample of \cite{grams}. We used the first 2,000 indices of a
+permutation of 5,000 from NumPy's
+\texttt{default\_rng(461903)}, menu A only. A one means the
+item ranked in the respondent's top $k$ of the ten common
+items. This definition and the group sizes are assumed known.
+The data do not measure a new recommendation's effect on a
+person. Neither the independent calculations nor the different
+thresholds create an independent holdout.
+
+The exact two-sided pair counts suffice for reconstruction by
+a rank certificate at all nine thresholds \cite{grams}. Here
+we ask what can be done with the item side alone. For each
+$k=1,\ldots,9$ and order $t$ consider every integer population
+consistent with those item counts and row size. The populations
+for different $k$ need not be realizable by a single collection
+of rankings. For $t\ge r=\min(k,10-k)$ the row frequencies
+are known, using complements when necessary. Beyond order
+two only four comparisons therefore require a new optimization.
+The higher-order comparisons were specified at repository
+commit \texttt{e33c509}, after the earlier pair analysis and
+before computing the new bounds. The quantified regret, lottery
+and targeted-query results were additional analyses.
+
+\begin{table}[ht]
+\centering
+\caption{Gains over uniform recommendation, in basis points.
+The two extrema are over compatible populations. A fixed item
+split is chosen before knowing the population. In all columns
+users may be assigned optimally afterwards. At $t\ge r$ the
+extrema and guarantee equal the observed value, with zero regret.}
+\label{tab:audit}
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$k$ & $t$ & Observed & Minimum & Maximum & Fixed guarantee
+ & Fixed regret\\
+\midrule
+4 & 3 & 1519 & 1427 & 1529 & 1412 & 92\\
+5 & 3 & 1440 & 1365 & 1575 & 1364 & 193\\
+5 & 4 & 1440 & 1434 & 1452 & 1434 & 0\\
+6 & 3 & 1542 & 1492 & 1564 & 1492 & 50\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Write $F_j(w)$ for the gain for item half $j$ and population
+$w$ with optimal user labels, and $V(w)=\max_j F_j(w)$.
+The last two columns give
+$\max_j\min_w F_j(w)$ and $\min_j\max_w[V(w)-F_j(w)]$.
+In the last row a single split achieves the largest possible
+floor across populations. Yet even a split chosen specifically
+to minimize regret can lose 50 basis points in one population.
+The best worst-case absolute value error in each row is half
+the difference of its two extrema, achieved at their midpoint.
+
+\subsection{When the action is settled first}
+
+For $k=5$ the pair counts alone had allowed optimal values
+from 1281 to 1779 basis points \cite{grams}. At order four,
+one item split gives at least 1434 on \emph{every} compatible
+table. Every one of the other 125 splits gives at most 1427,
+identifying complementary halves. The lead of seven basis
+points can be attained. The user assignment need not be unique.
+The exact set of optimal gains at order four is
+\[
+                         \{1434,1440,1446,1452\}.
+\]
+A single additional intersection determines which value holds.
+For one half $J$ of the identified item split, let $h_z$ count
+the people with $z$ ones there. Write $n_B$ for the number
+of people with all the items of $B$ in their top five. We know
+\[
+         \sum_{z=0}^5\binom zl h_z
+                 =\sum_{B\subseteq J,\ |B|=l} n_B,\qquad
+                    0\le l\le4 .
+\]
+Request $n_J=h_5$. The first five columns of this triangular
+system determine the other $h_z$. With the first four orders
+alone, all integer solutions differ by multiples of
+$((-1)^{5-z}\binom5z)_{z=0}^5$. Bounding $h_5$ with the full
+constraints leaves four candidate integers. Each has an integer
+population witness and the four median scores above are distinct.
+Thus zero requests cannot guarantee exact estimation. If a request
+only compares this count with a chosen threshold, two adaptive
+yes/no replies are necessary and sufficient.
+
+At order three we considered a rule that evaluates splits in
+descending order of certified upper bounds and stops when the
+next bound is strictly below the best evaluated gain.
+At $k=5$ it requests the two five-way counts for a half and
+its complement, fixing $h_5,h_0$ for that half.
+The first three orders and total then determine the four other
+cells. For $k=4$ work with four positives. At $k=6$ use four
+negatives, translating intersections by inclusion--exclusion.
+Within a half there are five four-item sets. The sum of their
+counts gives $h_4$ in this coding, enough to complete the
+histogram. The number of additional scalar intersection counts
+on the observed data was $5,16,10$ for $k=4,5,6$ respectively.
+These numbers are achieved on the recorded population. We have
+no optimality claim on them or bound of the same size on every
+compatible input. These costs count answers from a holder of
+the complete table.
+
+\subsection{Randomization and two different guarantees}
+
+Let $p$ be a distribution over item splits. Suppose the
+population is chosen after $p$ is announced and before the
+actual draw. Consider the highest guaranteed gain $G$
+and lowest worst-case expected regret $L$,
+\[
+ G=\max_p\min_w\sum_j p_j F_j(w),\qquad
+ L=\min_p\max_w\Big[V(w)-\sum_jp_j F_j(w)\Big].
+\]
+At order three the two objectives select incompatible lotteries
+for all three thresholds. In each row of Table~\ref{tab:lottery}
+the guarantee $G$ equals $\min_w V(w)$. However $L$ is positive.
+The minimizer $p_L$ of regret is unique in each case and its
+guarantee is strictly below $G$. At $k=5,t=4$ the previously
+identified fixed action attains both optima.
+
+\begin{table}[ht]
+\centering
+\caption{Lotteries at order three. All values are in basis points.
+The last column gives the worst gain of the unique
+regret-minimizing lottery.}
+\label{tab:lottery}
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+ $k$ & $G$ & $L$ & $\min_w \sum_j p_{L,j} F_j(w)$\\
+\midrule
+ 4 & 1427 & $6097/101$ & $143807/101$\\
+ 5 & 1365 & $119280930/692519$ & $927577171/692519$\\
+ 6 & 1492 & $2475/59$ & $86869/59$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{How the numbers are certified}
+
+One nonnegative integer $w_S$ counts each possible top set $S$
+of size $k$. The exact intersections give $Cw=b$ for the
+containment matrix between $t$-sets and $k$-sets. These equations
+also imply all lower-order counts by summing over supersets.
+For each of the 126 complementary classes of item halves put
+$Z_{jS}=|S\cap j|$, $L_{jc,S}=|Z_{jS}-c|$. By
+\eqref{eq:median}, measuring in basis points,
+\[
+          F_j(w)=\min_{c=0,\ldots,k} L_{jc}^\top w
+              =\max_{u+v=w,\ \sum(u-v)=0,\ u,v\ge0}
+                    Z_j^\top (u-v).
+\]
+Sorting proves the second equality with integer optimizers.
+The scale factor $2\cdot10^4/(NM)$ is exactly one here.
+Every candidate center cost has parity $Z_j^\top w\bmod 2$,
+known from singleton counts.
+
+For an upper bound on a linear objective $a^\top x$ subject to
+$A x=b'$, $B x\le h$, $x\ge0$ and $\sum x=2000$, take
+integer prices $d,r$ with $r\ge0$ and positive integer scale $s$.
+Putting $\mu=\min_i(d^\top A+r^\top B-s a^\top)_i$ gives
+\[
+                   s\,a^\top x\le d^\top b'+r^\top h-2000\mu .
+\]
+All price checks use integers or rationals, rounding the bound
+in the valid direction and to the known parity where appropriate.
+For the minimum of $V$, exclude one unit below the proposed
+value. For each split some center would need to have cost at most
+that threshold. Test the allowed centers by individual prices
+and joint nonnegative combinations of restrictions, branching
+if necessary. The reverse inequality is an integer witness.
+To bound the regret of a fixed split $j$, maximize
+$F_i(w)-L_{jc}^\top w$ over competitors $i$ and centers $c$.
+Use the two-group expression for $F_i$ or a variable bounded by
+all its center costs. Integer witnesses give the other direction.
+
+For a lottery $p_j=a_j/D$ the worst expected regret times $D$
+is the maximum, over $w,i$ and centers on the remaining support,
+of
+\[
+          (D-a_i) F_i(w)-\sum_{j\ne i}a_j L_{jc_j}^\top w .
+\]
+The same pricing method applies, splitting over integer counts
+or parity-constrained integer scores if needed. For a gain
+guarantee minimize the weighted sum of center costs over the
+support and populations. A distribution over feasible integer
+populations certifies the opposite side of each game by evaluating
+every pure action against that distribution. For the regret game,
+any optimal lottery must be supported on actions tight for this
+opposing distribution. It must also give equal expected losses
+on all populations in the positive support of that distribution.
+These linear constraints plus normalization have a unique solution
+in each reported three-way comparison.
+
+The solvers proposed witnesses and prices. No negative conclusion
+is based on failure of an integer search. The independent checks
+used the same survey reader and optimization software, with
+different representations and exact certificate calculations.
+The supplementary programs \texttt{survey.py}, \texttt{purchase.py}
+and the two checks in \texttt{referee-survey.md} and
+\texttt{referee-game.md} reproduce the aggregates without
+releasing assignments or original counts. The search for
+certificates can use feasible populations including the observed
+one. The resulting bounds refer to the specified summary, with
+no efficient optimization claim.

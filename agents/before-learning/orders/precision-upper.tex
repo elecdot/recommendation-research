@@ -1,0 +1,122 @@
+\section{What one side can tell us}\label{sec:upper}
+
+Fix a balanced item vector $y$ and write
+$Z_i=M^{-1}\sum_j X_{ij}y_j\in[-1/2,1/2]$. Then
+\begin{equation}\label{eq:median}
+ F_X(y)=\min_{|c|\le1/2}\E_i |Z_i-c|.
+\end{equation}
+Indeed choose positive signs on the larger half of the $Z_i$
+and subtract any median between halves. No balanced user
+assignment can do better since subtracting a constant has
+no effect on its score. With exact item histograms through
+order $R$, the first $R$ moments of $Z_i-c$ are known by
+expansion. Repeated indices reduce using $X_{ij}^2=X_{ij}$.
+The cosine series
+\[
+ |\cos u|=\frac2\pi+\frac4\pi\sum_{j\ge1}
+               \frac{(-1)^{j-1}\cos(2j u)}{4j^2-1}
+\]
+gives a degree $2d$ polynomial approximation to absolute value
+on $[-1,1]$ within $2/(\pi(2d+1))$. Integrate against each
+cosine on $[0,\pi/2]$ and use the absolutely summable,
+telescoping tail. With $d=\lfloor R/2\rfloor$ the approximation
+to \eqref{eq:median} is uniform in $c,y$. Taking maxima over
+$y$ preserves the error. Choosing a maximizer of the approximate
+scores costs at most twice that error in regret.
+
+\subsection{Estimating different degrees from different orders}
+
+For noisy histograms it is important to control the size of the
+linear combinations used. Fix an integer $r\le R$. Choose $r$
+independent uniform item indices with replacement. Draw one
+binary pattern from the supplied histogram on their distinct set.
+For each index $j$ of the list and the corresponding response $x$,
+make a fresh sign of conditional mean
+$y_j(x-1/2)-c\in[-1,1]$. Repeated indices reuse the same response
+but fresh random bits. With the true histograms this is equivalent
+to first choosing a uniform user $i$, then drawing $r$ independent
+signs of mean $Z_i-c$, since $y$ is balanced. Thus the number
+of positive signs follows a mixture of binomial laws.
+
+Each histogram involved has at most $2^r$ entries. Its $\ell_1$
+error is at most $\delta 2^{\lambda r}$ by Hölder's inequality.
+A randomized transformation contracts $\ell_1$, and averaging
+the transformed laws does not increase this bound. This proof
+uses only $\ell_1$ contraction. The estimator can compute the
+expectation over its randomizations exactly.
+
+Write $T_j(\cos\theta)=\cos(j\theta)$. The following univariate
+coefficient estimate is known \cite[Lemma A.1]{zwc}. We give
+a derivation for the range used below.
+
+\begin{lemma}\label{lem:bern}
+For $0\le j\le r/2$, write
+$T_j(2p-1)=\E b_j(K)$, $K\sim\mathrm{Bin}(r,p)$ for all
+$p\in[0,1]$. The Bernstein coefficients satisfy
+$\max_k |b_j(k)|\le C\exp(2j^2/r)$.
+\end{lemma}
+
+\begin{proof}
+These coefficients are the power coefficients of
+$(1+z)^r T_j((z-1)/(z+1))$ divided by $\binom rk$.
+Endpoints are immediate. For $0<k<r$ put $p=k/r$,
+$\rho=p/(1-p)$, $z=\rho e^{\mathrm i\theta}$.
+The identity
+\[
+ (1+z)^j T_j((z-1)/(z+1))
+ =\tfrac12\left[(\sqrt z+\mathrm i)^{2j}
+                         +(\sqrt z-\mathrm i)^{2j}\right]
+\]
+follows by the Chebyshev recurrence. With
+$v=2\sqrt{p(1-p)}|\sin(\theta/2)|$, the modulus of the
+full polynomial divided by $(1+\rho)^r$ is at most
+\[
+                 (1-v^2)^{(r-j)/2}(1+v)^j
+                        \le e^{-rv^2/8+2j^2/r}.
+\]
+Integrating on $[-\pi,\pi]$ costs an absolute constant times
+$e^{2j^2/r}/\sqrt{1+r p(1-p)}$ by
+$|\sin(\theta/2)|\ge|\theta|/\pi$.
+Use Cauchy's coefficient formula. The remaining denominator
+$\binom rk\rho^k/(1+\rho)^r$ is the binomial probability at
+the mode $k$, at least $c_0/\sqrt{1+r p(1-p)}$ by applying
+Chebyshev's inequality within two standard deviations of its
+mean. This proves the bound.
+\end{proof}
+
+For each positive degree $j\le J\le R/2$ in the series, choose
+\[
+     r_j=\min\left(R,\left\lceil2j/\sqrt\lambda\right\rceil\right).
+\]
+At $\lambda=0$ take $r_j=R$ for finite $R$. At $\lambda=0$,
+$R=\infty$ the full row distribution suffices directly for
+\eqref{eq:median}. In the remaining cases $2j\le r_j<\infty$.
+From the count transformation at order $r_j$ and
+Lemma~\ref{lem:bern} we obtain $\E T_j(Z_i-c)$ with error at most
+\[
+ C\delta\exp\big((\log 2)\lambda r_j+2j^2/r_j\big)
+             \le C'\delta\exp\big(C'(j\sqrt\lambda+j^2/R)\big).
+\]
+Set $J=\lfloor c_0\min(R,\sqrt{RH},H/\sqrt\lambda)\rfloor$
+for a small absolute constant $c_0$, omitting infinite terms.
+If $J=0$ the desired bound is trivial. For the chosen $J$
+every exponent is at most $H/2$. At degrees $j\le J/H$
+it is bounded by a constant. The nonconstant coefficients
+of the truncated series have magnitude $O(j^{-2})$.
+Thus the lower degrees contribute $O(\delta)$ in total.
+The higher degrees cost at most
+$C\sqrt\delta\sum_{j>J/H}j^{-2}\lesssim\sqrt\delta H/J
+\lesssim1/J$. With the truncation error included this proves
+\eqref{eq:risk} as an upper bound uniformly for \eqref{eq:median}.
+Minimizing in $c$ and maximizing in $y$ proves both upper
+bounds of Theorem~\ref{th:risk}.
+
+\paragraph{Only all-positive cells.}
+At $p=\infty$ even the probability of each all-positive
+intersection suffices for this rate. In the row variables
+$Z_i-c$ has coefficient absolute sum at most $3/2$. In
+$T_j(Z_i-c)$ that sum is at most $4^j$ by the recurrence,
+and reducing Boolean powers cannot increase it. Estimating
+through degree $J$ costs $O(\delta4^J)$ beyond the truncation
+error. Take $J$ a small constant times $\min(R,H)$, rounding
+down, with the trivial bound for bounded values of this minimum.
