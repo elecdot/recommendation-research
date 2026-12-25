@@ -1,0 +1,114 @@
+\section{An estimator from omitted-coordinate histograms}
+
+Use $U$ for the uniform law on the full sign cube and write $p$
+for the empirical density relative to $U$. Let $Q$ be a nonempty
+set of queried targets. The marginal at $j\in Q$ gives
+$p(z)+p(z^{(j)})$ where the superscript flips coordinate $j$.
+Thus the difference of $\chi p$ across each such edge is known,
+and $\chi p$ is known up to a constant on each subcube obtained
+by varying the coordinates in $Q$.
+
+\paragraph{Two finite-size checks.}
+For $Q=[M]$ the last constant is determined by the parity
+mean. More generally $k=|Q|$ different targets suffice for
+exact identification if $N<2^k$. If two empirical laws are
+compatible, the difference of their integer counts equals
+$\chi$ times an integer constant on each subcube. These constants
+sum to zero by the parity mean. A nonzero difference needs at
+least two such subcubes, each carrying at least $2^{k-1}$
+positive counts of the difference. This forces $N\ge2^k$.
+If the row-size support is known and contains no run of
+$k+1$ consecutive integers, querying any $k$ distinct targets also suffices,
+since a subcube of dimension $k$ contains all those weights
+in some consecutive run. For common row size one query suffices.
+
+\subsection{A nonnegative quantity that decreases with more information}
+
+Define
+\[
+  m_Q(z)=\min_{\substack{z'_{Q^c}=z_{Q^c}\\\chi(z')=1}}p(z'),
+                  \qquad \bar m_Q=\E_U m_Q .
+\]
+The mean satisfies $0\le\bar m_Q\le2$ by bounding each minimum
+by the average on its parity half. The difference $\chi p-m_Q$
+is known since the minimum of $\chi p$ on that half is $m_Q$.
+Subtracting the expectation of this known difference from
+$\E_U\chi p$ gives $\bar m_Q$. Thus
+\[
+                   \widehat p=p-\chi(m_Q-\bar m_Q)
+\]
+is computable. This is a signed density. We use exactly the
+grid in \eqref{eq:opt}, taking its minimum and maximum after
+substitution. No median property for a signed density is needed.
+
+For $k\ge2$ define $G_Q(z)$ by averaging $\chi(z)|S_y-c|$
+over just the coordinates in $Q$ under $U$. Write
+$T=\sum_{i\notin Q} y_i z_i$ and let $S_r$ without a labeling
+denote a sum of $r$ independent fair signs. Then
+\begin{equation}\label{eq:profile}
+ G_Q(z)=(-1)^{(M-c)/2-1}
+        \Big(\prod_i y_i\Big)\Pr(S_{k-2}=c-T).
+\end{equation}
+Indeed absorb $y_i$ in each sign and average two queried
+coordinates with their parity weight. For an even integer $u$
+the quantity $(|u+2|+|u-2|-2|u|)/4$ is the indicator of zero.
+Thus the remaining $M-2$ signs must sum to $c$, fixing their
+product. This proves \eqref{eq:profile}, also at $k=2$.
+
+The central binomial bound gives $\|G_Q\|_\infty\le C/\sqrt k$.
+Moving one other bit changes the probability by at most $C/k$.
+Indeed the difference of adjacent binomial masses is bounded
+in absolute value by
+$\pi^{-1}\int_{-\pi}^{\pi}|\sin t||\cos t|^{k-2}dt
+=4/(\pi(k-1))$ via their Fourier coefficients.
+The absolute error for a fixed assignment and threshold is
+\begin{equation}\label{eq:cov}
+      \frac1{2M}\left|\operatorname{Cov}_U(m_Q,G_Q)\right|
+                        \lesssim\frac1{M\sqrt k}.
+\end{equation}
+These constants are uniform in $y,c$.
+If $M\le q$ read all marginals. Otherwise use any $q$ distinct targets
+to get error $O(q^{-3/2})$, paying at most twice this for
+choosing an item split.
+
+\subsection{Why a random order gives a smaller worst-case error}
+
+For any $g$ changing by at most $L$ on each cube edge,
+\begin{equation}\label{eq:variation}
+    |\operatorname{Cov}_U(h,g)|\le
+          \frac L4\sum_i \E_U|h(z)-h(z^{(i)})|.
+\end{equation}
+Indeed reveal signs one at a time and expand both centered
+functions in the martingale differences of their conditional
+expectations. Different times are orthogonal. Each increment
+for $g$ is bounded by $L/2$ and that for $h$ has mean absolute
+value at most half the corresponding edge variation by Jensen.
+
+The minimum above is taken on one \emph{fixed global parity}.
+Consequently for $i\notin Q$,
+\[
+ m_{Q\cup\{i\}}(z)=\min\{m_Q(z),m_Q(z^{(i)})\},
+ \qquad
+ \E_U|m_Q(z)-m_Q(z^{(i)})|
+                   =2(\bar m_Q-\bar m_{Q\cup\{i\}}).
+\]
+On a uniform random permutation let $Q_k$ be the first $k$
+targets. Since edges within $Q_k$ have zero difference,
+\[
+ \E\sum_i\E_U |m_{Q_k}(z)-m_{Q_k}(z^{(i)})|
+      =2(M-k)\E(\bar m_{Q_k}-\bar m_{Q_{k+1}}).
+\]
+For $4\le q<M$ choose $k$ uniformly from
+$\lceil q/2\rceil,\ldots,q-1$, independently of the permutation.
+Apply \eqref{eq:variation} with $L=C/k$ in \eqref{eq:cov}.
+The expected supremum of score error over all splits and
+thresholds is at most
+\[
+  \frac{C}{M q^2}\sum_{k=\lceil q/2\rceil}^{q-1}
+                (M-k)\E(\bar m_{Q_k}-\bar m_{Q_{k+1}})
+                                     \lesssim q^{-2}.
+\]
+The last step uses monotonicity and $0\le\bar m_Q\le2$.
+No additional union bound over splits is required since the
+variation charge depends only on the input density and queried
+set. Optimizing the scores proves the randomized upper bounds.

@@ -1,0 +1,152 @@
+\subsection{A global inverse without a logarithmic loss}\label{sec:masks}
+
+We claim that when the parity mean is known,
+\begin{equation}\label{eq:mask}
+                      |\widehat\pi_h-\pi_h|\le C M^{3/2} E
+\end{equation}
+for every $h$. Besides $r_l$ this will use the probabilities
+of counts obtained with different choices of signs on the
+remaining items. There is no assumption that the numerical
+errors in these probes are independent.
+
+Let $P_k=2^{-M}\binom Mk$, $b_l=2^{-n}\binom nl$ and
+$A_l=\sum_{k\le l}P_k$, with $n=M-1$ as before. Here $A_l$
+denotes the binomial distribution function. Set
+\[
+       g_k=(-1)^k\pi_k/P_k,\qquad
+       q_l=(-1)^l r_l,\qquad
+       \bar g=\sum_k P_k g_k=\E(-1)^K.
+\]
+The last number is known since $K=M/2+R_y$.
+By \eqref{eq:thin}, $g_l-g_{l+1}=2q_l/b_l$.
+Averaging the resulting differences between $h$ and every
+other index gives
+\begin{equation}\label{eq:greeninv}
+ (-1)^h\pi_h=P_h\bar g+\sum_{l=0}^n q_l D_h(l),\qquad
+ D_h(l)=\frac{2P_h}{b_l}(\one\{l\ge h\}-A_l).
+\end{equation}
+The sum of absolute coefficients here could cost more than
+$\sqrt M$. We will implement its long tails with two other
+tests.
+
+\paragraph{Random changes of signs.}
+On $n$ bits, given $l$ positive signs, multiply them all
+by independent random signs of mean $s\in[0,1]$.
+Write $P_s(l,j)$ for the probability of $j$ positives
+afterwards and
+\[
+                     G(l,j)=\int_0^1 P_s(l,j)\,ds .
+\]
+For each $j$ we can estimate $\sum_l q_l G(l,j)$ within $2ME$.
+Indeed choose the same uniform omission as before and apply
+a sign mask $\xi$ to the remaining test signs. Take the
+probability of count $j$ from Lemma~\ref{lem:lattice},
+multiply by $(-1)^j\prod_i\xi_i$ and average over the
+omission, $s$ and masks. On the count event this multiplier
+is $(-1)^l$ since flipping one sign changes count parity.
+The averaging is a finite linear combination of available
+probes. The mask probabilities integrate as polynomials in $s$.
+
+\paragraph{Evaluating the integral.}
+We have the explicit identity
+\begin{equation}\label{eq:green}
+         b_l G(l,j)=\frac4M A_{\min(l,j)}(1-A_{\max(l,j)}).
+\end{equation}
+To see it, introduce the operator
+\[
+  (\mathcal L f)(l)=
+       [l(f_l-f_{l-1})+(n-l)(f_l-f_{l+1})]/2
+\]
+on count functions, ignoring zero terms at the endpoints.
+On the whole sign cube this is the sum of the differences from
+averaging over a single coordinate. A product of $k$ distinct
+coordinates has eigenvalue $k$. The sign mask at mean $s$
+acts on that product by $s^k$. Since these products form a
+basis and $\int_0^1 s^k ds=1/(k+1)$, the integrated kernel
+on count functions is $(I+\mathcal L)^{-1}$.
+
+For fixed $j$ set $v_l=b_l G(l,j)$ and $v_{-1}=v_M=0$.
+Multiplying the inverse equation by $2b_l$ yields
+\[
+    (M+1)v_l-(M-l)v_{l-1}-(l+1)v_{l+1}
+                      =2 b_l\one\{l=j\}.
+\]
+Since $(M-l)P_l=(l+1)P_{l+1}=M b_l/2$, this becomes
+\[
+        \frac{v_l-v_{l-1}}{P_l}-\frac{v_{l+1}-v_l}{P_{l+1}}
+                           =\frac4M\one\{l=j\}.
+\]
+The piecewise linear solution in the variable $A_l$ with
+the two boundary values is precisely \eqref{eq:green}.
+
+\paragraph{Replacing the long tails.}
+Take $M\ge16$ and put
+$j_-=\lfloor M/2-\sqrt M\rfloor$,
+$j_+=\lfloor M/2+\sqrt M\rfloor$.
+By the binomial variance bound $A_{j_+}-A_{j_-}\ge 3/4$.
+Put
+\[
+        c_h=\frac{M P_h}{2(A_{j_+}-A_{j_-})},
+  \qquad R_h(l)=D_h(l)-c_h(G(l,j_+)-G(l,j_-)).
+\]
+Then
+\begin{equation}\label{eq:mass}
+                  |c_h|+\sum_{l=0}^n |R_h(l)|\lesssim \sqrt M.
+\end{equation}
+First $P_h\lesssim1/\sqrt M$ by the central binomial bound.
+By \eqref{eq:green}, $R_h$ vanishes to the left of both $h$
+and $j_-$, and to the right of both $h-1$ and $j_+$.
+Everywhere $|R_h(l)|\le C P_h/b_l$.
+In the interval $[j_-,j_+]$ we have $b_l\gtrsim1/\sqrt M$
+by the factorial formula and Stirling's bounds, so this
+interval costs $O(\sqrt M)$.
+If $j_+<l<h$, then $b_l\ge P_{l+1}$, and
+\[
+          P_h/b_l\le P_h/P_{l+1}
+                     \le \exp(-c(h-l-1)^2/M).
+\]
+Indeed multiply the ratios $(M-k)/(k+1)$ from $k=l+1$ to $h-1$,
+using $\log(1-x)\le-x$. Similarly for $h\le l< j_-$,
+$b_l\ge P_l$ and the ratio is at most
+$\exp(-c(l-h)^2/M)$. The two sums cost $O(\sqrt M)$.
+This proves \eqref{eq:mass}. For smaller $M$ one can use
+\eqref{eq:greeninv} directly with an absolute constant.
+
+Apply the two sign-mask tests with multiplier $c_h$, and
+the individual count estimates with weights $R_h(l)$.
+The total error is bounded by $C M^{3/2}E$, proving
+\eqref{eq:mask}. With no parity mean supplied, using zero for
+$\bar g$ adds at most $P_h\lesssim M^{-1/2}$ to this error.
+
+\subsection{Combining the estimates}
+
+In the hinge identity \eqref{eq:hinge} the coefficient of $\pi_h$
+is at most $1/M$. For $M E<1$, taking
+$d=\lfloor(ME)^{-1/2}\rfloor$ in the local bound when
+$E\ge M^{-2}$ and the global bound when $E<M^{-2}$
+gives, with the parity mean supplied, error
+\begin{equation}\label{eq:hingerisk}
+ O\left(E+\min\left\{\sqrt M E,\sqrt{E/M},1/M\right\}\right)
+\end{equation}
+for each full hinge. When $M E\ge1$ simply ignore the
+correction. The same error bounds hold after minimizing
+over $h$ to obtain the score of an item split, and maximizing
+over those splits. Without parity add $O(M^{-3/2})$.
+
+Write $H=\log(e+1/(T\delta))$, $T\ge1$.
+If $M\ge c T H$ for a small absolute constant $c>0$,
+drop any one term from the score $Z$ used for each median
+test in Section~\ref{sec:smooth}. It changes the absolute
+deviation by at most $1/M$. The resulting translation
+estimate therefore suffices, at cost of error
+$O(\delta+1/(TH))$.
+Suppose $M<cTH$. For $M\le T$ the error $E$ is $O(\delta)$.
+The smaller of the first two choices inside the minimum in
+\eqref{eq:hingerisk} is at most $E^{3/4}$, by taking their
+geometric mean. For $T<M<c TH$ choose $c$ small enough that
+$E\le C\delta \exp(H/2)\le C'/(T H^2)$.
+Indeed $H>1/c$ here and $T\delta=1/(\exp H-e)$.
+The middle option $\sqrt{E/M}$ is then at most $C''/(TH)$.
+This proves the required upper bound over all dimensions.
+If the parity mean itself is given within $\delta$,
+\eqref{eq:greeninv} only adds $O(\delta M^{-3/2})$.

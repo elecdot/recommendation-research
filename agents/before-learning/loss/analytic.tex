@@ -1,0 +1,168 @@
+\section{The common-size obstruction}\label{sec:analytic}
+
+We need pairs such that \emph{every} measurement is close
+while a different optimal value or item decision is required.
+We first construct finite tables with only linearly many items in
+the desired matching order. We then control all permitted losses
+by a polynomial approximation with a prefactor that depends on
+the degree.
+
+\subsection{A pair of finite experiments}
+
+\begin{lemma}\label{lem:word}
+For an even $D=2d\ge2$, there is a finite rational probability
+law on a sign word $Z$ of length $L=64d$ and a sign $\kappa$
+with
+\[
+ \sum_j Z_j\ge2,\quad \gamma=\E\kappa>2/3,\qquad
+       \E[\kappa Z_{j_1}\cdots Z_{j_r}]=0
+             \quad(1\le r<D,\ r\text{ odd}).
+\]
+Lists can have repeated indices.
+\end{lemma}
+\begin{proof}
+We recall the word construction from \cite{precision}.
+Take nodes $z_0=1/32,z_1=1/4,z_{k+1}=k$ for $1\le k<d$
+and weights
+\[
+           w_i=\frac{z_0\prod_{j\ne0}(z_0^2-z_j^2)}
+                       {z_i\prod_{j\ne i}(z_i^2-z_j^2)} .
+\]
+Then $w_0=1$ and $\sum_i w_i z_i P(z_i^2)=0$ for every
+polynomial of degree below $d$, by interpolation at the $d+1$
+squared nodes and comparison of leading coefficients.
+The weight at $1/4$ has magnitude at most
+$\exp(\sum_{k\ge1}1/(15k^2))/8<1/6$.
+For $k\ge1$ separate the two small nodes and use
+$\prod_{1\le l<d,\ l\ne k} l^2/|l^2-k^2|=
+2((d-1)!)^2/((d-1-k)!(d-1+k)!)\le2$ to get
+$|w_{k+1}|\le 1/(240k^3)$.
+Consequently $\sum_{i>0}|w_i|<1/5$.
+
+Sample $i$ proportionally to $|w_i|$, set
+$\kappa=\sgn w_i$, and choose $Z$ uniformly among sign
+words of mean $z_i/d$. The required positive count is
+$32d+32z_i$, an integer. The minimum sum is two.
+After canceling repeated positions in pairs, the conditional
+mean of a product at $l$ distinct positions is a polynomial
+of degree at most $l$ in the mean of the word, by the
+hypergeometric formula. For odd $l$ it is odd by sign
+reversal. The interpolation identity proves the assertion.
+\end{proof}
+
+Use $M=2(L+1)$ items in opposite pairs. Each row has an
+independent fair orientation $\eta$. A vector of $L+1$ signs
+$W$ gives the centered row consisting of pairs
+$(\eta W_i,-\eta W_i)$. In version $e=\pm1$ use
+\[
+ W=\begin{cases}
+     (Z_1,\ldots,Z_L,e\kappa),&\text{with probability }\theta,\\
+     (1,\ldots,1,B),&\text{with probability }1-\theta .
+    \end{cases}
+\]
+For the value comparison take $B=1$. For the decision comparison
+take $B$ an independent fair sign. Take rational
+$0<\theta\le1/4$ and replicate to an even population with
+these exact proportions. All rows and columns are half positive.
+Item histograms through order $D$ agree. Indeed odd products
+vanish by orientation. A changing even product must use the
+last pair an odd number of times, leaving an odd list of
+ordinary letters to which Lemma~\ref{lem:word} applies.
+
+For an item assignment denote by $v_i,u$ its label
+half-differences on the ordinary and last pairs respectively.
+After a possible simultaneous reversal $s=\sum v_i\ge0$.
+Allow arbitrary half-differences in $[-1,1]$ for an upper
+bound. Pure signs are implementable by balanced test labels.
+Opposite row orientations give the formula
+\[
+ M F_e=(1-\theta)\E |s+B u|
+             +\theta\E\left|\sum_i v_i Z_i+e\kappa u\right|.
+\]
+For $B=1$ take $v_i=u=1$. Moving to any other assignment
+can increase the second expectation by at most $L+1-s-u$.
+The first expectation loses $L+1-|s+u|$, at least half the
+preceding amount since $s+u\ge-1$ and $L\ge2$. Thus the
+chosen action is optimal, strictly up to reversal.
+Since $\sum Z_i\ge2$, the two values differ by
+$2\theta\gamma/M$.
+
+For fair $B$, the first expectation is $\max(s,|u|)$.
+At fixed $u$, using all $v_i=1$ increases it by at least
+$(1-1/L)(L-s)$, whereas the second expectation can decrease
+by at most $L-s$. Thus it suffices in each world and for the
+average to take $v_i=1$. The second expectation becomes
+$\E\sum_i Z_i+e\gamma u$. The two optimal values agree, but
+the optimal last orientation is $u=e$. Averaging the two
+worlds forces expected regret at least $\theta\gamma/M$,
+attainable by mixing the two pure choices equally.
+These two tables can be labeled so that swapping the two
+last items interchanges them, giving identical histograms of
+users at all orders.
+
+\subsection{Controlling all score directions at once}
+
+The following estimates are uniform in the real offset $c$
+and $T\ge1$. On $x\in[-1,1]$ there are degree-$D$
+approximants to $\Phi_T(x-c)$ and $\tanh(T(x-c))$ with
+respective sup errors
+\begin{equation}\label{eq:tails}
+                 C D^{-1} e^{-D/(4T)},\qquad
+                 C (T/D) e^{-D/(4T)} .
+\end{equation}
+To see this put $x=\cos u$, $w=T(\cos u-c)$. In the strip
+$|\operatorname{Im}u|\le1/(4T)$ we have
+$|\operatorname{Im}w|\le T\sinh(1/(4T))<1/2$.
+The real part of $\cosh w$ is positive there.
+Also $|\tanh w|\le C$ and
+$|\operatorname{sech}^2 w|\le C\operatorname{sech}^2(\operatorname{Re}w)$.
+For the first function take two derivatives in $u$, giving
+\[
+                 -\cos u\tanh w+T\sin^2 u\operatorname{sech}^2 w .
+\]
+Its absolute integral over a period on either boundary is
+bounded by an absolute constant. Indeed with $u=v+\mathrm i h$
+there, $|\sin u|^2\le|\sin v|+C/T^2$ and
+\[
+ T\int_0^{2\pi}|\sin v|
+       \operatorname{sech}^2(T(\cos v\cosh h-c))\,dv\le4
+\]
+by substitution on each half period. For the second function
+take one derivative and use $|\sin u|\le|\sin v|+C/T$
+to get the same integral bound.
+
+After integration by parts twice or once in the Fourier
+coefficient, shift the derivative integral to the appropriate
+boundary. The magnitude at nonzero frequency $k$ is at most
+$C e^{-|k|/(4T)}$ divided by $k^2$ or $|k|$ respectively.
+For the first series sum the reciprocal squares above $D$
+after retaining the exponential bound at $D$. For the second
+use $1/D$ and sum the exponentials geometrically.
+The truncations are even in $u$, hence polynomial in $x$.
+This proves \eqref{eq:tails}.
+
+\paragraph{Lower bounds.}
+For values take $\theta=1/4$ and $D$ the next even integer at
+least $C_0 T\log(e+1/(T\delta))$ with $C_0$ sufficiently large.
+In each direction $x=w^\top X$ belongs to $[-1,1]$. The
+expectations of all polynomials of degree at most $D$ in $x$
+match, and the target term uses at most two items.
+The first error in \eqref{eq:tails} is at most $\delta/2$.
+Thus the exact loss functions of one world are valid for
+both, even if all smaller inverse temperatures down to one
+are measured. The gaps already proved give the
+$1/(T\log(e+1/(T\delta)))$ term.
+
+For gradients take $D$ the next even integer at least
+$C_0 T\log(e+1/\delta)+1$. Apply the second bound at degree
+$D-1$, allowing multiplication by an extra input coordinate.
+The target terms still match. The values also agree to within
+$\delta$, so supplying both does not improve this lower bound.
+Finally to get the $\delta$ term set $D=2$ and choose
+$\delta/32\le\theta\le\delta/16$ rational.
+The two worlds coincide on mass $1-\theta$. Gradients and
+the absolute losses in \eqref{eq:logit} are bounded respectively
+by two and five on the allowed domain. Both comparisons
+therefore have indistinguishable reports and gaps of order
+$\delta$. Taking the larger of the bounds suffices up to an
+absolute constant.

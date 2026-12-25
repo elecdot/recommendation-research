@@ -1,0 +1,68 @@
+\section{A measurement that removes the omission cost}
+\label{sec:separate}
+
+One could remove target exclusion, but that would allow the
+predictor to read its answer. The following protocol retains
+the exclusion, changing only aggregation of losses. It needs
+one fixed target.
+
+\begin{proposition}\label{prop:split}
+Take any item $j$ and report separately, for $a=0,1$,
+\[
+ {\cal L}_{j,T}^{a}(w,c)=
+       \E\one\{X_j=a\}[\Phi_T(z)-(2a-1)z],\qquad
+             z=w^\top X-c,\quad w_j=0 .
+\]
+Each report uses the entire population as denominator.
+Keep the same budgets and tolerance per reported number.
+Over all tables, without row-size or parity information,
+the two minimax risks for loss values both have order
+\[
+                    \delta+\frac1{T\log(e+1/(T\delta))}.
+\]
+For separate gradient reports the order for each risk is
+$\delta+1/(T\log(e+1/\delta))$. At exact precision both
+risks vanish. The lower bounds hold even with these reports
+for every target, the row sizes supplied and all rows of
+the same size.
+\end{proposition}
+
+\begin{proof}
+Fix the balanced item labels $y$ and a candidate median
+$u\in[-1/2,1/2]$. Use the allowed direction $w_i=y_i/M$ for
+$i\ne j$ and the offset $c_a=u-a y_j/M$ in class $a$.
+In that class the resulting score is exactly $Z_y-u$.
+The target has not been an input. The two candidate offsets
+have absolute value at most $3/4$, so the additional translations
+in Lemma~\ref{lem:translate} fit the budget. Take the even part
+of each class loss at its own offset and sum them. This yields
+the full $\E\Phi_T(Z_y-u)$ and the required translations to
+error at most $2\delta$. For gradients use the same offsets
+in the odd part of the intercept derivatives for $\tanh$,
+and integrate on the two class-specific rays to estimate
+the unshifted value. The two class increments can be added
+before restoring their combined value at zero, which is
+$\log(2)/T$ regardless of the class proportions. The argument in Section~\ref{sec:gradient}
+applies separately to those rays. Thus uniform optimization
+gives the upper bounds without using the thinned counts.
+
+For the lower bounds in Section~\ref{sec:analytic} increase the
+even matching order by two. This covers any approximation
+there multiplied by $\one\{X_j=a\}$, since the multiplier
+is affine in one bit. All estimates are still uniform in
+targets and arguments, and the two gaps retain their orders.
+The small-mass comparison giving the $\delta$ term is unchanged.
+\end{proof}
+
+The proposition describes two separate measurements. It does
+not require fitting different models in the two classes.
+Equivalently, in addition to the original total one can ask
+for its contribution from a single class, at cost of a constant
+factor in precision for the subtraction. Dividing a loss by its
+own class size instead would require specifying how class
+frequencies are observed and how empty classes are handled.
+One application is to choose the aggregation rule before
+discarding the rows when the later decision is
+\eqref{eq:gain}. The result assumes access to a family of
+measurements. Keeping two numbers at the fitted coefficients
+alone is outside this guarantee.

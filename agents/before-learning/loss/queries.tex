@@ -1,0 +1,165 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,tikz}
+\definecolor{ink}{RGB}{13,64,112}
+\definecolor{accent}{RGB}{0,117,106}
+\definecolor{oxide}{RGB}{172,71,24}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bD}{\mathcal D}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\diagop}{\operatorname{diag}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\title{How many omitted-coordinate marginals\\determine a good split?}
+\author{Research manuscript}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Given a binary table, a query names one column and returns the
+joint histogram of all columns except that one. The observer
+knows the row sizes. We ask how many such observations suffice
+to estimate the optimal gain of a balanced two-way split or to
+commit the column split before seeing the rows. Over all finite
+dimensions the optimal worst-case errors with $q$ queries are
+of order $q^{-3/2}$ for deterministic methods and $q^{-2}$ in
+expectation for randomized ones. Both lower bounds allow
+adaptive queries. The improvement comes from averaging
+the variation of a conditional minimum along a random order
+of the omitted names. The same rates apply if a query gives
+one exact, target-specific logistic loss at a legal parameter
+chosen by the procedure. This last reduction requires unlimited numerical
+precision. We give separate nonmatching bounds for queries
+with positive error.
+\end{abstract}
+
+\section{The missing name in each observation}
+
+Let an $N$ by $M$ binary table have a fixed set of $N$ users
+and $M$ items, both sizes even. Write $X$ for a uniform row,
+$z=2X-\one$, and $\chi(z)=\prod_i z_i$.
+The table is complete and static. The observer knows the two
+dimensions and the histogram of row sizes. In the main exact
+upper bounds knowing just $\E\chi(z)$ will suffice.
+A query at $j$ returns the full joint probability mass
+function of the $M-1$ named item responses other than $j$,
+without row identities. We count queries and allow unrestricted
+computation. The answer to one query may be an enormous table.
+
+Choose balanced item signs $y$ and, after observing the full
+population, balanced user signs. A user is offered an item
+uniformly from the half of the catalogue with the same sign.
+The overall item probabilities are unchanged from uniform.
+The gain in affirmative rate for fixed $y$, maximizing over
+user assignments, is
+\begin{equation}\label{eq:opt}
+ F(y)=\frac1{2M}\min_{c\in\{-M,-M+2,\ldots,M\}}
+                       \E|S_y-c|,\qquad
+ S_y=y^\top z,\qquad \Delta=\max_y F(y).
+\end{equation}
+Indeed the gain is the mean of the product of a user's sign
+and $S_y/(2M)$. Sort these scores and subtract a median.
+An even integer in the stated grid is a valid median.
+We seek either to estimate $\Delta$ with small absolute error
+or to choose $y$ with small regret $\Delta-F(y)$.
+The second question permits optimizing the users for the
+actual table after the item decision.
+
+\begin{theorem}\label{th:exact}
+Allow at most $q\ge4$ queries in every run.
+For either task, the optimal worst-case error over all finite
+even dimensions and tables is of order $q^{-3/2}$ without
+randomization. With randomization the optimal worst-case
+expected error is of order $q^{-2}$. Upper bounds are
+nonadaptive and lower bounds allow arbitrary adaptation.
+\end{theorem}
+
+The expectation is over the procedure's random bits at a
+fixed input. Equivalently, at a small target expected error
+$\varepsilon$, the two query counts are
+$\Theta(\varepsilon^{-2/3})$ and
+$\Theta(\varepsilon^{-1/2})$. The improvement uses the
+expectation of a uniform bound over \emph{all} item splits
+and thresholds. In particular the algorithm can optimize the
+estimated scores after choosing which marginals to request.
+The hard populations grow with $q$. For $N<2^q$ the exact
+task is much easier, as shown below.
+
+\subsection{An exact-real interpretation}
+
+Consider instead a query in which the algorithm chooses a target $j$ and
+a vector $w$ with $w_j=0$, $\|w\|_1\le1$, returning the scalar
+\begin{equation}\label{eq:query}
+      L_j(w)=\E[\log(1+\exp(w^\top X))-X_j w^\top X].
+\end{equation}
+This is the ordinary binary logistic objective with no
+intercept on the original uncentered inputs. A single target
+per call is part of the information model.
+
+\begin{corollary}\label{cor:real}
+Theorem~\ref{th:exact} holds for exact real evaluations
+of \eqref{eq:query}. It also holds if an intercept of magnitude
+at most one is allowed. For item regret the lower bounds
+permit disclosing the entire column multiset on the named
+users in addition to the usual observations.
+\end{corollary}
+
+For the upper bounds, fix $j$ and a vector $v$ with distinct
+normalized positive powers of two on the other positions and
+zero at $j$. Its projections of distinct binary patterns on
+those positions are distinct nonnegative numbers $c$.
+If two candidate tables give different marginals at $j$,
+their loss difference along $w=\lambda v$ has the form
+\[
+                a\lambda+\sum_c d_c\log(1+\exp(-\lambda c)),
+\]
+where the $d_c$ are the differences of marginal probabilities.
+This analytic function cannot vanish on $(0,1)$. Otherwise
+it would vanish on the entire positive axis. Letting $\lambda$
+tend to infinity forces $a=0$, then $d_0=0$. Multiplying by
+$\exp(\lambda c)$ at the smallest remaining $c$ with $d_c\ne0$
+and taking the limit yields a contradiction. Only the interval
+$(0,1)$ is used for actual queries.
+
+For the given finite dimensions a generic $\lambda$ therefore
+separates all pairs with different marginals. This is a
+finite instance of the analytic witness principle
+\cite[Theorems 3.3--3.4]{amir}. If desired, search over
+rational parameters and progressively tighter numerical
+intervals for all candidate comparisons in parallel.
+A separating rational choice exists and each required strict
+inequality can eventually be certified. No useful bit bound
+is implicit in this argument. A single exact scalar answer
+can be more informative than its indicated marginal,
+because it can also depend on target cross moments.
+The hard comparisons below preserve every such moment.
+
+With positive tolerance this representation need not be
+stable. Section~\ref{sec:finite} gives a separate way to
+estimate the value with $\exp(O(1/\varepsilon))$ queries
+when the tolerance is below $\exp(-C/\varepsilon)$.
+That result does not settle the optimal price of finite precision.
+
+\input{q-upper}
+\input{q-lower}
+\input{q-finite}
+\input{q-prior}
+\end{document}

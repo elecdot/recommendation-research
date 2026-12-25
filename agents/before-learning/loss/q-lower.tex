@@ -1,0 +1,172 @@
+\section{Lower bounds with adaptive observations}
+
+All the following laws are finite with rational probabilities.
+Replicate to obtain a common even population size and order the
+rows using the common histogram of row sizes. The comparisons
+preserve all first and second moments. Thus any inaccessible
+difference in the omitted-coordinate marginal is also inaccessible
+to the target-specific logistic queries, including with an
+intercept. In the item lower bounds the two alternatives are
+column permutations of a fixed table. This will allow disclosure
+of the full user-side histogram while preserving the names of users.
+
+\subsection{Completing the queries of a deterministic method}
+
+Take $k$ a sufficiently large multiple of four at least $q$
+and of order $q$. Use $M=2k$ items.
+Simulate the method on the uniform cube law, and complete its
+queried names to a set $Q$ of size $k$. Choose two balanced
+vectors $y,y'$ identical and balanced on $Q$, and balanced
+and orthogonal on $Q^c$ by using the four possible sign pairs
+equally often there. Let
+\[
+  T=\sum_{i\notin Q} y_i z_i,\qquad
+  T'=\sum_{i\notin Q} y'_i z_i,\qquad
+  g(t)=\Pr(S_{k-2}=t),\qquad
+  h(z)=\frac{g(T)-g(T')}{g(0)}.
+\]
+Take alternative densities $1\pm\chi h$ with respect to $U$.
+They are nonnegative and have mass one since $h$ depends only
+on $Q^c$. Swapping $y,y'$ by permuting $Q^c$ negates $h$ and
+preserves row size. Therefore the alternatives have the same
+row-size histogram as $U$. For any $j\in Q$ the signed
+perturbation sums to zero over $z_j$. Thus the simulated
+observations agree exactly. A common population size can be
+chosen before the simulation, for example
+$2^M\binom{k-2}{(k-2)/2}$, since it clears all denominators
+for every possible $Q$.
+
+Each law is invariant under global sign reversal, so zero is
+a median for every split. The uniform law gives a common
+gain $D_0$ for all balanced labels. By \eqref{eq:profile}
+at $c=0$ and exchangeability of $T,T'$,
+\[
+ \big|F_+(y)-D_0\big|
+          = \frac{\E_U(g(T)-g(T'))^2}{4M g(0)}
+          \gtrsim\frac1{M\sqrt k}.
+\]
+For the last inequality write $T=S+S'$ and $T'=S-S'$
+for two independent sums of $k/2$ fair signs each.
+By the central limit theorem the event
+$|T|\le\sqrt k/4$, $\sqrt k\le T'\le2\sqrt k$
+has probability bounded below.
+For even $|t|\le2\sqrt k$ the binomial ratio
+$g(t)/g(0)=\exp(-t^2/(2k)+o(1))$ uniformly.
+Indeed for $t=2r\ge0$ use the product of
+$(k/2-i)/(k/2+i-1)$ over $1\le i\le r$
+and expand its logarithm.
+Also $g(0)\asymp k^{-1/2}$.
+
+The change at $y'$ has opposite sign. Thus both alternatives
+achieve optimum at least $D_0+c k^{-3/2}$. Compare the base
+and one alternative for the value lower bound. For the item
+decision the common output scores exactly $D_0$ on average
+over the two alternatives. One of them imposes regret at
+least $c k^{-3/2}$. Although the choice of alternative used the
+deterministic path, the resulting full inputs have that same
+path at every step.
+
+All allowed pairs $Q,y,y'$ here differ only by a permutation
+of coordinates. When disclosing the full user-side histogram
+in the item lower bound, fix a canonical alternative with a
+fixed list of users before simulation. Supply its histogram
+while simulating the base marginal or loss answers. Every
+prefix has a compatible alternative obtained by a column
+permutation, and in particular the completed path does.
+The actual base need not have that user histogram.
+The value lower bound makes no such disclosure.
+
+\subsection{A random pair that has to be reached}
+
+For a randomized algorithm we choose a hidden pair before
+its private randomness. Take a sufficiently large multiple of
+four $M$ of order $q$ and let $A$ be the first $M/4$ names
+and $B$ the rest. Choose $M$ so $2q/|B|\le1/2$.
+Let $u$ be an even integer within one of $\sqrt M$ and put
+\[
+ H=\Pr(S_M<u)+\tfrac12\Pr(S_M=u),\qquad
+                        \lambda=1/4,\quad\eta=1/8.
+\]
+Use an ordinary population of mass $\lambda$ and two anchors.
+The positive anchor has signs positive on $A$ and negative
+on $B$. The negative anchor is its opposite. Their respective
+masses are $1/2-\lambda(1-H)$ and $1/2-\lambda H$.
+
+The ordinary component under the base is the uniform cube law.
+Choose distinct $a,b$ in $B$ and use for the alternative
+ordinary component the density
+\[
+          1+\theta\eta\left(\prod_{i\ne a}z_i-
+                                    \prod_{i\ne b}z_i\right)
+                   \qquad (\theta=\pm1).
+\]
+Swapping the two names negates the perturbation and preserves
+row size. All targets outside the pair give the same marginal
+as for the base. A common size $32\cdot2^M$ suffices.
+
+On the base the ordinary field for any balanced $y$ has law
+$S_M$. The anchor fields are $\pm d$ with
+$d=2\sum_{i\in A}y_i$. For the convexity argument allow the center to vary over
+all real numbers. At each feasible $d$ there is an even integer
+median, so this gives the same value as \eqref{eq:opt}.
+The absolute deviation minimized over the center is an even
+convex function of $d$.
+Indeed before minimizing it is jointly convex in $d$ and
+the center, with simultaneous reversal symmetry from the
+ordinary component. It therefore has a maximum at $d=M/2$,
+with all labels on $A$ positive. Denote the optimum by $D_0$.
+
+At $d=M/2$ the anchor masses make $u$ a median for the
+base, with half the ordinary atom at $u$ to spare on either
+side. It remains a median under both alternatives.
+In fact putting $l=(M-u)/2$, the alternating binomial prefix
+sum after conditioning on the omitted sign gives
+\[
+ \left|\E_U \one\{S_y\ge u\}\prod_{i\ne a}z_i\right|
+      =2^{-M}\left|\binom{M-2}l-\binom{M-2}{l-1}\right|
+      \le\Pr(S_M=u).
+\]
+For the strict upper tail replace $l$ by $l-1$ and use
+$\Pr(S_M=u+2)\le\Pr(S_M=u)$. Thus the two signed changes
+use at most $2\eta<1/2$ times the ordinary atom in either
+tail calculation.
+
+The absolute deviation itself changes.
+Average any two transformed signs $y_i z_i$ other than the
+one at $a$ against their product weight. As in
+\eqref{eq:profile} the remaining $M-2$ bits must sum to $u$.
+Their full product is fixed there. The omitted sign in this
+conditional sum has mean $u/(M-2)$ by exchangeability, so
+\[
+ \E_U|S_y-u|\prod_{i\ne a}z_i
+    =\Big(\prod_i y_i\Big)y_a\,(-1)^{(M-2-u)/2}
+                         \frac{u}{M-2}\Pr(S_{M-2}=u).
+\]
+The magnitude is at least $c/M$ by the same binomial ratio bound.
+With $d=M/2$ either choice $y_a=-y_b=\pm1$ is feasible and
+$\prod_i y_i$ is fixed by balance. Each alternative can select
+the favorable orientation and has optimum at least
+$D_0+c'/M^2$ after including the ordinary mass and division
+by $2M$.
+
+Let the hidden pair be uniform in $B$ without replacement
+and $\theta$ independent and fair. For any fixed random tape,
+until a hit the algorithm follows the base path. Its probability
+of ever touching a hidden name is at most $2q/|B|$, since
+the targets on this path are independent of the pair.
+For estimating the value compare the base to the alternative
+mixture with equal prior weights. On a miss the two estimates
+agree, giving average absolute error at least
+$(1-2q/|B|)c'/(2M^2)$.
+
+For the item decision take the alternatives alone. On a miss
+the output is independent of $\theta$. Its average score
+over $\theta$ is at most the base score of the same split,
+since the minimum over centers is concave in the input law.
+That score is at most $D_0$. Thus the average regret is at least
+$(1-2q/|B|)c'/M^2$. Permutations of $B$ relate all alternatives
+and preserve the anchors, so their full user histograms can
+again be made identical by assigning row names from a fixed
+alternative. The two prior lower bounds imply worst-case
+bounds also after averaging over all random tapes. This
+proves Theorem~\ref{th:exact} and Corollary~\ref{cor:real}.

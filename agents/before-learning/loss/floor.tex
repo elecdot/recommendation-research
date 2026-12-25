@@ -1,0 +1,149 @@
+\section{The cost of leaving out the target at high precision}
+\label{sec:floor}
+
+We construct pairs whose empirical losses differ by at most
+$C/M^2$ at \emph{every} allowed argument and every temperature,
+but whose values or required decisions differ on scale $M^{-3/2}$.
+The construction has identical row sizes after labeling the
+rows, and identical single-item rates. It uses varying row
+sizes. We first give a test bound on the uniform sign cube.
+
+\begin{lemma}\label{lem:paritytest}
+Let $n\ge5$, $z$ uniform on $\{\pm1\}^n$, $\chi=\prod z_i$,
+$|d_i|\le2$, $\sum_i|w_i|\le1$. For any real $c$ and convex
+1-Lipschitz function $f$,
+\[
+ \left|\E\left[\chi\Big(\sum_i d_i z_i\Big)
+                  f\Big(c+\sum_i w_i z_i\Big)\right]\right|
+                          \le C/n .
+\]
+\end{lemma}
+\begin{proof}
+On a finite interval a convex 1-Lipschitz function is an
+affine function plus a nonnegative mixture of translates of
+absolute value of total mass at most one. For the finite set
+of arguments here, piecewise linear interpolation suffices,
+with weights half the increases of slope. Affine terms
+vanish by independence. We can therefore take $f=|\cdot|$
+and absorb any shift into $c$.
+
+Relabel so $|w_1|\le |w_2|$ are the two smallest absolute
+weights and set $b=|w_2|\le1/(n-1)$. The two terms $d_1 z_1$
+and $d_2 z_2$ cost at most $4b$ by taking a single difference
+in the opposite coordinate. Put
+$L=\sum_{i>2}d_i z_i$, $S=c+\sum_{i>2}w_i z_i$.
+The double difference in the first two coordinates vanishes
+for $|S|>2b$ and is at most $b$ in absolute value after averaging
+the two fair signs. It suffices when $b>0$ to prove
+\begin{equation}\label{eq:tilt}
+                     \E |L|\one\{|S|\le2b\}\le C.
+\end{equation}
+
+Tilt the remaining signs by $\exp(\pm L/\sqrt n)$.
+The normalizing constants are bounded by $e^2$ since
+$\cosh x\le e^{x^2/2}$. Under either tilt the signs remain
+independent with probabilities bounded away from zero and
+one by absolute constants. The probability that $S$ belongs
+to this interval is at most $C/\sqrt n$ under each tilt.
+Indeed each sign can be generated as a fair sign with
+probability at least a fixed positive constant and otherwise
+as a specified sign. Choose these flags independently.
+Except with exponentially small probability there are at
+least $c_0 n$ fair coordinates, adjusting constants for small
+$n$. Conditional on the rest, flip coordinate signs so that
+the coefficients are positive, each at least $b$. In an
+interval of length less than $2b$, the compatible positive
+sets form an antichain. A random permutation chain gives
+the central binomial bound on its size \cite{lubell}.
+Cover $[-2b,2b]$ by a constant number of such intervals.
+This proves the concentration bound, a form of the classical
+Littlewood--Offord argument \cite{erdos}.
+Using $|L|\le\sqrt n(\exp(L/\sqrt n)+\exp(-L/\sqrt n))$
+now proves \eqref{eq:tilt}. Multiply by $b$ to conclude.
+\end{proof}
+
+\subsection{Two orthogonal item splits}
+
+Take $M$ a multiple of four, $M\ge8$, and two orthogonal
+balanced sign vectors $u,v$ by giving the four sign pairs
+equal multiplicities. For a sign row $z=2X-\one$ let
+\[
+        A=(u^\top z)^2/M,\qquad B=(v^\top z)^2/M,
+                   \qquad \chi=\prod_{i=1}^M z_i.
+\]
+For $a\in\{1,2\}$ define two probability densities with respect
+to the uniform cube, indexed by $e=\pm1$,
+\begin{equation}\label{eq:dens}
+                p_e(z)=\frac{1+a A+B+e\chi(A-B)}{a+2}.
+\end{equation}
+Both densities are nonnegative, with mean one by independence.
+Rational replication produces finite tables of even size.
+The mass assigned to each row size is identical between
+versions, since a permutation exchanging $u$ and $v$ keeps
+the size and parity and changes the sign of $A-B$. Thus even
+the sequence of row sizes in named order can be made identical.
+Complement symmetry gives item means $1/2$. At $a=1$ the two
+versions are related by that same permutation of items, allowing
+all user-side histograms to be disclosed.
+
+For an omitted coordinate $j$ the linear target term has
+identical means under the two versions. The signed difference
+of the densities has Fourier degrees $M-2$, above the degree
+two of that term. For the remaining loss term, averaging over
+$z_j$ in the uniform cube leaves the signed density difference
+\[
+        \frac4{M(a+2)}
+        \left(\prod_{i\ne j}z_i\right)
+                  \sum_{i\ne j}(u_j u_i-v_j v_i) z_i .
+\]
+Apply Lemma~\ref{lem:paritytest} to $\Phi_T$ with the change
+$X_i=(1+z_i)/2$. Thus every allowed loss differs by at most
+$C/M^2$. Even a common report that is the exact loss of one
+of the two tables is permitted when $C/M^2\le\delta$.
+
+\subsection{The two decisions are separated}
+
+For balanced $y$, write $S_y=y^\top z$.
+By complement symmetry a median is zero, so the gain for
+that item assignment is $\E_{p_e}|S_y|/(2M)$.
+For uniform cube expectation let
+\[
+                  \rho=2^{2-M}\binom{M-2}{M/2-1}
+                               \asymp M^{-1/2}.
+\]
+For $i\ne j$ we have
+\[
+ \E|S_y|z_i z_j=\rho y_i y_j,\qquad
+ \E|S_y|\chi z_i z_j=\frac{\rho}{M-3}y_i y_j .
+\]
+For the first identity absorb $y$ into the bits and average
+the two indicated bits with their product weight.
+The second difference gives one if the other $M-2$ signs
+sum to zero and zero otherwise.
+For the second identity the parity weight is now on the
+complement of the two positions. Average over any two of
+these $M-2$ weighted bits in the same way. Conditional on
+the remaining $M-2$ bits summing to zero, their product
+is $(-1)^{M/2-1}$ and the mean product of the two unweighted
+bits is $-1/(M-3)$. The change of coordinates contributes
+$\prod_l y_l=(-1)^{M/2}$ in addition to $y_i y_j$,
+giving the stated positive sign.
+
+After expanding the squares in \eqref{eq:dens}, the gain
+equals a constant independent of $e,y$ plus
+\begin{equation}\label{eq:quad}
+ \frac{\rho}{2M^2(a+2)}
+    \left[\left(a+\frac e{M-3}\right)(u^\top y)^2+
+          \left(1-\frac e{M-3}\right)(v^\top y)^2\right].
+\end{equation}
+Orthogonality bounds the sum of squares by $M^2$.
+The larger coefficient is attained by choosing the corresponding
+vector. For $a=2$ both worlds require $u$ up to reversal and
+their values differ by $\rho/(4(M-3))$. For $a=1$ their values
+are equal, but averaging \eqref{eq:quad} over $e$ replaces the
+two coefficients by one. Hence any common decision loses at
+least $\rho/(6(M-3))$ on average, even with randomization.
+Mixing $u,v$ equally attains this amount in both worlds.
+Taking $M$ a multiple of four of order $\delta^{-1/2}$ with
+a sufficiently large constant proves the two $\delta^{3/4}$
+lower bounds.

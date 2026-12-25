@@ -1,0 +1,72 @@
+\section{What an intercept derivative adds}\label{sec:gradient}
+
+Let $G=\log(e+1/\delta)$. From the gradients at two opposite
+parameters take half their difference. This gives the
+gradient of the even part to the same coordinate precision.
+Thus we have $\E\tanh(Tz)$ from the negative intercept
+derivative, and $\E X_i\tanh(Tz)$ for each available feature.
+
+\subsection{Recovering deviations}
+
+First estimate $\E\Phi_T(z)$ itself to $O(\delta)$.
+The directional derivative along the line from zero to the
+desired parameters, at fraction $r$ of the line, is
+$\E z\tanh(r T z)$. It can be measured to $2\delta$ since
+the absolute coefficient sum of the direction is at most two.
+As a function of $r\in[0,1]$ the true derivative is nondecreasing
+and lies in $[0,2]$. A uniform Riemann sum with
+$\lceil1/\delta\rceil$ subintervals thus suffices to integrate
+it to $O(\delta)$. Add the known value $(\log 2)/T$.
+For the correction term in Lemma~\ref{lem:translate} use
+the translated $\tanh$ measurements with error $\eta=\delta$
+and $m=\lfloor c_1G\rfloor$ for small enough $c_1$ at small
+$\delta$. After division by $T$ the total error is
+$O(\delta+1/(TG))$ for each admissible absolute-value test
+with $|c|\le1/2$. For larger fixed errors adjust the absolute
+constant. As in Section~\ref{sec:smooth}, this proves both
+upper bounds for common row size. For $M\ge c_0 T G$ it also
+suffices to omit one variable in $Z_y$ at cost at most $1/M$.
+
+\subsection{The omitted coordinate for smaller catalogues}
+
+Let $M<c_0 T G$. Use the hinge identity \eqref{eq:hinge}
+again. Its left side can be measured to $O(\delta+1/(TG))$
+by the preceding paragraph, halving the score and center
+if necessary. We still need the correction. The gradient
+information measures the thinned count probabilities directly
+after convolution, avoiding the factor $M$ from second
+differences of noisy function values.
+
+For the kernel in Lemma~\ref{lem:lattice},
+\[
+ p_k=\frac12\int_0^1\{\tanh(\lambda(k+s))
+                         -\tanh(\lambda(k-s))\}\,ds,\qquad
+                        \lambda=T/M.
+\]
+For every omission and set of signs on the remaining items,
+and every $0\le l\le M-1$, substitute $k=L-l$.
+The intercept shifts are at most $1/M$, legal even at
+the two endpoints. Integrate by uniform sums to error
+$O(\delta)$, since the true functions in $s$ are bounded
+and monotone. Hence the convolution of the count law with
+$p$ is known on $0,\ldots,M-1$ to $O(\delta)$. The finite
+inverse bound in Lemma~\ref{lem:lattice}, now on this whole
+interval, gives point probabilities to
+$E_1=C\delta e^{CM/T}$.
+Use \eqref{eq:greeninv}--\eqref{eq:mass} to estimate
+$\pi_h$ to $O(\sqrt M E_1)$. After the factor at most $1/M$
+in \eqref{eq:hinge}, the correction costs $O(E_1/\sqrt M)$.
+
+For $M\le T$ this is $O(\delta)$. If $T<M<c_0 T G$,
+choose $c_0$ sufficiently small so $E_1\le C\delta^{3/4}$.
+Then
+\[
+         E_1/\sqrt M\le C\delta^{3/4}/\sqrt T
+            \lesssim \sqrt{\delta/(T G)}
+            \le \tfrac12(\delta+1/(TG))
+\]
+up to the absolute constant, since $\delta^{1/4}\sqrt G$
+is bounded. This completes both gradient upper bounds.
+The matching lower bounds follow from the analytic comparisons
+in Section~\ref{sec:analytic}, which covered function values
+and all derivatives of order one simultaneously.

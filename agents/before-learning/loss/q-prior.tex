@@ -1,0 +1,59 @@
+\section{Precedents and interpretation}
+
+The marginal information on a binary table can be read in
+the Fourier basis, as in \cite[Theorems 4--5]{barak}.
+With every proper marginal the single parity degree of freedom
+is also given explicitly in \cite[Theorem 5]{nak}.
+Here multiple omitted coordinates leave a different constant
+on each subcube. The proof needs their effect on a full class
+of objective values, including cutoffs that can be chosen
+after seeing the summaries. In particular the minimum over
+the even part of a subcube has a monotone variation identity
+that converts the random choice of targets into a gain in
+the exponent.
+
+The scalar reduction uses a distinguishing analytic function
+on a finite input set, a special case of \cite{amir}.
+It is highly sensitive to precision. The query model here
+restricts the available functions, whereas statistical query
+complexity typically permits any bounded function with
+positive tolerance \cite{feldman}. The distinction between
+exact real measurements and finite precision also matters
+in learning from gradients \cite{abbe}. The joint dependence
+of optimal query count on positive tolerance and desired
+decision error in our setting is open. A companion study
+\cite{loss} asks about attainable precision with the whole
+objective available, including gradients and variable
+score scales.
+
+The parameters here charge omitted names or individual
+loss evaluations. We do not bound the storage for a histogram,
+the cost of computing a query, the time to optimize a split,
+or the number of new people to observe. No user-specific
+records are needed to reproduce the mathematical examples.
+
+\begin{thebibliography}{99}
+\bibitem{amir} T. Amir, S. J. Gortler, I. Avni, R. Ravina and N. Dym.
+\href{https://arxiv.org/abs/2306.06529}
+{Neural injective functions for multisets, measures and graphs
+via a finite witness theorem}. NeurIPS, 2023.
+\bibitem{barak} B. Barak et al.
+\href{https://www.boazbarak.org/Papers/privacy.pdf}
+{Privacy, accuracy, and consistency too: A holistic solution to contingency table release}.
+\bibitem{nak} S. Nakamura.
+\href{https://doi.org/10.3390/stats9050105}
+{Identifying feasible sample sizes from incomplete design information}.
+\bibitem{precision} Companion manuscript.
+\emph{Estimating and choosing a split from joint answer counts}.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions.
+\href{https://dlmf.nist.gov/4.36\#E2}{Infinite products for hyperbolic functions}.
+\bibitem{feldman} V. Feldman.
+\href{https://arxiv.org/abs/1608.02198}
+{A general characterization of the statistical query complexity}.
+\bibitem{abbe} E. Abbe, P. Kamath, E. Malach, C. Sandon and N. Srebro.
+\href{https://arxiv.org/abs/2108.04190}
+{On the power of differentiable learning versus PAC and SQ learning}.
+\bibitem{loss} Companion manuscript.
+\emph{Which decisions survive a change of training loss?
+Information in a family of item prediction objectives}.
+\end{thebibliography}

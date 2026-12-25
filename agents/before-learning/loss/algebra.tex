@@ -1,0 +1,59 @@
+\section{The information in the loss function}\label{sec:algebra}
+
+For each item set $S$ put $X_S=\prod_{i\in S}X_i$ with
+$X_\varnothing=1$. The intersection probability $\E X_S$
+is the fraction answering yes to every item of $S$.
+Knowing all intersections inside a set determines its entire
+joint histogram by expanding negative responses as $1-X_i$.
+
+Allow features $X_S$ with $1\le |S|\le s$ and $j\notin S$ when
+predicting $j$. The coefficients can vary independently on an
+open neighborhood of zero. The intercept may be set to zero.
+For the squared loss with linear labels $Y_j$, the Hessian
+in feature coordinates has entries $2\E X_{S\cup S'}$.
+If $M>2s$, every nonempty set of at most $2s$ items occurs
+as such a union for a target outside it. A singleton can be
+repeated. The linear term uses at most $s+1\le2s$ items
+and $Y_j^2=1$. Consequently the entire family is equivalent
+to precisely the intersections through order $2s$.
+The same assertion holds with labels $X_j$.
+
+In particular, for $M>4$ with all singletons and pairs as features,
+the full squared training functions are equivalent to
+the first four orders on the item side. For a restricted
+feature list those intersections still suffice.
+At $M=4$, for instance, the two pure parity classes in
+Section~\ref{sec:omission} have identical losses with singletons
+and pairs but different four-way counts. Neither input product
+nor target cross term uses all four items.
+A pair of tables with these same counts and the analogous
+ones on the other axis can have arbitrarily different
+\emph{ratios} of optimal split values even if their common
+unique best split is supplied \cite{fourth}. That comparison
+uses the same measurement weights at every point of the
+parameter space. It says nothing about information supplied
+later in an individual user's row.
+
+Now use the loss in \eqref{eq:logit}. Its even part under
+$(w,c)\mapsto(-w,-c)$ is exactly the average of $\Phi_T(z)$.
+All positive even orders in the Taylor expansion of $\Phi_T$
+at zero have nonzero coefficients. Indeed $\tanh'(x)=1-\tanh^2 x$
+shows inductively that the odd coefficients of $\tanh x$
+alternate in sign and are nonzero, starting with one.
+Take a nonempty proper set of item positions, choose a
+target outside it, and take a mixed partial derivative
+in its singleton weights at zero. For odd set size repeat
+one of the indices once. The order is even, so the derivative
+is the desired intersection probability times a known nonzero
+constant by $X_i^2=X_i$. No intercept is needed for this
+argument on the original binary inputs.
+
+Conversely every proper item histogram suffices to compute
+the even part, and the target term uses only proper subsets
+as long as $s\le M-2$. Thus for $1\le s\le M-2$ the information
+is exactly the collection of all proper histograms.
+At $s=M-1$ the linear target term can directly supply the
+full intersection. With fixed linear features and exact
+gradients the same identification holds by integrating on
+rays from the known value $\log(2)/T$ at zero.
+Throughout the precision results we use singleton predictors.

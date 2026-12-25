@@ -1,0 +1,102 @@
+\section{Using offsets to estimate an absolute deviation}\label{sec:smooth}
+
+We first describe a scalar calculation. It explains why fixed
+temperature can be poorly conditioned even when the readings
+are formally sufficient.
+
+\begin{lemma}\label{lem:translate}
+Let $f(x)=\log(2\cosh x)$ and $U$ a finitely supported
+real random variable. If $\E f(U+s)$ is known within $\eta$
+for each $|s|\le1/4$, then for each integer $m\ge1$ at most
+$2m+2$ such measurements suffice to estimate $\E|U|$ to error
+\[
+                           C/m+e^{C m}\eta .
+\]
+The same bound holds if we measure $\E\tanh(U+s)$ at those
+offsets to error $\eta$ and use one measurement of $\E f(U)$
+whose error is to be added separately.
+\end{lemma}
+\begin{proof}
+The identity
+\[
+           |U|=f(U)+h(W),\qquad
+              W=\tanh U,\qquad h(x)=\log((1+|x|)/2)
+\]
+reduces the task to a bounded variable. Put $a=1/256$. At
+$|z|\le1$, with $s=\operatorname{arctanh}(az)$, obtain either
+\begin{align*}
+ \E f(U+s)-\E f(U)-\log\cosh s &=\E\log(1+az W),\\
+ \frac{\E\tanh(U+s)-az}{1-(az)^2}&=\E\frac{W}{1+az W}.
+\end{align*}
+Both transformations have error at most $2\eta$.
+The power coefficients on the right in degree $j$ are
+$(-1)^{j-1}a^j\E W^j/j$ for $j\ge1$ in the first formula,
+and $(-a)^j\E W^{j+1}$ for $j\ge0$ in the second.
+The absolute remainder beyond degree $2m$ is at most
+$2a^{2m+1}$.
+
+At the nodes $\cos(\pi(l+1/2)/(2m+1))$, $0\le l\le2m$,
+the interpolating polynomial of degree at most $2m$ for data
+of absolute value at most $r$ has power coefficient absolute
+sum at most $3^{2m+1}r$. Indeed discrete cosine orthogonality
+gives Chebyshev coefficients bounded by $2r$. The recurrence
+$T_{j+1}=2xT_j-T_{j-1}$ gives power coefficient absolute sum at
+most $3^j$ for $T_j$. Thus in either case we can estimate every
+moment through $m$ within
+\[
+                  m a^{-m}3^{2m+1}(2\eta+2a^{2m+1}).
+\]
+The cosine series for $h(\cos\theta)$ has coefficients
+$O(j^{-2})$ at positive frequencies by integration by parts
+twice on either side of $\pi/2$, using continuity and bounded
+one-sided derivatives. Thus the degree-$m$ polynomial truncation
+has uniform error $O(1/m)$ and absolute coefficient sum $O(3^m)$.
+Substitute the recovered moments. The Taylor tail now costs
+$O(m(27a)^m)=O(1/m)$ and the measurement error costs
+$e^{O(m)}\eta$. Add the first term $\E f(U)$.
+\end{proof}
+
+Write $H=\log(e+1/(T\delta))$. For any allowed score $z$
+with $|c|\le1/2$, use the lemma with $U=Tz$ and
+$\eta=T\delta$. Indeed the required measurements come from
+the even part of \eqref{eq:logit} at offset $c-s/T$ and its
+negative-score counterpart. If $T\delta$ is sufficiently
+small take $m=\lfloor c_0 H\rfloor$ with a small absolute
+$c_0$. After dividing by $T$ the error is $O(1/(TH))$.
+For larger $T\delta$ use the unshifted measurement directly,
+since $0\le\Phi_T(z)-|z|\le(\log 2)/T$. Together the error is
+\begin{equation}\label{eq:smooth}
+                           O\big(\delta+1/(T H)\big).
+\end{equation}
+
+\paragraph{Common row size.}
+For a fixed balanced item split $y$, use only the $M/2$
+positive items with weights $2/M$. Choose a negative item as
+the target. The resulting score before the offset is
+\[
+            W=\frac2M\sum_{y_i=1}X_i=Z_y+\frac1M\sum_i X_i .
+\]
+When the row size is constant, $W$ and $Z_y$ have identical
+absolute deviations about their respective medians. Use
+$(W-c)/2$ with $c\in[0,1]$ to stay inside both budgets, and
+multiply by two afterwards. Since the table is finite we can
+minimize over the possible grid of medians, avoiding any
+continuity assumption on the reports. This gives the error
+\eqref{eq:smooth} uniformly over $y$. Maximization preserves
+the value error and choosing a maximizer costs at most twice
+that amount in item regret.
+
+\paragraph{A change of observation.}
+If each row size is known to the recorder but sizes vary, one
+could ask for separate loss functions conditional on row size.
+With the same uniform tolerance on these functions, apply the
+calculation for a single common size to each stratum at the
+\emph{same} center for $Z_y$, translating that center within
+each stratum. If the translated center lies outside $[0,1]$,
+the deviation is affine there and can be measured from the
+item means or obtained after a further fixed scaling.
+Average with the known population proportions before minimizing.
+This achieves \eqref{eq:smooth} on arbitrary tables with this
+extra information. The calculation does not price the collection
+of those stratum-specific reports. The next section deals
+with aggregate losses alone.

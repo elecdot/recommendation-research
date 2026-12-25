@@ -1,0 +1,162 @@
+\section{What can be asked at positive tolerance?}
+\label{sec:finite}
+
+Suppose each call to \eqref{eq:query} can have arbitrary
+absolute error at most $\delta$. The parameter vector itself
+is specified exactly. The exact-real results do not assert
+that the whole marginal can be distinguished under such
+errors. The following results leave a gap in query count.
+
+\begin{proposition}\label{prop:finite}
+For sufficiently small $\varepsilon>0$ and
+$\delta\le\exp(-C/\varepsilon)$ with $C$ sufficiently large,
+there is a randomized nonadaptive method estimating $\Delta$
+to worst expected absolute error at most $\varepsilon$
+with $\exp(O(1/\varepsilon))$ queries, independently of
+the dimensions. To choose the actual item split to that
+expected regret, $M\exp(O(1/\varepsilon))$ queries suffice.
+For $0<\delta\le1$, even expected item regret at most $1/16$
+can require $\Omega(M/\log(2/\delta))$ queries.
+\end{proposition}
+
+\subsection{A finite difference for an intersection}
+
+For a nonempty proper set of $k$ items take a target $j$
+outside it. Write the list of indices $a_1,\ldots,a_K$
+using each once, repeating one if needed for even length.
+Choose signs $b_i$ half positive and half negative. Compute
+\[
+        \sum_{A\subseteq[K]}(-1)^{K-|A|}
+           L_j\left(\frac{1}{K}\sum_{l\in A} b_l e_{a_l}\right).
+\]
+The affine part cancels and all queried vectors have norm
+$\|w\|_1\le1$. If any item in the set is zero on a row,
+the terms on that row cancel in pairs. Thus at exact precision
+the result is its all-positive intersection probability
+times the same difference $d_K$ applied to $\log\cosh(x/2)$
+with steps $b_l/K$.
+
+We verify $|d_K|\ge e^{-9K}$.
+The product for $\cosh$ \cite[Eq.~4.36.2]{dlmf} gives
+a sum of logarithms $\log(1+x^2/u^2)$ for
+$u=\pi,3\pi,5\pi,\ldots$. Each has the representation
+\[
+       2\int_0^\infty e^{-us}(1-\cos(sx))\,\frac{ds}s ,
+\]
+by differentiation and the value at zero. On the complex
+exponential the difference contributes
+$\prod_l(\exp(\mathrm i s b_l/K)-1)=(2\sin(s/(2K)))^K$.
+All logarithm differences therefore have the same nonpositive
+sign, with convergence following from the finite list of
+arguments in the original product identity.
+Keep $u=\pi$ and $K\le s\le2K$ to get
+$|d_K|\ge 2\log(2)e^{-2\pi K}(2\sin(1/2))^K\ge e^{-9K}$.
+Thus at most $2^K$ evaluations give the intersection
+probability to error $e^{10K}\delta$. For the full set
+the all-positive frequency is known from the row sizes.
+
+\subsection{Subsampling columns only}
+
+For the value task, use $m$ independent uniform column names
+with replacement, $m$ even, retaining the entire row population.
+A duplicate is a distinct position in this auxiliary optimization.
+The expected absolute difference between the two optimal gains
+is at most $6/\sqrt m$.
+
+For any balanced user labeling $x$ put
+$g_x(j)=N^{-1}\sum_i x_i X_{ij}$.
+Maximize the median deviation of $g_x$ over $x$ to get
+the same optimal value by interchanging the two sides.
+Bound the absolute error by the supremum of the difference
+between sample and population means of $|g_x(j)-c|$ for
+all $x$ and $|c|\le1/2$. Jensen with an independent sample,
+then randomly interchanging matched pairs, bounds the expected
+supremum by twice the expected absolute Rademacher supremum
+on the sampled names. Include an extra zero test and split
+the absolute supremum according to sign, costing a factor two.
+The contraction $u\mapsto|u|$ can now be removed one coordinate
+at a time. Indeed for accumulated values $A_h$ of the other
+coordinates on tests $h$, averaging the supremum over the
+current sign gives
+\[
+   \tfrac12\sup_{h,h'}(A_h+A_{h'}+|u_h|-|u_{h'}|)
+     \le\tfrac12\sup_{h,h'}(A_h+A_{h'}+|u_h-u_{h'}|),
+\]
+and exchanging the tests gives the uncontracted expression.
+For the uncontracted supremum with independent fair signs
+$\sigma_l$ and sampled items $j_l$ use the bound
+\[
+ \frac1{mN}\sum_i\left|\sum_l\sigma_l X_{i j_l}\right|
+                  +\frac1{2m}\left|\sum_l\sigma_l\right|.
+\]
+Its expectation is at most $3/(2\sqrt m)$ by second moments.
+This proves the claimed subsampling estimate.
+
+\subsection{One list of tests for all item labelings}
+
+Choose $m$ of order $\varepsilon^{-2}$ with a sufficiently
+large constant for estimating the value. For the item
+decision use the original $m=M$ columns directly.
+Let $Z=m^{-1}\sum_l y_l X_{j_l}$ on a uniform row.
+Use a grid for the median $c\in[-1/2,1/2]$ of sufficiently
+small constant times $\varepsilon$ mesh. The true absolute
+deviation is one-Lipschitz in the center. By truncation of
+the cosine series of $|\cos\theta|$ as in \cite{precision}
+there is a polynomial $P(x)=\sum_{k=0}^t a_k x^k$ with
+sup error $O(1/t)$ for $|x|$ on $[-1,1]$ and
+\[
+                          W=\sum_k|a_k|(3/2)^k\le2\cdot4^t.
+\]
+Indeed the coefficient norm with these weights is at most
+$4^j$ on $T_j$ by the Chebyshev recurrence, and the absolute
+sum of cosine coefficients is below two. Choose
+$t=\lceil C_1/\varepsilon\rceil$ large enough.
+
+Choose $k$ with probabilities $|a_k|(3/2)^k/W$. Make $k$
+independent draws, each a uniform position with probability
+$2/3$ and an extra symbol with probability $1/3$. For each
+candidate $y,c$, use the product of the corresponding $y_l$
+on position draws and $-2c$ on extra draws. Multiply by
+$W\sgn a_k$ and by the all-positive frequency on the distinct
+original items drawn, one for the empty set.
+With exact frequencies the expectation over this randomization
+is $\E P(Z-c)$. Indeed at a given row each factor including
+its binary response has mean $(2/3)(Z-c)$. Repeated binary
+factors require only one occurrence of their position in
+the intersection.
+
+The same samples work for every candidate. With $B$ independent
+terms of magnitude at most $W$, the expected uniform error is
+$O(W\sqrt{(m+\log(2/\varepsilon))/B})$ by the bounded-variable
+exponential moment bound and a union bound over
+$2^m O(1/\varepsilon)$ choices. Substituting the
+finite-difference estimates adds at most
+$W e^{10(t+1)}\delta$ uniformly even for fully dependent errors.
+Thus $B=C_2 W^2(m+\log(2/\varepsilon))/\varepsilon^2$,
+rounded up, suffices for a small constant times $\varepsilon$
+total error with the specified precision. Each term costs at
+most $2^{t+1}$ queries. Optimize the estimated scores as before.
+The query selection depends only on privately sampled positions
+and degrees. This proves the two upper bounds.
+
+\subsection{A positive-tolerance cost for assigning names}
+
+Take two complementary rows of centered signs $z,-z$,
+where $z$ is uniform among balanced sign vectors of length
+$M$. The row sizes, column multiset and optimum are fixed.
+An item choice $y$ scores $|y^\top z|/(2M)$.
+Its regret is the Hamming distance to the nearer of $z,-z$,
+divided by $M$. Expected regret at most $1/16$ implies
+probability at least $1/2$ of lying within $M/8$ of one
+of the two words. Quantize every loss on its bounded range
+to an allowed grid with at most $C/\delta$ levels.
+For any random tape $q$ adaptive queries give at most
+$(C/\delta)^q$ transcripts. Each answer covers at most
+\[
+  2\sum_{i\le M/8}\binom Mi
+      \le2\exp\{M[-p\log p-(1-p)\log(1-p)]\},\qquad p=1/8
+\]
+words by expanding $(p+(1-p))^M$. Compare with the
+$\binom M{M/2}\ge2^M/(M+1)$ possible inputs and average over
+tapes. This proves the required lower bound for sufficiently
+large $M$, completing Proposition~\ref{prop:finite}.

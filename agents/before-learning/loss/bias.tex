@@ -1,0 +1,63 @@
+\section{Centering the inputs and dropping the intercept}
+\label{sec:bias}
+
+Consider the variant in which the score is $w^\top(2X-\one)$
+and the offset is fixed to zero. We keep $w_j=0$.
+Every term of the objective is invariant under reversing all
+signs on its row, because both target and score change sign.
+All coefficient derivatives inherit the invariance.
+Thus equality of the row multisets up to independent reversals
+suffices for equality of every item loss and its permitted
+gradient at every temperature. The corresponding condition
+on columns also matches the transposed prediction tasks.
+An intercept derivative is not part of this modified experiment.
+
+\paragraph{A value example on 16 rows and 16 columns.}
+In the following display each string specifies a row, with
+zero denoting $-1$ and one denoting $+1$. Define
+\[
+\begin{array}{c|l}
+ P& \mathtt{10111000,\ 10101100,\ 00110101,\ 00011011,}\\
+  & \mathtt{01001011,\ 11010010,\ 11000101,\ 01100110}\\
+ Q& \mathtt{00110011,\ 11100100,\ 10110001,\ 00111001}\\
+ R& \mathtt{01111000,\ 00001111,\ 00100111,\ 11000110}\\
+ S& \mathtt{0011,\ 0011,\ 1100,\ 1100}
+\end{array}
+\qquad
+ A_e=\begin{pmatrix}
+ P&Q^\top&-Q^\top\\
+ R&eS&eS\\
+ -R&eS&eS
+ \end{pmatrix}.
+\]
+Use $(1+A_e)/2$ for $e=\pm1$. The two lower row bands can
+be interchanged and negated to obtain the other table.
+The same holds for the two right column bands. Each row and
+column is half positive. The two gains are $96/512$ and
+$88/512$, so the two inputs force expected absolute value
+error at least $1/128$ on one of them.
+
+\paragraph{A decision example on 32 rows and 10 columns.}
+For each sign word $v$ of length five take
+$1+(v_1v_2v_3+v_3v_4v_5)/2$ copies of
+$(v_1,-v_1,\ldots,v_5,-v_5)$ as the first table in sign coding.
+Swap the last pair of columns in the other. Each pair of
+words $v,-v$ has total multiplicity two in each table.
+The column multiset is identical. Each row and each column
+sums to zero in sign coding, the latter by orthogonality of
+degree-one to degree-three products.
+Both gains equal $120/640$. A common item split gives a sum
+of gains at most $232/640$. The resulting lower bound $1/160$
+on regret is attainable by fairly mixing actions with respective
+score pairs $(120,112)$ and $(112,120)$ in these numerator units.
+
+For reproducibility, both small calculations use the following
+complete enumeration. For every $M/2$-subset $J$ sort the
+$N$ numbers $2\sum_{j\in J} A_{ij}$, where $A$ is the sign
+table with zero row sums. Subtract the sum of the bottom half
+from that of the top half, then divide by $2NM$.
+The maxima use all 12,870 and 252 subsets respectively.
+These examples give constant lower bounds even at exact precision.
+With an intercept, the affine scores on binary inputs can be
+represented using centered inputs after rescaling. Centering
+and then fixing the intercept need not preserve the observation.

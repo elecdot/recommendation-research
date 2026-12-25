@@ -1,0 +1,93 @@
+{
+  "omission": [
+    {
+      "M": 4,
+      "actions": 6,
+      "value_risk": "1/16",
+      "item_risk": "3/112"
+    },
+    {
+      "M": 6,
+      "actions": 20,
+      "value_risk": "1/32",
+      "item_risk": "5/312"
+    },
+    {
+      "M": 8,
+      "actions": 70,
+      "value_risk": "5/256",
+      "item_risk": "35/3168"
+    },
+    {
+      "M": 10,
+      "actions": 252,
+      "value_risk": "7/512",
+      "item_risk": "63/7640"
+    },
+    {
+      "M": 12,
+      "actions": 924,
+      "value_risk": "21/2048",
+      "item_risk": "77/11888"
+    }
+  ],
+  "varying_sizes": [
+    {
+      "M": 8,
+      "actions": 70,
+      "regret": "1/96",
+      "value_gap": "1/64"
+    },
+    {
+      "M": 12,
+      "actions": 924,
+      "regret": "7/1536",
+      "value_gap": "7/1024"
+    }
+  ],
+  "integrated_masks": [
+    {
+      "M": 6,
+      "green_entries": 36,
+      "point_mass_checks": 49,
+      "max_weight_squared_below_16M": true
+    },
+    {
+      "M": 8,
+      "green_entries": 64,
+      "point_mass_checks": 81,
+      "max_weight_squared_below_16M": true
+    },
+    {
+      "M": 10,
+      "green_entries": 100,
+      "point_mass_checks": 121,
+      "max_weight_squared_below_16M": true
+    },
+    {
+      "M": 16,
+      "green_entries": 256,
+      "point_mass_checks": 289,
+      "max_weight_squared_below_16M": true
+    },
+    {
+      "M": 20,
+      "green_entries": 400,
+      "point_mass_checks": 441,
+      "max_weight_squared_below_16M": true
+    },
+    {
+      "M": 24,
+      "green_entries": 576,
+      "point_mass_checks": 625,
+      "max_weight_squared_below_16M": true
+    },
+    {
+      "M": 32,
+      "green_entries": 1024,
+      "point_mass_checks": 1089,
+      "max_weight_squared_below_16M": true
+    }
+  ],
+  "numerical_grid_cases": 25
+}

@@ -1,0 +1,116 @@
+\section{What is learned and what was assumed}
+
+\paragraph{Predictions and downstream decisions.}
+The zero diagonal in item prediction and sufficiency of the
+item Gram for squared linear fitting are explicit in
+Steck \cite[Sections 3.2--3.3]{ease}. High-order predictors
+using item sets include \cite{hoslim,steck}. Section~\ref{sec:algebra}
+concerns the full coefficient space, with a target outside each
+union used to recover a moment. A selected list of pairs may
+suffice to match the loss without revealing all such moments.
+Also an individual prediction can still depend on the user's
+own responses. These distinctions prevent interpreting the
+lower bounds as a general ceiling on collaborative filtering.
+
+\paragraph{Moments and precision.}
+Using derivatives of an average of nonlinear functions to
+identify mixed moments is classical, for example
+\cite[Theorem 11]{fox}. Barak et al.\ \cite[Theorems 4--5]{barak}
+give the Fourier description of binary marginal observations.
+See also Nakamura \cite[Theorem 5]{nak} for the one-dimensional
+parity family when all proper margins are known.
+The issue for Theorem~\ref{th:parity} is the effect of this
+family on the two different minimax decisions.
+Approximating logistic losses by low-degree polynomials is
+well established \cite{pass,zhou}. General comparisons between
+classes of tests via approximation error and coefficient mass
+include \cite[Propositions 2.6--2.7]{gan}. Scaling logistic
+loss to estimate a rectified linear function also appears in
+\cite[Lemma 2.1]{dexter}. Here the report has uniform absolute
+error and a specified score budget. In particular the factor
+$1/D$ in the first estimate of \eqref{eq:tails} matters for the
+joint dependence on $T,\delta$.
+
+\paragraph{Inversion.}
+The inverse commutator rule is standard in norm-controlled
+inversion \cite{gk}. The integrated sign kernel \eqref{eq:green}
+can also be obtained from the Bernoulli covariance formula
+of Bobkov, G\"otze and Houdr\'e \cite[Theorem 3.1]{bgh}.
+To see it, take $M$ independent pairs of signs, each with mass
+$(1+sxy)/4$ at $x,y$. Let $H(s)$ be the probability that
+the two positive counts are at most $l,j$ respectively.
+Differentiating one factor at a time gives
+$H'(s)=M b_l P_s(l,j)/4$ since the two indicator differences
+are nonzero just at the two thresholds on the other $M-1$
+positions. Integrate between zero and one to obtain
+\eqref{eq:green}. Our use of the formula is the replacement
+of two tails in \eqref{eq:greeninv} by measurements at two
+separated positions and a remainder of small absolute mass.
+It is important that these measurements are available within
+the target exclusion constraint.
+
+\paragraph{Boundaries.}
+Every sum over masks and every optimization over splits can
+be costly. This analysis concerns the quality of the
+information in the complete family. Finite subsets of
+queries with exact real answers obey separate bounds
+\cite{queries}. The word law in Lemma~\ref{lem:word}
+and the equal-exposure decision come from our companion
+study \cite{precision}. The present lower bounds impose
+the additional loss restrictions, and the upper bounds
+must work without observing the joint histograms themselves.
+No sampling law linking past feedback to future exposures is
+assumed or inferred.
+
+\begin{thebibliography}{99}
+\bibitem{fourth} Companion manuscript.
+\emph{What a fourth overlap changes in a binary interaction table}.
+\bibitem{precision} Companion manuscript.
+\emph{Estimating and choosing a split from joint answer counts}.
+\bibitem{queries} Companion manuscript.
+\emph{How many omitted-coordinate marginals determine a good split?}
+\bibitem{ease} H. Steck.
+\href{https://arxiv.org/abs/1905.03375}
+{Embarrassingly shallow autoencoders for sparse data}.
+\bibitem{hoslim} E. Christakopoulou and G. Karypis.
+\href{https://doi.org/10.1007/978-3-319-06605-9_4}
+{HOSLIM: Higher-order sparse linear method for top-N recommender systems}.
+\bibitem{steck} H. Steck and D. Liang.
+\href{https://doi.org/10.1145/3460231.3474273}
+{Negative interactions for improved collaborative filtering:
+Don't go deeper, go higher}.
+\bibitem{fox} J. T. Fox, K. I. Kim, S. P. Ryan and P. Bajari.
+\href{https://fox.web.rice.edu/Files/Fox\%20Kim\%20Ryan\%20Bajari\%20Random\%20Coefficients\%20Logit\%20Identified\%20JE.pdf}
+{The random coefficients logit model is identified}.
+Journal of Econometrics, 166, 204--212, 2012.
+\bibitem{barak} B. Barak et al.
+\href{https://www.boazbarak.org/Papers/privacy.pdf}
+{Privacy, accuracy, and consistency too: A holistic solution to contingency table release}.
+\bibitem{nak} S. Nakamura.
+\href{https://doi.org/10.3390/stats9050105}
+{Identifying feasible sample sizes from incomplete design information}.
+\bibitem{pass} J. H. Huggins, R. P. Adams and T. Broderick.
+\href{https://arxiv.org/abs/1709.09216}
+{PASS-GLM: Polynomial approximate sufficient statistics for scalable Bayesian GLM inference}.
+\bibitem{zhou} Y. Zhou et al.
+\href{https://arxiv.org/abs/2402.04375}
+{Bounding the excess risk for linear models trained on marginal-preserving, differentially-private, synthetic data}.
+\bibitem{gan} P. Zhang et al.
+\href{https://arxiv.org/abs/1711.02771}
+{On the discrimination-generalization tradeoff in GANs}.
+\bibitem{dexter} G. Dexter, P. Drineas and R. Khanna.
+\href{https://arxiv.org/abs/2412.02639}
+{The space complexity of approximating logistic loss}.
+\bibitem{gk} K. Gr\"ochenig and A. Klotz.
+\href{https://arxiv.org/abs/1211.2974}
+{Norm-controlled inversion in smooth Banach algebras, II}.
+\bibitem{bgh} S. G. Bobkov, F. G\"otze and C. Houdr\'e.
+\href{https://www-users.cse.umn.edu/~bobko001/papers/2001_Bernoulli_BGH.pdf}
+{On Gaussian and Bernoulli covariance representations}. Bernoulli, 2001.
+\bibitem{lubell} D. Lubell.
+\href{https://doi.org/10.1016/S0021-9800(66)80035-2}
+{A short proof of Sperner's lemma}. 1966.
+\bibitem{erdos} P. Erd\H{o}s.
+\href{https://www.renyi.hu/~p_erdos/1945-04.pdf}
+{On a lemma of Littlewood and Offord}. 1945.
+\end{thebibliography}

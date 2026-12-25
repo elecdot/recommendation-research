@@ -1,0 +1,151 @@
+\section{Exactly one missing interaction}\label{sec:omission}
+
+Assume $M=2m\ge4$. A key distinction from having the entire
+empirical row law is whether the test may involve the target
+item itself. Suppose that we know every proper item histogram
+but have no user-side information. Put
+\begin{equation}\label{eq:parameters}
+       p=2^{-M}\binom{M}{m},\qquad
+       a=2^{1-M}\binom{M-2}{m-1},\qquad
+       b=2^{1-M}\binom{M-2}{m}.
+\end{equation}
+Then $a+b=p$, $a=M p/(2(M-1))$ and $b>0$.
+
+\begin{theorem}\label{th:parity}
+At fixed even $M\ge4$, in the worst case over all even
+population sizes, the two minimax risks with every proper
+item histogram known exactly are
+\[
+   \text{absolute value error}\quad \frac{a}{M}
+                =\frac{p}{2(M-1)},\qquad
+   \text{item regret}\quad\frac{p}{2M(1+2p)} .
+\]
+Both are of order $M^{-3/2}$. Knowing additionally the mean
+parity of the row eliminates both errors. In particular the
+multiset of row sizes is enough in addition to the proper
+histograms.
+\end{theorem}
+
+\subsection{One coordinate of uncertainty}
+
+For a binary row $X$ put $\chi=(-1)^{\sum X_j}$.
+The signed difference between any two compatible row laws
+has every coefficient in the sign-cube Fourier basis zero,
+except possibly the parity coefficient. Thus a compatibility
+class with known population size lies on a line.
+Write $\mu_+,\mu_-$ for the uniform laws on the even and
+odd classes. Subtract the coordinatewise common minimum
+of the laws to express every possible population as
+\begin{equation}\label{eq:line}
+             P_s=\nu+s\mu_++(\tau-s)\mu_-,
+                 \qquad 0\le s\le\tau,\qquad |\nu|=1-\tau ,
+\end{equation}
+where $\nu$ is a nonnegative measure. Indeed choose the two
+extreme feasible coefficients. Their difference is a multiple
+of $\mu_+-\mu_-$, so removing the common minimum leaves the
+same mass $\tau$ on the two respective parities. Only a finite
+subset of the segment is needed for a fixed population size.
+The endpoints are feasible. The parity mean, or any statistic
+determining it, specifies the missing coefficient.
+
+For balanced item signs $y$ write $R_y=\sum_j y_j X_j$.
+Under the uniform law on all rows, $R_y$ has the law of
+$\mathrm{Bin}(M,1/2)-m$ and $\chi=(-1)^{R_y}$.
+The gain with optimal user assignment is
+\[
+       F_s(y)=M^{-1}\min_{-m\le c\le m,\ c\in\mathbb Z}
+                              \E_{P_s}|R_y-c|.
+\]
+This follows by sorting users, subtracting a median and assigning
+the top half to the first item group. We extend this formula
+to the whole line segment.
+
+Under uniform full-cube expectation the parity coefficient is
+\begin{equation}\label{eq:abs}
+   \E[\chi |R_y-c|]
+     =(-1)^{c+1}2^{1-M}\binom{M-2}{m+c-1}.
+\end{equation}
+For instance write the absolute value as a function of the
+number of successes and average over the last two bits with
+their parity weights. The second difference is two at the
+kink and zero elsewhere. The other bits must sum to $m+c-1$
+successes. The factor $(-1)^m$ from centering gives the displayed
+sign, with out-of-range binomials interpreted as zero.
+
+Thus every affine function in the median formula has slope
+in $[-2a/M,2b/M]$ as a function of $s$. The bounds remain
+true for all secant slopes of their minimum and of the maximum
+over item splits. In particular the entire range of optimal
+values has width at most $2a/M$. Use its midpoint.
+For the reverse bound take the pure parity laws, with
+$2^{M-1}$ users in each. Zero is a median of $R_y$ for both
+laws for every balanced $y$ by symmetry. All item splits
+have the same value within each law, and their values between
+the two laws differ by $2a/M$. No estimator can improve
+on half that range under worst expected absolute error.
+
+\subsection{The length that matters for a decision}
+
+At $s p\ge(1-\tau)/2$ all item splits have zero as a
+median. Under the parity part the masses strictly above and
+strictly below zero are both $\tau/2-sp$, and the remainder
+has mass at most $1-\tau$. From this point onward all scores
+have the same slope $-2a/M$. Therefore regret for each action
+depends only on
+\[
+            u(s)=\min(s,w),\qquad
+            w=\min\{\tau,(1-\tau)/(2p)\}\le1/(1+2p).
+\]
+The scores in the regret may be replaced by the values at
+$u(s)$ even if an intermediate point is not a finite population.
+
+To bound the minimax regret use the finite minimax theorem.
+Take any distribution on the compatible populations. Let
+$U,U'$ be independent draws of the corresponding $u(s)$,
+and let $y(U')$ maximize the score at $U'$. A decision using
+only the prior can sample $U'$ and use $y(U')$. Its mean
+regret satisfies
+\begin{align*}
+ \E[\max_y F_U(y)-F_U(y(U'))]
+   &=\E[F_{U'}(y(U'))-F_U(y(U'))]\\
+   &\le (2p/M)\E(U'-U)_+
+    \le p w/(2M).
+\end{align*}
+The first bound uses both secant bounds and symmetry of the
+draws. For the second write
+$\E(U'-U)_+=\int_0^w \Pr(U\le x)\Pr(U'>x)\,dx\le w/4$.
+This bounds the worst prior and proves the regret upper bound.
+
+\subsection{A matching decision problem}
+
+Take $\tau=1/(1+2p)$. On rows supported in the first two
+coordinates give each of the two singleton rows mass
+$3\tau p/4$ and the row with both coordinates one mass
+$\tau p/2$. This defines $\nu$ of mass $2\tau p=1-\tau$.
+Use the two endpoints of \eqref{eq:line}. Rational replication
+gives equal even population sizes. Reverse $y$ if necessary
+to set $y_1=+1$. The only two cases are $y_2=+1$ or $-1$,
+both possible since $M\ge4$.
+
+When $y_2=+1$, one is a median throughout the segment.
+Indeed the mass below one is $\tau/2+sp\le1/2$, and the
+mass above one is at most $\tau/2+\tau p/2\le1/2$.
+When $y_2=-1$, zero is a median by symmetry.
+At $s=\tau/2$ the scores coincide. The parity part is then
+$\tau$ times the full uniform law and adds $\tau p$ to the
+unscaled cost of moving the center from zero to one.
+The residual measure gives cost $\tau p/2$ for equal signs
+and $3\tau p/2$ for opposite signs, canceling that difference.
+The two slopes are $2b/M$ and $-2a/M$.
+Hence a wrong choice costs $\tau p/M$ at either endpoint,
+with opposite actions required. A fair mixture is optimal
+on this two-point problem and costs $\tau p/(2M)$.
+This completes Theorem~\ref{th:parity}.
+
+If the item assignment must be deterministic, the exact
+worst-case regret doubles. Indeed choose an optimum at the
+midpoint $w/2$ of the effective interval, whether or not that
+midpoint is attainable at the given population size.
+The secant slope range bounds the regret by
+$(2p/M)(w/2)$. The two endpoints of the example force the
+matching loss on one of the two inputs.

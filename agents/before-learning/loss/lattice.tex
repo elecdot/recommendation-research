@@ -1,0 +1,131 @@
+\section{An upper bound with unequal row sizes}\label{sec:lattice}
+
+Here is the part of the measurement problem where excluding the
+target costs precision even when the missing parity is supplied.
+We first recover tests of absolute value on an integer grid.
+We then have to put back one omitted coordinate. At a median
+the latter step needs an individual probability of a count.
+Simply using an alternating recursion all the way to an endpoint
+can be unstable. We use a mixture of sign masks for one component
+of its inverse.
+
+\subsection{From soft absolute value to an integer hinge}
+
+For each omitted position $j$ and arbitrary signs $v_i$,
+$i\ne j$, write $L$ for the number of positive signs among
+$v_i(2X_i-1)$ on a uniform row. Put $n=M-1$.
+For $0\le l\le n$ the score $(L-l)/M$ uses weights $v_i/M$
+and offset parameter $c=(l-\#\{i:v_i=-1\})/M$. This is an allowed
+target-excluding probe. Its even part gives
+$\E\Phi_T((L-l)/M)$ to error $\delta$.
+The odd parts of the intercept-only probes at $\pm1$ give
+each column mean to error at most $\delta$.
+Thus we know
+$A_l=\E|L-l|/M$ to error at most $\delta$ outside the
+integer interval $1\le l\le n-1$ from the affine formula on
+each tail.
+
+\begin{lemma}\label{lem:lattice}
+For all $j,v,l$, the quantity $A_l$ can be estimated to
+deterministic additive error
+\[
+                      E=C\delta\exp(C M/T)
+\]
+with an absolute $C$.
+\end{lemma}
+\begin{proof}
+Set $\lambda=T/M$, $f(x)=\log(2\cosh(\lambda x))/\lambda$
+and $p_k=(f(k-1)-2f(k)+f(k+1))/2$ for $k\in\mathbb Z$.
+These numbers are nonnegative and sum to one by convexity
+and the limiting slopes. They are symmetric. On the integers
+\[
+                      f(l)=\sum_k p_k |l-k|.
+\]
+Indeed the second differences agree, and both sides differ
+from $|l|$ by a term tending to zero. The first absolute
+moment is finite by exponential decay, and the displayed
+identity gives its value $f(0)=\log(2)/\lambda$.
+The even score for $l$ therefore has mean $\sum_k p_{l-k}A_k$.
+
+For $|\theta|\le\pi$ the Fourier series of $p$ satisfies
+\begin{align*}
+ \sum_k p_k e^{\mathrm i k\theta}
+ &=\sum_{\xi\in\theta+2\pi\mathbb Z}
+ \left(\frac{\sin(\xi/2)}{\xi/2}\right)^2
+             \frac{\pi\xi/(2\lambda)}{\sinh(\pi\xi/(2\lambda))}
+ \ \ge\ c \exp(-C/\lambda).
+\end{align*}
+All quotients use continuous values at zero. Indeed $p$ samples
+the convolution of the triangular function $(1-|x|)_+$ with
+$f''(x)/2=\lambda/(2\cosh^2(\lambda x))$.
+For the transform of the latter use $s=\exp(2\lambda x)$.
+The integral becomes
+$\int_0^\infty s^{\mathrm i u}(1+s)^{-2}ds
+ =\Gamma(1+\mathrm i u)\Gamma(1-\mathrm i u)
+ =\pi u/\sinh(\pi u)$ with $u=\xi/(2\lambda)$,
+by the beta integral and reflection formula. The Fourier
+series follows by periodizing the transform and computing its
+Fourier coefficients by inversion. Both sums converge absolutely.
+Keep just the term at $\xi=\theta$ for the lower bound.
+
+On indices $1,\ldots,n-1$ let $P_{lk}=p_{l-k}$.
+Integrating the squared modulus of the trigonometric polynomial
+of a vector against the Fourier series shows
+$\|P^{-1}\|_{2\to2}\le C e^{C/\lambda}$.
+To get a row-sum bound without a dimension factor take
+$D=\diag(l)$ and the commutator $[D,P]=DP-PD$.
+Its operator norm is at most $\sum_k|k|p_k=\log(2)/\lambda$
+by summing over offsets. Since
+$[D,P^{-1}]=-P^{-1}[D,P]P^{-1}$, its norm too is at most
+$C e^{C/\lambda}$. On each row, Cauchy--Schwarz with weights
+$1+(l-k)^2$ now bounds the absolute row sum of $P^{-1}$
+by an absolute constant times
+$\|P^{-1}\|_{2\to2}+\|[D,P^{-1}]\|_{2\to2}$.
+Subtract the known tails of $A$ from the observed convolution,
+incurring at most another $\delta$ in each coordinate, then
+apply this inverse. The tails use only the total and first moments
+of $p$ and finitely many terms. This proves the lemma.
+\end{proof}
+
+In particular the law of every such $L$ is known to error
+at most $2 M E$ per cell, using second differences.
+
+\subsection{The effect of omitting one item}
+
+Fix a balanced vector $y$. Put
+$K=\#\{i:y_i(2X_i-1)=+1\}=M/2+R_y$,
+with probabilities $\pi_h$ for $0\le h\le M$.
+Choose the omitted index uniformly and write $L$ for the
+remaining count, with probabilities $r_l$. All probabilities
+refer to a uniform row. The two elementary identities are
+\begin{align}
+ r_l&=(1-l/M)\pi_l+(l+1)\pi_{l+1}/M,\label{eq:thin}\\
+ \E\left|\frac L{M-1}-\frac hM\right|
+    &=\E\frac{|K-h|}M
+             +\frac{2h(M-h)}{M^2(M-1)}\pi_h .\label{eq:hinge}
+\end{align}
+For the latter identity condition on $K$.
+The retained fraction is unbiased for $K/M$ and both its
+possible values lie on one side of $h/M$ unless $K=h$.
+In that case evaluate the two deviations directly.
+The left-hand side is estimable to $O(E)$ by interpolation
+between the nearest integer hinges and averaging over omissions.
+The coefficient on the right is at most $1/M$.
+
+\paragraph{A local inverse.}
+For any integer $1\le d\le\sqrt M$,
+$\pi_h$ can be estimated to $O(d M E+1/d)$.
+For $h\le M/2$ use \eqref{eq:thin} to write
+\[
+                 \pi_l=\frac{M r_l}{M-l}
+                                -\frac{l+1}{M-l}\pi_{l+1}
+\]
+starting at $l=h$. For $M\ge16$, over at most $d$ steps
+the first coefficient is at most four and every consecutive
+product of ratios is bounded by
+$\exp(C d^2/M)$ since each ratio is at most
+$1+C d/M$. Stop after $1,\ldots,d$ steps, dropping the
+unobserved last probability each time, and average the
+answers. The dropped terms cost at most
+$C\sum_{j=1}^d\pi_{h+j}/d\le C/d$. For $h>M/2$ use reflection.
+Bounded smaller $M$ use the trivial bound with a larger constant.

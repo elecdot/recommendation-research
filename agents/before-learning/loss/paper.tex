@@ -1,0 +1,231 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,microtype,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=1in]{geometry}
+\usepackage{xcolor,tikz}
+\definecolor{ink}{RGB}{13,64,112}
+\definecolor{accent}{RGB}{0,117,106}
+\definecolor{oxide}{RGB}{172,71,24}
+\usepackage[colorlinks=true,urlcolor=ink,citecolor=ink,linkcolor=ink]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\E}{\mathbb E}
+\newcommand{\one}{\mathbf1}
+\newcommand{\R}{\mathbb R}
+\newcommand{\sgn}{\operatorname{sgn}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\bD}{\mathcal D}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\sg}{\operatorname{sgn}}
+\newcommand{\diagop}{\operatorname{diag}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\title{Which decisions survive a change of training loss?\\
+\large Information in a family of item prediction objectives}
+\author{Research manuscript}
+\date{25 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Suppose we can inspect an entire family of item prediction losses.
+What does it tell us about the gain from splitting the catalogue
+into two equal halves for two equally sized audiences?
+With linear features, squared losses retain pair counts.
+Exact logistic losses identify every proper item histogram yet
+can leave a decision error. At fixed even catalogue size $M\ge4$
+we compute the exact minimax risks for value and action from the
+missing interaction. Both are of order $M^{-3/2}$. The mean
+parity of the row suffices to remove it.
+With this extra statistic, normalized logistic losses at inverse
+temperature $T\ge1$ given at every legal parameter to accuracy
+$0<\delta\le1/4$ yield
+worst-case errors of order
+$\delta^{3/4}+1/(T\log(e+1/(T\delta)))$ across finite dimensions.
+A matching lower bound allows the size of every row to be known.
+With common row size, the exponent $3/4$ becomes one.
+Reading gradients to the same coordinate accuracy also removes
+the fractional power, and changes the logarithmic term.
+The proof reconstructs an absolute deviation through a
+random omission, inverting its long tails by two averages
+over changes of signs. A parity-weighted quadratic construction
+bounds the precision of every permitted loss at once.
+\end{abstract}
+
+\section{A training objective as an observation}
+
+Consider a fitted model that predicts one item from the other
+items. To prevent the algorithm from copying the target, the
+target is omitted from its own inputs. We ask a question about
+the information that survives two choices made before fitting,
+the loss function and the exclusion of that input.
+
+We give an auditor access to the training objective at all
+parameters, separately for each target. The auditor is asked
+about a different decision on the same population. Failure
+even with the entire objective is an information obstruction
+for procedures using only those observations. Success can
+demand much more than training one model. We give no ordering
+of fitted predictors on a test set.
+
+\subsection{The decision}
+
+The data are a complete binary table with $N$ users and $M$
+items, both even, $M\ge4$. Let $X\in\{0,1\}^M$ be a uniform
+row. A one is an affirmative answer. The baseline recommends
+a uniform item. Give half the items label $+1$ and half label
+$-1$, denoting this vector by $y$. Also divide users in half.
+Recommend uniformly within the item half with the user's label.
+Overall exposure remains uniform. For fixed $y$ the best gain
+over the baseline, optimizing the users, is
+\begin{equation}\label{eq:gain}
+  F(y)=\min_{|c|\le1/2}\E |Z_y-c|,
+  \qquad Z_y=M^{-1}y^\top X,\qquad
+  \Delta=\max_y F(y).
+\end{equation}
+Indeed the gain for a balanced user labeling $x$ is the average
+of $x_i Z_y(i)$. Sort $Z_y$, subtract a median and give the
+positive labels to the larger half. No other balanced assignment
+can do better. Throughout, responses are static and all names
+are retained in the original table. Unknown outcomes in a log
+are not known zeros.
+
+We study two losses. The first is absolute error for $\Delta$.
+The second is regret $\Delta-F(y)$ when the item labels must
+be set from the supplied information, before receiving the
+individual rows. Users can still be assigned optimally afterwards.
+For each loss we minimize worst expected loss over procedures,
+allowing randomization and unrestricted computation.
+The adversary chooses the table and a report consistent with the
+stated tolerance before seeing the procedure's random choices.
+The expectation is only over those choices. Dimensions are known.
+Unless fixed, we take the worst case over all finite dimensions.
+
+\subsection{Measuring the objective}
+
+For target $j$ the score is $z=w^\top X-c$ with
+$w_j=0$, $\|w\|_1\le1$, $|c|\le1$. Write $Y_j=2X_j-1$.
+Our principal observation is the normalized logistic objective
+\begin{equation}\label{eq:logit}
+ {\cal L}_{j,T}(w,c)=\E[\Phi_T(z)-Y_j z]
+     =\frac1T\E\log(1+\exp(-2T Y_j z)),
+ \quad \Phi_T(z)=\frac{\log(2\cosh(Tz))}{T}.
+\end{equation}
+The inverse temperature $T\ge1$ is known. We have all targets
+and all allowed coefficients and offsets.
+An observation with error $\delta$ means an arbitrary function
+of these arguments within $\delta$ of the true scalar loss at
+each argument. Errors need not be independent or continuous.
+Known data-independent regularization can be subtracted.
+If the report instead gives the gradient, it supplies every
+allowed coefficient derivative and the intercept derivative at
+every argument, each within $\delta$. The derivatives are with
+respect to the displayed $w,c$, keeping the target excluded.
+
+The normalization compares losses with the same Lipschitz bound
+as a function of the score. For an unnormalized loss, the
+corresponding numerical tolerance is $T\delta$. An aggregate
+first averaged over targets before applying an error bound,
+an optimizer alone, or a single training trace need not give
+the information in this model.
+
+\subsection{Results}
+
+First take exact measurements, with no further data.
+Section~\ref{sec:algebra} shows that squared error with the same
+linear features gives exactly the single-item and pair counts.
+The entire logistic objective gives exactly the empirical
+distributions on all proper subsets of the items. The complete
+row distribution can still vary in one direction.
+Theorem~\ref{th:parity} evaluates the exact minimax risks
+at each $M$. With $p=2^{-M}\binom{M}{M/2}$ they are
+\[
+    \frac{p}{2(M-1)} \quad\text{for value},\qquad
+    \frac{p}{2M(1+2p)} \quad\text{for the item decision}.
+\]
+The additional statistic $\E(-1)^{\sum_i X_i}$, which follows
+from the histogram of row sizes, gives both answers exactly.
+
+\newpage
+\begin{theorem}[Uniform precision]\label{th:main}
+Let $T\ge1$, $0<\delta\le1/4$, and supply the mean row parity
+in addition to the reports. For each of the two losses the
+following minimax orders hold, with absolute constants.
+\begin{center}
+\begin{tabular}{@{}ll@{}}
+\toprule
+Information & Worst expected error or regret\\
+\midrule
+Loss values, arbitrary rows
+ & $\displaystyle\delta^{3/4}+
+                    \frac1{T\log(e+1/(T\delta))}$\\[12pt]
+Loss values, common row size
+ & $\displaystyle\delta+
+                    \frac1{T\log(e+1/(T\delta))}$\\[12pt]
+Gradients, either class
+ & $\displaystyle\delta+
+                    \frac1{T\log(e+1/\delta)}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+All lower bounds permit supplying each user's row size.
+For common row size the upper bounds do not require parity
+or the common size. The common-size lower bounds use rows with
+half the items positive. They do not apply separately to every
+fixed size, for example size zero. Adding loss values to gradients at the same
+accuracy does not change the last order.
+\end{theorem}
+
+A common size means that every row has the same number of ones.
+Supplying the size of every row of a heterogeneous population
+still leaves the first lower bound. The loss is an average
+over the whole population and the parameters are shared.
+Receiving the losses separately at each row size would change
+the model.
+
+At fixed $T$ the errors vanish only as $1/\log(1/\delta)$.
+For $T=1/\delta$ the common-size and gradient errors are of
+order $\delta$, while heterogeneous rows with value reports
+alone have error of order $\delta^{3/4}$. For common row size
+at $T=1/(\delta\log(1/\delta))$ the value-only error is
+of order $\delta\log(1/\delta)/\log\log(1/\delta)$ and the
+gradient error is of order $\delta$. The two experiments
+have the same features and target exclusions in each comparison.
+
+\paragraph{Guide to the proof.}
+The exact calculation isolates a parity coefficient.
+Section~\ref{sec:smooth} then recovers an absolute deviation
+from a translated family of soft absolute values. This solves
+the problem for a common row size, where a split can be evaluated
+by scoring just one half of the catalogue. For unequal sizes
+that substitution moves the center differently for every user.
+Sections~\ref{sec:lattice}--\ref{sec:floor} solve the resulting
+omission problem. The lower bound there allows any common convex 1-Lipschitz
+function of the score plus terms affine in the score within
+each target class. Separate nonlinear measurements conditional
+on the target change the conclusion, as shown in
+Section~\ref{sec:separate}. The other lower
+bounds use a pair of laws matching low-order products, in
+Section~\ref{sec:analytic}. Section~\ref{sec:gradient} treats
+derivatives. Together they prove Theorem~\ref{th:main}.
+We also discuss omitting an intercept after centering the inputs.
+
+\input{algebra}
+\input{omission}
+\input{smooth}
+\input{lattice}
+\input{masks}
+\input{floor}
+\input{analytic}
+\input{gradient}
+\input{separate}
+\input{bias}
+\input{prior}
+\end{document}
