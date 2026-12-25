@@ -55,9 +55,7 @@ def forcing(records):
                 residual[i] += changed * (
                     (2 * sum(row) - z * len(row)) ** 2 - (4 - z) * len(row)
                 )
-        ratio = prod(
-            1 + prod(Fraction(2 + s, 2) for s in prefix[i]) for i in forced
-        )
+        ratio = prod(1 + prod(Fraction(2 + s, 2) for s in prefix[i]) for i in forced)
         assert comparison == observed * ratio
         total += comparison
         all_forced_bad += observed
@@ -75,9 +73,7 @@ def eligibility(records, symmetric):
     for seen, _, output in records:
         plus = [prod(Fraction(2 + s, 2) for s in row) for row in seen]
         minus = [prod(Fraction(2 - s, 2) for s in row) for row in seen]
-        boost = [
-            p * (plus[i] - 1 + symmetric * (minus[i] - 1)) for i in ARMS
-        ]
+        boost = [p * (plus[i] - 1 + symmetric * (minus[i] - 1)) for i in ARMS]
         ordinary = prod(1 + x for x in boost)
         total += ordinary
         error += ordinary * (1 - p * plus[output] / (1 + boost[output]))

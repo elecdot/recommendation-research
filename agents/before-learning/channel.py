@@ -23,8 +23,9 @@ def rows(name):
 
 
 def panel():
-    lengths = {int(row["video_id"]): float(row["video_duration"] or 0)
-               for row in rows(ITEMS)}
+    lengths = {
+        int(row["video_id"]): float(row["video_duration"] or 0) for row in rows(ITEMS)
+    }
     # Only two of the earlier study's ten viewer folds for development.
     fold = np.random.default_rng(20261210).permutation(27285) % 10
     counts = np.zeros((len(fold), 3, 4), dtype=int)
@@ -48,8 +49,9 @@ def compare(x, y):
     prev_y = np.roll(y, 1, axis=1)
     forward = (x * next_y + (1 - x) * prev_y).mean(axis=1)
     backward = (x * prev_y + (1 - x) * next_y).mean(axis=1)
-    area = ((x[:, 0] - x[:, 2]) * (y[:, 1] - y[:, 2])
-            - (x[:, 1] - x[:, 2]) * (y[:, 0] - y[:, 2]))
+    area = (x[:, 0] - x[:, 2]) * (y[:, 1] - y[:, 2]) - (x[:, 1] - x[:, 2]) * (
+        y[:, 0] - y[:, 2]
+    )
     delta = forward - backward
     np.testing.assert_allclose(delta, 2 * area / 3, atol=1e-14, rtol=0)
     return forward.mean(), backward.mean(), delta.mean()

@@ -110,7 +110,7 @@ def optimize(t: int, s: int, extra: int, people: int, scale: int) -> tuple[int, 
     rows[-n:, :n] = np.eye(n)
     rows[-n:, n + 2] = -1
     objective = np.zeros(n + 3)
-    objective[-3:] = [1, -(6 / people) ** 0.5, (6 / people) ** 0.5]
+    objective[-3:] = [1, -((6 / people) ** 0.5), (6 / people) ** 0.5]
     result = linprog(
         objective,
         A_ub=rows,
@@ -144,13 +144,13 @@ def certify(
     assert 2 * people * padding**2 >= 3
     threshold = Fraction(ceil((cap + span * padding) * 10**8), 10**8)
     separation = threshold - slack + span * padding
-    return dict(
-        cap=cap,
-        slack=slack,
-        span=span,
-        threshold=threshold,
-        separation=separation,
-    )
+    return {
+        "cap": cap,
+        "slack": slack,
+        "span": span,
+        "threshold": threshold,
+        "separation": separation,
+    }
 
 
 def compare_histogram(
@@ -192,19 +192,13 @@ def verify_coefficients(t: int, s: int, extra: int, score: tuple[int, ...]) -> N
         # Monomial x^j has Bernstein coefficient C(h,j)/C(n,j) at h.
         # Multiplying each row by C(n,h) leaves integers only.
         return np.array(
-            [
-                [choose(n - j, h - j) for j in range(degree + 1)]
-                for h in range(n + 1)
-            ],
+            [[choose(n - j, h - j) for j in range(degree + 1)] for h in range(n + 1)],
             dtype=object,
         )
 
     q = np.array(score, dtype=object).reshape(t // 2 + 1, s // 2 + 1)
     full = np.array(
-        [
-            [q[min(i, t - i), min(j, s - j)] for j in range(s + 1)]
-            for i in range(t + 1)
-        ],
+        [[q[min(i, t - i), min(j, s - j)] for j in range(s + 1)] for i in range(t + 1)],
         dtype=object,
     )
     coefficients = powers(t).T @ full @ powers(s)
@@ -256,7 +250,9 @@ def main():
             print(f"{name} <= {ceil(value * 10**8) / 10**8:.8f}")
     if args.histogram:
         histogram = tuple(int(v) for v in args.histogram.read_text().split())
-        mean, reject = compare_histogram(weights, histogram, n, scale, certificate["threshold"])
+        mean, reject = compare_histogram(
+            weights, histogram, n, scale, certificate["threshold"]
+        )
         print(f"mean_score={mean} reject={reject}")
     if args.save:
         row = s // 2 + 1

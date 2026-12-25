@@ -10,9 +10,8 @@ from hashlib import sha256
 from itertools import product
 
 import numpy as np
-from scipy.optimize import linprog
-
 import referee
+from scipy.optimize import linprog
 
 
 def max_value(matrix, low, high, weight):

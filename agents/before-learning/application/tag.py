@@ -10,10 +10,9 @@ from functools import lru_cache
 from itertools import product
 from pathlib import Path
 
-import numpy as np
-
 import design
 import exact
+import numpy as np
 import referee
 
 HERE = Path(__file__).resolve().parent

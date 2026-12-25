@@ -6,7 +6,6 @@ from math import comb, prod
 from pathlib import Path
 
 import numpy as np
-
 from two_actions import certify, compare_histogram, verify_coefficients
 
 HERE = Path(__file__).resolve().parent
@@ -93,7 +92,9 @@ def check_scores():
             h = tuple(10000 if i == score.index(cell) else 0 for i in range(len(score)))
             mean, reject = compare_histogram(score, h, 10000, 10**8, exact["threshold"])
             assert mean == F(cell, 10**8) and reject == (cell == max(score))
-        print(f"exact certificate t={t} s={s}: threshold {threshold}, risk <= {separation}")
+        print(
+            f"exact certificate t={t} s={s}: threshold {threshold}, risk <= {separation}"
+        )
 
 
 def check_moment_examples():
@@ -112,7 +113,10 @@ def check_moment_examples():
         max_err = max(max_err, np.abs(diff).max())
         # Unbounded bridges with a spectral gap. The nodes exclude the added zero.
         for kappa in [0.05, 0.3, 0.7]:
-            z = kappa**2 + (1 - kappa**2) * np.sin(np.arange(d + 1) * np.pi / (2 * d)) ** 2
+            z = (
+                kappa**2
+                + (1 - kappa**2) * np.sin(np.arange(d + 1) * np.pi / (2 * d)) ** 2
+            )
             diffs = z[:, None] - z[None, :]
             np.fill_diagonal(diffs, 1)
             b = np.prod(-z) / (-z * np.prod(diffs, axis=1))
@@ -135,6 +139,7 @@ def check_rank_illustration():
     parallel columns, and the alternative orthogonal columns. Each vector has
     an independent fair sign, and the proxy axis is uniform.
     """
+
     def worlds(valid):
         for axis, s1, s2 in product(range(2), (-1, 1), (-1, 1)):
             yaxis = axis if valid else 1 - axis
@@ -144,9 +149,12 @@ def check_rank_illustration():
                 y = F(s2 * (i == yaxis), 8)
                 # Joint probabilities affine in both margins.
                 rows.append(
-                    [F(1, 4) + (a * x + b * y) / 2 for a, b in product((-1, 1), repeat=2)]
+                    [
+                        F(1, 4) + (a * x + b * y) / 2
+                        for a, b in product((-1, 1), repeat=2)
+                    ]
                 )
-            yield list(sum(rows, []))
+            yield [value for row in rows for value in row]
 
     def moments(valid, degree):
         matrix = np.array(list(worlds(valid)), dtype=object)
@@ -157,7 +165,9 @@ def check_rank_illustration():
 
     assert np.array_equal(moments(True, 3), moments(False, 3))
     assert not np.array_equal(moments(True, 4), moments(False, 4))
-    print("full-rank illustration: all 12^3 history probabilities match, degree 4 differs")
+    print(
+        "full-rank illustration: all 12^3 history probabilities match, degree 4 differs"
+    )
 
 
 if __name__ == "__main__":

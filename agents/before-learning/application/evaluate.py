@@ -4,12 +4,11 @@ from collections import Counter, defaultdict
 from itertools import combinations
 from math import comb
 
-import numpy as np
-
 import bilateral
 import design
 import exact
 import learn
+import numpy as np
 
 # The first two are the primary comparisons. Values are probabilities.
 PAIRS = {

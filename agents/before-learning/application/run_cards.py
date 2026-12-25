@@ -3,9 +3,8 @@
 import argparse
 import json
 
-import numpy as np
-
 import cards
+import numpy as np
 from evaluate import assess_event, combine, results
 from learn import train
 

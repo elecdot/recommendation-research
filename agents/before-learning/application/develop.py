@@ -3,7 +3,6 @@
 from collections import defaultdict
 
 import numpy as np
-
 from cards import load_development
 from design import feature_cycle, oriented_pair, payoffs, plans, problem, rates
 

@@ -37,7 +37,9 @@ def check_endpoints():
                 error = min(abs(x), abs(determinant) / p) if x * determinant > 0 else 0
                 assert optimum == error, (a, b, c, d, error, optimum)
             p, q, u, x = 1 - p, 1 - q, -u, -x
-    print(f"both branches agree with the independent exact fit on {len(grid)**4} pairs")
+    print(
+        f"both branches agree with the independent exact fit on {len(grid) ** 4} pairs"
+    )
 
 
 def check_windows():
@@ -113,7 +115,9 @@ def check_bivariate_matching():
         target[0] = (delta / a) ** np.arange(n + 1)
         max_diff = max(max_diff, np.max(np.abs(joint - target)))
     assert max_diff < 1e-11
-    print(f"mixed lower bound: {len(pairs)} rectangles, greatest moment error {max_diff:.3g}")
+    print(
+        f"mixed lower bound: {len(pairs)} rectangles, greatest moment error {max_diff:.3g}"
+    )
 
 
 if __name__ == "__main__":

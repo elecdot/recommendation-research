@@ -70,8 +70,10 @@ def main():
     best = sum(max(cell) for cell in by_pair_grade.values())
     assert sum(map(sum, by_pair_grade.values())) == eligible
     print(f"respondents={total} common_pairs={shared} tied_pairs={tied}")
-    print(f"eligible={eligible} observed_pair_grade_cells={len(by_pair_grade)} "
-          f"distinct_B_menus={len(menus)}")
+    print(
+        f"eligible={eligible} observed_pair_grade_cells={len(by_pair_grade)} "
+        f"distinct_B_menus={len(menus)}"
+    )
     for label, value in (
         ("earlier_order", correct),
         ("best_on_file_by_pair_grade", best),

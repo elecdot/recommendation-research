@@ -3,6 +3,7 @@
 import csv
 from datetime import datetime
 from hashlib import file_digest
+from itertools import pairwise
 from pathlib import Path
 
 import numpy as np
@@ -25,7 +26,7 @@ def first_slot():
             times.append(datetime.fromisoformat(row["timestamp"]))
     assert index + 1 == 452949
     assert set(items) == set(range(K))
-    assert all(a <= b for a, b in zip(times, times[1:]))
+    assert all(a <= b for a, b in pairwise(times))
     micros = [(t - times[0]) // datetime.resolution for t in times]
     return np.array(items), np.array(micros)
 
@@ -43,9 +44,9 @@ def report(label, action, guess):
     a = np.where(low, rare, 4)
     b = np.where(low, 4, rare)
     print(
-        f"{label}: hits={hit}/{len(action)} rate={hit/len(action):.6f} "
-        f"IPS_one={K * hit/len(action):.6f} "
-        f"SNIPS_A={a[low].sum()/a.sum():.6f} SNIPS_B={b[low].sum()/b.sum():.6f}"
+        f"{label}: hits={hit}/{len(action)} rate={hit / len(action):.6f} "
+        f"IPS_one={K * hit / len(action):.6f} "
+        f"SNIPS_A={a[low].sum() / a.sum():.6f} SNIPS_B={b[low].sum() / b.sum():.6f}"
     )
 
 
@@ -57,7 +58,7 @@ def main():
     # Exact expectation for adjacent matches in a uniform random permutation.
     n = len(items)
     shuffled = (counts @ (counts - 1)) / (n * (n - 1))
-    print(f"uniform={1/K:.6f} random_permutation={shuffled:.6f}")
+    print(f"uniform={1 / K:.6f} random_permutation={shuffled:.6f}")
     report("previous", items[1:], items[:-1])
     # A fixed delay excludes any information from near-simultaneous entries.
     for seconds in (1, 10, 60, 600, 3600):

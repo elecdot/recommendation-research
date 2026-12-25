@@ -10,9 +10,8 @@ from itertools import combinations, permutations, product
 from math import factorial
 
 import numpy as np
-from scipy.optimize import linprog
-
 from flow import best_replacement, objective, spaces
+from scipy.optimize import linprog
 
 
 def check_equal(actual, expected):

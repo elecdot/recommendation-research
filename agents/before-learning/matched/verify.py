@@ -4,7 +4,6 @@ import json
 from itertools import permutations, product
 
 import numpy as np
-
 from flow import (
     best_replacement,
     dual_value,

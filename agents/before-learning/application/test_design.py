@@ -4,16 +4,15 @@ import unittest
 from functools import cache
 from itertools import combinations, permutations, product
 
-import numpy as np
-from scipy.optimize import linprog
-
 import bilateral
 import cards
 import design
 import evaluate
 import exact
 import learn
+import numpy as np
 import run_cards
+from scipy.optimize import linprog
 
 
 def direct_free(cost):

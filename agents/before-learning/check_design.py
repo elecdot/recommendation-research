@@ -5,7 +5,6 @@ from itertools import permutations, product
 from math import factorial
 
 import numpy as np
-
 from channel import compare
 
 
@@ -67,7 +66,7 @@ def check_binary():
             assert abs(a - values[0]) + abs(b - values[1]) < 1e-14
             if np.array_equal(x, y):
                 assert abs(delta) < 1e-14
-    print(f"binary_rate_pairs={len(grid)**2}")
+    print(f"binary_rate_pairs={len(grid) ** 2}")
 
 
 if __name__ == "__main__":
